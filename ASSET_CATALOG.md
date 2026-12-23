@@ -21,4 +21,10 @@ Noite: céu `#0f1833`, sombra `#1b2a4e`. Pedra: `#2e3348`, `#c9c3b4`. Teatro: `#
 Luzes: poste `#ffc766`, branca `#fff1d0`, palco `#d9547e`.
 
 ## Assets do jogo
-Nenhum asset final. A tela de teste da Etapa 2 usa formas desenhadas por código.
+Nenhum asset final ainda. A tela de teste da Etapa 2 usa formas desenhadas por código.
+
+| Asset | Arquivo | Fonte editável | Medidas | Status |
+| --- | --- | --- | --- | --- |
+| Del parada, de frente | `public/assets/sprites/del/del-front-idle.png` | `assets-src/sprites/del/del-front-idle.txt` | Quadro 32 × 56, figura de 46 px, pés em y=54, 20 cores, sem sombra | aguardando aprovação |
+
+Para gerar os sprites da Del de novo: `python3 assets-src/sprites/del/build.py` (precisa de Python 3 com Pillow). A sombra fica por conta do código.

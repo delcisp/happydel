@@ -2,7 +2,8 @@
 
 ## Estado
 - Etapa 1 (planejamento): aprovada em 23/12/2026.
-- Etapa 2 (configuração técnica): concluída em 23/12/2026, aguardando aprovação. A Etapa 3 não está autorizada.
+- Etapa 2 (configuração técnica): aprovada em 23/12/2026.
+- Etapa 3 (personagem): em andamento. Primeiro só a Del parada, de frente; as outras direções esperam a aprovação desse desenho.
 
 ## Decisões aprovadas na Etapa 1
 | Tema | Decisão |
