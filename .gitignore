@@ -1,0 +1,31 @@
+# Dependências (recriadas por npm install)
+node_modules/
+
+# Versão gerada por npm run build
+dist/
+
+# Resultados de testes
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+coverage/
+
+# Senhas e configurações locais
+.env
+.env.*
+!.env.example
+*.local
+
+# Registros e temporários
+*.log
+*.tsbuildinfo
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Referências: fotos pesadas, capturas do Google e fotos de pessoas ficam só na Library do projeto.
+references/*
+!references/README_CLAUDE.md
