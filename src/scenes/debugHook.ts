@@ -13,8 +13,8 @@ export function installDebugHook(game: Phaser.Game): void {
     get activeScenes() {
       return game.scene.getScenes(true).map((scene) => scene.scene.key);
     },
-    get marker() {
-      return activeWorld()?.getMarkerPosition() ?? null;
+    get player() {
+      return activeWorld()?.getPlayer() ?? null;
     },
     get camera() {
       return activeWorld()?.getCameraPosition() ?? null;

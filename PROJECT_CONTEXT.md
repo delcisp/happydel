@@ -2,7 +2,8 @@
 
 ## Estado
 - Etapa 1 (planejamento): aprovada em 23/12/2026.
-- Etapa 2 (configuração técnica): concluída em 23/12/2026, aguardando aprovação. A Etapa 3 não está autorizada.
+- Etapa 2 (configuração técnica): aprovada em 23/12/2026.
+- Etapa 3 (personagem): frente parada aprovada em 23/12/2026. Demais direções, caminhada e movimento prontos, aguardando aprovação no PR. Os retratos da Del para os diálogos ficam para a Etapa 5.
 
 ## Decisões aprovadas na Etapa 1
 | Tema | Decisão |

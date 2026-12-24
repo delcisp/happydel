@@ -2,6 +2,7 @@ import type Phaser from 'phaser';
 import { GAME_HEIGHT, TILE_SIZE } from '../config/display';
 import { PALETTE } from '../config/palette';
 import { SCENE_KEYS } from '../config/sceneKeys';
+import { DEL_HEIGHT } from '../entities/Del';
 import type { WorldScene } from '../scenes/WorldScene';
 import { addPixelText, PIXEL_TEXT_CAP_HEIGHT, PIXEL_TEXT_CAP_TOP } from './pixelFont';
 import { createKeyCap, fillPlate, KEY_CAP_HEIGHT } from './shapes';
@@ -16,7 +17,7 @@ const WORD_GAP = 5;
 const ARROW_KEYS = ['←', '↑', '↓', '→'];
 const LETTER_KEYS = ['W', 'A', 'S', 'D'];
 
-/** Desenha em `scene` as instruções da tela técnica da Etapa 2. */
+/** Desenha em `scene` as instruções da tela de teste. */
 export function createTestHud(scene: Phaser.Scene): void {
   const frame = scene.add.graphics();
   const panel = scene.add.container(SCREEN_MARGIN, SCREEN_MARGIN, frame);
@@ -56,11 +57,11 @@ export function createTestHud(scene: Phaser.Scene): void {
   fillPlate(frame, 1, TAG_OVERLAP + 1, width - 2, height - TAG_OVERLAP - 2, PALETTE.nightSky);
   fillPlate(frame, PADDING, 0, Math.round(title.width) + 12, TAG_HEIGHT, PALETTE.uiWine);
 
-  keepMarkerVisible(scene, panel, width, height);
+  keepPlayerVisible(scene, panel, width, height);
 }
 
-/** Nos cantos do mundo o marcador chega até o painel; nesse caso o painel troca de ponta. */
-function keepMarkerVisible(
+/** Nos cantos do mundo a Del chega até o painel; nesse caso o painel troca de ponta. */
+function keepPlayerVisible(
   scene: Phaser.Scene,
   panel: Phaser.GameObjects.Container,
   width: number,
@@ -71,14 +72,14 @@ function keepMarkerVisible(
   const world = scene.scene.get<WorldScene>(SCENE_KEYS.world);
 
   const update = (): void => {
-    const marker = world.getMarkerPosition();
+    const player = world.getPlayer();
     const camera = world.getCameraPosition();
-    const markerX = marker.x - camera.x;
-    const markerY = marker.y - camera.y;
+    const playerX = player.x - camera.x;
+    const feetY = player.y - camera.y;
     const isCovered =
-      markerX < panel.x + width + TILE_SIZE &&
-      markerY > panel.y - TILE_SIZE &&
-      markerY < panel.y + height + TILE_SIZE;
+      playerX < panel.x + width + TILE_SIZE &&
+      feetY > panel.y - TILE_SIZE &&
+      feetY - DEL_HEIGHT < panel.y + height + TILE_SIZE;
     if (isCovered) {
       panel.setY(panel.y === top ? bottom : top);
     }

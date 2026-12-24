@@ -32,4 +32,4 @@ addPixelText(scene, x, y, 'É aqui?', PALETTE.whiteLight).setMaxWidth(400);
 - Todas as falas já aprovadas em `GAME_DESIGN.md` foram conferidas: nenhuma usa caractere que falte.
 
 ## Tela de teste
-O painel fica no alto à esquerda. Quando o marcador chega perto dele, nos cantos do mundo, o painel passa para baixo, e vice-versa. Assim nunca cobre o marcador. Por isso `testHud.ts` lê a posição na `WorldScene`; sai junto com a tela de teste.
+O painel fica no alto à esquerda. Quando a Del chega perto dele, nos cantos do mundo, o painel passa para baixo, e vice-versa. Assim nunca cobre a Del. Por isso `testHud.ts` lê a posição na `WorldScene`; sai junto com a tela de teste.

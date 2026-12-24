@@ -1,13 +1,16 @@
 import Phaser from 'phaser';
-import { IMAGE_ASSETS, type ImageAsset } from '../config/assets';
+import { SPRITE_SHEETS, type SpriteSheetAsset } from '../config/assets';
 import { DEBUG_FORCE_ASSET_ERROR } from '../config/debug';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/display';
 import { PALETTE } from '../config/palette';
 import { SCENE_KEYS } from '../config/sceneKeys';
 
-const REQUESTED_IMAGES: readonly ImageAsset[] = DEBUG_FORCE_ASSET_ERROR
-  ? [...IMAGE_ASSETS, { key: 'debug-missing', path: 'assets/debug-missing.png' }]
-  : IMAGE_ASSETS;
+const REQUESTED_SHEETS: readonly SpriteSheetAsset[] = DEBUG_FORCE_ASSET_ERROR
+  ? [
+      ...SPRITE_SHEETS,
+      { key: 'debug-missing', path: 'assets/debug-missing.png', frameWidth: 1, frameHeight: 1 },
+    ]
+  : SPRITE_SHEETS;
 
 export class PreloadScene extends Phaser.Scene {
   constructor() {
@@ -15,15 +18,15 @@ export class PreloadScene extends Phaser.Scene {
   }
 
   preload(): void {
-    for (const { key, path } of REQUESTED_IMAGES) {
-      this.load.image(key, path);
+    for (const { key, path, frameWidth, frameHeight } of REQUESTED_SHEETS) {
+      this.load.spritesheet(key, path, { frameWidth, frameHeight });
     }
   }
 
   create(): void {
     // Confere as texturas em vez de ouvir `loaderror`: esse evento não dispara quando o servidor
     // responde 200 com algo que não é imagem (o `vite preview` devolve index.html, por exemplo).
-    const failedPaths = REQUESTED_IMAGES.filter(({ key }) => !this.textures.exists(key)).map(
+    const failedPaths = REQUESTED_SHEETS.filter(({ key }) => !this.textures.exists(key)).map(
       ({ path }) => path,
     );
     if (failedPaths.length > 0) {

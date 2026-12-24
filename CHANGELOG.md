@@ -1,6 +1,11 @@
 # Changelog
 
-## Etapa 2: configuração técnica (23/12/2026, aguardando aprovação)
+## Etapa 3: personagem (aguardando aprovação)
+- Del em quatro direções, com repouso e caminhada, a partir da frente aprovada.
+- Movimento com setas e WASD a 80 px/s, sombra e câmera, no lugar do marcador de teste.
+- Corrigido: movimento mais lento abaixo de 15 quadros por segundo (BUG-03).
+
+## Etapa 2: configuração técnica (aprovada em 23/12/2026)
 - Documentação permanente e definição dos oito agentes.
 - Base com Phaser 4, TypeScript e Vite: cinco cenas, zoom nítido e aviso de erro de carregamento.
 - Tela técnica de teste: título, grade, marcador neutro com setas e WASD, câmera.

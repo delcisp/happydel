@@ -1,0 +1,105 @@
+# Del de costas. Como na ficha, a bolsa não aparece desta vista.
+part body 6 9
+.......KKKKKK........
+.....KKhhHqHhKK......
+....KhhhHHqHHhhK.....
+...KhhhhHHHHHHhhK....
+..KhGghhhHHHhhhghK...
+..KhGGGghhhhhgGGhK...
+..KhhgGGGGGGGGGghK...
+.KHhhhhgGGGGGghhhHK..
+.KHhHHHhhhhhhhHHhHK..
+.KHhHHHHHHHHHHHHhHK..
+.KHhHHHHHhHHHHHHhHK..
+.KHhHHqHHhHHHHHHhHK..
+.KHhHHqHHhHHHqHHhHK..
+.KHhHHqHHhHHHqHHhHK..
+.KHhHHqHHhHHHqHHhHK..
+.KHhHHqHHhHHHqHHhHK..
+KHhHHHqHHhHHHqHHHhHK.
+KHhHHHqHHhHHHqHHHhHK.
+KHhHqHqHHhHHHqHHHhHK.
+KHhHqHqHHHhHHqHqHhHK.
+KHhHqHqHHHhHHqHqHhHK.
+KHhHqHqqHHhHHqHqHhHK.
+KHhHqHHqHHhHHqHqHhHK.
+KHhHqHHqHHHHqHHqHhHK.
+KHhqqHHqHHHHqHHqqHHK.
+KHHqKHHqHHHHqHHKqHHK.
+KqHqKHqqHHHHqqHKqHqK.
+.KqqKHqqHqHHqqHKqqK..
+..KKKKqqHqHHqqqKKK...
+.....KKqqqHqqqKK.....
+.......KKqqqKK.......
+.........KKK.........
+part legs 9 38
+..KJjnnnnnjJK..
+..KjnnJnJnnjK..
+..KjjjJnJjjjK..
+..KjjjJKJjjjK..
+..KjjjJKJjjjK..
+..KjjjJKJjjjK..
+..KjjJJKJJjjK..
+..KjjjJKJjjjK..
+..KJjjnKnjjJK..
+.KKJnnJKJnnJKK.
+.KJjjjJKJjjjJK.
+.KNNNNNKNNNNNK.
+.KwWWWwKwWWWwK.
+KwWWWWWKWWWWWwK
+KwWWWWWKWWWWWwK
+KwwwwwwKwwwwwwK
+.KKKKKK.KKKKKK.
+part hand_left 7 37
+..KsdK
+.KSsdK
+.KSsdK
+.KdSsK
+..KddK
+...KK.
+part hand_right 21 37
+KdsK..
+KdsSK.
+KdsSK.
+KsSdK.
+KddK..
+.KK...
+# Perna direita da Del (direita da imagem) vai à frente, longe da câmera.
+# A perna esquerda fica atrás e mostra a sola.
+part contact 9 38
+..KJjnnnnnjJK..
+..KjnnJnJnnjK..
+..KjjjJnJjjjK..
+..KjjjJKJjjjK..
+..KjjjJKJjjnK..
+..KjjJJKJjjnK..
+..KjjjJKJjnnK..
+..KjjjnKnnnnK..
+..KJjjnKnJJnK..
+..KJnnnKNNNNK..
+.KJjjjJKwwwwK..
+.KNNNNNNKwwwK..
+.KwWWWWwKwwwK..
+.KWWWWWWwKKK...
+.KwGGGGGwK.....
+.KGGGGGGGK.....
+..KKKKKKK......
+# Perna direita apoiada, a esquerda sobe para passar.
+part pass 9 38
+..KJjnnnnnjJK..
+..KjnnJnJnnjK..
+..KjjjJnJjjjK..
+..KjjjJKJjjjK..
+..KjjjJKJjjjK..
+..KjjjJKJJjjK..
+..KJjjJKJjjjK..
+.KKnnnJKJjjjK..
+.KJjjjJKnjjJK..
+.KNNNNNKJnnJKK.
+.KwWWWwKJjjjJK.
+.KwWWWWKNNNNNK.
+.KwGGGwKwWWWwK.
+.KGGGGGKWWWWWwK
+..KKKKKKWWWWWwK
+.......KwwwwwwK
+........KKKKKK.
