@@ -6,6 +6,7 @@
 - A conversa acontece em uma cena ilustrada, com a imagem escolhida pela Delciane em 24/12/2026; vira 2D quando a Del desce.
 - Depois do "É aqui?", a Del olha pela janela: Teatro, Largo aceso e gente, a pedido da Delciane. Ainda sem som.
 - Refeita em 24/12/2026, a pedido da Delciane: vista da janela de lado, com o Teatro de quina; começo com o carro andando; cortes diretos e dissoluções; caminhada curta; a câmera mostra o Largo antes de liberar o controle.
+- O olhar pela janela começa no Teatro e termina no Largo, e a Del da janela foi redesenhada com o rosto da cena do carro, a pedido da Delciane em 24/12/2026.
 - `del_inicio` passou para a beira do calçamento em ondas.
 
 ## Etapa 5: personagens e conversas (em andamento)

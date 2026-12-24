@@ -186,7 +186,7 @@ test("a abertura segue o roteiro e entrega a Del no Largo sem salto", async ({
     const window = indexesWhere(samples, ({ view }) => view === "window");
     expect(window[0]).toBeGreaterThan(driver.at(-1) ?? Infinity);
     expect(window.at(-1)).toBeLessThan(answer[0] ?? -1);
-    // Tempo para o olhar chegar ao Teatro (4,5 s) e parar nele.
+    // Tempo para o olhar chegar ao Largo (4,5 s) e parar nele.
     const lookMs =
       (samples[window.at(-1) ?? 0]?.time ?? 0) -
       (samples[window[0] ?? 0]?.time ?? 0);

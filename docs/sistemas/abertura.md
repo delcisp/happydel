@@ -8,7 +8,7 @@ Estado: rascunho da Etapa 6, aguardando aprovação da Delciane. Dura cerca de 2
 | 0 a 3 s | A tela clareia no mapa. O carro vem reto pela Rua 10 de Julho. |
 | 3 a 6,5 s | Dissolve para dentro do carro, ainda andando: a rua passa nos vidros, três luzes cruzam o rosto da Del, e ele para com um balanço. |
 | 6,5 a 8,5 s | Motorista: "É aqui?" |
-| 8,5 a 14,5 s | Corte direto para a janela. O Teatro primeiro; o olhar desliza para a esquerda e para no Largo, com o monumento e as pessoas, por 1,5 s (ordem pedida pela Delciane em 24/12/2026, porque ela chega pelo lado do Teatro). |
+| 8,5 a 14,5 s | Corte direto para a janela. O Teatro primeiro; o olhar desliza para a esquerda e para no Largo, com o monumento e as pessoas, por 1,5 s (ordem pedida pela Delciane em 24/12/2026: "ela chega vendo primeiro um pouco do teatro e depois o largo"). |
 | 14,5 a 17,5 s | Corte direto para ela: pisca, sorri e responde "Sim, é aqui!" |
 | 17,5 a 22 s | Dissolve para o mapa. Ela desce na calçada da igreja e o carro vai embora. |
 | 22 a 29 s | Ela atravessa, passa pela frente do poste e pisa no calçamento em ondas (`del_inicio`). A câmera se afasta, mostra o monumento e a praça acesa, volta para ela e a WorldScene assume. |
