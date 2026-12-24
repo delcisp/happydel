@@ -190,7 +190,7 @@ def mesa_amigos():
 
 
 def monumento():
-    """Três degraus, pedestal e fuste. O remate do alto espera a Delciane (some no topo da tela)."""
+    """Três degraus, pedestal e coluna com capitel simples. O que fica no alto espera a Delciane."""
     alto = 80  # quanto a coluna passa da área de 144 x 144
     t = Tela(144, 144 + alto)
     sulco, face, piso, claro, luz = PEDRA
@@ -251,5 +251,12 @@ def monumento():
     for d, c in ((5, face), (8, sulco)):
         t.r(56, pe - d, 32, 1, c)
     t.r(53, pe, 38, 1, sulco)
+    # capitel: laje no alto e dois anéis que se fecham até o fuste
+    t.im.paste((0, 0, 0, 0), (0, 0, 144, 17))
+    for y, meia, c in ((14, 17, piso), (15, 17, piso), (16, 16, face), (12, 20, claro), (13, 20, piso)):
+        t.r(72 - meia, y, 2 * meia, 1, c)
+        t.p(72 - meia - 1, y, sulco)
+        t.p(72 + meia, y, sulco)
+    bloco(50, 1, 44, 5, 5)
     t.contorna("#33344f")
     return Peca(t.im, (0, 144 + alto), faixa=(144, -138, 6, 138))

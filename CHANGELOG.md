@@ -1,12 +1,13 @@
 # Changelog
 
-## Etapa 4: mapa (planta em blocos aprovada em 23/12/2026)
-- Planta do Largo em blocos simples, com medidas do OpenStreetMap, no lugar da grade de teste.
+## Etapa 4: mapa (arte aguardando aprovação)
+- Planta do Largo com medidas do OpenStreetMap, aprovada em 23/12/2026.
+- Arte do mapa inteiro: Teatro, Paróquia, Tambaqui de Boa, Manauara House, casarões, praça das ondas, monumento, palco e barracas.
 - Colisão com prédios, muros e objetos; copas e toldos cobrem a Del quando ela passa atrás.
-- Protótipo de luz noturna em `?debug=luz`.
+- Noite com poças de luz pintadas nas imagens. A pedido da Delciane, 16 postes a mais e refletores no monumento, no Teatro e na Paróquia. A Del muda de cor conforme a luz do lugar.
 
 ## Jurídico e conformidade (24/12/2026)
-- Agente `legal-reviewer`, que revisa cada etapa antes do PR.
+- Agente `legal-reviewer`. Pela decisão da Delciane, passa a rodar só na última fase (Etapa 9).
 - Primeira revisão do projeto, em `docs/juridico.md`.
 - Aviso de privacidade e créditos do mapa em uma página própria, aberta pela tela de título (clique ou tecla P).
 - Falas provisórias para Beatriz Lorena, Isabele e Wesley. Barracas renomeadas: Caipirinha da Boa e Caipirinha da Momo.

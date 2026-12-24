@@ -53,6 +53,15 @@ export class Del extends Phaser.GameObjects.Container {
     return this.walk.isWalking;
   }
 
+  get light(): number {
+    return this.sprite.tint;
+  }
+
+  /** Multiplica as cores da figura por `color`; a sombra não muda. */
+  setLight(color: number): void {
+    this.sprite.setTint(color);
+  }
+
   step(pressed: Direction | null, elapsedMs: number, area: WalkArea): void {
     this.walk = stepWalk(this.walk, pressed, elapsedMs, area);
     // A fração fica em `walk`; desenhar em pixel inteiro evita tremor em relação à câmera.

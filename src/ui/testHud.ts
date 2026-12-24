@@ -35,7 +35,7 @@ export function createTestHud(scene: Phaser.Scene): void {
     }
     x += WORD_GAP - KEY_GAP;
   };
-  addWord('Planta em blocos');
+  addWord('Etapa 4');
   addKeys(ARROW_KEYS);
   addWord('ou');
   addKeys(LETTER_KEYS);

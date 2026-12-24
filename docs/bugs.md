@@ -1,8 +1,8 @@
 # Bugs
 
-BUG-01, BUG-02 e BUG-04: verificação da Etapa 2, em 23/12/2026. BUG-03, BUG-05 e BUG-06: Etapa 3, em 24/12/2026. BUG-07 a BUG-09: planta em blocos da Etapa 4, em 24/12/2026. Tudo na versão de produção (`npm run preview`), Chromium 159 sem janela, Linux.
+BUG-01, BUG-02 e BUG-04: verificação da Etapa 2, em 23/12/2026. BUG-03, BUG-05 e BUG-06: Etapa 3, em 24/12/2026. BUG-07 a BUG-09: planta em blocos da Etapa 4, em 24/12/2026. BUG-10 a BUG-12: arte do mapa da Etapa 4, em 24/12/2026. Tudo na versão de produção (`npm run preview`), Chromium 159 sem janela, Linux.
 
-Nenhum bug impede o uso. BUG-01, BUG-03 e BUG-04 foram corrigidos e têm teste automático; falta confirmar o BUG-01 em um monitor real e o BUG-04 em um Mac. O BUG-02 continua aberto e só afeta computador sem WebGL. BUG-05 e BUG-06 foram corrigidos. BUG-07 a BUG-09 foram corrigidos.
+Nenhum bug impede o uso. BUG-01, BUG-03 e BUG-04 foram corrigidos e têm teste automático; falta confirmar o BUG-01 em um monitor real e o BUG-04 em um Mac. O BUG-02 continua aberto e só afeta computador sem WebGL. BUG-05 e BUG-06 foram corrigidos. BUG-07 a BUG-09 foram corrigidos. BUG-10 a BUG-12 estão abertos.
 
 ## BUG-01: em tela cheia com escala de 175%, o jogo fica um tamanho menor do que caberia (corrigido)
 - **Gravidade:** baixa (visual).
@@ -83,3 +83,23 @@ Nenhum bug impede o uso. BUG-01, BUG-03 e BUG-04 foram corrigidos e têm teste a
 - **Causa:** posições de `ROTULOS` em `largo_dados.py`; as placas são desenhadas por cima de tudo.
 - **Correção:** as placas ficam no chão, embaixo da Del.
 - **Reteste em 24/12/2026:** nenhuma placa cobre mais a Del. A da mesa continua 5,5 m abaixo da mesa, já no asfalto, e "Del começa aqui" fica 5 m à esquerda e 2 m abaixo de onde ela aparece. Cosmético, só da planta.
+
+## BUG-10: bancos e lixeiras escondidos atrás de copas barram a Del sem motivo visível (corrigido)
+- **Gravidade:** média (colisão invisível). Dá para contornar.
+- **Passos:** ir a (18,5, 80,6) e apertar para a direita; ou ir a (22,5, 73,3) e apertar para cima; ou ir a (-1,5, 50) e apertar para baixo.
+- **Esperado:** algo visível que explique a parada.
+- **Obtido:** ela para em (21,6, 80,6), (22,5, 71,5) e (-1,5, 53) atrás da copa, sem nada à vista.
+- **Onde:** totalmente tapados: bancos em (22,5, 69), (22,5, 79) e (23,5, 94); lixeiras em (-11,5, 52), (-8,5, 52), (-1,5, 54) e (-30,5, 100). Quase: lixeira em (2,5, 52), 6% visível, e banco em (22,5, 101), 20%.
+- **Causa:** a copa tem uns 90 px de altura e a base do banco ou da lixeira fica de 2 a 5 m atrás do tronco.
+
+## BUG-11: a coluna do monumento termina cortada reta (corrigido)
+- **Gravidade:** média (visual, no centro da praça).
+- **Passos:** ir a (-6,8, 67,5) e olhar para o topo da coluna, em (-2,5, 67).
+- **Esperado:** um topo desenhado. O remate depende da Delciane, mas a coluna precisa de um fim.
+- **Obtido:** o fuste acaba em linha reta, sem contorno nem capitel, na mesma altura da borda do piso redondo. Parece um caminho no chão ou uma imagem cortada.
+
+## BUG-12: a Del some inteira atrás do palco (aberto)
+- **Gravidade:** baixa (visual).
+- **Passos:** dar a volta por trás do palco e parar em (-34,5, -5).
+- **Esperado:** dar para saber onde ela está.
+- **Obtido:** ela some por completo em uma faixa de uns 8 por 3 m, a maior do mapa. Também some, em áreas menores, atrás das três árvores grandes, como em (-36,8, 83).

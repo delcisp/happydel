@@ -4,7 +4,7 @@ Jogo 2D em pixel art, visto de cima, que se passa à noite no Largo de São Seba
 
 ## Em que ponto está
 
-**Etapa 4 de 9: mapa.** O que abre hoje é a **planta do Largo em blocos simples**, com a Del andando por ela. A arte do cenário, os personagens e o som entram nas próximas etapas.
+**Etapa 4 de 9: mapa.** O que abre hoje é o **Largo à noite, com a arte do cenário**, e a Del andando por ele. Os outros personagens, as conversas e o som entram nas próximas etapas.
 
 ## O que instalar antes
 

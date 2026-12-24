@@ -1,6 +1,6 @@
 # Planta do Largo
 
-Planta em blocos da Etapa 4, sem arte final. 1 bloco (16 px) = 1 metro. Medidas: **© colaboradores do OpenStreetMap (ODbL)**. O crédito aparece na tela de título. O link <https://www.openstreetmap.org/copyright> está em `public/privacidade.html`.
+Mapa da Etapa 4, já com a arte. 1 bloco (16 px) = 1 metro. Medidas: **© colaboradores do OpenStreetMap (ODbL)**. O crédito aparece na tela de título. O link <https://www.openstreetmap.org/copyright> está em `public/privacidade.html`.
 
 Os dados derivados do OpenStreetMap neste repositório (`largo_dados.py` e `largo.tmj`) seguem a licença [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). O arquivo original baixado não entra no repositório.
 
@@ -32,14 +32,22 @@ As ruas acabam em grades brancas de metal, como a da foto `area_lateral_fachadas
 Os outros prédios são casarões sem nome. A fonte de cada objeto está em `assets-src/tiled/largo_dados.py`.
 
 ## Estimado a olho, a confirmar
-O OpenStreetMap não traz estes itens. Foram estimados olhando as referências, na maioria capturas do Google, sem decalque. São provisórios: fotos próprias ou medidas da Delciane devem substituí-los antes da arte final.
+O OpenStreetMap não traz estes itens. Foram estimados olhando as referências, na maioria capturas do Google, sem decalque. São provisórios: fotos próprias ou medidas da Delciane devem substituí-los antes de publicar o jogo. As cores de cinco fachadas vieram das mesmas imagens: Tambaqui de Boa e os casarões `f`, `g`, `k` e `l`.
 - Largura de ruas e calçadas (o OSM só dá o eixo), balaustradas, jardim e escadas.
 - Quiosques verdes, bolas de pedra e grades. Só um quiosque tem medida no OSM.
 - Alturas das fachadas e cúpula, posta mais à frente para aparecer no recorte.
 - Três casarões sem lote no OSM: (-88, 43), (51, 77) e (51, 92).
 - Três plantas baixas entre árvores muito juntas na borda da praça, para não sobrar vão estreito.
 
-Ajustes em dados do OSM: dois bancos e duas lixeiras andaram 1 m, e uma árvore dupla em (-30, 100) saiu.
+Ajustes em dados do OSM: alguns bancos e lixeiras andaram de 1 a 5 m para não ficar vão estreito nem objeto escondido atrás de árvore, e uma árvore dupla em (-30, 100) saiu.
+
+## Luz
+Decisão da Delciane em 23/12/2026: mais luzes. Posições estimadas nas zonas escuras, sem foto que as confirme:
+- 16 postes extras (`POSTES_EXTRAS`): praça, ruas laterais, Costa Azevedo, terraço do Teatro e mesa dos amigos. Ocupam 1 bloco cada.
+- Refletores no chão, sem colisão: monumento, Teatro, jardins baixos e balcão entre as escadas.
+- Poças de luz nas portas e janelas acesas, nos quiosques, nos guarda-sóis do Tambaqui e no palco (rosa e âmbar).
+
+A noite e as poças já saem pintadas. `largo-luz.png` diz a cor que a Del recebe em cada ponto.
 
 ## Dúvidas
 - **Quiosque de açaí:** o OSM marca um em (-41, 38). Não foi desenhado, porque nenhuma foto o confirma.
@@ -50,5 +58,6 @@ Ajustes em dados do OSM: dois bancos e duas lixeiras andaram 1 m, e uma árvore 
 5. **Sentido do carro** na Rua 10 de Julho: pendente.
 
 ## Refazer e conferir
-`python3 assets-src/tiled/gerar_planta.py` recria `largo.tmj` e `blocos.png` (Python 3 com Pillow).
-`python3 assets-src/tiled/verificar_planta.py [imagem.png]` confere alcance, passagens e tempos a pé, e salva a imagem se receber um caminho.
+Precisa de Python 3 com Pillow e numpy.
+- `python3 assets-src/tiled/gerar_planta.py` recria, em cerca de 10 s, os arquivos de `public/assets/maps/`: `largo-fundo.png`, `largo-objetos.png`, `largo-objetos.json`, `largo-luz.png` e `largo.tmj`. As posições estão em `largo_dados.py`, a pintura em `montar_arte.py` e as peças em `assets-src/tilesets/arte/`.
+- `python3 assets-src/tiled/verificar_planta.py [imagem.png]` confere alcance, passagens, tempos a pé e se as imagens batem com o mapa. Com um caminho, salva o mapa inteiro com a Del.

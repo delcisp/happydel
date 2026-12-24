@@ -73,6 +73,34 @@ def onda(i, j):
     return t.im
 
 
+def terraco(i, j):
+    """Quarto de uma placa de 2 x 2 do terraço do Teatro, com losango rosado nos encontros."""
+    t = Tela(T, T, "#a39aa0")
+    for x, y in ((x, y) for y in range(T) for x in range(T)):
+        gx, gy = i * T + x, j * T + y
+        canto = min(gx, 32 - gx) + min(gy, 32 - gy)
+        if canto <= 5:
+            t.p(x, y, "#8a7f8a" if canto == 5 else "#a28d95")
+        elif gx == 0 or gy == 0:
+            t.p(x, y, "#8a7f8a")
+        elif gx == 1 or gy == 1:
+            t.p(x, y, "#aca3a7")
+        elif sorte(gx, gy, 31) > .975:
+            t.p(x, y, "#9a9199")
+    return t.im
+
+
+def faixa(v):
+    """Faixa de pedestre: listra branca gasta sobre o asfalto."""
+    t = Tela(T, T)
+    t.im.paste(asfalto(v % 3))
+    for y in range(T):
+        for x in range(4, 12):
+            if sorte(v, x // 2, y, 33) > (.07 if x in (4, 5, 10, 11) else .03):
+                t.p(x, y, "#cfc9c4" if sorte(v, x, y // 3, 34) > .2 else "#c2bcba")
+    return t.im
+
+
 def tiles():
     """Todos os pisos, por nome."""
     p = {("rua", v): asfalto(v) for v in range(4)}
@@ -80,6 +108,8 @@ def tiles():
     p |= {("borda", v): laje(v, **BORDA) for v in range(4)}
     p |= {("pedra", i, v): granito(i, v) for i in range(2) for v in range(4)}
     p |= {("onda", i, j): onda(i, j) for i in range(2) for j in range(3)}
+    p |= {("terraco", i, j): terraco(i, j) for i in range(2) for j in range(2)}
+    p |= {("faixa", v): faixa(v) for v in range(4)}
     return p
 
 
@@ -88,6 +118,8 @@ def chave(tipo, gx, gy):
     v = (0, 0, 0, 1, 1, 1, 1, 2, 3, 3)[int(sorte(gx, gy, 11) * 10)]
     if tipo == "onda":
         return tipo, gx % 2, gy % 3
+    if tipo == "terraco":
+        return tipo, gx % 2, gy % 2
     if tipo == "pedra":
         i = (gx + gy) % 2
         return tipo, i, min(3, int(sorte(gx - i, gy, 12) * 4))

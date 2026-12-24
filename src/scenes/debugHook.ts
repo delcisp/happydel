@@ -16,6 +16,9 @@ export function installDebugHook(game: Phaser.Game): void {
     get player() {
       return activeWorld()?.getPlayer() ?? null;
     },
+    get playerLight() {
+      return activeWorld()?.getPlayerLight() ?? null;
+    },
     get camera() {
       return activeWorld()?.getCameraPosition() ?? null;
     },

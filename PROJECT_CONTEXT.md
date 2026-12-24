@@ -4,7 +4,7 @@
 - Etapa 1 (planejamento): aprovada em 23/12/2026.
 - Etapa 2 (configuração técnica): aprovada em 23/12/2026.
 - Etapa 3 (personagem): aprovada em 23/12/2026, com o merge do PR 3. Os retratos da Del para os diálogos ficam para a Etapa 5.
-- Etapa 4 (mapa): em andamento. Planta em blocos aprovada em 23/12/2026, com o merge do PR 5. A arte começa por uma amostra de estilo; o mapa inteiro só é desenhado depois que a Delciane aprovar a amostra.
+- Etapa 4 (mapa): em andamento. Planta em blocos aprovada em 23/12/2026, com o merge do PR 5. Estilo da arte aprovado por ela no mesmo dia, com o pedido de mais luzes. Mapa inteiro desenhado, aguardando aprovação no PR.
 
 ## Decisões aprovadas na Etapa 1
 | Tema | Decisão |
@@ -34,7 +34,7 @@
 
 ## Pendências da Delciane
 **Jurídico:** pontos e conferência antes de publicar em `docs/juridico.md`.
-**Antes da Etapa 4:** cores do Manauara House; quiosques verdes; letreiros de comércios reais; dúvidas da planta em `docs/planta.md`. Medidas do Largo: resolvidas com o OpenStreetMap.
+**Arte do mapa, a conferir:** cores do Manauara House; remate e placas do monumento; desenho da cúpula do Teatro, do relógio e dos sinos da Paróquia; quiosques verdes; fotos próprias do Largo, para deixar parecido; letreiros de comércios reais; dúvidas da planta em `docs/planta.md`. Medidas do Largo: resolvidas com o OpenStreetMap.
 **Antes da Etapa 5:** roupas dos cinco personagens; fala exata do Luiz Felipe; falas originais de Beatriz Lorena, Isabele e Wesley (hoje provisórias); fala da Caipirinha da Boa; aparência dos vendedores; grafia das falas; jogar no celular ou não.
 **Antes da Etapa 6:** carro (cor, modelo, sentido de chegada); aparência do motorista.
 **Antes da Etapa 7:** sons da praça e das barracas.

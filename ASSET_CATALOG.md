@@ -47,15 +47,17 @@ Todos os quadros da Del ficam em uma folha só: `public/assets/sprites/del/del-s
 
 Para gerar a folha de novo: `python3 assets-src/sprites/del/build.py` (precisa de Python 3 com Pillow). A frente aprovada não pode mudar: `del-front-idle.txt` só é editado com novo pedido da Delciane.
 
-### Amostra de estilo do mapa
-Desenhada por código em `assets-src/tilesets/arte/`; ainda não entra no jogo. Status de tudo: aguardando aprovação.
+### Mapa do Largo
+Desenhado por código em `assets-src/tilesets/arte/` e montado por `assets-src/tiled/montar_arte.py`. Estilo aprovado em 23/12/2026; o mapa inteiro aguarda aprovação. Desenho feito sem decalque de foto; as cores de algumas fachadas vieram de referências, listadas em `docs/planta.md`.
 
 | Módulo | Conteúdo |
 | --- | --- |
-| `pisos.py` | Rua, calçada, granito, ondas e borda, em tiles de 16 px |
+| `pisos.py` | Rua, calçada, granito, ondas, borda, terraço e faixa de pedestre, em tiles de 16 px |
 | `casario.py` | Telhado, porta, fachada e Manauara House (sem letreiro) |
+| `predios.py` | Casarões, Tambaqui de Boa (sem letreiro), Teatro Amazonas e Paróquia |
 | `barracas.py` | As duas barracas e o fio de lâmpadas |
-| `praca.py` | Árvore, banco, lixeira, poste, mesa dos amigos e monumento (sem o remate do alto) |
-| `luz.py` | Noite e poças de luz |
+| `praca.py` | Árvore, banco, lixeira, poste, mesa dos amigos e monumento (sem estátua no alto) |
+| `obras.py` | Palco, quiosques, muros, grades, jardins, escadas, folhagem, bolas de pedra, guarda-sóis e refletores |
+| `luz.py` | Cores da noite e das poças de luz |
 
-Para gerar as telas: `python3 assets-src/tilesets/arte/amostra.py PASTA_DE_SAIDA` (Python 3 com Pillow). Nenhuma foto foi usada como base.
+Para gerar de novo: `python3 assets-src/tiled/gerar_planta.py` (Python 3 com Pillow e numpy). O resultado vai para `public/assets/maps/`; o contrato está em `ARCHITECTURE.md`.

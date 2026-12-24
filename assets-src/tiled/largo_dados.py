@@ -24,7 +24,7 @@ CHAO = [
     ("calcada", (-59, 112, 34, 114), "largo_praca_vista_arvores_02"),
     ("calcada", (-88, 112, -67, 116), "OSM 1517249740"),
     ("rua", (-67, 112, -59, 122), "OSM Rua Marçal"),
-    ("rua", (-38, 44, 35, 51), "OSM 830762686; largo_rua_lateral_casa_luppi"),
+    ("rua", (-34, 44, 35, 51), "OSM 830762686; largo_rua_lateral_casa_luppi"),
     ("calcada", (-34, 51, 35, 107), "largo_arvores_bancos_area_sombra"),
     ("calcada", (26, 51, 35, 114), "igreja_sao_sebastiao_rua_aproximacao"),
     ("calcada", (33, -30, 35, 45), "largo_imagem_aerea_02"),
@@ -122,16 +122,26 @@ POSTES_OSM = [
     (-35, -11), (-39, 4), (-15, 54), (3, 54), (44, 57), (27, 67), (-4, 104), (-46, 103),
     (-69, 29), (-69, -8), (-69, 16), (-66, 49), (-66, 66), (-65, 84), (23, 88),
 ]
+# Decisão da Delciane em 23/12/2026: mais luzes. Pontos estimados nas zonas escuras.
+POSTES_EXTRAS = [
+    (-14, 67), (9, 67), (-14, 84), (9, 84),  # praça das ondas, em volta do monumento
+    (-72, 86), (-52, 34), (-50, 72),  # mesa dos amigos e Rua José Clemente
+    (45, 0), (45, 26), (45, 86),  # Rua 10 de Julho
+    (-26, 105), (14, 105),  # Rua Costa Azevedo
+    (-22, 13), (27, 13), (-22, 34), (27, 34),  # terraço do Teatro
+]
 # Ajustes de 1 m para não sobrar vão estreito: bancos (-38, 104) e (-56, 98), lixeiras
 # (-2, 52) e (22, 83).
+# Saíram de trás de copas em 24/12/2026, porque a Del batia neles sem ver (BUG-10). Bancos: (-56, 99),
+# (22, 68), (22, 78), (23, 93) e (22, 100). Lixeiras: (22, 82), (-12, 51), (-9, 51), (-2, 53), (2, 51) e (-31, 99).
 BANCOS_OSM = [
-    (-38, 27), (-36, 47), (-32, 55), (-34, 63), (-23, 54), (22, 68), (23, 73), (22, 78),
-    (24, 85), (10, 54), (23, 93), (22, 100), (15, 103), (10, 104), (-17, 104),
-    (-34, 103), (-38, 103), (-53, 102), (-56, 99), (-57, 95), (-38, 83),
+    (-38, 27), (-36, 47), (-32, 55), (-34, 63), (-23, 54), (19, 64), (23, 73), (20, 83),
+    (24, 85), (10, 54), (21, 90), (24, 100), (15, 103), (10, 104), (-17, 104),
+    (-34, 103), (-38, 103), (-53, 102), (-54, 99), (-57, 95), (-38, 83),
     (-32, 97), (-34, 89),
 ]
-LIXEIRAS_OSM = [(-12, 51), (-9, 51), (-2, 53), (2, 51), (22, 64), (22, 82), (-1, 103),
-                (-24, 103), (-50, 103), (-31, 99), (-34, 90)]
+LIXEIRAS_OSM = [(-12, 57), (-9, 57), (-2, 57), (2, 57), (22, 64), (24, 82), (-1, 103),
+                (-24, 103), (-50, 103), (-36, 97), (-34, 90)]
 
 # Plantas baixas entre troncos a menos de 2 m um do outro: sem elas sobraria um vão
 # por onde a Del mal passa. Estimadas (há canteiros nas fotos, não nestes pontos).
@@ -178,6 +188,10 @@ AREA_PUBLICO = (-42, 3, -30, 13)
 BARRACAS = {"barraca_boa": (-68, 102, -64, 104), "barraca_momo": (-62, 102, -58, 104)}
 MESA_AMIGOS = (-72, 89, -68, 91)  # calçada da frente, na Rua José Clemente
 MONUMENTO = (-7, 72, 2, 81)  # OSM 1155910709
+# Refletores no chão, sem colisão (decisão da Delciane em 23/12/2026: mais luzes)
+REFLETORES = [(-6, 81), (0, 81), (-6, 12), (8, 12)]
+REFLETORES_JARDIM = [(-12, 40), (17, 40), (2, 40)]  # jardins baixos e balcão entre as escadas
+LUZ_MONUMENTO = [(-2.5, 77, 4.5, 3.4), (-2.5, 71.5, 2.6, 3.6)]  # na pedra: pedestal e coluna
 
 # Pontos onde ficam personagens e lugares: pés, em metros
 PONTOS = {

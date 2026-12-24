@@ -19,7 +19,7 @@ Leia antes de trabalhar: `PROJECT_CONTEXT.md` (estado e decisões), `GAME_DESIGN
 - Cada agente só altera as pastas listadas na sua definição em `.claude/agents/`.
 - Precisa mudar arquivo de outro agente? Relate ao Project Lead, não edite.
 - Quem testa não é quem escreveu o código.
-- Antes de abrir o PR de uma etapa, e sempre que entrar pessoa real, marca, som, imagem, dependência ou coleta de dados, o `legal-reviewer` revisa a mudança. O que ele achar vai para a Delciane.
+- O `legal-reviewer` roda só na última fase (Etapa 9), antes de publicar, por decisão da Delciane em 23/12/2026. O que ele achar vai para ela.
 - Decisões técnicas vão para `ARCHITECTURE.md`; mudanças, para `CHANGELOG.md` (o Project Lead consolida).
 
 ## Comandos

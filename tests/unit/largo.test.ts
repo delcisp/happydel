@@ -1,16 +1,31 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { LARGO_LIGHT } from '../../src/config/assets';
 import { FEET_BODY_HEIGHT, FEET_BODY_WIDTH } from '../../src/config/walk';
-import { findPoint, readPoints, readRects } from '../../src/systems/mapObjects';
+import { findPoint, readBase, readPoints, readRects } from '../../src/systems/mapObjects';
 
 interface MapLayer {
   readonly name: string;
   readonly objects?: Parameters<typeof readPoints>[0];
 }
 
+const readMapFile = (name: string): Buffer =>
+  readFileSync(new URL(`../../public/assets/maps/${name}`, import.meta.url));
+
+/** Largura e altura gravadas no começo de todo PNG. */
+const readPngSize = (name: string): { width: number; height: number } => {
+  const png = readMapFile(name);
+  return { width: png.readUInt32BE(16), height: png.readUInt32BE(20) };
+};
+
 const map = JSON.parse(
-  readFileSync(new URL('../../public/assets/maps/largo.tmj', import.meta.url), 'utf8'),
-) as { readonly width: number; readonly height: number; readonly layers: readonly MapLayer[] };
+  readMapFile('largo.tmj').toString('utf8'),
+) as {
+  readonly width: number;
+  readonly height: number;
+  readonly tilesets: readonly unknown[];
+  readonly layers: readonly MapLayer[];
+};
 
 const objectsOf = (layer: string): NonNullable<MapLayer['objects']> =>
   map.layers.find(({ name }) => name === layer)?.objects ?? [];
@@ -93,5 +108,60 @@ describe('mapa do Largo', () => {
   it('existem só duas barracas', () => {
     const stalls = points.map(({ name }) => name).filter((name) => name.startsWith('barraca'));
     expect(stalls.sort()).toEqual(['barraca_boa', 'barraca_momo']);
+  });
+});
+
+describe('imagens do Largo', () => {
+  const { frames } = JSON.parse(readMapFile('largo-objetos.json').toString('utf8')) as {
+    readonly frames: Readonly<
+      Record<string, { readonly frame: { x: number; y: number; w: number; h: number } }>
+    >;
+  };
+  const props = objectsOf('objetos');
+
+  it('o atlas tem todos os desenhos que o mapa usa, no mesmo tamanho', () => {
+    expect(props.length).toBeGreaterThan(0);
+    for (const { name, width, height } of props) {
+      expect(frames[name]?.frame, name).toMatchObject({ w: width, h: height });
+    }
+  });
+
+  it('todo desenho cabe na imagem do atlas', () => {
+    const size = readPngSize('largo-objetos.png');
+    const outside = Object.entries(frames).filter(
+      ([, { frame }]) =>
+        frame.x < 0 ||
+        frame.y < 0 ||
+        frame.x + frame.w > size.width ||
+        frame.y + frame.h > size.height,
+    );
+    expect(outside).toEqual([]);
+  });
+
+  it('todo objeto fica em pixel inteiro e tem a linha do chão dentro do mapa', () => {
+    for (const prop of props) {
+      expect([prop.x, prop.y].every(Number.isInteger), prop.name).toBe(true);
+      expect(readBase(prop), prop.name).toBeGreaterThan(0);
+      expect(readBase(prop), prop.name).toBeLessThanOrEqual(map.height * TILE);
+    }
+  });
+
+  it('fundo e luz cobrem o mapa inteiro, e o mapa não usa tiles', () => {
+    const size = { width: map.width * TILE, height: map.height * TILE };
+    const { cellSize } = LARGO_LIGHT;
+    expect(readPngSize('largo-fundo.png')).toEqual(size);
+    expect(readPngSize('largo-luz.png')).toEqual({
+      width: size.width / cellSize,
+      height: size.height / cellSize,
+    });
+    expect(map.tilesets).toEqual([]);
+    expect(map.layers.map(({ name }) => name)).toEqual(['objetos', 'colisao', 'pontos', 'rotulos']);
+  });
+
+  it('nenhuma imagem passa de 4096 px, o limite de muitos celulares', () => {
+    for (const name of ['largo-fundo.png', 'largo-objetos.png']) {
+      const { width, height } = readPngSize(name);
+      expect(Math.max(width, height), name).toBeLessThanOrEqual(4096);
+    }
   });
 });

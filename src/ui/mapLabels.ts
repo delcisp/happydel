@@ -7,7 +7,7 @@ import { fillPlate } from './shapes';
 const PADDING_X = 4;
 const PADDING_Y = 3;
 
-/** Escreve os nomes dos lugares da planta, cada um em uma placa centrada no seu ponto. */
+/** Escreve os nomes dos lugares do mapa, cada um em uma placa centrada no seu ponto. */
 export function addMapLabels(scene: Phaser.Scene, labels: readonly NamedPoint[]): void {
   for (const { name, x, y } of labels) {
     const plate = scene.add.graphics();

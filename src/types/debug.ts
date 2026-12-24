@@ -17,6 +17,8 @@ export interface HappyDelDebug {
   readonly activeScenes: readonly string[];
   /** `null` fora da WorldScene. */
   readonly player: DebugPlayer | null;
+  /** Cor da luz que a Del recebe, em `0xrrggbb`; `null` fora da WorldScene. */
+  readonly playerLight: number | null;
   /** Canto superior esquerdo da câmera no mundo; `null` fora da WorldScene. */
   readonly camera: DebugPoint | null;
 }

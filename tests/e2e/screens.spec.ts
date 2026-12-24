@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { activeScenes, countCanvasColors, openWorld, openTitle } from './helpers';
+import { serveTestMap } from './testMap';
 
 async function expectLoadError(page: Page): Promise<void> {
   await expect.poll(() => countCanvasColors(page), 'mensagem desenhada').toBeGreaterThan(1);
@@ -27,6 +28,28 @@ test('vai do título ao Largo com Enter, sem erros na página', async ({ page })
   expect(problems).toEqual([]);
 });
 
+test('os nomes dos lugares só aparecem com ?debug=nomes', async ({ page }) => {
+  const shootWorld = async (debug: string): Promise<Buffer> => {
+    await page.goto(`/?${debug}`);
+    await expect.poll(() => activeScenes(page)).toEqual(['TitleScene']);
+    await page.keyboard.press('Enter');
+    await expect.poll(() => activeScenes(page)).toEqual(['WorldScene', 'UIScene']);
+    await page.waitForTimeout(200);
+    const box = await page.locator('canvas').boundingBox();
+    if (!box) {
+      throw new Error('canvas sem tamanho');
+    }
+    // Só a metade direita: a Del, no centro, troca de quadro parada e mudaria a captura.
+    const x = box.x + box.width * 0.6;
+    return page.screenshot({ clip: { ...box, x, width: box.width * 0.4 } });
+  };
+  // Um nome só, à direita da Del, para a captura não depender do Largo.
+  await serveTestMap(page, [{ name: 'Largo', x: 600, y: 250 }]);
+  const plain = await shootWorld('debug');
+  expect(plain.equals(await shootWorld('debug')), 'a captura se repete').toBe(true);
+  expect(plain.equals(await shootWorld('debug=nomes'))).toBe(false);
+});
+
 test('sem ?debug o gancho de depuração não existe', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('canvas')).toBeVisible();
@@ -39,7 +62,13 @@ test('arquivo ausente mostra a tela de erro e não abre o título', async ({ pag
   await expectLoadError(page);
 });
 
-for (const file of ['maps/largo.tmj', 'tilesets/blocos.png']) {
+for (const file of [
+  'maps/largo.tmj',
+  'maps/largo-fundo.png',
+  'maps/largo-objetos.png',
+  'maps/largo-objetos.json',
+  'maps/largo-luz.png',
+]) {
   test(`sem ${file} aparece a tela de erro`, async ({ page }) => {
     // Como o servidor de verdade responde a um arquivo que não existe: 200 com a página.
     await page.route(`**/assets/${file}`, (route) =>

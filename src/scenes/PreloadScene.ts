@@ -1,5 +1,12 @@
 import Phaser from 'phaser';
-import { BLOCKS_TILESET, LARGO_MAP, SPRITE_SHEETS, type SpriteSheetAsset } from '../config/assets';
+import {
+  LARGO_BACKGROUND,
+  LARGO_LIGHT,
+  LARGO_MAP,
+  LARGO_PROPS,
+  SPRITE_SHEETS,
+  type SpriteSheetAsset,
+} from '../config/assets';
 import { DEBUG_FORCE_ASSET_ERROR } from '../config/debug';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/display';
 import { PALETTE } from '../config/palette';
@@ -12,6 +19,8 @@ const REQUESTED_SHEETS: readonly SpriteSheetAsset[] = DEBUG_FORCE_ASSET_ERROR
     ]
   : SPRITE_SHEETS;
 
+const IMAGES = [LARGO_BACKGROUND, LARGO_LIGHT] as const;
+
 export class PreloadScene extends Phaser.Scene {
   constructor() {
     super(SCENE_KEYS.preload);
@@ -21,16 +30,23 @@ export class PreloadScene extends Phaser.Scene {
     for (const { key, path, frameWidth, frameHeight } of REQUESTED_SHEETS) {
       this.load.spritesheet(key, path, { frameWidth, frameHeight });
     }
-    this.load.image(BLOCKS_TILESET.key, BLOCKS_TILESET.path);
+    for (const { key, path } of IMAGES) {
+      this.load.image(key, path);
+    }
+    this.load.atlas(LARGO_PROPS.key, `${LARGO_PROPS.path}.png`, `${LARGO_PROPS.path}.json`);
     this.load.tilemapTiledJSON(LARGO_MAP.key, LARGO_MAP.path);
   }
 
   create(): void {
     // Confere o que chegou em vez de ouvir `loaderror`: esse evento não dispara quando o servidor
     // responde 200 com outro conteúdo (o `vite preview` devolve index.html, por exemplo).
-    const failedPaths = [...REQUESTED_SHEETS, BLOCKS_TILESET]
+    const failedPaths = [...REQUESTED_SHEETS, ...IMAGES]
       .filter(({ key }) => !this.textures.exists(key))
       .map(({ path }) => path);
+    // Vale para os dois arquivos: sem a imagem não há textura e sem o JSON não há recortes.
+    if (this.textures.get(LARGO_PROPS.key).getFrameNames().length === 0) {
+      failedPaths.push(`${LARGO_PROPS.path} (.png ou .json)`);
+    }
     if (!this.cache.tilemap.exists(LARGO_MAP.key)) {
       failedPaths.push(LARGO_MAP.path);
     }

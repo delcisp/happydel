@@ -1,6 +1,6 @@
 # Interface
 
-Estado: Etapa 4. A tela de título e o painel da planta são técnicos, não arte final. O que vale para as próximas etapas é a fonte, as placas e a direção visual.
+Estado: Etapa 4. A tela de título e o painel da etapa são técnicos, não arte final. O que vale para as próximas etapas é a fonte, as placas e a direção visual.
 
 ## Direção visual
 - **Placas vinho e molduras finas**, como na ficha aprovada da Del: a placa do título fica por cima da borda da moldura.
@@ -17,8 +17,8 @@ Estado: Etapa 4. A tela de título e o painel da planta são técnicos, não art
 | `wavePaving.ts` | Calçamento em ondas |
 | `titleScreen.ts` | Tela de título |
 | `privacyLink.ts` | "Privacidade" na tela de título: abre `public/privacidade.html` em outra aba, por clique ou tecla P |
-| `testHud.ts` | Painel da planta em blocos |
-| `mapLabels.ts` | Nomes dos lugares na planta |
+| `testHud.ts` | Painel com a etapa e as teclas |
+| `mapLabels.ts` | Nomes dos lugares no mapa, só com `?debug=nomes` |
 
 Não há imagens: tudo é desenhado por código. `public/assets/ui` continua sem uso.
 
@@ -33,5 +33,5 @@ addPixelText(scene, x, y, 'É aqui?', PALETTE.whiteLight).setMaxWidth(400);
 - **Caractere fora da lista não aparece**, sem aviso. Para incluir, desenhe em `GLYPH_SHEETS` ou combine em `ACCENTED`.
 - Todas as falas já aprovadas em `GAME_DESIGN.md` foram conferidas: nenhuma usa caractere que falte.
 
-## Planta em blocos
-O painel é uma faixa no alto à esquerda. Quando a Del chega perto dele, nos cantos do mundo, o painel passa para baixo, e vice-versa. Assim nunca cobre a Del. Por isso `testHud.ts` lê a posição na `WorldScene`; sai junto com a planta em blocos.
+## Painel da etapa
+O painel é uma faixa no alto à esquerda. Quando a Del chega perto dele, nos cantos do mundo, o painel passa para baixo, e vice-versa. Assim nunca cobre a Del. Por isso `testHud.ts` lê a posição na `WorldScene`; é provisório, para as entregas de teste.

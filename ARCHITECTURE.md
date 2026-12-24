@@ -1,6 +1,6 @@
 # Arquitetura
 
-Estado: Etapa 4, primeira entrega (Del andando na planta em blocos do Largo). Tudo o que está em "Estrutura" já existe; o que falta está em "Planejado".
+Estado: Etapa 4 (Del andando no mapa do Largo, com a arte e a luz). Tudo o que está em "Estrutura" já existe; o que falta está em "Planejado".
 
 ## Tecnologia
 | Item | Versão |
@@ -20,15 +20,16 @@ index.html              página em pt-BR, fundo azul-marinho, canvas centralizad
 src/main.ts             cria o jogo e registra as cenas
 src/config/display.ts   480 × 270, tile de 16 px, cálculo do zoom (computeZoom)
 src/config/palette.ts   cores de ASSET_CATALOG.md
-src/config/assets.ts    folhas de quadros, mapa e tileset a carregar
+src/config/assets.ts    folhas de quadros e arquivos do mapa a carregar
 src/config/walk.ts      velocidade, ritmo do passo, teto de tempo por quadro e corpo dos pés
 src/config/sceneKeys.ts nomes das cenas
 src/config/debug.ts     leitura de ?debug na URL
 src/types/debug.ts      formato de window.__HAPPYDEL__
-src/scenes/             as cinco cenas, debugHook.ts e lightPrototype.ts
+src/scenes/             as cinco cenas, debugHook.ts, mapProps.ts e lightMap.ts
 src/systems/walk.ts     regras do movimento, sem Phaser (ver docs/sistemas/movimento.md)
 src/systems/collision.ts  colisão dos pés com os retângulos do mapa, sem Phaser
 src/systems/mapObjects.ts  leitura dos objetos do mapa, sem Phaser
+src/systems/light.ts    cor da luz em um ponto do mapa, sem Phaser
 src/systems/directionInput.ts  setas e WASD
 src/entities/Del.ts     sprite, sombra e posição da Del
 src/ui/                 telas, fonte de pixels própria e formas (ver docs/sistemas/interface.md)
@@ -40,23 +41,31 @@ BootScene → PreloadScene → TitleScene → WorldScene + UIScene
                  └─ falha de arquivo: mensagem de erro e para aqui
 ```
 - **BootScene:** ajusta o canvas à janela e acompanha o redimensionamento.
-- **PreloadScene:** carrega `SPRITE_SHEETS`, o mapa e o tileset. Se algo falhar, mostra a mensagem em português com o arquivo.
+- **PreloadScene:** carrega `SPRITE_SHEETS` e os arquivos do mapa. Se algo falhar, mostra a mensagem em português com o arquivo.
 - **TitleScene:** chama `createTitleScreen(scene, onStart)`; `onStart` abre a WorldScene.
 - **WorldScene:** o mapa do Largo, a Del e a câmera.
 - **UIScene:** fica por cima da WorldScene, com câmera própria, e chama `createTestHud(scene)`.
 
 ## Contrato do mapa
-`public/assets/maps/largo.tmj`: Tiled JSON ortogonal, tiles de 16 px, tileset embutido `blocos` (`public/assets/tilesets/blocos.png`). Os nomes ficam em `LARGO_MAP` (`src/config/assets.ts`).
+Cinco arquivos em `public/assets/maps/`, gerados por `assets-src/`. Os nomes ficam em `src/config/assets.ts`.
+
+| Arquivo | O que é |
+| --- | --- |
+| `largo-fundo.png` | 2464 × 2432 px: chão, prédios, sombras e luz. Tudo o que a Del nunca passa por trás |
+| `largo-objetos.png` e `.json` | Atlas do Phaser (JSON hash) com cada objeto que ela contorna, já iluminado |
+| `largo-luz.png` | 308 × 304 px, um para cada 8 × 8 px do mapa: a cor que multiplica a Del. 255 não muda nada |
+| `largo.tmj` | Tiled JSON ortogonal de 154 × 152 tiles de 16 px, com `tilesets: []` e só camadas de objetos |
+
+Camadas de `largo.tmj`:
 
 | Camada | Tipo | Uso |
 | --- | --- | --- |
-| `chao`, `blocos` | tiles | Sempre embaixo da Del |
-| `objetos` | tiles soltos | Árvores, postes, barracas e o que ela contorna. A propriedade `base` é a linha do chão, em px: o objeto cobre a Del quando ela está acima dessa linha |
+| `objetos` | retângulos | `name` é o desenho no atlas; `x` e `y`, o canto superior esquerdo. A propriedade `base` é a linha do chão, em px: o objeto cobre a Del quando ela está acima dessa linha |
 | `colisao` | retângulos | Onde ela não pisa |
 | `pontos` | pontos | `del_inicio`: onde ela nasce. Se faltar, o jogo para com erro |
-| `rotulos` | pontos | O nome do ponto é escrito no mapa, centrado nele |
+| `rotulos` | pontos | O nome do ponto é escrito no mapa, centrado nele, só com `?debug=nomes` |
 
-O jogo lê o arquivo ao abrir: mudar o mapa não pede mudança no código. A ordem de desenho é chão, blocos, rótulos, depois a Del e os objetos pela linha do chão de cada um, e por fim a luz (só no protótipo). Se faltar uma camada, o jogo para com erro.
+O jogo lê os arquivos ao abrir: mudar o mapa não pede mudança no código. A ordem de desenho é fundo, nomes e, por fim, a Del e os objetos pela linha do chão de cada um. Se faltar uma camada ou um desenho, o jogo para com erro; `tests/unit/largo.test.ts` confere isso antes.
 
 ## Contratos com a interface
 ```ts
@@ -81,38 +90,40 @@ createTestHud(scene: Phaser.Scene): void
 | Lista simples de retângulos, sem grade de busca | Poucas centenas de comparações por quadro não aparecem na medição. |
 | Sem ajuda de quina | O corpo tem 12 px e os vãos, 32: sobram 20 px. |
 | Última tecla apertada define a direção | Quatro direções, sem diagonal. |
-| Erro de carregamento detectado pela textura ausente | O evento `loaderror` não dispara quando o servidor responde 200 com HTML no lugar da imagem. Para o mapa, confere o cache de tilemaps. Visto no `vite preview`. |
+| Erro de carregamento detectado pela textura ausente | O evento `loaderror` não dispara quando o servidor responde 200 com HTML no lugar da imagem. Para o mapa, confere o cache de tilemaps; para o atlas, se há recortes. Visto no `vite preview`. |
+| Fundo do mapa em uma imagem só, sem tiles | A arte e a luz são pintadas ponto a ponto e quase não se repetem. Uma imagem de 2464 × 2432 ocupa uns 23 MB de memória de vídeo e fica abaixo do limite de 4096 px. |
+| Luz pintada nas imagens; só a Del recebe tinta | Ver "Luz". |
 | Paleta em `#rrggbb` com `hexToNumber` | Textos do Phaser pedem CSS e formas pedem número. |
 | `@types/node` instalado | Os arquivos de configuração e de teste rodam em Node e passam pela mesma checagem de tipos. |
 | Som do próprio Phaser, sem Howler; sem banco de dados | Aprovado na Etapa 1. |
 
 ## Depuração
 Funciona também na versão de produção, só com o parâmetro na URL.
-- `?debug` cria `window.__HAPPYDEL__`, somente leitura: `activeScenes` (nomes das cenas ativas), `player` (pés da Del no mundo, direção e se está andando) e `camera` (canto superior esquerdo no mundo). Os dois últimos são `null` fora da WorldScene.
+- `?debug` cria `window.__HAPPYDEL__`, somente leitura: `activeScenes` (nomes das cenas ativas), `player` (pés da Del no mundo, direção e se está andando), `playerLight` (cor da luz na Del) e `camera` (canto superior esquerdo no mundo). Os três últimos são `null` fora da WorldScene.
 - `?debug=asset-error` faz o mesmo e pede um arquivo inexistente, para ver a tela de erro.
-- `?debug=luz` faz o mesmo e liga o protótipo de luz.
+- `?debug=nomes` faz o mesmo e escreve os nomes dos lugares no mapa.
 
-## Protótipo de luz (`?debug=luz`)
-Não faz parte do jogo: serve para decidir a ideia 5. A noite e as poças de luz são pintadas uma vez em uma textura de 1/4 do tamanho do mapa, que multiplica as cores de tudo o que está embaixo. Por quadro é uma imagem só, com qualquer número de postes.
+## Luz
+A noite e as poças de luz são pintadas pelo gerador direto em `largo-fundo.png` e `largo-objetos.png`. O jogo não tem camada de luz: por quadro, a luz custa uma consulta de cor para a Del, com qualquer número de postes.
 
+- **A Del** é multiplicada pela cor de `largo-luz.png` no ponto dos pés, misturada entre os quatro pontos vizinhos. Os pixels são lidos uma vez, ao abrir o Largo. Regras em `docs/sistemas/movimento.md`.
 - **Por que não as luzes do Phaser:** `Light` recalcula cada pixel iluminado e `PointLight` desenha todas as luzes, mesmo fora da tela, e soma cor em vez de clarear a noite.
-- **Limite:** a luz é fixa. Tremular, apagar ou acompanhar o carro pediria poças separadas.
+- **Por que não uma camada que multiplica a tela** (o protótipo `?debug=luz`, já removido): custava cerca de 1 ms por quadro e escurecia também as janelas e lâmpadas acesas.
+- **Limite:** a luz é fixa. Tremular, apagar ou acompanhar o carro pediria peças separadas. Os NPCs da Etapa 5 vão precisar da mesma tinta da Del.
 
-Medido em 24/12/2026 no mapa do Largo, com a Del andando, três rodadas de 3 s alternadas, Chromium sem janela (desenho por software, sem placa de vídeo: pior caso):
+Medido em 24/12/2026 com a Del andando no Largo, quatro rodadas de 3 s alternadas entre as versões, Chromium sem janela (desenho por software, sem placa de vídeo: pior caso). O tempo é o do quadro inteiro, com o desenho terminado:
 
 | | Quadros/s (teto de 60) | Tempo por quadro, mediana | p95 |
 | --- | --- | --- | --- |
-| Sem luz | 60 | 4,6 a 4,9 ms | 6,0 a 6,7 ms |
-| Com luz | 60 | 5,4 a 5,9 ms | 6,8 a 7,5 ms |
-
-Esses números são de antes de os objetos virarem imagens soltas. No reteste do QA, com outro método, essa mudança custou de 1 a 1,5 ms por quadro, e o jogo seguiu em 60 quadros/s com e sem luz.
+| Planta em blocos, sem luz | 60 | 3,8 a 4,1 ms | 4,4 a 4,6 ms |
+| Planta em blocos, protótipo de luz | 60 | 4,8 a 5,2 ms | 5,2 a 5,8 ms |
+| Mapa com arte e luz pintada | 60 | 2,1 a 2,4 ms | 2,4 a 3,1 ms |
 
 ## Planejado
 Ainda não existe código para nada disto. A pasta `src/data` está vazia.
 
 | Etapa | O que entra |
 | --- | --- |
-| 4 | Arte do mapa, no lugar dos blocos |
 | 5 | NPCs, conversas e caixa de diálogo |
 | 6 | Cinemática de abertura |
-| 7 | Luzes, figurantes e som |
+| 7 | Figurantes, som e o que se mexer na luz |
