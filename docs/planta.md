@@ -23,7 +23,7 @@ As ruas acabam em grades brancas de metal, como a da foto `area_lateral_fachadas
 | Mesa dos amigos | -72 a -68, 89 a 91 | decisão da Delciane em 23/12/2026: na frente do Manauara House, que é o lado do Largo (Rua José Clemente) |
 | Tambaqui de Boa | -88 a -72, 50 a 62 | OSM 1517246637; ver Dúvidas |
 | Galeria do Largo | -6 a 5, a partir de 114 | OSM 1517249597 e ponto com o nome |
-| Caipirinha da Boa e Caipirinha da Momo | -68 a -64 e -62 a -58, 99 a 101 | decisão da Delciane |
+| Caipirinha da Boa e Caipirinha da Momo | -68 a -64 e -62 a -58, 102 a 104 | decisão da Delciane; recuadas 3 m em 23/12/2026 |
 | Palco e público | -39 a -30, -4 a 2; público até 13 | decisão da Delciane |
 | Marcos | (6, 15) | decisão da Delciane |
 | Carro da chegada | (43, 64 a 69) | decisão da Delciane; `igreja_sao_sebastiao_fachada_frontal` |

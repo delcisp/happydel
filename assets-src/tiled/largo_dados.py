@@ -175,7 +175,7 @@ MESAS_TAMBAQUI = [(-64, 52), (-60, 52), (-64, 56), (-60, 56), (-64, 60), (-60, 6
 # --- Decisões da Delciane --------------------------------------------------------
 PALCO = (-39, -4, -30, 2)
 AREA_PUBLICO = (-42, 3, -30, 13)
-BARRACAS = {"barraca_boa": (-68, 99, -64, 101), "barraca_momo": (-62, 99, -58, 101)}
+BARRACAS = {"barraca_boa": (-68, 102, -64, 104), "barraca_momo": (-62, 102, -58, 104)}
 MESA_AMIGOS = (-72, 89, -68, 91)  # calçada da frente, na Rua José Clemente
 MONUMENTO = (-7, 72, 2, 81)  # OSM 1155910709
 
@@ -183,14 +183,14 @@ MONUMENTO = (-7, 72, 2, 81)  # OSM 1155910709
 PONTOS = {
     "del_inicio": (19, 66), "carro_parada": (42.7, 69),
     "manauara_mesa": (-70, 91.3), "luiz_felipe": (-70, 60),
-    "marcos": (6, 15.5), "barraca_boa": (-66, 100.4), "barraca_momo": (-60, 100.4),
+    "marcos": (6, 15.5), "barraca_boa": (-66, 103.4), "barraca_momo": (-60, 103.4),
     "palco": (-34.5, 1.5), "publico": (-35.5, 8), "monumento": (-2.5, 81.5),
     "teatro_porta": (1.5, 12), "paroquia_porta": (50.5, 66),
 }
 ROTULOS = {
     "Teatro Amazonas": (2, -12), "Paróquia de São Sebastião": (56, 58),
     "Manauara House": (-78, 86.5), "Mesa dos amigos": (-66, 92.3), "Tambaqui de Boa": (-79, 52),
-    "Caipirinha da Boa": (-66, 95), "Caipirinha da Momo": (-58, 103),
+    "Caipirinha da Boa": (-66, 98), "Caipirinha da Momo": (-58, 106),
     "Palco": (-35, -7), "Público": (-36, 8.5), "Marcos": (6, 17.5),
     "Monumento": (-2.5, 84), "Galeria do Largo": (0, 118),
     "Rua José Clemente": (-62, 36), "Rua 10 de Julho": (41, 26), "Rua Costa Azevedo": (-14, 109),
