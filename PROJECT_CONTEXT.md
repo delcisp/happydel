@@ -16,6 +16,8 @@
 | Fachadas laterais | Prédio no lugar real, desenho da fachada virado para o jogador |
 | Tambaqui de Boa | Restaurante no lugar da casa branca e azul, com o NPC Luiz Felipe |
 | Palco | Na calçada da Rua José Clemente, ao lado do Teatro Amazonas |
+| Música do palco | Chiquinha Gonzaga, em domínio público (escolha da Delciane em 23/12/2026). A gravação também precisa ser livre: versão nova para o jogo ou gravação antiga já liberada |
+| Som do palco | Baixo e abafado de longe, inteiro de perto (aprovado em 23/12/2026, para a Etapa 7) |
 | Barracas | As duas lado a lado na Rua José Clemente, quase em frente ao Manauara House, um pouco mais para trás |
 | GitHub | Repositório público `happydel` (escolha da Delciane); fotos e referências nunca são enviadas, um PR por entrega; a Delciane revisa e faz o merge |
 | Casa Luppi | Fora do jogo, confirmado em 23/12/2026. Não perguntar de novo; se uma referência mostrar a fachada, ela não é desenhada |
@@ -25,7 +27,7 @@
 **Antes da Etapa 4:** cores do Manauara House; mesa na calçada ou dentro; quiosques verdes; letreiros de comércios reais; medidas do Largo (OpenStreetMap ainda sem acesso).
 **Antes da Etapa 5:** roupas dos cinco personagens; fala exata do Luiz Felipe; falas e aparência dos vendedores; fala individual automática ou por tecla; grafia das falas; jogar no celular ou não.
 **Antes da Etapa 6:** carro (cor, modelo, sentido de chegada); aparência do motorista.
-**Antes da Etapa 7:** músicas e sons.
+**Antes da Etapa 7:** qual música da Chiquinha Gonzaga; sons da praça e das barracas.
 **Antes da Etapa 9:** autorização para usar o nome Casa de Carapanã.
 
 ## Etapas

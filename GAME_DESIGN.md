@@ -37,7 +37,9 @@ Em frente ao Teatro Amazonas. Parecido com o Wesley, com barba. Del não pode ac
 Só duas: **Barraca da Venezuelana** e **Caipirinha da Morena**. Ficam lado a lado, na rua, quase em frente ao Manauara House, um pouco mais para trás (decisão da Delciane em 23/12/2026; lido como o lado oposto ao Teatro, a confirmar). Produtos mencionados: caipirinha de 1 litro, copão de milho verde, chopp de vinho. Só conversa: sem compra, consumo, dinheiro ou inventário. Falas dos vendedores: pendentes.
 
 ## Palco
-Show ao ar livre da banda Casa de Carapanã, na Rua José Clemente, ao lado do Teatro Amazonas. O palco é uma estrutura montada na própria calçada (decisão da Delciane em 23/12/2026). Público dançando em frente. Integrantes, instrumentos e repertório: não inventar.
+Show ao ar livre da banda Casa de Carapanã, na Rua José Clemente, ao lado do Teatro Amazonas. O palco é uma estrutura montada na própria calçada (decisão da Delciane em 23/12/2026). Público dançando em frente. Integrantes, instrumentos e repertório próprio da banda: não inventar.
+- **Música do palco:** composição de Chiquinha Gonzaga, em domínio público (decisão da Delciane em 23/12/2026). Qual música: pendente.
+- **Som por distância:** de longe, o show chega baixo e abafado; perto do palco, chega inteiro (ideia 1 da pesquisa de jogos, aprovada pela Delciane em 23/12/2026).
 
 ## Figurantes
 Dançando, conversando, clientes, vendedores, pedestres e pessoas perto da Paróquia. Sem nome nem história.
