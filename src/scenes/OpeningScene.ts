@@ -33,6 +33,7 @@ import { MAX_STEP_MS } from '../config/walk';
 import { DEL_LINE, DRIVER_LINE, type OpeningLine } from '../data/opening';
 import { Car, type DoorFrame } from '../entities/Car';
 import { Del, DEL_HALF_WIDTH, DEL_HEIGHT } from '../entities/Del';
+import type { StallOwner } from '../entities/StallOwner';
 import { blendFrames, followFrame, vistaFrame, vistaZoom, type Size } from '../systems/cameraFrame';
 import { arrivalDistance, departureDistance } from '../systems/carRide';
 import type { Point, Rect } from '../systems/collision';
@@ -45,6 +46,7 @@ import { readLightMap } from './lightMap';
 import { addMapProps } from './mapProps';
 import type { OpeningUIScene } from './OpeningUIScene';
 import { canvasScale } from './screenCamera';
+import { addStallOwners } from './stallOwners';
 import { WorldExtras } from './worldExtras';
 
 /** Um trecho do roteiro: recebe os milissegundos de cada quadro e devolve o que sobrou no fim. */
@@ -69,6 +71,7 @@ export class OpeningScene extends Phaser.Scene {
   private del!: Del;
   private car!: Car;
   private crowd!: WorldExtras;
+  private stallOwners!: readonly StallOwner[];
   private stop!: Point;
   private start!: Point;
   private revealSubject!: Rect;
@@ -108,6 +111,7 @@ export class OpeningScene extends Phaser.Scene {
     this.car = new Car(this, this.stop.x, this.stop.y - arrivalDistance(0));
     addMapProps(this, objectsOf(props));
     this.crowd = new WorldExtras(this, objectsOf(extras), this.lightMap);
+    this.stallOwners = addStallOwners(this, mapPoints, this.lightMap);
     this.del = new Del(this, this.stop.x + DOOR_X, this.stop.y + DOOR_Y).setVisible(false);
 
     this.cameras.main.setOrigin(0).fadeIn(FADE_IN_MS, 15, 24, 51);
@@ -131,6 +135,7 @@ export class OpeningScene extends Phaser.Scene {
     this.del.setLight(lightAt(this.lightMap, this.del.x, this.del.y));
     this.placeCamera(elapsedMs);
     this.crowd.update(elapsedMs, this.del, this.frame);
+    this.stallOwners.forEach((owner) => owner.breathe(this.time.now));
   }
 
   getState(): DebugOpening {

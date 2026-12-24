@@ -31,6 +31,7 @@ src/config/debug.ts     leitura de ?debug na URL
 src/types/debug.ts      formato de window.__HAPPYDEL__
 src/scenes/             as cinco cenas, debugHook.ts, mapProps.ts, lightMap.ts, canvasSize.ts e screenCamera.ts
 src/scenes/worldTalk.ts  NPCs do mapa e a conversa aberta (ver docs/sistemas/conversas.md)
+src/scenes/stallOwners.ts  donos das barracas, na abertura e no jogo
 src/scenes/worldExtras.ts  figurantes do mapa (ver docs/sistemas/figurantes.md)
 src/scenes/worldTelescope.ts  telescópio e a vista que ele abre
 src/data/npcs.ts        os oito NPCs e as falas aprovadas

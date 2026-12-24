@@ -3,9 +3,9 @@ import { LARGO_BACKGROUND, LARGO_MAP } from '../config/assets';
 import { CLOSE_VISTAS } from '../config/camera';
 import { DEBUG_LABELS } from '../config/debug';
 import { SCENE_KEYS } from '../config/sceneKeys';
-import { STALL_OWNERS, VENDOR_CALLS } from '../data/calls';
+import { VENDOR_CALLS } from '../data/calls';
 import { Del, DEL_HALF_WIDTH, DEL_HEIGHT } from '../entities/Del';
-import { StallOwner } from '../entities/StallOwner';
+import type { StallOwner } from '../entities/StallOwner';
 import { Violinist } from '../entities/Violinist';
 import { NO_CALLS, stepCalls, type Call, type Caller, type CallState } from '../systems/calls';
 import {
@@ -31,6 +31,7 @@ import { setCanvasDetail } from './canvasSize';
 import { readLightMap } from './lightMap';
 import { addMapProps } from './mapProps';
 import { canvasScale } from './screenCamera';
+import { addStallOwners } from './stallOwners';
 import { WorldBand } from './worldBand';
 import { WorldExtras } from './worldExtras';
 import { WorldTalk } from './worldTalk';
@@ -97,11 +98,7 @@ export class WorldScene extends Phaser.Scene {
     this.band = new WorldBand(this, points);
     this.violinist = new Violinist(this, findPoint(points, violinistPoint));
     this.violinist.setLight(lightAt(this.lightMap, this.violinist.x, this.violinist.y));
-    this.stallOwners = STALL_OWNERS.map((name, row) => {
-      const owner = new StallOwner(this, findPoint(points, name), row);
-      owner.setLight(lightAt(this.lightMap, owner.x, owner.y));
-      return owner;
-    });
+    this.stallOwners = addStallOwners(this, points, this.lightMap);
     this.callers = VENDOR_CALLS.map(({ point, lines }) => {
       const { x, y } = findPoint(points, point);
       return { x: Math.round(x), y: Math.round(y), lines };
