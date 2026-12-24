@@ -20,7 +20,7 @@ Del: pele `#c16d47`, cabelo e blusa `#221d22`, jeans `#5b7da0`, bolsa `#f9dec0`,
 Noite: céu `#0f1833`, sombra `#1b2a4e`. Pedra: `#2e3348`, `#c9c3b4`. Teatro: `#c4717a`, `#ecdcb8`. Folhagem `#1f4a3d`.
 Luzes: poste `#ffc766`, branca `#fff1d0`, palco `#d9547e`. Rosa do letreiro e do botão Jogar: `#f2a08f`.
 
-### Tons da amostra do mapa (aguardando aprovação)
+### Tons da amostra do mapa (aprovados em 24/12/2026)
 Os objetos são desenhados com a cor que têm sob a luz; a noite é uma camada que multiplica tudo, inclusive a Del.
 - Noite: `#8a9cd2`. Poça de luz, da borda ao centro: `#aea4b0`, `#e0b38e`, `#ffd08c`.
 - Pisos: rua `#787280`, calçada `#a39d99`, granito `#8c9199`, ondas `#beb6a8` e `#77808f`, borda `#b0a698`.
@@ -33,12 +33,12 @@ Todos os quadros da Del ficam em uma folha só: `public/assets/sprites/del/del-s
 | Asset | Lugar na folha | Fonte editável | Status |
 | --- | --- | --- | --- |
 | Del parada, de frente | Linha 0, coluna 0 | `del-front-idle.txt` | aprovado em 23/12/2026 |
-| Del de frente: respiração e caminhada | Linha 0, colunas 1 a 5 | `del-front-idle.txt`, `del-front.txt` | aguardando aprovação |
-| Del para a esquerda | Linha 1 | `del-left.txt`, `del-side.txt` | aguardando aprovação |
-| Del para a direita | Linha 2 | `del-right.txt`, `del-side.txt` | aguardando aprovação |
-| Del de costas | Linha 3 | `del-back.txt` | aguardando aprovação |
-| Personagens que conversam, de frente (64 × 448, 2 colunas × 8 linhas) | `public/assets/sprites/npcs/npcs-sheet.png` | `assets-src/sprites/npcs/` (`build.py` gera a folha) | aguardando aprovação |
-| Figurantes: 20 pessoas de frente, costas e lado direito, dançando, caminhando e tirando foto (672 × 1120, 21 colunas × 20 linhas; colunas em `build.py`) | `public/assets/sprites/figurantes/figurantes-sheet.png` | `assets-src/sprites/figurantes/` (`build.py` gera a folha) | aguardando aprovação |
+| Del de frente: respiração e caminhada | Linha 0, colunas 1 a 5 | `del-front-idle.txt`, `del-front.txt` | aprovado |
+| Del para a esquerda | Linha 1 | `del-left.txt`, `del-side.txt` | aprovado |
+| Del para a direita | Linha 2 | `del-right.txt`, `del-side.txt` | aprovado |
+| Del de costas | Linha 3 | `del-back.txt` | aprovado |
+| Personagens que conversam, de frente (64 × 448, 2 colunas × 8 linhas) | `public/assets/sprites/npcs/npcs-sheet.png` | `assets-src/sprites/npcs/` (`build.py` gera a folha) | aprovado |
+| Figurantes: 20 pessoas de frente, costas e lado direito, dançando, caminhando e tirando foto (672 × 1120, 21 colunas × 20 linhas; colunas em `build.py`) | `public/assets/sprites/figurantes/figurantes-sheet.png` | `assets-src/sprites/figurantes/` (`build.py` gera a folha) | aprovado |
 | Banda Casa de Abelha: vocalista, baterista, guitarra e baixo (256 × 224, 4 colunas × 4 linhas) | `public/assets/sprites/banda/banda-sheet.png` | `assets-src/sprites/banda/build.py` | aprovado em 24/12/2026 |
 | Fundo da tela inicial (480 × 270) | `public/assets/ui/titulo-fundo.png` | `assets-src/telas/titulo.py` | aprovado em 24/12/2026 |
 
@@ -51,7 +51,7 @@ Todos os quadros da Del ficam em uma folha só: `public/assets/sprites/del/del-s
 
 Para gerar a folha de novo: `python3 assets-src/sprites/del/build.py` (precisa de Python 3 com Pillow). A frente aprovada não pode mudar: `del-front-idle.txt` só é editado com novo pedido da Delciane.
 
-### Abertura (aguardando aprovação)
+### Abertura (aprovados em 24/12/2026)
 | Arquivo em `public/assets/sprites/abertura/` | Conteúdo | Fonte |
 | --- | --- | --- |
 | `carro.png` | Carro prata sem marca: três quadros da porta, faróis e luz de freio, 88 × 104 px cada | `assets-src/sprites/carro/build.py` |

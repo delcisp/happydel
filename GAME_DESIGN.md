@@ -25,7 +25,7 @@ Carro de aplicativo vem em linha reta pela Rua 10 de Julho e para paralelo à ca
 - Antes de responder, a Del olha pela janela e vê o Teatro e o Largo iluminado, cheio de gente andando e conversando, com um som leve de fundo de música, risadas e conversas (pedido da Delciane em 24/12/2026). O som fica para depois: a primeira versão foi recusada, e por enquanto a cena é muda.
 - Del: "Sim, é aqui!"
 
-O motorista é um figurante fictício, autorizado pela Delciane em 24/12/2026. O visual dele e o carro prata aguardam aprovação.
+O motorista é um figurante fictício, autorizado pela Delciane em 24/12/2026. O visual dele e o carro prata foram aprovados com a abertura, no mesmo dia.
 
 Del sai, o carro vai embora, ela caminha até o Largo com a câmera atrás. Quando ela pisa no calçamento em ondas, a câmera se afasta, mostra o Largo aceso e volta para ela; só então o controle é liberado (pedido da Delciane em 24/12/2026). Sem opção de pular a abertura.
 
@@ -83,7 +83,7 @@ As duas opções fecham a conversa.
 Show ao ar livre da banda fictícia Casa de Abelha, na Rua José Clemente, ao lado do Teatro Amazonas. O palco é uma estrutura montada na própria calçada (decisão da Delciane em 23/12/2026), ao lado da fila de bolas de pedra. Palco e banda ficam de frente para o Largo, na parte de baixo da tela, e o público assiste de costas para o Largo (24/12/2026). Público dançando em frente, balançando de leve de um lado para o outro (ideia 4, aprovada em 23/12/2026), com gente parada nas bordas e caminho livre para a Del.
 - **Integrantes** (Delciane, 24/12/2026): quatro. Vocalista, baterista, um na guitarra e um no baixo. Os quatro são negros. Sem nome e sem conversa. Aparência aprovada no mesmo dia.
 - **Repertório próprio da banda:** não inventar.
-- **Música do palco:** "Corta-Jaca" ("Gaúcho"), de Chiquinha Gonzaga, em domínio público (decisão da Delciane em 23/12/2026). Só instrumental, em versão nova feita a partir da partitura original.
+- **Música do palco:** "Corta-Jaca" ("Gaúcho"), de Chiquinha Gonzaga, em domínio público (decisão da Delciane em 23/12/2026). Em versão nova, feita a partir da partitura original. De longe toca só o instrumental; quando a Del se aproxima, o vocalista canta (decisão da Delciane em 24/12/2026, para a Etapa 7).
 - **Som por distância:** de longe, o show chega baixo e abafado; perto do palco, chega inteiro (ideia 1 da pesquisa de jogos, aprovada pela Delciane em 23/12/2026).
 
 ## Figurantes
