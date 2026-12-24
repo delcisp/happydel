@@ -28,7 +28,7 @@ Decisão da Delciane em 23/12/2026 (ideia 3), com uma imagem enviada por ela com
 - A Del se aproxima do NPC e o jogador aperta **E** para interagir. O "Oi!" coletivo da mesa continua automático, por aproximação.
 - Um indicador aparece perto de quem conversa, nunca nos figurantes.
 - Caixa larga na parte de baixo da tela: ícone ou retrato em um quadro à esquerda, nome em destaque, fala, e as escolhas da Del lado a lado, com uma setinha.
-- Todo diálogo com NPC tem duas ou mais opções de resposta da Del, e segue conforme a escolha. **Neste ciclo, só a Caipirinha da Morena tem escolhas**; os outros mostram apenas a fala aprovada, e as escolhas deles ficam para o próximo ciclo (decisão da Delciane em 23/12/2026).
+- Todo diálogo com NPC tem duas ou mais opções de resposta da Del, e segue conforme a escolha. **Neste ciclo, só a Caipirinha da Momo tem escolhas**; os outros mostram apenas a fala aprovada, e as escolhas deles ficam para o próximo ciclo (decisão da Delciane em 23/12/2026).
 - **A Del nunca fica:** ela está explorando. Toda opção termina com ela seguindo caminho, seja recusando, seja deixando para mais tarde. "Mais tarde" não cria missão nem cobrança depois.
 - Nenhuma escolha leva a compra, bebida, missão ou entrada no Teatro.
 - As escolhas e as respostas precisam da aprovação da Delciane antes de entrar no jogo. Da imagem de referência, só valem os textos registrados em Barracas.
@@ -39,9 +39,11 @@ Inspirado no African House. Uma mesa com quatro personagens. Ao se aproximar da 
 | Personagem | Aparência | Fala |
 | --- | --- | --- |
 | Maria Gabriela | Pele um pouco clara; cabelo longo, ruivo e enrolado | "amiga eu tava te esperando tantoo, bora pra o role?" |
-| Beatriz Lorena | Pele negra; baixa; cabelo preto e liso, menor que o da Del; rosto um pouco diferente do da Del | "ei mana olha essa safada falando da anitta no twitter" |
-| Isabele | Pele branca; cabelo castanho enrolado | "Quer aprender mais sobre o manifesto comunista?" |
-| Wesley | Homem; pele mais clara; óculos; cabelo curto e enroladinho; sem barba | "amiga ja peguei dois chopps de vinho pra gente, a noite promete!" |
+| Beatriz Lorena | Pele negra; baixa; cabelo preto e liso, menor que o da Del; rosto um pouco diferente do da Del | "Oi, Del! Que bom te ver por aqui!" (provisória) |
+| Isabele | Pele branca; cabelo castanho enrolado | "Oi, Del! A noite tá bonita hoje, né?" (provisória) |
+| Wesley | Homem; pele mais clara; óculos; cabelo curto e enroladinho; sem barba | "E aí, Del! Vai dar uma volta pelo Largo?" (provisória) |
+
+As três falas marcadas como provisórias só ocupam o lugar: a Delciane vai definir as originais depois (decisão de 23/12/2026).
 
 ## Tambaqui de Boa
 Restaurante na fileira do Manauara House, no lugar da casa branca e azul (decisão da Delciane em 23/12/2026). Inspirado no Tambaqui de Banda: dois andares, varanda, mesas de madeira e guarda-sóis brancos na frente.
@@ -55,9 +57,9 @@ Em frente ao Teatro Amazonas. Parecido com o Wesley, com barba. Del não pode ac
 - "Ei! vem assistir eu guiando os turistas a conhecer o teatro, prometo falar em Frances"
 
 ## Barracas
-Só duas: **Barraca da Venezuelana** e **Caipirinha da Morena**. Ficam lado a lado, na rua, quase em frente ao Manauara House, um pouco mais para trás (decisão da Delciane em 23/12/2026; lido como o lado oposto ao Teatro, a confirmar). Produtos mencionados: caipirinha de 1 litro, copão de milho verde, chopp de vinho. Só conversa: sem compra, consumo, dinheiro ou inventário. Falas da Barraca da Venezuelana: pendentes.
+Só duas: **Caipirinha da Boa** e **Caipirinha da Momo** (nomes trocados pela Delciane em 23/12/2026; antes, Barraca da Venezuelana e Caipirinha da Morena). Ficam lado a lado, na rua, quase em frente ao Manauara House, um pouco mais para trás (decisão da Delciane em 23/12/2026; lido como o lado oposto ao Teatro, a confirmar). Produtos mencionados: caipirinha de 1 litro, copão de milho verde, chopp de vinho. Só conversa: sem compra, consumo, dinheiro ou inventário. Falas da Caipirinha da Boa: pendentes.
 
-Texto final da **Caipirinha da Morena**, aprovado pela Delciane em 23/12/2026:
+Texto final da **Caipirinha da Momo**, aprovado pela Delciane em 23/12/2026:
 - Vendedora: "Chegou a estrela do Largo! Aqui a caipirinha vem com carinho. Vai ser a caipirinha de 1 litro?"
 - Opção 1 da Del: "Só passei pra dar um oi."
 - Opção 2 da Del: "Mais tarde eu vou querer essa caipirinha!"

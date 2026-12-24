@@ -2,6 +2,7 @@ import type Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/display';
 import { PALETTE } from '../config/palette';
 import { addPixelText, PIXEL_TEXT_CAP_TOP } from './pixelFont';
+import { addPrivacyLink } from './privacyLink';
 import { createKeyCap, fillPlate, KEY_CAP_HEIGHT } from './shapes';
 import { addTitleLogo } from './titleLogo';
 import { addWavePaving } from './wavePaving';
@@ -20,6 +21,7 @@ export function createTitleScreen(scene: Phaser.Scene, onStart: () => void): voi
   addTitleLogo(scene, GAME_WIDTH / 2, LOGO_Y);
   addPixelText(scene, 8, 8 - PIXEL_TEXT_CAP_TOP, 'Etapa 3 · tela de teste', PALETTE.stoneLight);
   addStartPrompt(scene);
+  addPrivacyLink(scene);
 
   scene.input.keyboard?.once('keydown-ENTER', onStart);
 }

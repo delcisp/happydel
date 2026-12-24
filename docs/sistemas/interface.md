@@ -16,6 +16,7 @@ Estado: Etapa 2. As telas de título e de teste são técnicas, não arte final.
 | `titleLogo.ts` | Letreiro "HappyDel" |
 | `wavePaving.ts` | Calçamento em ondas |
 | `titleScreen.ts` | Tela de título |
+| `privacyLink.ts` | "Privacidade" na tela de título: abre `public/privacidade.html` em outra aba, por clique ou tecla P |
 | `testHud.ts` | Painel da tela de teste |
 
 Não há imagens: tudo é desenhado por código. `public/assets/ui` continua sem uso.

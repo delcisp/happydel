@@ -3,6 +3,8 @@
 ## Jurídico e conformidade (24/12/2026)
 - Agente `legal-reviewer`, que revisa cada etapa antes do PR.
 - Primeira revisão do projeto, em `docs/juridico.md`.
+- Aviso de privacidade e créditos do mapa em uma página própria, aberta pela tela de título (clique ou tecla P).
+- Falas provisórias para Beatriz Lorena, Isabele e Wesley. Barracas renomeadas: Caipirinha da Boa e Caipirinha da Momo.
 
 ## Etapa 3: personagem (aguardando aprovação)
 - Del em quatro direções, com repouso e caminhada, a partir da frente aprovada.
