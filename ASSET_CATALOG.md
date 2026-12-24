@@ -57,7 +57,7 @@ Para gerar a folha de novo: `python3 assets-src/sprites/del/build.py` (precisa d
 | `cabine-del.png` | Del no banco de trás, em tela cheia: parada e respirando, 480 × 270 px cada; vidros transparentes | `assets-src/sprites/cabine/build.py` |
 | `cabine-rosto.png` | Rosto dela nessa cena: quatro bocas, olhos abertos e fechados, 46 × 40 px cada | `assets-src/sprites/cabine/build.py` |
 | `cabine-fora.png`, `cabine-luzes.png`, `cabine-clarao.png` | Rua desfocada atrás dos vidros, em duas camadas, e a luz de poste no rosto dela | `assets-src/sprites/cabine/build.py` |
-| `janela-camadas.png`, `janela-chao.png`, `janela-carro.png`, `janela-del.png` | Vista da janela, aprovada em 24/12/2026: o Largo de lado, em camadas, a porta e a Del olhando para fora | `assets-src/sprites/janela/build.py` |
+| `janela-camadas.png`, `janela-chao.png`, `janela-carro.png`, `janela-del.png` | Vista da janela, aprovada em 24/12/2026: o Largo de lado, em camadas, a porta e a Del de costas, olhando para fora | `assets-src/sprites/janela/build.py` |
 | `janela-pessoas.png` | 26 figurantes sem nome, a partir de dez aparências: andando e conversando | `assets-src/sprites/janela/build.py` |
 | `retratos.png` | Motorista, com a boca fechada e aberta, 60 × 60 px cada | `assets-src/sprites/retratos/build.py` |
 

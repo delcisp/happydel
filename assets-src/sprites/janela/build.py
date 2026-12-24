@@ -7,15 +7,15 @@ janela-camadas.png: quadros de 744x206, um embaixo do outro: céu; Teatro e copa
 janela-chao.png: 744x82, o chão no fim do olhar. O jogo move cada linha conforme a distância.
 janela-pessoas.png: quadros de 32x40, uma linha por figurante de "people", já no tamanho da distância dele.
   Colunas 0 a 5: andando; 6 e 7: conversando.
-janela-carro.png: 480x270, a porta. janela-del.png: 2 quadros de 210x270, a Del de olhos abertos e fechados.
-O desenho é das peças desta pasta: traco, teatro_quina, praca_vista, pessoas e del_perfil.
+janela-carro.png: 480x270, a porta. janela-del.png: 210x270, a Del de costas.
+O desenho é das peças desta pasta: traco, teatro_quina, praca_vista, pessoas e del_costas.
 """
 import json
 from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-from del_perfil import del_looking_out
+from del_costas import del_from_behind
 from pessoas import COLUMNS, LOOKS, person
 from praca_vista import (
     BALLS, HORIZON, ground, ground_at, lamp_with_glow, monument, pool, round_tree, size_at, sky, stand, stone_ball, terrace,
@@ -189,7 +189,7 @@ def main() -> None:
     finish(floor_layer()).save(OUTPUT_DIR / "janela-chao.png")
     people_sheet().save(OUTPUT_DIR / "janela-pessoas.png")
     finish(window_frame()).save(OUTPUT_DIR / "janela-carro.png")
-    stacked([del_looking_out(False), del_looking_out(True)]).save(OUTPUT_DIR / "janela-del.png")
+    finish(del_from_behind()).save(OUTPUT_DIR / "janela-del.png")
 
 
 if __name__ == "__main__":

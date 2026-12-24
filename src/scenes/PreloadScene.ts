@@ -9,6 +9,7 @@ import {
   LARGO_PROPS,
   SPRITE_SHEETS,
   WINDOW_CAR,
+  WINDOW_DEL,
   type SpriteSheetAsset,
 } from '../config/assets';
 import { DEBUG_FORCE_ASSET_ERROR } from '../config/debug';
@@ -23,7 +24,7 @@ const REQUESTED_SHEETS: readonly SpriteSheetAsset[] = DEBUG_FORCE_ASSET_ERROR
     ]
   : SPRITE_SHEETS;
 
-const IMAGES = [LARGO_BACKGROUND, LARGO_LIGHT, CAR_BEAM, CABIN_OUTSIDE, CABIN_LAMPS, WINDOW_CAR] as const;
+const IMAGES = [LARGO_BACKGROUND, LARGO_LIGHT, CAR_BEAM, CABIN_OUTSIDE, CABIN_LAMPS, WINDOW_CAR, WINDOW_DEL] as const;
 
 export class PreloadScene extends Phaser.Scene {
   constructor() {

@@ -37,7 +37,7 @@ Nenhum, por enquanto. A Delciane ouviu em 24/12/2026 um som de fundo sintetizado
 - A vista da janela é de lado: a frente do carro fica à esquerda da imagem. As distâncias são as do mapa. Só o Teatro foi trazido mais para perto do centro, para caber na janela.
 - Cada camada desliza conforme a distância até a rua. O chão desliza linha por linha.
 - Antes da vista, os vidros do carro mostram só árvores e luzes desfocadas: o Teatro é surpresa.
-- A Del da janela (`del_perfil.py`) usa as cores e as proporções da Del da cabine. `python3 assets-src/sprites/janela/del_perfil.py saida.png` salva as duas lado a lado, para comparar.
+- Na janela, a Del aparece de costas, sem o rosto (`del_costas.py`): o foco é o Teatro e o Largo. Pedido da Delciane em 24/12/2026.
 - Na dissolução, a cena ilustrada é composta como uma imagem só (`setFiltersForceComposite`).
 - `play()` é um gerador: cada `yield` espera o próximo quadro e recebe os milissegundos dele. A ordem do código é a ordem da cena.
 - O último enquadramento usa o mesmo `followFrame` da WorldScene, e a Del termina virada para baixo, como ela começa lá. Se `del_inicio` ou a direção inicial mudar, conferir a passagem.

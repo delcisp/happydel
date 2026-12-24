@@ -92,14 +92,9 @@ export const WINDOW_PEOPLE_SHEET: SpriteSheetAsset = {
   frameHeight: 40,
 };
 
-/** Porta do carro e, na frente dela, a Del olhando para fora: olhos abertos e fechados. */
+/** Porta do carro e, na frente dela, a Del de costas, olhando para fora. */
 export const WINDOW_CAR = { key: 'janela-carro', path: 'assets/sprites/abertura/janela-carro.png' } as const;
-export const WINDOW_DEL_SHEET: SpriteSheetAsset = {
-  key: 'janela-del',
-  path: 'assets/sprites/abertura/janela-del.png',
-  frameWidth: 210,
-  frameHeight: 270,
-};
+export const WINDOW_DEL = { key: 'janela-del', path: 'assets/sprites/abertura/janela-del.png' } as const;
 
 /** Retratos da abertura: uma linha por pessoa, com a boca fechada e aberta. */
 export const PORTRAIT_SHEET: SpriteSheetAsset = {
@@ -120,7 +115,6 @@ export const SPRITE_SHEETS: readonly SpriteSheetAsset[] = [
   WINDOW_LAYERS_SHEET,
   WINDOW_FLOOR_SHEET,
   WINDOW_PEOPLE_SHEET,
-  WINDOW_DEL_SHEET,
   NPC_SHEET,
   EXTRA_SHEET,
 ];
