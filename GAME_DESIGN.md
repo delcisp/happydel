@@ -9,7 +9,17 @@ Referência de estilo escolhida pela Delciane em 23/12/2026. O que aproveitar:
 - Botão "Jogar" em destaque no centro e "Controles" discreto logo abaixo.
 - Personagem de costas, na parte de baixo, olhando para o Largo: aqui, a Del.
 
-A tela é de outro projeto, o HappyMandy. Vale só o estilo: nome, personagens, frases e desenho não são copiados. As frases da tela do HappyDel ficam pendentes. A proposta visual passa pela Delciane antes da arte final.
+A tela de referência é do HappyMandy, jogo da própria Delciane, que ela apagou. Em 24/12/2026 ela pediu a tela do HappyDel quase igual, com o Teatro ao fundo e "centro de Manaus" no lugar de "Largo". As frases são as dela; o desenho é novo, feito para o HappyDel.
+
+Textos, na ordem da tela:
+- "SUA PEQUENA GRANDE AVENTURA"
+- "HappyDel", com "Happy" em creme e "Del" em rosa
+- "UMA NOITE NO CENTRO DE MANAUS"
+- "Tem música no ar, amigos na praça" / "e uma noite inteira esperando por você."
+- "Jogar" e "Controles"
+- "Feito de pixels & boas memórias" e "APERTE PLAY. SINTA-SE EM CASA."
+
+Nos cantos de cima ficam o crédito obrigatório do mapa (© OpenStreetMap) e "Privacidade".
 
 ## Abertura (sem controle do jogador)
 Carro de aplicativo aparece em uma rua, faz a curva e estaciona paralelo à calçada, em frente à Paróquia de São Sebastião.

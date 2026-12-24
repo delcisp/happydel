@@ -28,6 +28,59 @@ test('vai do título ao Largo com Enter, sem erros na página', async ({ page })
   expect(problems).toEqual([]);
 });
 
+async function clickAt(
+  page: Page,
+  x: number,
+  y: number,
+  button: 'left' | 'right' = 'left',
+): Promise<void> {
+  const box = await page.locator('canvas').boundingBox();
+  if (!box) {
+    throw new Error('canvas sem tamanho');
+  }
+  await page.mouse.click(box.x + (x * box.width) / 480, box.y + (y * box.height) / 270, { button });
+}
+
+test('o botão Jogar inicia com um clique', async ({ page }) => {
+  await openTitle(page);
+  await clickAt(page, 240, 156);
+  await expect.poll(() => activeScenes(page)).toEqual(['WorldScene', 'UIScene']);
+});
+
+test('o botão direito não inicia o jogo', async ({ page }) => {
+  await openTitle(page);
+  await clickAt(page, 240, 156, 'right');
+  await page.waitForTimeout(300);
+  expect(await activeScenes(page)).toEqual(['TitleScene']);
+});
+
+for (const [name, open] of [
+  ['clique', (page: Page) => clickAt(page, 240, 181)],
+  ['tecla C', (page: Page) => page.keyboard.press('c')],
+] as const) {
+  test(`Controles abre por ${name} e o Enter fecha antes de iniciar`, async ({ page }) => {
+    await openTitle(page);
+    const openPanel = async (): Promise<void> => {
+      await open(page);
+      // O clique segue o que já foi desenhado: espera o painel aparecer.
+      await page.waitForTimeout(100);
+    };
+    await openPanel();
+    // O painel cobre o botão Jogar: o clique ali só fecha.
+    await clickAt(page, 240, 156);
+    await page.waitForTimeout(200);
+    expect(await activeScenes(page), 'o clique fechou o painel').toEqual(['TitleScene']);
+
+    await openPanel();
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(200);
+    expect(await activeScenes(page), 'o Enter fechou o painel').toEqual(['TitleScene']);
+
+    await page.keyboard.press('Enter');
+    await expect.poll(() => activeScenes(page)).toEqual(['WorldScene', 'UIScene']);
+  });
+}
+
 test('os nomes dos lugares só aparecem com ?debug=nomes', async ({ page }) => {
   const shootWorld = async (debug: string): Promise<Buffer> => {
     await page.goto(`/?${debug}`);
@@ -63,6 +116,7 @@ test('arquivo ausente mostra a tela de erro e não abre o título', async ({ pag
 });
 
 for (const file of [
+  'ui/titulo-fundo.png',
   'maps/largo.tmj',
   'maps/largo-fundo.png',
   'maps/largo-objetos.png',

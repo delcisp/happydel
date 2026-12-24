@@ -11,6 +11,7 @@ export const PALETTE = {
   stoneDark: '#2e3348',
   stoneLight: '#c9c3b4',
   theatrePink: '#c4717a',
+  titlePink: '#f2a08f',
   theatreCream: '#ecdcb8',
   foliage: '#1f4a3d',
   lampLight: '#ffc766',

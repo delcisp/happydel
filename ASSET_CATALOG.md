@@ -18,7 +18,7 @@ As referências ficam em `references/`, fora do jogo publicado. A pasta corrige 
 ## Paleta aprovada como proposta
 Del: pele `#c16d47`, cabelo e blusa `#221d22`, jeans `#5b7da0`, bolsa `#f9dec0`, tênis `#fdf2eb`. Interface: vinho `#6a1d3e`.
 Noite: céu `#0f1833`, sombra `#1b2a4e`. Pedra: `#2e3348`, `#c9c3b4`. Teatro: `#c4717a`, `#ecdcb8`. Folhagem `#1f4a3d`.
-Luzes: poste `#ffc766`, branca `#fff1d0`, palco `#d9547e`.
+Luzes: poste `#ffc766`, branca `#fff1d0`, palco `#d9547e`. Rosa do letreiro e do botão Jogar: `#f2a08f`.
 
 ### Tons da amostra do mapa (aguardando aprovação)
 Os objetos são desenhados com a cor que têm sob a luz; a noite é uma camada que multiplica tudo, inclusive a Del.
@@ -39,6 +39,7 @@ Todos os quadros da Del ficam em uma folha só: `public/assets/sprites/del/del-s
 | Del de costas | Linha 3 | `del-back.txt` | aguardando aprovação |
 | Personagens que conversam, de frente (64 × 448, 2 colunas × 8 linhas) | `public/assets/sprites/npcs/npcs-sheet.png` | `assets-src/sprites/npcs/` (`build.py` gera a folha) | aguardando aprovação |
 | Figurantes: 14 pessoas de frente, costas e lado direito, dançando e caminhando (448 × 784, 14 colunas × 14 linhas; colunas em `build.py`) | `public/assets/sprites/figurantes/figurantes-sheet.png` | `assets-src/sprites/figurantes/` (`build.py` gera a folha) | aguardando aprovação |
+| Fundo da tela inicial (480 × 270) | `public/assets/ui/titulo-fundo.png` | `assets-src/telas/titulo.py` | aguardando aprovação |
 
 ### Contrato da folha da Del
 - 192 × 224 px: 6 colunas × 4 linhas, quadros de 32 × 56.

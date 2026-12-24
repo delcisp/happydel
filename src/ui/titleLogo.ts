@@ -100,19 +100,12 @@ const LETTERS: readonly (readonly string[])[] = [
 ];
 
 const LETTER_GAP = 1;
-/** Índice do "y", de onde sai a onda que sublinha "Del". */
-const LETTER_Y_INDEX = 4;
+/** Índice do "D", onde a cor muda. */
+const LETTER_D_INDEX = 5;
 const SCALE = 2;
 const MARGIN = 3;
 const EXTRUSION = 5;
-const BASELINE = 20 * SCALE;
-const TAIL_THICKNESS = 7;
-const TAIL_AMPLITUDE = 3.5;
-const TAIL_PERIOD = 48;
-const TAIL_CENTER = BASELINE + 16;
-const MASK_HEIGHT = 34 * SCALE;
-/** Altura em que a face muda de tom. */
-const FACE_CUT_Y = 27;
+const MASK_HEIGHT = 28 * SCALE;
 /** Contorno de 2 pixels com os cantos cortados. */
 const OUTLINE_OFFSETS = [-1, 0, 1].flatMap((side): (readonly [number, number])[] => [
   [-2, side],
@@ -144,7 +137,8 @@ function smoothDouble(mask: Mask): boolean[][] {
   });
 }
 
-function buildMask(): boolean[][] {
+/** As letras e a coluna em que começa "Del". */
+function buildMask(): { mask: boolean[][]; delStart: number } {
   const widths = LETTERS.map((rows) => Math.max(...rows.map((row) => row.length)));
   const totalWidth = widths.reduce((sum, width) => sum + width + LETTER_GAP, -LETTER_GAP);
   const half = Array.from({ length: MASK_HEIGHT / SCALE }, () =>
@@ -152,7 +146,7 @@ function buildMask(): boolean[][] {
   );
 
   let offset = 0;
-  let tailStart = 0;
+  let delStart = 0;
   LETTERS.forEach((rows, index) => {
     rows.forEach((row, y) => {
       [...row].forEach((cell, x) => {
@@ -162,33 +156,13 @@ function buildMask(): boolean[][] {
         }
       });
     });
-    if (index === LETTER_Y_INDEX) {
-      tailStart = offset * SCALE;
+    if (index === LETTER_D_INDEX) {
+      delStart = offset * SCALE;
     }
     offset += (widths[index] ?? 0) + LETTER_GAP;
   });
 
-  const mask = smoothDouble(half);
-  drawTail(mask, tailStart, totalWidth * SCALE);
-  return mask;
-}
-
-/** Onda do calçamento que continua a perna do "y" até o fim do nome. */
-function drawTail(mask: boolean[][], startX: number, endX: number): void {
-  for (let x = startX; x < endX; x += 1) {
-    const center =
-      TAIL_CENTER + TAIL_AMPLITUDE * Math.cos(((x - startX - 6) / TAIL_PERIOD) * Math.PI * 2);
-    // Afina nas duas pontas.
-    const taper = Math.min(1, (x - startX + 2) / 8, (endX - x) / 14);
-    const thickness = Math.max(2, Math.round(TAIL_THICKNESS * taper));
-    const top = Math.round(center - TAIL_THICKNESS / 2);
-    for (let y = top; y < top + thickness; y += 1) {
-      const row = mask[y];
-      if (row) {
-        row[x] = true;
-      }
-    }
-  }
+  return { mask: smoothDouble(half), delStart };
 }
 
 /** Desenha "HappyDel" centralizado em `centerX`, com o topo das maiúsculas em `y`. */
@@ -198,7 +172,7 @@ export function addTitleLogo(
   y: number,
 ): Phaser.GameObjects.Image {
   if (!scene.textures.exists(TEXTURE_KEY)) {
-    const mask = buildMask();
+    const { mask, delStart } = buildMask();
     const maskWidth = mask[0]?.length ?? 0;
     const texture = scene.textures.createCanvas(
       TEXTURE_KEY,
@@ -206,7 +180,7 @@ export function addTitleLogo(
       MASK_HEIGHT + MARGIN * 2 + EXTRUSION,
     );
     if (texture) {
-      paintLogo(texture.context, mask);
+      paintLogo(texture.context, mask, delStart);
       texture.refresh();
     }
   }
@@ -214,7 +188,7 @@ export function addTitleLogo(
   return image.setX(Math.round(centerX - image.width / 2));
 }
 
-function paintLogo(context: CanvasRenderingContext2D, mask: Mask): void {
+function paintLogo(context: CanvasRenderingContext2D, mask: Mask, delStart: number): void {
   const stamp = (offsetX: number, offsetY: number, colorAt: (x: number, y: number) => string): void => {
     mask.forEach((row, y) => {
       row.forEach((filled, x) => {
@@ -226,15 +200,11 @@ function paintLogo(context: CanvasRenderingContext2D, mask: Mask): void {
     });
   };
 
-  // Contorno e corpo em vinho, depois a face creme, cortada pela mesma onda da cauda.
+  // Contorno e corpo em vinho, depois a face: "Happy" creme e "Del" rosa.
   for (let depth = 0; depth <= EXTRUSION; depth += 1) {
     for (const [x, y] of OUTLINE_OFFSETS) {
       stamp(x, y + depth, () => PALETTE.uiWine);
     }
   }
-  stamp(0, 0, (x, y) =>
-    y < FACE_CUT_Y + TAIL_AMPLITUDE * Math.cos((x / TAIL_PERIOD) * Math.PI * 2)
-      ? PALETTE.whiteLight
-      : PALETTE.theatreCream,
-  );
+  stamp(0, 0, (x) => (x < delStart ? PALETTE.whiteLight : PALETTE.titlePink));
 }
