@@ -1,5 +1,6 @@
 import type { Page } from '@playwright/test';
 import { NPCS } from '../../src/data/npcs';
+import { BAND } from '../../src/systems/band';
 import type { Point } from '../../src/systems/collision';
 
 /**
@@ -75,6 +76,13 @@ export async function serveTestMap(
           type: '',
           point: true,
           ...(npcs[id] ?? UNREACHABLE_NPC),
+        })),
+        ...['palco_ordem', ...BAND.map((name) => `banda_${name}`)].map((name, index) => ({
+          id: 30 + index,
+          name,
+          type: '',
+          point: true,
+          ...UNREACHABLE_NPC,
         })),
       ]),
       objectLayer('rotulos', labels),

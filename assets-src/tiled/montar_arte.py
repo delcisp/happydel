@@ -420,6 +420,8 @@ def pinta_objetos(objetos, somas):
         cx0, cy0, cx1, cy1 = im.getbbox()
         contagem[nome] = contagem.get(nome, 0) + 1
         ordem = base + 1 if nome == "fio" else base  # o fio passa por cima dos toldos
+        if nome == "palco":  # ninguém pisa nele: só quem está ao norte fica atrás; dos lados, a Del aparece inteira
+            ordem = px(0, d.PALCO[1])[1] + 1
         yield f"{nome}_{contagem[nome]:02}", im.crop((cx0, cy0, cx1, cy1)), x + cx0, y + cy0, ordem
 
 

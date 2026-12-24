@@ -25,6 +25,7 @@ tom clara    8a5138 cb8f6c ebb690 fbd5b0 b0604e
 tom parda    7a3f28 b8754f dc9a6e f0b98a b04f45
 tom morena   6e3823 a55f3c c97f52 e29a6a a8483c
 tom escura   4a241a 7a4129 9c5a38 b87248 8a3438
+tom negra    3e2015 683a25 88502f a66a43 82313a
 tom retinta  32170f 55301f 744430 90593d 7a2e34
 # cabelo: sombra, base, claro, brilho
 tom preto    100e14 221e26 3a343f 5b5361

@@ -123,6 +123,7 @@ for (const file of [
   'maps/largo-objetos.json',
   'maps/largo-luz.png',
   'sprites/npcs/npcs-sheet.png',
+  'sprites/banda/banda-sheet.png',
 ]) {
   test(`sem ${file} aparece a tela de erro`, async ({ page }) => {
     // Como o servidor de verdade responde a um arquivo que não existe: 200 com a página.
