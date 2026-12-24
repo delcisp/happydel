@@ -69,10 +69,10 @@ export function createTitleScreen(scene: Phaser.Scene, onStart: () => void): voi
   });
 }
 
-/** A Del de costas, respirando, com a sombra no chão. */
+/** A Del de frente, respirando, com a sombra no chão. */
 function addDel(scene: Phaser.Scene): void {
   const frameAt = (idleMs: number): number =>
-    sheetFrame({ x: 0, y: 0, direction: 'up', isWalking: false, walkedPx: 0, idleMs });
+    sheetFrame({ x: 0, y: 0, direction: 'down', isWalking: false, walkedPx: 0, idleMs });
   scene.add.ellipse(CENTER_X, DEL_FEET_Y - 2, 24, 7, hexToNumber(PALETTE.nightSky), 0.5);
   const del = scene.add
     .sprite(CENTER_X, DEL_FEET_Y, DEL_SHEET.key, frameAt(0))

@@ -7,7 +7,7 @@ Referência de estilo escolhida pela Delciane em 23/12/2026. O que aproveitar:
 - Ilustração do Largo à noite ocupando a tela, com o Teatro ao fundo, o calçamento em ondas no centro e os postes acesos.
 - Título grande em letras de pixel, em duas cores, com sombra, e uma linha menor embaixo.
 - Botão "Jogar" em destaque no centro e "Controles" discreto logo abaixo.
-- Personagem de costas, na parte de baixo, olhando para o Largo: aqui, a Del.
+- Personagem na parte de baixo: aqui, a Del, de frente para quem joga (pedido da Delciane em 24/12/2026; na referência, a personagem está de costas).
 
 A tela de referência é do HappyMandy, jogo da própria Delciane, que ela apagou. Em 24/12/2026 ela pediu a tela do HappyDel quase igual, com o Teatro ao fundo e "centro de Manaus" no lugar de "Largo". Aprovada em 24/12/2026, sem três frases da tela antiga, que ela mandou retirar e não substituir. O desenho é novo, feito para o HappyDel.
 
