@@ -25,7 +25,7 @@ HAIR_BACK = [
 ]
 
 
-def del_looking_out() -> Image.Image:
+def del_looking_out(is_blinking: bool = False) -> Image.Image:
     body = canvas(WIDTH, HEIGHT)
     fill(body, curve(BODY), SKIN)
     mask = body.getchannel("A")
@@ -52,12 +52,16 @@ def del_looking_out() -> Image.Image:
     clipped(face, paint, mask)
     face = outlined(face, 1.1)
     # Olho de perfil, com os cílios, a sobrancelha e a boca sorrindo de leve.
-    fill(face, curve([(98.6, 109.6), (101, 106.4), (104.4, 105.6), (105.4, 109), (104.6, 113), (101.4, 113.4)]), "#f6ece6")
-    fill(face, curve([(101.8, 106.4), (104.6, 105.8), (105.6, 109.4), (104.6, 113), (102.2, 112.6), (101.2, 109.6)]), "#1d1118")
-    fill(face, curve([(103.2, 107), (104.4, 107), (104.4, 108.8), (103.2, 108.8)]), "#ffe9c0")
-    strand(face, [(96.4, 110.8), (99, 106.4), (103, 104.2), (108.4, 104.2)], 2, INK)
-    strand(face, [(103, 104.6), (107, 103.6), (110, 101.4)], 1.4, INK)
-    strand(face, [(99.4, 113.4), (102, 114.4), (105, 113.6)], 0.9, SKIN_DARK)
+    if is_blinking:
+        strand(face, [(97, 110), (100, 112.4), (104, 112.6), (108.4, 111)], 1.9, INK)
+        strand(face, [(98.6, 107), (102, 105.6), (105, 106)], 0.8, SKIN_DARK)
+    else:
+        fill(face, curve([(98.6, 109.6), (101, 106.4), (104.4, 105.6), (105.4, 109), (104.6, 113), (101.4, 113.4)]), "#f6ece6")
+        fill(face, curve([(101.8, 106.4), (104.6, 105.8), (105.6, 109.4), (104.6, 113), (102.2, 112.6), (101.2, 109.6)]), "#1d1118")
+        fill(face, curve([(103.2, 107), (104.4, 107), (104.4, 108.8), (103.2, 108.8)]), "#ffe9c0")
+        strand(face, [(96.4, 110.8), (99, 106.4), (103, 104.2), (108.4, 104.2)], 2, INK)
+        strand(face, [(103, 104.6), (107, 103.6), (110, 101.4)], 1.4, INK)
+        strand(face, [(99.4, 113.4), (102, 114.4), (105, 113.6)], 0.9, SKIN_DARK)
     strand(face, [(94.6, 100.8), (98.6, 96.6), (103, 95.8), (107, 97.4)], 2.1, "#1f1519")
     strand(face, [(108.6, 121.4), (110.4, 120), (112, 121.4)], 1, SKIN_DARK)
     fill(face, curve([(103.4, 131), (108, 128.6), (112.4, 129.6), (110.6, 132.6)]), "#a83f3c")

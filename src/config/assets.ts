@@ -68,17 +68,37 @@ export const CABIN_LIGHT_SHEET: SpriteSheetAsset = {
 export const CABIN_OUTSIDE = { key: 'cabine-fora', path: 'assets/sprites/abertura/cabine-fora.png' } as const;
 export const CABIN_LAMPS = { key: 'cabine-luzes', path: 'assets/sprites/abertura/cabine-luzes.png' } as const;
 
-/** Vista da janela do carro, de trás para a frente: praça, árvores e postes, e a porta com a Del. */
-export const WINDOW_FAR = { key: 'janela-fundo', path: 'assets/sprites/abertura/janela-fundo.png' } as const;
-export const WINDOW_NEAR = { key: 'janela-perto', path: 'assets/sprites/abertura/janela-perto.png' } as const;
-export const WINDOW_CAR = { key: 'janela-carro', path: 'assets/sprites/abertura/janela-carro.png' } as const;
+/** Vista da janela, em quadros empilhados: céu, Teatro ao longe e as camadas de `windowView.json`. */
+export const WINDOW_LAYERS_SHEET: SpriteSheetAsset = {
+  key: 'janela-camadas',
+  path: 'assets/sprites/abertura/janela-camadas.png',
+  frameWidth: 744,
+  frameHeight: 206,
+};
 
-/** Figurantes da vista. Colunas 0 a 3: andando; 4 e 5: conversando. */
+/** O chão da vista, um quadro por linha: cada uma desliza conforme a distância. */
+export const WINDOW_FLOOR_SHEET: SpriteSheetAsset = {
+  key: 'janela-chao',
+  path: 'assets/sprites/abertura/janela-chao.png',
+  frameWidth: 744,
+  frameHeight: 1,
+};
+
+/** Figurantes da vista, um por linha. Colunas 0 a 5: andando; 6 e 7: conversando. */
 export const WINDOW_PEOPLE_SHEET: SpriteSheetAsset = {
   key: 'janela-pessoas',
   path: 'assets/sprites/abertura/janela-pessoas.png',
-  frameWidth: 28,
-  frameHeight: 44,
+  frameWidth: 32,
+  frameHeight: 40,
+};
+
+/** Porta do carro e, na frente dela, a Del olhando para fora: olhos abertos e fechados. */
+export const WINDOW_CAR = { key: 'janela-carro', path: 'assets/sprites/abertura/janela-carro.png' } as const;
+export const WINDOW_DEL_SHEET: SpriteSheetAsset = {
+  key: 'janela-del',
+  path: 'assets/sprites/abertura/janela-del.png',
+  frameWidth: 210,
+  frameHeight: 270,
 };
 
 /** Retratos da abertura: uma linha por pessoa, com a boca fechada e aberta. */
@@ -97,7 +117,10 @@ export const SPRITE_SHEETS: readonly SpriteSheetAsset[] = [
   CABIN_FACE_SHEET,
   CABIN_LIGHT_SHEET,
   PORTRAIT_SHEET,
+  WINDOW_LAYERS_SHEET,
+  WINDOW_FLOOR_SHEET,
   WINDOW_PEOPLE_SHEET,
+  WINDOW_DEL_SHEET,
   NPC_SHEET,
   EXTRA_SHEET,
 ];

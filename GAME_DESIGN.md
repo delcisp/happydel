@@ -19,7 +19,7 @@ Carro de aplicativo vem em linha reta pela Rua 10 de Julho e para paralelo à ca
 
 O motorista é um figurante fictício, autorizado pela Delciane em 24/12/2026. O visual dele e o carro prata aguardam aprovação.
 
-Del sai, o carro vai embora, ela caminha até o Largo com a câmera atrás. O controle é liberado quando ela chega ao Largo.
+Del sai, o carro vai embora, ela caminha até o Largo com a câmera atrás. Quando ela pisa no calçamento em ondas, a câmera se afasta, mostra o Largo aceso e volta para ela; só então o controle é liberado (pedido da Delciane em 24/12/2026). Sem opção de pular a abertura.
 
 ## Exploração
 Livre, sem missão nem ordem. Conversas opcionais e repetíveis. Nenhum evento automático depois delas.

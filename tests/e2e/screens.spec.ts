@@ -76,10 +76,11 @@ for (const file of [
   'sprites/abertura/cabine-clarao.png',
   'sprites/abertura/cabine-fora.png',
   'sprites/abertura/cabine-luzes.png',
-  'sprites/abertura/janela-fundo.png',
-  'sprites/abertura/janela-perto.png',
+  'sprites/abertura/janela-camadas.png',
+  'sprites/abertura/janela-chao.png',
   'sprites/abertura/janela-carro.png',
   'sprites/abertura/janela-pessoas.png',
+  'sprites/abertura/janela-del.png',
   'sprites/npcs/npcs-sheet.png',
 ]) {
   test(`sem ${file} aparece a tela de erro`, async ({ page }) => {
