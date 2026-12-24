@@ -18,7 +18,7 @@ export const LISTENING_PLACES = {
   /** Dentro do carro, com os vidros fechados. */
   carro: { volume: 0.4, cutoff: 600 },
   /** A Del olha a praça pela janela: som leve de música, risadas e conversas. */
-  janela: { volume: 1, cutoff: 2500 },
+  janela: { volume: 2, cutoff: 2500 },
 } as const satisfies Readonly<Record<string, SoundLevel>>;
 
 export type ListeningPlace = keyof typeof LISTENING_PLACES;

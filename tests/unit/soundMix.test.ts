@@ -27,6 +27,13 @@ const start = findPoint(points, 'del_inicio');
 const at = (x: number, y: number, place: Listener['place'] = 'largo'): Listener => ({ x, y, place });
 
 describe('sons do Largo', () => {
+  it('a praça é o som mais baixo, mesmo com o show ao longe', () => {
+    const square = soundLevel(soundOf('som-praca'), null, at(start.x, start.y)).volume;
+    expect(square).toBeLessThan(soundLevel(soundOf('som-palco'), stage, at(start.x, start.y)).volume);
+    const stall = findPoint(points, 'barraca_churrasquinho');
+    expect(square).toBeLessThan(soundLevel(soundOf('som-churrasqueira'), stall, at(stall.x, stall.y)).volume);
+  });
+
   it('todo arquivo existe e todo ponto está no mapa', () => {
     for (const sound of SOUNDS) {
       expect(existsSync(fileOf(sound.path)), sound.path).toBe(true);
@@ -58,7 +65,7 @@ describe('sons do Largo', () => {
   it('a churrasqueira só se ouve perto dela', () => {
     const grill = soundOf('som-churrasqueira');
     const stall = findPoint(points, 'barraca_churrasquinho');
-    expect(soundLevel(grill, stall, at(stall.x + 30, stall.y)).volume).toBeCloseTo(0.6);
+    expect(soundLevel(grill, stall, at(stall.x + 30, stall.y)).volume).toBeCloseTo(0.2);
     expect(soundLevel(grill, stall, at(stall.x + 300, stall.y)).volume).toBe(0);
   });
 

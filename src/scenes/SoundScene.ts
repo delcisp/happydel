@@ -12,6 +12,10 @@ import type { OpeningScene } from './OpeningScene';
 import { useScreenCamera } from './screenCamera';
 import type { WorldScene } from './WorldScene';
 
+const LOOP_MARKER = 'volta';
+/** Filtro de um som que está começando. */
+const START_CUTOFF = 500;
+
 interface Channel {
   readonly data: SoundData;
   readonly source: Point | null;
@@ -25,7 +29,7 @@ interface Channel {
  * a abertura dá lugar ao jogo. Os arquivos chegam em segundo plano, e o jogo funciona sem eles.
  */
 export class SoundScene extends Phaser.Scene {
-  private channels: readonly Channel[] = [];
+  private readonly channels: Channel[] = [];
   /** Guardado aqui: `sound.mute` só muda de valor um instante depois. */
   private isMuted = false;
 
@@ -33,7 +37,7 @@ export class SoundScene extends Phaser.Scene {
     super(SCENE_KEYS.sound);
   }
 
-  init(): void {
+  create(): void {
     useScreenCamera(this);
     const showIcon = createSoundIcon(this);
     this.input.keyboard?.on('keydown-M', (event: KeyboardEvent) => {
@@ -43,15 +47,7 @@ export class SoundScene extends Phaser.Scene {
         showIcon(this.isMuted);
       }
     });
-  }
 
-  preload(): void {
-    for (const { key, path } of SOUNDS) {
-      this.load.audio(key, path);
-    }
-  }
-
-  create(): void {
     const manager = this.sound;
     // Navegador sem Web Audio: o jogo segue mudo.
     if (!(manager instanceof Phaser.Sound.WebAudioSoundManager)) {
@@ -59,22 +55,15 @@ export class SoundScene extends Phaser.Scene {
     }
     const map = this.make.tilemap({ key: LARGO_MAP.key });
     const points = readPoints(map.getObjectLayer(LARGO_MAP.objectLayers.points)?.objects ?? []);
-    this.channels = SOUNDS.filter(({ key }) => this.cache.audio.exists(key)).map((data) => {
-      const { context, destination } = manager;
-      const filter = context.createBiquadFilter();
-      const sound = manager.add(data.key);
-      sound.volumeNode.disconnect();
-      sound.volumeNode.connect(filter);
-      filter.connect(destination);
-      sound.addMarker({
-        name: 'volta',
-        start: LOOP_START,
-        duration: data.loopSeconds,
-        config: { loop: true, volume: 0 },
-      });
+    for (const data of SOUNDS) {
       const source = 'point' in data ? findPoint(points, data.point) : null;
-      return { data, source, sound, filter, level: { volume: 0, cutoff: 500 } };
-    });
+      // Cada som entra quando chega, sem esperar os outros.
+      this.load.once(`filecomplete-audio-${data.key}`, () => {
+        this.channels.push(openChannel(manager, data, source));
+      });
+      this.load.audio(data.key, data.path);
+    }
+    this.load.start();
   }
 
   override update(): void {
@@ -86,7 +75,7 @@ export class SoundScene extends Phaser.Scene {
     for (const channel of this.channels) {
       const { data, source, sound, filter } = channel;
       if (!sound.isPlaying && !sound.isPaused) {
-        sound.play('volta');
+        sound.play(LOOP_MARKER);
       }
       channel.level = easeLevel(channel.level, soundLevel(data, source, listener), rawDelta);
       sound.setVolume(channel.level.volume);
@@ -115,4 +104,25 @@ export class SoundScene extends Phaser.Scene {
     }
     return null;
   }
+}
+
+/** Som já em condição de tocar, em silêncio, com o filtro entre o volume dele e a saída. */
+function openChannel(
+  manager: Phaser.Sound.WebAudioSoundManager,
+  data: SoundData,
+  source: Point | null,
+): Channel {
+  const { context, destination } = manager;
+  const sound = manager.add(data.key);
+  const filter = context.createBiquadFilter();
+  sound.volumeNode.disconnect();
+  sound.volumeNode.connect(filter);
+  filter.connect(destination);
+  sound.addMarker({
+    name: LOOP_MARKER,
+    start: LOOP_START,
+    duration: data.loopSeconds,
+    config: { loop: true, volume: 0 },
+  });
+  return { data, source, sound, filter, level: { volume: 0, cutoff: START_CUTOFF } };
 }

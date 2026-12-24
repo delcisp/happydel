@@ -14,7 +14,7 @@ export const TEST_MAP = {
   wall: { x: 440, y: 150, width: 80, height: 2 },
 };
 
-const PLACES = ['telescopio', 'violinista', ...STALL_OWNERS] as const;
+const PLACES = ['telescopio', 'violinista', 'palco', 'barraca_churrasquinho', ...STALL_OWNERS] as const;
 
 /** A Del chega à zona andando uns 60 px para a direita. */
 export const TEST_VISTA = {

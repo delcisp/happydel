@@ -63,10 +63,8 @@ def main(origem):
     musica = somar_cauda(ler(origem / 'corta-jaca.wav'), 80 * 2 * 60 / 84)
     gravar('palco.mp3', nivelar(musica, -18), '112k')
 
-    conversa = nivelar(ler(origem / 'bar.mp3', 60, 64, 'highpass=f=120'), -24)
-    rua = nivelar(ler(origem / 'rua-br.mp3', 60, 64, 'highpass=f=120,lowpass=f=5000'), -32)
-    n = min(len(conversa), len(rua))
-    gravar('praca.mp3', fechar_volta(conversa[:n] + rua[:n], 60, 3), '80k')
+    rua = nivelar(ler(origem / 'rua-br.mp3', 60, 64, 'highpass=f=120'), -24)
+    gravar('praca.mp3', fechar_volta(rua, 60, 3), '80k')
 
     brasa = nivelar(ler(origem / 'grelha.mp3', 30, 22, 'highpass=f=150'), -24)
     gravar('churrasqueira.mp3', fechar_volta(brasa, 20, 1.5), '64k', canais=1)

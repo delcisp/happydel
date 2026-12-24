@@ -63,7 +63,7 @@ export interface DebugTelescope {
 /** Os sons do Largo. */
 export interface DebugSound {
   readonly isMuted: boolean;
-  /** Um por arquivo que carregou, na ordem de `src/data/audio.ts`. */
+  /** Um por arquivo que carregou, na ordem de chegada. */
   readonly channels: readonly (SoundLevel & {
     readonly key: string;
     readonly isPlaying: boolean;
@@ -90,7 +90,7 @@ export interface HappyDelDebug {
   readonly violinist: DebugExtra | null;
   /** `null` fora da WorldScene. */
   readonly telescope: DebugTelescope | null;
-  /** `null` até os arquivos de som chegarem. */
+  /** `null` antes da tela inicial. */
   readonly sound: DebugSound | null;
   /** Chamada de barraca na tela agora; `null` se todos estão calados. */
   readonly call: { readonly line: string; readonly isNear: boolean } | null;

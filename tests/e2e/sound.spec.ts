@@ -58,7 +58,8 @@ test('sem os arquivos de som, o jogo funciona mudo', async ({ page }) => {
   page.on('pageerror', (error) => errors.push(error.message));
   await page.route('**/assets/audio/**', (route) => route.abort());
   await openWorld(page);
-  await expect.poll(async () => (await readSound(page))?.channels).toEqual([]);
+  await page.waitForTimeout(1000);
+  expect((await readSound(page))?.channels).toEqual([]);
   expect(await activeScenes(page)).toEqual(['WorldScene', 'UIScene']);
   expect(errors).toEqual([]);
 });
