@@ -116,7 +116,12 @@ Nenhum bug impede o uso. BUG-01, BUG-03 e BUG-04 foram corrigidos e têm teste a
 - **Passos:** na vista do Teatro, descer até y = 784 do mapa.
 - **Correção:** zona da vista 2 m mais curta, para a câmera voltar antes disso.
 
-## BUG-15: o carro treme de leve na tela enquanto freia e a câmera se aproxima (corrigido)
+## BUG-15: de frente para a mesa dos amigos, a tecla E escolhia o Wesley (corrigido)
+- **Gravidade:** média.
+- **Passos:** parar embaixo da mesa, na frente de Beatriz Lorena ou de Isabele, e apertar E.
+- **Correção:** a conversa vale para quem está para onde a Del olha, e o alcance passou de 48 para 56 px.
+
+## BUG-16: o carro treme de leve na tela enquanto freia e a câmera se aproxima (corrigido)
 - **Gravidade:** baixa (visual). Abertura da Etapa 6, em 24/12/2026.
 - **Passos:** abrir em 1920 × 1080, apertar Enter e olhar o carro entre 3,3 e 4 s de cena.
 - **Esperado:** o carro desce na tela sem voltar.

@@ -1,0 +1,58 @@
+# Uma linha por figurante, na ordem das linhas da folha. As quatro primeiras também caminham.
+#   corpo   f ou m
+#   desce   quantos px a pessoa é mais baixa que o corpo inteiro
+#   largo   quantos px o corpo é mais largo
+#   cabelo, topo, baixo, calcado, extra   desenho:tom   (desenhos em partes.txt)
+#   estampa listras, flores ou xadrez, com o tom
+#   danca   alto (um braço para cima) ou baixo (cotovelos dobrados, um mais alto)
+pessoa corpo=f desce=1 pele=escura cabelo=afro:preto topo=alcas:amarelo baixo=evase:amarelo calcado=sandalia:couro danca=baixo
+pessoa corpo=m desce=2 pele=morena cabelo=bone:preto acessorio=vermelho topo=camiseta:branco estampa=listras:azul baixo=bermuda:marinho calcado=tenis:vermelho danca=alto
+pessoa corpo=f desce=1 pele=morena cabelo=cachos:castanho topo=ciganinha:roxo baixo=calca:areia calcado=tenis:areia danca=baixo
+pessoa corpo=m desce=1 pele=parda cabelo=penteado:grisalho topo=camisa:celeste baixo=calca:cinza calcado=tenis:couro extra=bigode danca=baixo
+pessoa corpo=f desce=4 largo=1 pele=parda cabelo=coque:prata topo=blusa:petroleo estampa=flores:rosa baixo=longa:petroleo calcado=sandalia:couro danca=baixo
+pessoa corpo=m desce=0 largo=1 pele=escura cabelo=careca:preto topo=regata:laranja baixo=bermuda:oliva calcado=chinelo:preto extra=barba danca=alto
+pessoa corpo=f desce=2 pele=clara cabelo=longo:mel topo=blusa:menta baixo=short:jeans calcado=tenis:branco danca=baixo
+pessoa corpo=m desce=2 pele=retinta cabelo=black:preto topo=camiseta:mostarda baixo=calca:indigo calcado=tenis:branco danca=alto
+pessoa corpo=f desce=0 pele=parda cabelo=joaozinho:preto topo=alcas:branco baixo=pantalona:coral calcado=sandalia:couro extra=argola danca=alto
+pessoa corpo=m desce=2 pele=morena cabelo=curto:preto topo=camisa:turquesa estampa=flores:amarelo baixo=bermuda:areia calcado=chinelo:couro danca=baixo
+pessoa corpo=f desce=4 pele=morena cabelo=rabo:castanho acessorio=amarelo topo=alcas:rosa baixo=calca:preto calcado=tenis:rosa danca=alto
+pessoa corpo=m desce=1 pele=clara cabelo=ondulado:castanho topo=camiseta:vinho baixo=calca:jeans calcado=tenis:cinza extra=barba danca=baixo
+pessoa corpo=f desce=3 largo=1 pele=retinta cabelo=turbante:preto acessorio=laranja topo=ciganinha:branco baixo=evase:roxo calcado=sandalia:couro extra=argola danca=alto
+pessoa corpo=m desce=2 largo=1 pele=parda cabelo=coroa:prata topo=camisa:verde estampa=xadrez:menta baixo=calca:marrom calcado=tenis:couro danca=baixo
+
+# pele: sombra funda, sombra, base, luz, boca
+tom clara    8a5138 cb8f6c ebb690 fbd5b0 b0604e
+tom parda    7a3f28 b8754f dc9a6e f0b98a b04f45
+tom morena   6e3823 a55f3c c97f52 e29a6a a8483c
+tom escura   4a241a 7a4129 9c5a38 b87248 8a3438
+tom retinta  32170f 55301f 744430 90593d 7a2e34
+# cabelo: sombra, base, claro, brilho
+tom preto    100e14 221e26 3a343f 5b5361
+tom castanho 24130f 40241b 603a2a 86573d
+tom mel      5a3218 8a5428 b87a3c e0ab62
+tom grisalho 3c3a44 615f6b 8a8895 b8b6c0
+tom prata    77727e a5a0ab cdc9d0 f0edf0
+# roupa: dobra, sombra, base, luz
+tom amarelo  9a5a14 d6921f f5c33b ffe184
+tom azul     1f3f86 2f5fb8 4a86dc 86b4f2
+tom marinho  12182e 1e294a 2d3c66 475a8c
+tom vermelho 6e1420 a82230 d8403f f2766a
+tom branco   8f8798 c4bcc6 efe7ea ffffff
+tom roxo     3d1f63 623394 8a50c4 b688e4
+tom areia    7c6a56 b09c80 dccbae f4e8d0
+tom celeste  4a6c94 7ba2c8 a9cdea d6ecfa
+tom cinza    2b2d38 454957 646a7b 8a91a3
+tom couro    3a1f16 6a3d26 96603a b98455
+tom petroleo 0c3140 14505e 20727f 48a0a4
+tom rosa     8a1c56 c43580 ec62a4 ff9cc6
+tom laranja  9a3a12 d05f1e f58a35 ffb768
+tom oliva    2c3318 48522a 69763e 8f9c5a
+tom menta    2a7a62 4fb08c 84dcb4 bef5d8
+tom jeans    24395e 3d5f8f 5f88ba 8cb0d8
+tom mostarda 7a4c0c b0781a dca032 f2c566
+tom indigo   161a38 242c58 36427c 5262a2
+tom coral    98303a d25450 f57f6c ffb09a
+tom turquesa 0c5560 158490 2cb4b8 74e0d8
+tom vinho    3c0c20 641634 8c264a b64c6c
+tom verde    0f4228 1c6a3e 30945a 62bd82
+tom marrom   2e1c16 4c3024 6c4836 8e664c

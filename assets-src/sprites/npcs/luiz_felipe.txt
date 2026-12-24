@@ -1,0 +1,54 @@
+# Luiz Felipe: pele do tom da Del, laterais raspadas, bigode e cavanhaque. Camiseta preta e calça bege.
+color D 63301f pele, sombra funda
+color d 9a4e30 pele, sombra
+color S c16d47 pele, base
+color s df875a pele, luz
+color m a5483a boca
+color q 0f0d12 cabelo, sombra
+color H 221d22 cabelo, base
+color h 3a343d cabelo, claro
+color g 5c535b cabelo, brilho
+color f 6b3b2a lateral raspada
+color 1 0f0d12 camiseta, dobra
+color 2 1b181e camiseta, sombra
+color 3 302b35 camiseta, base
+color 4 544c5e camiseta, luz
+color 5 5f4a34 calça, dobra
+color 6 8f7450 calça, sombra
+color 7 bb9d70 calça, base
+color 8 dcc397 calça, luz
+color y b5482f tênis, sombra
+color z e8704a tênis, base
+waist 37
+layer pants_m shoes_m
+layer neck@0,-2 arm_m sleeve_m ~arm_m ~sleeve_m tee_m
+layer face_m@0,-2 shave
+detail beard
+layer hair
+
+part shave 11 11
+fff.....fff
+ff.......ff
+ff.......ff
+ff.......ff
+ff.......ff
+f.........f
+part beard 11 16
+.HHH...HHH.
+HHHH...HHHH
+...........
+...........
+...........
+...........
+...........
+...HHHHH...
+...HmmmH...
+....HHH....
+....HHH....
+part hair 11 8
+..HhhhhhHH.
+.HhgghhghHH
+HhhhHhhhhHH
+HHhHhhHhHHH
+qHHHHHHHHHq
+.qqHqqqHqq.

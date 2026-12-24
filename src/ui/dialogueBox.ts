@@ -1,0 +1,129 @@
+import type Phaser from 'phaser';
+import { NPC_SHEET } from '../config/assets';
+import { GAME_HEIGHT, GAME_WIDTH } from '../config/display';
+import { hexToNumber, PALETTE } from '../config/palette';
+import type { Conversation } from '../systems/talk';
+import { addPixelText, PIXEL_TEXT_CAP_HEIGHT, PIXEL_TEXT_CAP_TOP } from './pixelFont';
+import { createKeyCap, fillPlate, KEY_CAP_HEIGHT } from './shapes';
+
+/** Quadro da folha e a linha em que começa a cabeça de quem fala. */
+export interface Portrait {
+  readonly frame: number;
+  readonly headRow: number;
+}
+
+const MARGIN = 6;
+const PADDING = 9;
+const HEIGHT = 84;
+const WIDTH = GAME_WIDTH - MARGIN * 2;
+const TOP = GAME_HEIGHT - MARGIN - HEIGHT;
+
+/** Recorte do sprite, em pixels dele, ampliado em número inteiro. */
+const PORTRAIT_CROP = 32;
+const PORTRAIT_SCALE = 2;
+const PORTRAIT_SIZE = PORTRAIT_CROP * PORTRAIT_SCALE;
+const PORTRAIT_HEADROOM = 2;
+
+const TEXT_X = MARGIN + PADDING + PORTRAIT_SIZE + 10;
+/** Largura das linhas da fala e da fileira de escolhas. */
+export const DIALOGUE_TEXT_WIDTH = MARGIN + WIDTH - PADDING - TEXT_X;
+/** Linhas de fala que cabem acima das escolhas. */
+export const DIALOGUE_MAX_LINES = 2;
+const NAME_Y = TOP + PADDING + 1;
+const LINE_Y = NAME_Y + 16;
+
+const CHOICE_HEIGHT = 17;
+const CHOICE_Y = TOP + HEIGHT - PADDING - CHOICE_HEIGHT;
+const CHOICE_GAP = 6;
+const CHOICE_TEXT_X = 13;
+const CHOICE_PADDING_RIGHT = 6;
+/** Espaço que uma escolha ocupa além do texto, com o vão até a próxima. */
+export const CHOICE_CHROME = CHOICE_TEXT_X + CHOICE_PADDING_RIGHT + CHOICE_GAP;
+
+/** Caixa de conversa embaixo da tela. `onChoose` é chamado no clique ou toque em uma escolha. */
+export function createDialogueBox(
+  scene: Phaser.Scene,
+  { talk, selected }: Conversation,
+  portrait: Portrait,
+  onChoose: () => void,
+): Phaser.GameObjects.Container {
+  const frame = scene.add.graphics();
+  fillPlate(frame, MARGIN - 1, TOP - 1, WIDTH + 2, HEIGHT + 2, PALETTE.delHair);
+  fillPlate(frame, MARGIN, TOP, WIDTH, HEIGHT, PALETTE.theatrePink);
+  fillPlate(frame, MARGIN + 1, TOP + 1, WIDTH - 2, HEIGHT - 2, PALETTE.uiWine);
+
+  const line = addPixelText(scene, TEXT_X, LINE_Y - PIXEL_TEXT_CAP_TOP, talk.line, PALETTE.whiteLight);
+  const box = scene.add.container(0, 0, [
+    frame,
+    ...createPortrait(scene, portrait),
+    addPixelText(scene, TEXT_X, NAME_Y - PIXEL_TEXT_CAP_TOP, talk.name, PALETTE.lampLight),
+    line.setMaxWidth(DIALOGUE_TEXT_WIDTH),
+  ]);
+
+  if (talk.choices.length === 0) {
+    const key = createKeyCap(scene, 0, 0, 'E');
+    key.container.setPosition(
+      MARGIN + WIDTH - PADDING - key.width,
+      TOP + HEIGHT - PADDING - KEY_CAP_HEIGHT,
+    );
+    box.add(key.container);
+  }
+  let x = TEXT_X;
+  talk.choices.forEach((choice, index) => {
+    const { parts, width } = createChoice(scene, x, choice, index === selected, onChoose);
+    box.add(parts);
+    x += width + CHOICE_GAP;
+  });
+  return box;
+}
+
+function createPortrait(
+  scene: Phaser.Scene,
+  { frame, headRow }: Portrait,
+): Phaser.GameObjects.GameObject[] {
+  const x = MARGIN + PADDING;
+  const y = TOP + (HEIGHT - PORTRAIT_SIZE) / 2;
+  const back = scene.add
+    .graphics()
+    .fillStyle(hexToNumber(PALETTE.delBag))
+    .fillRect(x - 1, y - 1, PORTRAIT_SIZE + 2, PORTRAIT_SIZE + 2)
+    .fillStyle(hexToNumber(PALETTE.nightShadow))
+    .fillRect(x, y, PORTRAIT_SIZE, PORTRAIT_SIZE);
+  const cropX = (NPC_SHEET.frameWidth - PORTRAIT_CROP) / 2;
+  const cropY = headRow - PORTRAIT_HEADROOM;
+  const head = scene.add
+    .image(x - cropX * PORTRAIT_SCALE, y - cropY * PORTRAIT_SCALE, NPC_SHEET.key, frame)
+    .setOrigin(0)
+    .setScale(PORTRAIT_SCALE)
+    .setCrop(cropX, cropY, PORTRAIT_CROP, PORTRAIT_CROP);
+  return [back, head];
+}
+
+function createChoice(
+  scene: Phaser.Scene,
+  x: number,
+  label: string,
+  isSelected: boolean,
+  onChoose: () => void,
+): { parts: Phaser.GameObjects.GameObject[]; width: number } {
+  const color = isSelected ? PALETTE.uiWine : PALETTE.delBag;
+  const textY = CHOICE_Y + (CHOICE_HEIGHT - PIXEL_TEXT_CAP_HEIGHT) / 2 - PIXEL_TEXT_CAP_TOP;
+  const text = addPixelText(scene, x + CHOICE_TEXT_X, textY, label, color);
+  const width = CHOICE_TEXT_X + Math.round(text.width) + CHOICE_PADDING_RIGHT;
+
+  const plate = scene.add.graphics();
+  fillPlate(plate, x, CHOICE_Y, width, CHOICE_HEIGHT, isSelected ? PALETTE.delBag : PALETTE.delHair);
+  // Setinha para a direita, em quatro colunas.
+  const middle = CHOICE_Y + (CHOICE_HEIGHT - 1) / 2;
+  plate.fillStyle(hexToNumber(color));
+  [3, 2, 1, 0].forEach((half, column) => {
+    plate.fillRect(x + 5 + column, middle - half, 1, half * 2 + 1);
+  });
+
+  const zone = scene.add
+    .zone(x, CHOICE_Y, width, CHOICE_HEIGHT)
+    .setOrigin(0)
+    .setInteractive({ useHandCursor: true })
+    .on('pointerup', onChoose);
+  return { parts: [plate, text, zone], width };
+}

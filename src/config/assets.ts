@@ -13,6 +13,22 @@ export const DEL_SHEET: SpriteSheetAsset = {
   frameHeight: 56,
 };
 
+/** Os oito NPCs, um por linha, na ordem de `NPCS`; as duas colunas são o repouso. */
+export const NPC_SHEET: SpriteSheetAsset = {
+  key: 'npcs',
+  path: 'assets/sprites/npcs/npcs-sheet.png',
+  frameWidth: 32,
+  frameHeight: 56,
+};
+
+/** Os figurantes, uma pessoa por linha; as colunas estão em `src/systems/extras.ts`. */
+export const EXTRA_SHEET: SpriteSheetAsset = {
+  key: 'figurantes',
+  path: 'assets/sprites/figurantes/figurantes-sheet.png',
+  frameWidth: 32,
+  frameHeight: 56,
+};
+
 /** Carro da abertura: três quadros da porta, faróis e luz de freio. */
 export const CAR_SHEET: SpriteSheetAsset = {
   key: 'carro',
@@ -69,6 +85,8 @@ export const SPRITE_SHEETS: readonly SpriteSheetAsset[] = [
   CABIN_FACE_SHEET,
   PORTRAIT_SHEET,
   WINDOW_PEOPLE_SHEET,
+  NPC_SHEET,
+  EXTRA_SHEET,
 ];
 
 /** Mapa do Largo, exportado pelo Tiled em JSON. */
@@ -81,6 +99,7 @@ export const LARGO_MAP = {
     points: 'pontos',
     labels: 'rotulos',
     vistas: 'vistas',
+    extras: 'figurantes',
   },
   startPoint: 'del_inicio',
   carStopPoint: 'carro_parada',
@@ -94,7 +113,7 @@ export const LARGO_BACKGROUND = { key: 'largo-fundo', path: 'assets/maps/largo-f
 /** Objetos que a Del contorna. São dois arquivos com o mesmo nome: `.png` e `.json`. */
 export const LARGO_PROPS = { key: 'largo-objetos', path: 'assets/maps/largo-objetos' } as const;
 
-/** Cor da luz em cada quadrado de `cellSize` pixels do mapa; só a Del a usa. */
+/** Cor da luz em cada quadrado de `cellSize` pixels do mapa; só os personagens a usam. */
 export const LARGO_LIGHT = {
   key: 'largo-luz',
   path: 'assets/maps/largo-luz.png',

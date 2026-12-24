@@ -1,0 +1,59 @@
+# Maria Gabriela: cabelo longo, ruivo e enrolado. Cropped verde de alças, saia creme e botas.
+color D 7d3f2b pele, sombra funda
+color d b56f50 pele, sombra
+color S d79670 pele, base
+color s ecb48b pele, luz
+color m b8483f boca
+color i 4a6b3a íris
+color q 6b1d12 cabelo, sombra
+color H a8381a cabelo, base
+color h d65f27 cabelo, claro
+color g f59a4c cabelo, brilho
+color 1 0f4a3c cropped, dobra
+color 2 1b7358 cropped, sombra
+color 3 2fa077 cropped, base
+color 4 6bd0a0 cropped, luz
+color 5 a07a5c saia, dobra
+color 6 c9a684 saia, sombra
+color 7 ecd2ac saia, base
+color 8 fcebcf saia, luz
+color x 2e1a18 bota, sola
+color y 5a3024 bota, sombra
+color z 8a4e34 bota, base
+waist 35
+layer hair_back
+layer skin_legs_f boots_f
+layer skirt_f
+layer midriff
+layer neck arm_f ~arm_f cropped
+layer face_f
+layer lock@4,33 lock@24,33 lock@5,28 lock@23,28 lock@3,24 lock@25,24 lock@5,19 lock@23,19 lock@3,16 lock@25,16 cap lock@5,12 lock@23,12
+
+part cropped 11 30
+ss3sssss3ss
+ss33sss33ss
+.K3433322K.
+.K3433322K.
+.K2222221K.
+
+part cap 7 9
+......hhhhHHH......
+....hhgghhHhhHH....
+...hhggghhqhghhHH..
+..hhggghhHqhgghhHH.
+..hggghhHq.qhgghhH.
+.hhgghhHq...qhghhhH
+.hghhHHq.....qhghhH
+.hhhHHq.......qhhhH
+.hhHHq.........HhHH
+.hHHq...........HHH
+.hHH............qHH
+.HHq............qHq
+part hair_back 9 24
+qqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqq
+.qqqqqqqqqqqqq.

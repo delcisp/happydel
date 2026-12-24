@@ -28,6 +28,21 @@ export function installDebugHook(game: Phaser.Game): void {
     get camera() {
       return activeWorld()?.getCameraPosition() ?? null;
     },
+    get extras() {
+      return activeWorld()?.getExtras() ?? null;
+    },
+    get talk() {
+      const talk = activeWorld()?.talk;
+      if (!talk) {
+        return null;
+      }
+      const { conversation, prompted, greeters } = talk;
+      return {
+        conversation: conversation && { id: conversation.id, selected: conversation.selected },
+        prompted: prompted?.id ?? null,
+        greeters: greeters.map(({ id }) => id),
+      };
+    },
   };
 
   // Sem `writable`, a propriedade fica somente leitura.

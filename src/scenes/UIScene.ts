@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { SCENE_KEYS } from '../config/sceneKeys';
+import { createTalkOverlay } from '../ui/talkOverlay';
 import { createTestHud } from '../ui/testHud';
 import { useScreenCamera } from './screenCamera';
 
@@ -12,5 +13,6 @@ export class UIScene extends Phaser.Scene {
   create(): void {
     useScreenCamera(this);
     createTestHud(this);
+    createTalkOverlay(this);
   }
 }

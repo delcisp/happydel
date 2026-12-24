@@ -1,0 +1,42 @@
+# Figurantes
+
+Estado: Etapa 5. Pessoas sem nome nem história: dançam, ficam paradas ou passeiam. Nunca têm a tecla E, balão ou conversa.
+
+## Regras
+- **Dança:** dois quadros, 450 ms cada, no mesmo compasso. Cada um atrasa de 0 a 120 ms, sempre o mesmo tanto.
+- **Parados** respiram, cada um a seu tempo.
+- **Quem anda** vai e volta na horizontal a 32 px/s (a Del anda a 80) e para 1,5 s em cada ponta. Com a Del até 28 px adiante, ele para de lado e espera; nunca encosta nela por conta própria.
+- Todos barram a Del com a área dos pés, como os NPCs. A colisão de quem anda acompanha a posição.
+- A luz vem de `largo-luz.png` no ponto dos pés: uma vez para quem fica no lugar, a cada quadro para quem anda.
+- Só quem aparece na câmera é animado e desenhado. Quem anda continua andando fora dela.
+
+## Mapa
+Camada `figurantes` de `largo.tmj`, obrigatória. Cada ponto são os pés de um figurante:
+
+| Propriedade | Valor |
+| --- | --- |
+| `pessoa` | Inteiro de 0 a 13: a linha na folha |
+| `pose` | `frente`, `costas`, `esquerda` ou `direita` |
+| `danca` | Verdadeiro ou falso; só de frente ou de costas |
+| `ate_x` | Só em quem anda (pessoas 0 a 3): a outra ponta do caminho, em px do mapa |
+
+Valor inválido para o jogo com um erro que diz qual figurante é. `tests/unit/largo.test.ts` confere se ninguém pisa em obstáculo ou em outra pessoa, e se a Del chega a todos os lugares mesmo com os caminhos inteiros de quem anda bloqueados.
+
+## Folha
+`public/assets/sprites/figurantes/figurantes-sheet.png`, 14 × 14 quadros de 32 × 56, pés como os da Del. Colunas: 0-1 frente, 2-3 costas, 4-5 lado direito, 6-7 dança de costas, 8-9 dança de frente, 10-13 caminhada para a direita. A esquerda é a direita espelhada; o eixo dos pés passa da coluna 16 para a 15 do quadro, e o código desloca 1 px para os pés não saírem do lugar.
+
+## Arquivos
+| Arquivo | O que faz |
+| --- | --- |
+| `src/config/extras.ts` | Ritmo, defasagens, velocidade, parada e distância de espera |
+| `src/systems/extras.ts` | Regras sem Phaser: leitura do mapa, quadros, ida e volta, quem aparece na câmera |
+| `src/entities/Extra.ts` | O figurante no mundo e o corpo que a Del contorna |
+| `src/scenes/worldExtras.ts` | Cria todos e atualiza os que aparecem |
+
+## Desempenho
+Medido em 24/12/2026 com 36 figurantes em lugares provisórios e a Del parada, três rodadas de 4 s, Chromium sem placa de vídeo. Tempo do quadro inteiro, mediana; sempre a 60 quadros/s:
+
+| | Sem figurantes | Com 36 | Com 36, desenhando também os de fora da câmera |
+| --- | --- | --- | --- |
+| Perto do palco (24 na tela) | 2,1 a 2,2 ms | 2,9 a 3,0 ms | 3,1 a 3,2 ms |
+| Vista do Teatro (12 na tela) | 4,8 a 5,2 ms | 5,4 a 5,6 ms | 5,9 a 6,0 ms |

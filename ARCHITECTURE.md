@@ -1,6 +1,6 @@
 # Arquitetura
 
-Estado: Etapa 4 (Del andando no mapa do Largo, com a arte e a luz). Tudo o que está em "Estrutura" já existe; o que falta está em "Planejado".
+Estado: Etapa 5 (NPCs e conversas no mapa do Largo). Tudo o que está em "Estrutura" já existe; o que falta está em "Planejado".
 
 ## Tecnologia
 | Item | Versão |
@@ -23,17 +23,27 @@ src/config/camera.ts    tempo e folgas da câmera afastada
 src/config/palette.ts   cores de ASSET_CATALOG.md
 src/config/assets.ts    folhas de quadros e arquivos do mapa a carregar
 src/config/walk.ts      velocidade, ritmo do passo, teto de tempo por quadro e corpo dos pés
+src/config/talk.ts      distâncias da conversa e do "Oi!", tempo do balão
+src/config/extras.ts    ritmo, velocidade e distâncias dos figurantes
 src/config/sceneKeys.ts nomes das cenas
 src/config/debug.ts     leitura de ?debug na URL
 src/types/debug.ts      formato de window.__HAPPYDEL__
 src/scenes/             as cinco cenas, debugHook.ts, mapProps.ts, lightMap.ts, canvasSize.ts e screenCamera.ts
+src/scenes/worldTalk.ts  NPCs do mapa e a conversa aberta (ver docs/sistemas/conversas.md)
+src/scenes/worldExtras.ts  figurantes do mapa (ver docs/sistemas/figurantes.md)
+src/data/npcs.ts        os oito NPCs e as falas aprovadas
+src/systems/talk.ts     regras da conversa e do "Oi!", sem Phaser
+src/systems/extras.ts   regras dos figurantes, sem Phaser
 src/systems/walk.ts     regras do movimento, sem Phaser (ver docs/sistemas/movimento.md)
 src/systems/collision.ts  colisão dos pés com os retângulos do mapa, sem Phaser
 src/systems/mapObjects.ts  leitura dos objetos do mapa, sem Phaser
 src/systems/cameraFrame.ts  o que a câmera mostra, sem Phaser (ver docs/sistemas/camera.md)
 src/systems/light.ts    cor da luz em um ponto do mapa, sem Phaser
 src/systems/directionInput.ts  setas e WASD
-src/entities/Del.ts     sprite, sombra e posição da Del
+src/entities/Character.ts  sprite, sombra e luz, comuns à Del, aos NPCs e aos figurantes
+src/entities/Del.ts     movimento da Del
+src/entities/Npc.ts     respiração, corpo e altura de um NPC
+src/entities/Extra.ts   dança, respiração e passeio de um figurante
 src/ui/                 telas, fonte de pixels própria e formas (ver docs/sistemas/interface.md)
 ```
 
@@ -46,8 +56,8 @@ BootScene → PreloadScene → TitleScene → OpeningScene + OpeningUIScene → 
 - **PreloadScene:** carrega `SPRITE_SHEETS` e os arquivos do mapa. Se algo falhar, mostra a mensagem em português com o arquivo.
 - **TitleScene:** chama `createTitleScreen(scene, onStart)`; `onStart` abre a OpeningScene.
 - **OpeningScene e OpeningUIScene:** a abertura, em aprovação. Ver `docs/sistemas/abertura.md`.
-- **WorldScene:** o mapa do Largo, a Del e a câmera.
-- **UIScene:** fica por cima da WorldScene, com câmera própria, e chama `createTestHud(scene)`.
+- **WorldScene:** o mapa do Largo, a Del, os NPCs, os figurantes e a câmera.
+- **UIScene:** fica por cima da WorldScene, com câmera própria, e chama `createTestHud(scene)` e `createTalkOverlay(scene)`.
 
 ## Contrato do mapa
 Cinco arquivos em `public/assets/maps/`, gerados por `assets-src/`. Os nomes ficam em `src/config/assets.ts`.
@@ -56,7 +66,7 @@ Cinco arquivos em `public/assets/maps/`, gerados por `assets-src/`. Os nomes fic
 | --- | --- |
 | `largo-fundo.png` | 2464 × 2432 px: chão, prédios, sombras e luz. Tudo o que a Del nunca passa por trás |
 | `largo-objetos.png` e `.json` | Atlas do Phaser (JSON hash) com cada objeto que ela contorna, já iluminado |
-| `largo-luz.png` | 308 × 304 px, um para cada 8 × 8 px do mapa: a cor que multiplica a Del. 255 não muda nada |
+| `largo-luz.png` | 308 × 304 px, um para cada 8 × 8 px do mapa: a cor que multiplica a Del, os NPCs e os figurantes. 255 não muda nada |
 | `largo.tmj` | Tiled JSON ortogonal de 154 × 152 tiles de 16 px, com `tilesets: []` e só camadas de objetos |
 
 Camadas de `largo.tmj`:
@@ -65,9 +75,10 @@ Camadas de `largo.tmj`:
 | --- | --- | --- |
 | `objetos` | retângulos | `name` é o desenho no atlas; `x` e `y`, o canto superior esquerdo. A propriedade `base` é a linha do chão, em px: o objeto cobre a Del quando ela está acima dessa linha |
 | `colisao` | retângulos | Onde ela não pisa |
-| `pontos` | pontos | `del_inicio`: onde ela nasce. Se faltar, o jogo para com erro |
+| `pontos` | pontos | `del_inicio`: onde ela nasce. `npc_` e o id de `src/data/npcs.ts`: os pés de cada NPC. Se faltar algum, o jogo para com erro |
 | `rotulos` | pontos | O nome do ponto é escrito no mapa, centrado nele, só com `?debug=nomes` |
 | `vistas` | retângulos | `zona_nome`: onde os pés da Del afastam a câmera. `quadro_nome`: o que precisa caber na tela, no máximo 720 × 405 px com a Del. Nomes: `teatro` e `monumento` |
+| `figurantes` | pontos | Os pés de cada figurante, com `pessoa`, `pose`, `danca` e, em quem anda, `ate_x`. Valores em `docs/sistemas/figurantes.md`; um inválido para o jogo com erro |
 
 O jogo lê os arquivos ao abrir: mudar o mapa não pede mudança no código. A ordem de desenho é fundo, nomes e, por fim, a Del e os objetos pela linha do chão de cada um. Se faltar uma camada ou um desenho, o jogo para com erro; `tests/unit/largo.test.ts` confere isso antes.
 
@@ -75,6 +86,7 @@ O jogo lê os arquivos ao abrir: mudar o mapa não pede mudança no código. A o
 ```ts
 createTitleScreen(scene: Phaser.Scene, onStart: () => void): void
 createTestHud(scene: Phaser.Scene): void
+createTalkOverlay(scene: Phaser.Scene): void
 ```
 `onStart` deve ser chamado uma vez. O que for criado pela `scene` (objetos, teclas, tweens) é limpo pelo Phaser quando ela termina; ouvintes em `window` ou `document` não são.
 
@@ -91,20 +103,24 @@ createTestHud(scene: Phaser.Scene): void
 | Posição da Del = pés | É o ponto que pisa no mapa; serve para limites, colisão e ordem de desenho. |
 | Quadro da caminhada escolhido pela distância andada | O ritmo do passo acompanha a velocidade em qualquer taxa de quadros. |
 | Movimento usa `game.loop.rawDelta`, com teto de 250 ms | O `delta` suavizado do Phaser encolhe abaixo de ~15 quadros/s (BUG-03). O teto evita saltos depois de um travamento. |
-| Colisão por função pura, sem a física do Phaser | Só a Del se move, em um eixo por vez, contra retângulos parados. A função confere o caminho inteiro e é testável sem navegador. |
+| Colisão por função pura, sem a física do Phaser | A Del se move em um eixo por vez, contra retângulos. A função confere o caminho inteiro e é testável sem navegador. |
+| O corpo de quem anda é um retângulo que muda de lugar na mesma lista | A colisão da Del continua uma só. Quem anda para antes de encostar nela, então não precisa de colisão própria. |
+| Figurante fora da câmera não é desenhado | O Phaser desenharia todos. Poupa de 0,1 a 0,5 ms por quadro (ver `docs/sistemas/figurantes.md`). |
 | Lista simples de retângulos, sem grade de busca | Poucas centenas de comparações por quadro não aparecem na medição. |
 | Sem ajuda de quina | O corpo tem 12 px e os vãos, 32: sobram 20 px. |
 | Última tecla apertada define a direção | Quatro direções, sem diagonal. |
 | Erro de carregamento detectado pela textura ausente | O evento `loaderror` não dispara quando o servidor responde 200 com HTML no lugar da imagem. Para o mapa, confere o cache de tilemaps; para o atlas, se há recortes. Visto no `vite preview`. |
 | Fundo do mapa em uma imagem só, sem tiles | A arte e a luz são pintadas ponto a ponto e quase não se repetem. Uma imagem de 2464 × 2464 ocupa uns 23 MB de memória de vídeo e fica abaixo do limite de 4096 px. |
 | Luz pintada nas imagens; só a Del recebe tinta | Ver "Luz". |
+| Indicador, balões e caixa na UIScene, projetados do mapa | Ficam em 480 × 270 e legíveis com a câmera afastada. |
+| A câmera volta ao normal durante a conversa | Na vista a Del fica no pé da tela, onde a caixa a cobriria. |
 | Paleta em `#rrggbb` com `hexToNumber` | Textos do Phaser pedem CSS e formas pedem número. |
 | `@types/node` instalado | Os arquivos de configuração e de teste rodam em Node e passam pela mesma checagem de tipos. |
 | Som do próprio Phaser, sem Howler; sem banco de dados | Aprovado na Etapa 1. |
 
 ## Depuração
 Funciona também na versão de produção, só com o parâmetro na URL.
-- `?debug` cria `window.__HAPPYDEL__`, somente leitura: `activeScenes` (nomes das cenas ativas), `player` (pés da Del no mundo, direção e se está andando), `playerLight` (cor da luz na Del) e `camera` (trecho do mundo na tela: canto superior esquerdo e tamanho). Os três últimos são `null` fora da WorldScene.
+- `?debug` cria `window.__HAPPYDEL__`, somente leitura: `activeScenes` (nomes das cenas ativas), `player` (pés da Del no mundo, direção e se está andando), `playerLight` (cor da luz na Del), `camera` (trecho do mundo na tela: canto superior esquerdo e tamanho) `talk` (conversa aberta, indicador e "Oi!") e `extras` (figurantes, na ordem do mapa: pés, quadro, luz e se aparece). Os cinco últimos são `null` fora da WorldScene.
 - `?debug=asset-error` faz o mesmo e pede um arquivo inexistente, para ver a tela de erro.
 - `?debug=nomes` faz o mesmo, escreve os nomes dos lugares no mapa e pula a abertura.
 - `?debug=sem-abertura` faz o mesmo e pula só a abertura.
@@ -116,7 +132,7 @@ A noite e as poças de luz são pintadas pelo gerador direto em `largo-fundo.png
 - **A Del** é multiplicada pela cor de `largo-luz.png` no ponto dos pés, misturada entre os quatro pontos vizinhos. Os pixels são lidos uma vez, ao abrir o Largo. Regras em `docs/sistemas/movimento.md`.
 - **Por que não as luzes do Phaser:** `Light` recalcula cada pixel iluminado e `PointLight` desenha todas as luzes, mesmo fora da tela, e soma cor em vez de clarear a noite.
 - **Por que não uma camada que multiplica a tela** (o protótipo `?debug=luz`, já removido): custava cerca de 1 ms por quadro e escurecia também as janelas e lâmpadas acesas.
-- **Limite:** a luz é fixa. Tremular, apagar ou acompanhar o carro pediria peças separadas. Os NPCs da Etapa 5 vão precisar da mesma tinta da Del.
+- **Limite:** a luz é fixa. Tremular, apagar ou acompanhar o carro pediria peças separadas. Os NPCs recebem a mesma tinta da Del, uma vez só, por ficarem parados; os figurantes que andam, a cada quadro.
 
 Medido em 24/12/2026 com a Del andando no Largo, quatro rodadas de 3 s alternadas entre as versões, Chromium sem janela (desenho por software, sem placa de vídeo: pior caso). O tempo é o do quadro inteiro, com o desenho terminado:
 
@@ -127,10 +143,9 @@ Medido em 24/12/2026 com a Del andando no Largo, quatro rodadas de 3 s alternada
 | Mapa com arte e luz pintada | 60 | 2,1 a 2,4 ms | 2,4 a 3,1 ms |
 
 ## Planejado
-Ainda não existe código para nada disto. A pasta `src/data` está vazia.
+Ainda não existe código para nada disto.
 
 | Etapa | O que entra |
 | --- | --- |
-| 5 | NPCs, conversas e caixa de diálogo |
 | 6 | Cinemática de abertura |
-| 7 | Figurantes, som e o que se mexer na luz |
+| 7 | Som e o que se mexer na luz |

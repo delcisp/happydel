@@ -31,6 +31,26 @@ export interface DebugOpening {
   readonly camera: DebugCamera;
 }
 
+/** Um figurante, com os pés no ponto dado. */
+export interface DebugExtra extends DebugPoint {
+  /** Quadro mostrado, na folha. */
+  readonly frame: number;
+  /** Fora da câmera ele não é desenhado, e `frame` fica parado. */
+  readonly isVisible: boolean;
+  /** Cor da luz que recebe, em `0xrrggbb`. */
+  readonly light: number;
+}
+
+/** Conversas: ids dos NPCs, como em `src/data/npcs.ts`. */
+export interface DebugTalk {
+  /** Com quem a Del conversa e a escolha marcada. */
+  readonly conversation: { readonly id: string; readonly selected: number } | null;
+  /** Quem está com o indicador da tecla E. */
+  readonly prompted: string | null;
+  /** Quem está dizendo "Oi!". */
+  readonly greeters: readonly string[];
+}
+
 /** Leitura do estado do jogo para testes. Só existe com `?debug` na URL. */
 export interface HappyDelDebug {
   /** Chaves das cenas ativas, na ordem de desenho. */
@@ -43,6 +63,10 @@ export interface HappyDelDebug {
   readonly playerLight: number | null;
   /** `null` fora da WorldScene. */
   readonly camera: DebugCamera | null;
+  /** `null` fora da WorldScene. */
+  readonly talk: DebugTalk | null;
+  /** Figurantes, na ordem do mapa; `null` fora da WorldScene. */
+  readonly extras: readonly DebugExtra[] | null;
 }
 
 declare global {

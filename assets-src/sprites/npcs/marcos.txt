@@ -1,0 +1,79 @@
+# Marcos: parecido com o Wesley, com óculos e sem barba. Roupa de guia turístico: chapéu de aba, colete com
+# bolsos, polo verde, calça azul-escura, botas e crachá liso.
+color D 8a5138 pele, sombra funda
+color d cb8f6c pele, sombra
+color S ebb690 pele, base
+color s fbd5b0 pele, luz
+color m b0604e boca
+color q 1f1614 cabelo, sombra
+color H 3a2922 cabelo, base
+color h 664a3a cabelo, claro
+color g a57c5b cabelo, brilho
+color f 4a2430 armação
+color 1 0f4a3c polo, dobra
+color 2 1b7358 polo, sombra
+color 3 2fa077 polo, base
+color 4 6bd0a0 polo, luz
+color a 94744c colete e chapéu, sombra
+color b c9a56c colete e chapéu, base
+color c ecd09a colete e chapéu, luz
+color R 6b3a24 fita do chapéu
+color 5 161d33 calça, dobra
+color 6 253152 calça, sombra
+color 7 354570 calça, base
+color 8 4d6093 calça, luz
+color x fdf6ee crachá
+color Y d8344a cordão
+color y 4a2c1e bota, sombra
+color z 7d4f33 bota, base
+waist 37
+layer pants_m shoes_m
+layer neck@0,-2 arm_m sleeve_m ~arm_m ~sleeve_m tee_m vest
+detail badge
+layer face_m@0,-2
+detail glasses@0,-2
+layer side ~side
+layer hat
+
+part hat 6 5
+.......ccccbbb.......
+......ccccbbbba......
+......cccbbbbba......
+......cccbbbbba......
+......RRRRRRRRR......
+.....RRRRRRRRRRR.....
+..ccccccccbbbbbbbbb..
+cccccccbbbbbbbbbbbbaa
+.aaaaaaaaaaaaaaaaaaa.
+part vest 11 28
+.ccDDDDDbb.
+.cbb333bba.
+.cbb333bba.
+Kcbb333bbaK
+Kaaa333aaaK
+Kcbb333bbaK
+Kcbb333bbaK
+Kaaa333aaaK
+Kcbb333bbaK
+Kcbb222bbaK
+KaaKKKKKaaK
+part badge 14 28
+Y...Y
+Y...Y
+.Y.Y.
+.Y.Y.
+KKKKK
+KxxxK
+KxxxK
+KKKKK
+part side 9 14
+gHHq
+hHq.
+HHq.
+Hq..
+q...
+part glasses 9 20
+..ffff...ffff..
+ffWeeWfffWeeWff
+.fWiiWf.fWiiWf.
+..ffff...ffff..

@@ -1,0 +1,87 @@
+# Beatriz Lorena: baixa, pele do tom da Del, cabelo preto liso na altura do ombro. Cropped vermelho e saia jeans.
+color D 63301f pele, sombra funda
+color d 9a4e30 pele, sombra
+color S c16d47 pele, base
+color s df875a pele, luz
+color m b0493a boca
+color q 100f14 cabelo, sombra
+color H 1d1b22 cabelo, base
+color h 35323d cabelo, claro
+color g 5a5666 cabelo, brilho
+color 1 6e1524 cropped, dobra
+color 2 a82036 cropped, sombra
+color 3 d8344a cropped, base
+color 4 f4727c cropped, luz
+color 5 1f304a jeans, dobra
+color 6 33507a jeans, sombra
+color 7 47699a jeans, base
+color 8 6d92bd jeans, luz
+color x a83a55 tênis, dobra
+color y d9b9b4 tênis, sombra
+color z fdf2eb tênis, base
+waist 38
+layer hair_back@0,4
+layer skin_legs_f shoes_f
+layer skirt
+layer midriff@0,3
+layer neck@0,4 arm neck@0,4 ~arm cropped
+layer face_f@0,4 cheeks
+layer hair@0,4
+
+part arm 20 34
+33..
+332.
+.332
+.221
+.sSd
+.ssS
+.ssS
+.dsS
+.Sd.
+part cropped 11 33
+..3DDDDD3..
+3333DDD3222
+33433333222
+.K4333322K.
+.K2222221K.
+part skirt 10 40
+..887777766..
+.88777677666.
+.87777677766.
+.87767776766.
+8877677767666
+5555555555555
+part cheeks 10 29
+.S.........S.
+part hair_back 7 20
+.qqqqqqqqqqqqqqqqq.
+.qqqqqqqqqqqqqqqqq.
+.qqqqqqqqqqqqqqqqq.
+.qqqqqqqqqqqqqqqqq.
+.qqqqqqqqqqqqqqqqq.
+.qqqqqqqqqqqqqqqqq.
+.qqqqqqqqqqqqqqqqq.
+.qqqqqqqqqqqqqqqqq.
+.qqqqqqqqqqqqqqqqq.
+part hair 7 9
+......HHHHHHH......
+....HHhhHHHHHHH....
+...HhhhhHqHhhhHH...
+..HhhhhHqHhhhhhHH..
+.HhhgghHqHhhggghHH.
+.HhggggqHhhggggghH.
+.HhgghHqHHhhggghhH.
+HHhhHq..qHHhhhhhHHH
+HhhHq.....qHHhhhhHH
+HhHq........qHHhhHH
+HhH............HhHH
+HhH.............HhH
+HhH.............HhH
+HhH.............HhH
+HhH.............HhH
+HhH.............HhH
+HhHq...........qHhH
+HhHq...........qHhH
+HhHqq.........qqHhH
+HHHqq.........qqHHH
+.qHHq.........qHHq.

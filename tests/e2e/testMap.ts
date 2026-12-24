@@ -1,4 +1,6 @@
 import type { Page } from '@playwright/test';
+import { NPCS } from '../../src/data/npcs';
+import type { Point } from '../../src/systems/collision';
 
 /**
  * Mapa pequeno e fixo, no mesmo formato do Largo, para as regras de movimento não dependerem de
@@ -21,6 +23,17 @@ const UNREACHABLE_VISTA = {
   subject: { x: 0, y: 0, width: 16, height: 16 },
 };
 
+/** Longe da Del, para não aparecerem nem barrarem o caminho. */
+const UNREACHABLE_NPC: Point = { x: -1000, y: 0 };
+
+/** Figurante com os nomes das propriedades do mapa. */
+export interface TestExtra extends Point {
+  readonly pessoa: number;
+  readonly pose: string;
+  readonly danca: boolean;
+  readonly ate_x?: number;
+}
+
 const COLUMNS = 60;
 const ROWS = 34;
 
@@ -28,6 +41,8 @@ export async function serveTestMap(
   page: Page,
   labels: readonly { name: string; x: number; y: number }[] = [],
   vista: typeof TEST_VISTA = UNREACHABLE_VISTA,
+  npcs: Readonly<Record<string, Point>> = {},
+  extras: readonly TestExtra[] = [],
 ): Promise<void> {
   const objectLayer = (name: string, objects: readonly object[]): object => ({
     type: 'objectgroup',
@@ -52,7 +67,16 @@ export async function serveTestMap(
     layers: [
       objectLayer('objetos', []),
       objectLayer('colisao', [{ id: 1, name: '', type: '', ...TEST_MAP.wall }]),
-      objectLayer('pontos', [{ id: 2, name: 'del_inicio', type: '', point: true, ...TEST_MAP.start }]),
+      objectLayer('pontos', [
+        { id: 2, name: 'del_inicio', type: '', point: true, ...TEST_MAP.start },
+        ...NPCS.map(({ id }, index) => ({
+          id: 10 + index,
+          name: `npc_${id}`,
+          type: '',
+          point: true,
+          ...(npcs[id] ?? UNREACHABLE_NPC),
+        })),
+      ]),
       objectLayer('rotulos', labels),
       objectLayer('vistas', [
         { id: 3, name: 'zona_teatro', type: '', ...vista.zone },
@@ -60,6 +84,17 @@ export async function serveTestMap(
         { id: 5, name: 'zona_monumento', type: '', ...UNREACHABLE_VISTA.zone },
         { id: 6, name: 'quadro_monumento', type: '', ...UNREACHABLE_VISTA.subject },
       ]),
+      objectLayer(
+        'figurantes',
+        extras.map(({ x, y, ...values }) => ({
+          name: '',
+          type: '',
+          point: true,
+          x,
+          y,
+          properties: Object.entries(values).map(([name, value]) => ({ name, value })),
+        })),
+      ),
     ],
   };
   await page.route('**/assets/maps/largo.tmj', (route) => route.fulfill({ json: map }));

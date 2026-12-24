@@ -53,6 +53,9 @@ Decisão da Delciane em 23/12/2026: mais luzes. Posições estimadas nas zonas e
 
 A noite e as poças já saem pintadas. `largo-luz.png` diz a cor que a Del recebe em cada ponto.
 
+## Personagens e figurantes
+Os lugares estão em `PONTOS` (`npc_`) e `FIGURANTES`, em `largo_dados.py`. O lugar de cada amigo em volta da mesa e o dos figurantes são escolha da equipe, sem fonte. O corredor no meio do público fica livre para a Del.
+
 ## Dúvidas
 - **Quiosque de açaí:** o OSM marca um em (-41, 38). Não foi desenhado, porque nenhuma foto o confirma.
 1. **Tambaqui de Boa:** a casa branca e azul é a quinta a partir da esquina nas fotos, o que leva ao lote de 50 a 62. O lote tem 12 m, mais largo do que a casa parece. O ponto do restaurante real no OSM cai no mesmo lote, mas nas fotos ele fica duas casas adiante.

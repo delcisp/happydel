@@ -35,7 +35,7 @@ export function createTestHud(scene: Phaser.Scene): void {
     }
     x += WORD_GAP - KEY_GAP;
   };
-  addWord('Etapa 4');
+  addWord('Etapa 5');
   addKeys(ARROW_KEYS);
   addWord('ou');
   addKeys(LETTER_KEYS);
@@ -59,6 +59,7 @@ function keepPlayerVisible(
   const world = scene.scene.get<WorldScene>(SCENE_KEYS.world);
 
   const update = (): void => {
+    panel.setVisible(world.talk.conversation === null);
     const player = world.getPlayer();
     const camera = world.getCameraPosition();
     // Com a câmera afastada a Del fica menor na tela, e o painel não.
