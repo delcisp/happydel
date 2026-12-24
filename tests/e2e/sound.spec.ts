@@ -10,7 +10,7 @@ const volumeOf = async (page: Page, key: string): Promise<number> =>
 
 test('a tela inicial é muda e, no Largo, os sons tocam', async ({ page }) => {
   await openTitle(page);
-  await expect.poll(async () => (await readSound(page))?.channels.length).toBe(3);
+  await expect.poll(async () => (await readSound(page))?.channels.length).toBe(4);
   expect((await readSound(page))?.channels.some(({ isPlaying }) => isPlaying)).toBe(false);
 
   await page.keyboard.press('Enter');

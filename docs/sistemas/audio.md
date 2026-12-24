@@ -1,6 +1,6 @@
 # Sons do Largo
 
-Estado: em construção na Etapa 7. As gravações em uso são provisórias até a Delciane escolher. O Corta-Jaca fica instrumental por enquanto, por decisão dela em 24/12/2026: a voz entra depois.
+Estado: em revisão na Etapa 7. A Delciane escolheu em 24/12/2026 a gravação antiga do Corta-Jaca, a rua para o fundo da praça (o som mais baixo de todos) e a churrasqueira bem baixa. O violino em uso é uma sugestão, até ela escolher. O Corta-Jaca fica instrumental por enquanto, por decisão dela em 24/12/2026: a voz entra depois.
 
 ## O que se ouve
 | Onde | O quê |
@@ -8,8 +8,8 @@ Estado: em construção na Etapa 7. As gravações em uso são provisórias até
 | Tela inicial | Nada |
 | Na rua, na abertura | A praça e o show ao longe |
 | Dentro do carro | Os mesmos sons, baixos e abafados pelos vidros |
-| A Del olha pela janela | Os mesmos sons, mais abertos: música, risadas e conversas, de leve |
-| No Largo | A praça por igual; o palco, conforme a distância; a churrasqueira, só de perto |
+| A Del olha pela janela | Os mesmos sons, mais abertos e um pouco mais altos |
+| No Largo | A praça por igual, bem baixinha; o palco, conforme a distância; o violino e a churrasqueira, só de perto |
 
 A tecla **M** desliga e liga tudo, em qualquer tela. Um alto-falante aparece no canto enquanto o som está desligado. A escolha não é guardada: o jogo não grava nada no aparelho.
 
@@ -28,15 +28,15 @@ O navegador só libera som depois do primeiro clique ou tecla. Quando a janela p
 ## Regras
 - O volume cresce com o quadrado da proximidade, e o filtro abre em proporção. Assim o show muda pouco de longe e bastante na chegada.
 - Cada MP3 tem 0,2 s de sobra da própria volta em cada ponta, porque o formato acrescenta silêncio. O jogo toca só o miolo.
-- Os sons carregam em segundo plano, depois do título. Se um arquivo faltar, o jogo segue sem ele.
+- Os sons carregam em segundo plano, e cada um entra quando chega. Se um arquivo faltar, o jogo segue sem ele.
 - O filtro fica entre o volume do som e a saída do Phaser (`volumeNode`). Não usar o som espacial do Phaser nesses sons: ele refaz essa ligação.
 
 ## Origem e licença
 | Arquivo | Origem | Licença |
 | --- | --- | --- |
-| `palco.mp3` | "Gaúcho" (Corta-Jaca), de Chiquinha Gonzaga (1847–1935). Arranjo nosso, a partir das notas da partitura digitada por Florian Moldaschl em 2025 (`percussionfloh/gonzaga-dances`). Tocado por FluidSynth com os instrumentos FluidR3 GM, de Frank Wen | Composição em domínio público; FluidR3 em licença MIT. O repositório da partitura não tem arquivo de licença, e por isso o arquivo dela não foi copiado para cá |
-| `praca.mp3`, conversas | [SoundsExciting, Freesound 543913](https://freesound.org/people/SoundsExciting/sounds/543913/) | CC0 |
-| `praca.mp3`, rua | [brenofurtado, Freesound 234228](https://freesound.org/people/brenofurtado/sounds/234228/), rua do Rio de Janeiro | CC0 |
+| `palco.mp3` | "Gaúcho" (Corta-Jaca), de Chiquinha Gonzaga (1847–1935), disco de 1912: [`Corta jaca 1912.ogg`, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Corta_jaca_1912.ogg), arquivo baixado e enviado pela Delciane. Limpeza leve do chiado | Composição em domínio público. Gravação de 1912: o prazo dos fonogramas no Brasil é de 70 anos (Lei 9.610, art. 96). O IMSLP também lista as gravações de 1912 como domínio público. **Falta conferir na página do arquivo quem toca e a licença indicada** |
+| `violino.mp3` | Minueto de Luigi Boccherini (1743–1805), tocado por Howard Geisel, gravação de [FreqMan, Freesound 25481](https://freesound.org/people/FreqMan/sounds/25481/), cortada e nivelada | Composição em domínio público; gravação em [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): **precisa de crédito** |
+| `praca.mp3` | [brenofurtado, Freesound 234228](https://freesound.org/people/brenofurtado/sounds/234228/), rua do Rio de Janeiro | CC0 |
 | `churrasqueira.mp3` | [YleArkisto, Freesound 272360](https://freesound.org/people/YleArkisto/sounds/272360/), cortada e nivelada | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): **precisa de crédito** |
 
 Os originais do Freesound são as prévias em MP3 do site.

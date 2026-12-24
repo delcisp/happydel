@@ -39,11 +39,14 @@ def fechar_volta(som, segundos, passagem):
     return volta
 
 
-def somar_cauda(som, segundos):
-    """Na música, o fim da última nota continua soando por cima do recomeço."""
-    n = round(segundos * TAXA)
-    volta, cauda = som[:n].copy(), som[n:]
-    volta[:len(cauda)] += cauda
+def com_pausa(som, segundos):
+    """Música inteira, com as pontas suavizadas e uma pausa antes de recomeçar."""
+    volta = np.zeros((round(segundos * TAXA), 2), np.float32)
+    p = round(0.05 * TAXA)
+    rampa = np.linspace(0, 1, p)[:, None]
+    volta[:len(som)] = som
+    volta[:p] *= rampa
+    volta[len(som) - p:len(som)] *= rampa[::-1]
     return volta
 
 
@@ -59,9 +62,13 @@ def gravar(nome, volta, taxa_mp3, canais=2):
 def main(origem):
     SAIDA.mkdir(parents=True, exist_ok=True)
 
-    # 80 compassos de 2 tempos a 84 por minuto.
-    musica = somar_cauda(ler(origem / 'corta-jaca.wav'), 80 * 2 * 60 / 84)
-    gravar('palco.mp3', nivelar(musica, -18), '112k')
+    # Disco de 1912: só tira o ronco e um pouco do chiado. Limpar mais apagaria a flauta.
+    disco = 'highpass=f=80,afftdn=nr=8:nf=-40:tn=1,lowpass=f=6000'
+    musica = ler(origem / 'corta-jaca-1912.ogg', 0, 173.6, disco)
+    gravar('palco.mp3', com_pausa(nivelar(musica, -18), 175), '64k', canais=1)
+
+    violino = ler(origem / 'violino.mp3', 0, 55.5, 'highpass=f=100')
+    gravar('violino.mp3', com_pausa(nivelar(violino, -18), 59), '96k', canais=1)
 
     rua = nivelar(ler(origem / 'rua-br.mp3', 60, 64, 'highpass=f=120'), -24)
     gravar('praca.mp3', fechar_volta(rua, 60, 3), '80k')

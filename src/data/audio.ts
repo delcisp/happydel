@@ -17,10 +17,18 @@ export const SOUNDS: readonly SoundData[] = [
     // "Corta-Jaca", de Chiquinha Gonzaga: baixo e abafado de longe, inteiro perto do palco.
     key: 'som-palco',
     path: 'assets/audio/palco.mp3',
-    loopSeconds: (80 * 2 * 60) / 84,
+    loopSeconds: 175,
     point: 'palco',
     near: { distance: 160, volume: 0.8, cutoff: OPEN_CUTOFF },
     far: { distance: 1600, volume: 0.16, cutoff: 500 },
+  },
+  {
+    key: 'som-violino',
+    path: 'assets/audio/violino.mp3',
+    loopSeconds: 59,
+    point: 'violinista',
+    near: { distance: 60, volume: 0.6, cutoff: OPEN_CUTOFF },
+    far: { distance: 480, volume: 0, cutoff: 1500 },
   },
   {
     key: 'som-churrasqueira',
