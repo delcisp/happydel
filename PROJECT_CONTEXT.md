@@ -1,0 +1,32 @@
+# Contexto do projeto
+
+## Estado
+- Etapa 1 (planejamento): aprovada em 23/12/2026.
+- Etapa 2 (configuração técnica): concluída em 23/12/2026, aguardando aprovação. A Etapa 3 não está autorizada.
+
+## Decisões aprovadas na Etapa 1
+| Tema | Decisão |
+| --- | --- |
+| Motor | Phaser 4, no lugar do Phaser 3 |
+| Áudio | Som do próprio Phaser, sem Howler.js |
+| Banco de dados | Nenhum |
+| Hospedagem | Cloudflare, site estático (Etapa 9). Trocado do Render pela Delciane em 23/12/2026 |
+| Escala | Tiles de 16 px, tela de 480 × 270, Del com 46 px de altura (escolha da Delciane em 23/12/2026), quadro de 32 × 56 para todos os personagens, portas com cerca de 4 tiles de altura |
+| Mapa | Teatro no topo, Paróquia à direita, Manauara House à esquerda, Galeria do Largo embaixo |
+| Fachadas laterais | Prédio no lugar real, desenho da fachada virado para o jogador |
+| Tambaqui de Boa | Restaurante no lugar da casa branca e azul, com o NPC Luiz Felipe |
+| Palco | Na calçada da Rua José Clemente, ao lado do Teatro Amazonas |
+| Barracas | As duas lado a lado na Rua José Clemente, quase em frente ao Manauara House, um pouco mais para trás |
+| GitHub | Repositório público `happydel` (escolha da Delciane); fotos e referências nunca são enviadas, um PR por entrega; a Delciane revisa e faz o merge |
+| Casa Luppi | Fora do jogo, confirmado em 23/12/2026. Não perguntar de novo; se uma referência mostrar a fachada, ela não é desenhada |
+| Equipe | Subagentes reais, no máximo quatro ao mesmo tempo |
+
+## Pendências da Delciane
+**Antes da Etapa 4:** cores do Manauara House; mesa na calçada ou dentro; quiosques verdes; letreiros de comércios reais; medidas do Largo (OpenStreetMap ainda sem acesso).
+**Antes da Etapa 5:** roupas dos cinco personagens; fala exata do Luiz Felipe; falas e aparência dos vendedores; fala individual automática ou por tecla; grafia das falas; jogar no celular ou não.
+**Antes da Etapa 6:** carro (cor, modelo, sentido de chegada); aparência do motorista.
+**Antes da Etapa 7:** músicas e sons.
+**Antes da Etapa 9:** autorização para usar o nome Casa de Carapanã.
+
+## Etapas
+1 Planejamento · 2 Configuração · 3 Personagem · 4 Mapa · 5 NPCs e interações · 6 Cinemática · 7 Ambientação · 8 Qualidade · 9 Publicação

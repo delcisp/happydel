@@ -26,6 +26,9 @@ coverage/
 Thumbs.db
 desktop.ini
 
-# Referências: fotos pesadas, capturas do Google e fotos de pessoas ficam só na Library do projeto.
+# Referências: fotos pesadas, e capturas do Google ficam só na Library do projeto.
 references/*
 !references/README_CLAUDE.md
+
+# Cloudflare
+.wrangler/

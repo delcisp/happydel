@@ -1,0 +1,27 @@
+import Phaser from 'phaser';
+import { DEBUG_ENABLED } from './config/debug';
+import { GAME_HEIGHT, GAME_PARENT_ID, GAME_WIDTH } from './config/display';
+import { PALETTE } from './config/palette';
+import { BootScene } from './scenes/BootScene';
+import { installDebugHook } from './scenes/debugHook';
+import { PreloadScene } from './scenes/PreloadScene';
+import { TitleScene } from './scenes/TitleScene';
+import { UIScene } from './scenes/UIScene';
+import { WorldScene } from './scenes/WorldScene';
+
+const game = new Phaser.Game({
+  type: Phaser.AUTO,
+  parent: GAME_PARENT_ID,
+  width: GAME_WIDTH,
+  height: GAME_HEIGHT,
+  backgroundColor: PALETTE.nightSky,
+  pixelArt: true,
+  roundPixels: true,
+  // O zoom é calculado em BootScene; a centralização é do CSS de index.html.
+  scale: { mode: Phaser.Scale.NONE },
+  scene: [BootScene, PreloadScene, TitleScene, WorldScene, UIScene],
+});
+
+if (DEBUG_ENABLED) {
+  installDebugHook(game);
+}
