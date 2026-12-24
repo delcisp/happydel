@@ -17,7 +17,11 @@ interface Recording {
 }
 
 /** Ponto `del_inicio` do mapa. */
-const START = { x: 1712, y: 1536 };
+const START = { x: 1822, y: 1580 };
+/** Pé do `poste_06`, na camada `colisao`. */
+const LAMP = { x: 1840, y: 1552, width: 16, height: 16 };
+/** Objeto do monumento no mapa. */
+const MONUMENT = { x: 1296, y: 1632, width: 144, height: 144 };
 /** Pontos `carro_parada` e `paroquia_porta` do mapa. */
 const CAR_STOP = { x: 2091, y: 1584 };
 const CHURCH_DOOR = { x: 2216, y: 1536 };
@@ -118,7 +122,7 @@ test('a abertura segue o roteiro e entrega a Del no Largo sem salto', async ({ p
   await test.step('a conversa é dentro do carro, e o resto da cena, no mapa', () => {
     for (const { line, view, del } of samples) {
       if (line !== null) {
-        expect(view).toBe('cabin');
+        expect(view).toBe(line === 'É aqui?' ? 'ride' : 'answer');
       }
       if (del !== null) {
         expect(view).toBeNull();
@@ -127,9 +131,9 @@ test('a abertura segue o roteiro e entrega a Del no Largo sem salto', async ({ p
     const views = samples.map(({ view }) => view);
     expect(views.filter((view, i) => i === 0 || view !== views[i - 1])).toEqual([
       null,
-      'cabin',
+      'ride',
       'window',
-      'cabin',
+      'answer',
       null,
     ]);
   });
@@ -172,11 +176,47 @@ test('a abertura segue o roteiro e entrega a Del no Largo sem salto', async ({ p
     }
     samples.forEach((sample, i) => {
       const before = samples[i - 1] ?? sample;
-      // 0,6 px por ms é mais que o dobro da passagem mais rápida; a folga cobre o arredondamento.
-      const limit = 0.6 * (sample.time - before.time) + 20;
+      // Com a cena ilustrada na frente, a câmera do mapa muda de lugar sem ninguém ver.
+      if (sample.view !== null) {
+        return;
+      }
+      // 1,6 px por ms é o dobro da passagem mais rápida; a folga cobre o arredondamento.
+      const limit = 1.6 * (sample.time - before.time) + 20;
       const moved = Math.hypot(sample.camera.x - before.camera.x, sample.camera.y - before.camera.y);
       expect(moved).toBeLessThan(limit);
     });
+  });
+
+  await test.step('ela faz uma pausa antes de responder', () => {
+    const silent = indexesWhere(samples, ({ view, line }) => view === 'answer' && line === null);
+    const [from = 0] = silent;
+    expect((samples[answer[0] ?? 0]?.time ?? 0) - (samples[from]?.time ?? 0)).toBeGreaterThan(800);
+  });
+
+  await test.step('desvia do poste pela frente dele', () => {
+    const nearLamp = samples.filter(
+      ({ del }) => del !== null && del.x > LAMP.x - 14 && del.x < LAMP.x + LAMP.width + 14,
+    );
+    expect(nearLamp.length).toBeGreaterThan(0);
+    for (const { del } of nearLamp) {
+      expect(del?.y).toBeGreaterThan(LAMP.y + LAMP.height);
+    }
+  });
+
+  await test.step('no Largo, a câmera se afasta, mostra o monumento inteiro e volta', () => {
+    const wide = samples.filter(({ del, camera }) => del !== null && camera.width > 480);
+    const seen = wide.filter(
+      ({ camera }) =>
+        camera.x <= MONUMENT.x &&
+        camera.y <= MONUMENT.y &&
+        camera.x + camera.width >= MONUMENT.x + MONUMENT.width &&
+        camera.y + camera.height >= MONUMENT.y + MONUMENT.height,
+    );
+    expect((seen.at(-1)?.time ?? 0) - (seen[0]?.time ?? 0)).toBeGreaterThan(1000);
+    for (const { del } of wide) {
+      expect(del).toMatchObject({ ...START, isWalking: false });
+    }
+    expect(last.camera.width).toBe(480);
   });
 
   await test.step('termina em del_inicio, e o Largo começa igual', () => {
@@ -184,7 +224,7 @@ test('a abertura segue o roteiro e entrega a Del no Largo sem salto', async ({ p
     expect(world.player).toMatchObject({ ...START, direction: 'down' });
     expect(world.camera).toEqual(last.camera);
     const duration = world.time - first.time;
-    expect(duration, 'as teclas não encurtam a cena').toBeGreaterThan(18_000);
+    expect(duration, 'as teclas não encurtam a cena').toBeGreaterThan(24_000);
     expect(duration).toBeLessThan(33_000);
   });
 

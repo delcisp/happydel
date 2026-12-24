@@ -48,13 +48,25 @@ export const CABIN_SHEET: SpriteSheetAsset = {
   frameHeight: 270,
 };
 
-/** Rosto dela nessa cena. Colunas: boca fechada, entreaberta e aberta. Linhas: olhos abertos e fechados. */
+/** Rosto dela nessa cena. Colunas: boca fechada, entreaberta, aberta e sorriso. Linhas: olhos abertos e fechados. */
 export const CABIN_FACE_SHEET: SpriteSheetAsset = {
   key: 'cabine-rosto',
   path: 'assets/sprites/abertura/cabine-rosto.png',
   frameWidth: 46,
   frameHeight: 40,
 };
+
+/** Luz de um poste cruzando o rosto dela com o carro andando. */
+export const CABIN_LIGHT_SHEET: SpriteSheetAsset = {
+  key: 'cabine-clarao',
+  path: 'assets/sprites/abertura/cabine-clarao.png',
+  frameWidth: 270,
+  frameHeight: 186,
+};
+
+/** O que corre atrás dos vidros, desfocado: árvores do Largo e, mais perto, postes e copas. */
+export const CABIN_OUTSIDE = { key: 'cabine-fora', path: 'assets/sprites/abertura/cabine-fora.png' } as const;
+export const CABIN_LAMPS = { key: 'cabine-luzes', path: 'assets/sprites/abertura/cabine-luzes.png' } as const;
 
 /** Vista da janela do carro, de trás para a frente: praça, árvores e postes, e a porta com a Del. */
 export const WINDOW_FAR = { key: 'janela-fundo', path: 'assets/sprites/abertura/janela-fundo.png' } as const;
@@ -83,6 +95,7 @@ export const SPRITE_SHEETS: readonly SpriteSheetAsset[] = [
   CAR_SHEET,
   CABIN_SHEET,
   CABIN_FACE_SHEET,
+  CABIN_LIGHT_SHEET,
   PORTRAIT_SHEET,
   WINDOW_PEOPLE_SHEET,
   NPC_SHEET,

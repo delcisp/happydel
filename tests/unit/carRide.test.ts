@@ -1,15 +1,21 @@
 import { describe, expect, it } from 'vitest';
 import {
   CAR_ARRIVAL_DISTANCE,
-  CAR_BRAKING_DISTANCE,
-  CAR_CRUISE_SPEED,
+  CAR_ARRIVAL_MS,
   CAR_DEPARTURE_ACCELERATION,
+  DISSOLVE_MS,
+  RIDE_BRAKING_START_MS,
+  RIDE_LEAN,
+  RIDE_LIGHTS,
+  RIDE_MS,
+  RIDE_SPEED,
+  RIDE_STOP_MS,
 } from '../../src/config/opening';
 import {
-  ARRIVAL_MS,
   arrivalDistance,
-  BRAKING_START_MS,
   departureDistance,
+  rideDistance,
+  rideSway,
 } from '../../src/systems/carRide';
 
 const STEP_MS = 5;
@@ -23,28 +29,56 @@ function steps(distance: (ms: number) => number, endMs: number): number[] {
 }
 
 describe('arrivalDistance', () => {
-  it('começa na distância inicial e chega à freada na velocidade de cruzeiro', () => {
+  it('começa na distância inicial, só diminui e não passa da parada', () => {
     expect(arrivalDistance(0)).toBe(CAR_ARRIVAL_DISTANCE);
-    expect(arrivalDistance(1000)).toBeCloseTo(CAR_ARRIVAL_DISTANCE - CAR_CRUISE_SPEED);
-    expect(arrivalDistance(BRAKING_START_MS)).toBeCloseTo(CAR_BRAKING_DISTANCE);
-    expect(BRAKING_START_MS).toBeGreaterThan(0);
+    expect(Math.max(...steps(arrivalDistance, 6000))).toBeLessThanOrEqual(0);
+    expect(arrivalDistance(60_000)).toBe(0);
   });
 
+  it('o carro ainda está andando quando a cena do mapa termina de sumir', () => {
+    expect(arrivalDistance(CAR_ARRIVAL_MS + DISSOLVE_MS)).toBeGreaterThan(0);
+  });
+});
+
+describe('rideDistance', () => {
   it('nunca recua, nunca acelera e não salta, nem na troca para a freada', () => {
-    const cruiseStep = (CAR_CRUISE_SPEED * STEP_MS) / 1000;
-    const moves = steps(arrivalDistance, ARRIVAL_MS + 500).map((change) => -change);
+    const cruiseStep = (RIDE_SPEED * STEP_MS) / 1000;
+    const moves = steps(rideDistance, RIDE_STOP_MS + 500);
     moves.forEach((move, i) => {
       expect(move).toBeGreaterThanOrEqual(0);
       expect(move).toBeLessThanOrEqual(cruiseStep + 1e-9);
-      // A velocidade muda aos poucos: 5% da de cruzeiro em 5 ms seria um tranco.
       expect(Math.abs(move - (moves[i - 1] ?? move))).toBeLessThan(cruiseStep * 0.05);
     });
   });
 
-  it('para exatamente no ponto e fica lá', () => {
-    expect(arrivalDistance(ARRIVAL_MS - 100)).toBeGreaterThan(0);
-    for (const late of [0, 1, 250, 60_000]) {
-      expect(arrivalDistance(ARRIVAL_MS + late)).toBe(0);
+  it('para e fica parado, mesmo muito depois', () => {
+    expect(rideDistance(RIDE_STOP_MS - 100)).toBeLessThan(rideDistance(RIDE_STOP_MS));
+    expect(rideDistance(Infinity)).toBe(rideDistance(RIDE_STOP_MS));
+  });
+});
+
+describe('rideSway', () => {
+  it('só balança depois que a freada começa, sem salto', () => {
+    expect(rideSway(RIDE_BRAKING_START_MS)).toBeCloseTo(0);
+    for (const change of steps(rideSway, RIDE_MS)) {
+      expect(Math.abs(change)).toBeLessThan(RIDE_LEAN * 0.1);
+    }
+  });
+
+  it('volta um pouco para trás ao parar e assenta antes da pergunta', () => {
+    const after = Array.from({ length: 120 }, (_, i) => rideSway(RIDE_STOP_MS + i * STEP_MS));
+    expect(Math.max(...after)).toBeGreaterThan(0.5);
+    expect(Math.abs(rideSway(RIDE_MS))).toBeLessThan(0.5);
+  });
+});
+
+describe('RIDE_LIGHTS', () => {
+  it('são duas ou três luzes, em intervalos desiguais, com o carro andando', () => {
+    const gaps = RIDE_LIGHTS.slice(1).map(({ startMs }, i) => startMs - (RIDE_LIGHTS[i]?.startMs ?? 0));
+    expect([2, 3]).toContain(RIDE_LIGHTS.length);
+    expect(new Set(gaps).size).toBe(gaps.length);
+    for (const { startMs, durationMs } of RIDE_LIGHTS) {
+      expect(startMs + durationMs).toBeLessThanOrEqual(RIDE_STOP_MS);
     }
   });
 });

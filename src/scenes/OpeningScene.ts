@@ -4,23 +4,28 @@ import { GAME_HEIGHT, GAME_WIDTH } from '../config/display';
 import {
   ARRIVAL_SUBJECT,
   BEAT_MS,
-  CABIN_FADE_MS,
-  CABIN_LOOK_MS,
-  CABIN_SMILE_MS,
-  CAMERA_CLOSE_IN_MS,
   CAMERA_FOLLOW_MS,
+  CAR_ARRIVAL_MS,
   CAR_CURB_OFFSET,
+  CAR_GONE_DISTANCE,
   CAR_LEAVING_MS,
+  DISSOLVE_MS,
   DOOR_FRAME_MS,
   DOOR_X,
+  DOOR_Y,
   FADE_IN_MS,
   GET_OUT_MS,
   LETTERBOX_MS,
   LINE_MS,
+  REVEAL_HOLD_MS,
+  REVEAL_MOVE_MS,
+  RIDE_MS,
   SEATED_DROP,
   SEATED_X,
   SIDEWALK_X,
+  SILENCE_MS,
   TALK_CAMERA_OFFSET,
+  WALK_TURN_X,
   WINDOW_LOOK_MS,
 } from '../config/opening';
 import { SCENE_KEYS } from '../config/sceneKeys';
@@ -29,22 +34,18 @@ import { DEL_LINE, DRIVER_LINE, type OpeningLine } from '../data/opening';
 import { Car, type DoorFrame } from '../entities/Car';
 import { Del, DEL_HALF_WIDTH, DEL_HEIGHT } from '../entities/Del';
 import { blendFrames, followFrame, vistaFrame, vistaZoom, type Size } from '../systems/cameraFrame';
-import {
-  ARRIVAL_MS,
-  arrivalDistance,
-  BRAKING_START_MS,
-  departureDistance,
-} from '../systems/carRide';
+import { arrivalDistance, departureDistance } from '../systems/carRide';
 import type { Point, Rect } from '../systems/collision';
 import { lightAt, type LightMap } from '../systems/light';
-import { findPoint, readPoints } from '../systems/mapObjects';
+import { findPoint, findVista, readPoints } from '../systems/mapObjects';
+import type { Direction } from '../systems/walk';
 import type { DebugOpening } from '../types/debug';
-import type { OpeningViewName } from '../ui/openingView';
 import { setCanvasDetail } from './canvasSize';
 import { readLightMap } from './lightMap';
 import { addMapProps } from './mapProps';
 import type { OpeningUIScene } from './OpeningUIScene';
 import { canvasScale } from './screenCamera';
+import { WorldExtras } from './worldExtras';
 
 /** Um trecho do roteiro: recebe os milissegundos de cada quadro e devolve o que sobrou no fim. */
 type Script = Generator<undefined, void, number>;
@@ -53,18 +54,24 @@ type Script = Generator<undefined, void, number>;
 const DEL_FEET_X = 16;
 const DEL_FEET_Y = 55;
 
+/** Lugar do mapa que a câmera mostra no fim, junto com a Del. */
+const REVEAL_VISTA = 'monumento';
+
 /** Meio do carro, para a luz: distância da frente. */
 const CAR_MIDDLE = 40;
 
 /**
- * Abertura, sem controle do jogador: o carro chega à Paróquia, a Del desce e anda até o Largo.
+ * Abertura, sem controle do jogador: o carro chega à Paróquia, a Del desce e anda até o Largo,
+ * e a câmera mostra a praça.
  * Termina com ela no ponto em que a WorldScene começa, com a mesma câmera, para a troca não aparecer.
  */
 export class OpeningScene extends Phaser.Scene {
   private del!: Del;
   private car!: Car;
+  private crowd!: WorldExtras;
   private stop!: Point;
   private start!: Point;
+  private revealSubject!: Rect;
   private lightMap!: LightMap;
   private mapSize!: Size;
   private script!: Script;
@@ -88,19 +95,20 @@ export class OpeningScene extends Phaser.Scene {
       }
       return layer.objects;
     };
-    const { props, points } = LARGO_MAP.objectLayers;
+    const { props, points, extras, vistas } = LARGO_MAP.objectLayers;
     const mapPoints = readPoints(objectsOf(points));
     const stopPoint = findPoint(mapPoints, LARGO_MAP.carStopPoint);
     this.stop = { x: Math.round(stopPoint.x) - CAR_CURB_OFFSET, y: stopPoint.y };
     this.start = findPoint(mapPoints, LARGO_MAP.startPoint);
+    this.revealSubject = findVista(objectsOf(vistas), REVEAL_VISTA).subject;
     this.mapSize = { width: map.widthInPixels, height: map.heightInPixels };
 
     this.add.image(0, 0, LARGO_BACKGROUND.key).setOrigin(0);
     this.lightMap = readLightMap(this);
     this.car = new Car(this, this.stop.x, this.stop.y - arrivalDistance(0));
     addMapProps(this, objectsOf(props));
-    // Ela já desce na altura do ponto de chegada, então atravessa em linha reta.
-    this.del = new Del(this, this.stop.x + DOOR_X, this.start.y).setVisible(false);
+    this.crowd = new WorldExtras(this, objectsOf(extras), this.lightMap);
+    this.del = new Del(this, this.stop.x + DOOR_X, this.stop.y + DOOR_Y).setVisible(false);
 
     this.cameras.main.setOrigin(0).fadeIn(FADE_IN_MS, 15, 24, 51);
     // Antes do primeiro enquadramento, que depende do tamanho do canvas.
@@ -122,6 +130,7 @@ export class OpeningScene extends Phaser.Scene {
     this.car.setLight(lightAt(this.lightMap, this.car.x, this.car.y - CAR_MIDDLE));
     this.del.setLight(lightAt(this.lightMap, this.del.x, this.del.y));
     this.placeCamera(elapsedMs);
+    this.crowd.update(elapsedMs, this.del, this.frame);
   }
 
   getState(): DebugOpening {
@@ -141,62 +150,58 @@ export class OpeningScene extends Phaser.Scene {
 
   /** O roteiro, na ordem em que acontece. */
   private *play(): Script {
-    yield* this.arrive();
-    yield* this.idle(BEAT_MS);
-    this.car.setBraking(false);
-    yield* this.talkInCabin();
+    yield* this.drive(0, CAR_ARRIVAL_MS);
+    this.ui.dissolveTo('ride');
+    yield* this.drive(CAR_ARRIVAL_MS, CAR_ARRIVAL_MS + DISSOLVE_MS);
+    yield* this.talk();
     yield* this.getOut();
     yield* this.leave();
     this.moveCamera(() => this.delFrame(), CAMERA_FOLLOW_MS);
-    yield* this.walkTo(this.start.x);
-    this.turnDown();
-    this.ui.openBars();
-    yield* this.idle(LETTERBOX_MS);
+    // Desvia do poste pela frente e para antes da lixeira e do banco.
+    yield* this.walkTo({ x: WALK_TURN_X, y: this.del.y });
+    yield* this.walkTo({ x: WALK_TURN_X, y: this.start.y });
+    yield* this.walkTo(this.start);
+    yield* this.reveal();
     this.scene.stop(SCENE_KEYS.openingUi);
     this.scene.start(SCENE_KEYS.world);
   }
 
-  private *arrive(): Script {
-    let isBraking = false;
-    for (let elapsed = 0; elapsed < ARRIVAL_MS; ) {
+  /** O carro vem pela rua. A freada é vista de dentro, então aqui ele não chega a parar. */
+  private *drive(fromMs: number, toMs: number): Script {
+    for (let elapsed = fromMs; elapsed < toMs; ) {
       const ms = yield;
       elapsed += ms;
-      this.driveCar(this.stop.y - arrivalDistance(elapsed));
+      this.car.driveTo(this.stop.y - arrivalDistance(elapsed));
       this.car.runEngine(ms, true);
-      if (!isBraking && elapsed >= BRAKING_START_MS) {
-        isBraking = true;
-        this.car.setBraking(true);
-        this.moveCamera(() => this.talkFrame(), CAMERA_CLOSE_IN_MS);
-      }
     }
   }
 
-  /** Com a câmera em zoom fracionário, o pixel inteiro do mapa faria o carro tremer (BUG-15). */
-  private driveCar(y: number): void {
-    this.car.driveTo(this.frame.width === GAME_WIDTH ? Math.round(y) : y);
-  }
-
-  /** A conversa, vista de dentro do carro. Antes de responder, a Del olha a praça pela janela. */
-  private *talkInCabin(): Script {
-    yield* this.cutTo('cabin');
-    yield* this.idle(CABIN_LOOK_MS);
+  /** De dentro do carro: ele para, o motorista pergunta, ela olha a praça e responde. */
+  private *talk(): Script {
+    // A cena ilustrada cobre o mapa: o carro e a câmera já vão para onde ela vai descer.
+    this.car.driveTo(this.stop.y);
+    this.car.setBraking(true);
+    this.moveCamera(() => this.talkFrame(), 0);
+    yield* this.idle(RIDE_MS - DISSOLVE_MS);
     yield* this.say(DRIVER_LINE);
-    yield* this.cutTo('window');
+    this.ui.cutTo('window');
     yield* this.idle(WINDOW_LOOK_MS);
-    yield* this.cutTo('cabin');
+    this.ui.cutTo('answer');
+    yield* this.idle(SILENCE_MS);
     yield* this.say(DEL_LINE);
-    yield* this.idle(CABIN_SMILE_MS);
-    yield* this.cutTo(null);
-    yield* this.idle(BEAT_MS);
+    this.ui.dissolveToMap();
+    yield* this.idle(DISSOLVE_MS);
   }
 
-  /** Escurece, troca a cena ilustrada (`null` é o mapa) e clareia. */
-  private *cutTo(view: OpeningViewName | null): Script {
-    this.ui.fadeShade(1);
-    yield* this.idle(CABIN_FADE_MS);
-    this.ui.showView(view);
-    this.ui.fadeShade(0);
-    yield* this.idle(CABIN_FADE_MS);
+  /** A câmera se afasta, mostra o Largo aceso e volta para a Del, já com o quadro do jogo. */
+  private *reveal(): Script {
+    this.turnDown();
+    this.moveCamera(() => this.revealFrame(), REVEAL_MOVE_MS);
+    yield* this.idle(REVEAL_MOVE_MS + REVEAL_HOLD_MS);
+    this.moveCamera(() => this.delFrame(), REVEAL_MOVE_MS);
+    yield* this.idle(REVEAL_MOVE_MS - LETTERBOX_MS);
+    this.ui.openBars();
+    yield* this.idle(LETTERBOX_MS);
   }
 
   private *say(line: OpeningLine): Script {
@@ -209,10 +214,10 @@ export class OpeningScene extends Phaser.Scene {
     for (const door of [1, 2] as const) {
       yield* this.moveDoor(door);
     }
-    const { x, y } = this.stop;
+    const { x } = this.stop;
     const feetY = this.del.y;
     const rising = this.add
-      .image(x, y, DEL_SHEET.key, 0)
+      .image(x, feetY, DEL_SHEET.key, 0)
       .setDisplayOrigin(DEL_FEET_X, DEL_FEET_Y)
       .setTint(lightAt(this.lightMap, this.del.x, feetY))
       .setDepth(feetY);
@@ -226,7 +231,7 @@ export class OpeningScene extends Phaser.Scene {
     }
     rising.destroy();
     this.del.setVisible(true);
-    yield* this.walkTo(x + SIDEWALK_X);
+    yield* this.walkTo({ x: x + SIDEWALK_X, y: feetY });
     this.turnDown();
     for (const door of [1, 0] as const) {
       yield* this.moveDoor(door);
@@ -240,13 +245,15 @@ export class OpeningScene extends Phaser.Scene {
   }
 
   private *leave(): Script {
+    this.car.setBraking(false);
     for (let elapsed = 0; elapsed < CAR_LEAVING_MS; ) {
       const ms = yield;
       elapsed += ms;
-      this.driveCar(this.stop.y + departureDistance(elapsed));
+      this.car.driveTo(this.stop.y + departureDistance(elapsed));
       this.car.runEngine(ms, true);
       this.stand(ms);
     }
+    this.car.driveTo(this.stop.y + CAR_GONE_DISTANCE);
   }
 
   /** Espera com o motor ligado e a Del respirando. */
@@ -259,19 +266,28 @@ export class OpeningScene extends Phaser.Scene {
     }
   }
 
-  private *walkTo(x: number): Script {
-    const { y } = this.del;
+  /** Anda em linha reta, na horizontal ou na vertical. Não confere colisão: o caminho precisa estar livre. */
+  private *walkTo({ x, y }: Point): Script {
     const area = {
       minX: Math.min(x, this.del.x),
       maxX: Math.max(x, this.del.x),
-      minY: y,
-      maxY: y,
+      minY: Math.min(y, this.del.y),
+      maxY: Math.max(y, this.del.y),
       obstacles: [],
     };
-    const direction = x < this.del.x ? 'left' : 'right';
-    while (this.del.x !== x) {
+    const direction = this.directionTo(x, y);
+    while (this.del.x !== x || this.del.y !== y) {
       this.del.step(direction, yield, area);
     }
+    // Encosta no ponto exato a fração de pixel que sobrou, para o próximo quadro já ser o de parada.
+    this.stand(0);
+  }
+
+  private directionTo(x: number, y: number): Direction {
+    if (y !== this.del.y) {
+      return y < this.del.y ? 'up' : 'down';
+    }
+    return x < this.del.x ? 'left' : 'right';
   }
 
   private stand(elapsedMs: number): void {
@@ -324,11 +340,17 @@ export class OpeningScene extends Phaser.Scene {
 
   /** O mesmo enquadramento da WorldScene. */
   private delFrame(): Rect {
+    return followFrame(this.delFigure(), this.mapSize);
+  }
+
+  private revealFrame(): Rect {
+    const zoom = vistaZoom(canvasScale(this));
+    return vistaFrame(this.revealSubject, this.delFigure(), this.mapSize, zoom, this.scale);
+  }
+
+  private delFigure(): Rect {
     const { x, y } = this.del;
     const width = DEL_HALF_WIDTH * 2;
-    return followFrame(
-      { x: x - DEL_HALF_WIDTH, y: y - DEL_HEIGHT, width, height: DEL_HEIGHT },
-      this.mapSize,
-    );
+    return { x: x - DEL_HALF_WIDTH, y: y - DEL_HEIGHT, width, height: DEL_HEIGHT };
   }
 }

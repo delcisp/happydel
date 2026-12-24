@@ -1,13 +1,29 @@
-import Phaser from 'phaser';
-import { CABIN_FACE_SHEET, CABIN_SHEET } from '../config/assets';
-import { MOUTH_FRAME_MS } from '../config/opening';
-import { hexToNumber, PALETTE } from '../config/palette';
+import type Phaser from 'phaser';
+import {
+  CABIN_FACE_SHEET,
+  CABIN_LAMPS,
+  CABIN_LIGHT_SHEET,
+  CABIN_OUTSIDE,
+  CABIN_SHEET,
+} from '../config/assets';
+import { GAME_WIDTH } from '../config/display';
+import {
+  MOUTH_FRAME_MS,
+  RIDE_LIGHTS,
+  RIDE_SPEED,
+  RIDE_STOP_MS,
+  SILENCE_BLINK,
+  SILENCE_SMILE_MS,
+} from '../config/opening';
+import { rideDistance, rideSway } from '../systems/carRide';
 import type { OpeningView } from './openingView';
 
-/** Canto do rosto na imagem, como em `assets-src/sprites/cabine/build.py`. */
-const FACE_X = 275;
-const FACE_Y = 78;
-const FACE_COLUMNS = 3;
+/** Cantos do rosto e da luz na imagem, como em `assets-src/sprites/cabine/build.py`. */
+const FACE = { x: 275, y: 78 } as const;
+const LIGHT = { x: 150, y: 30 } as const;
+const LIGHT_FRAMES = 8;
+const FACE_COLUMNS = 4;
+const SMILE_COLUMN = 3;
 
 const BREATH_MS = 900;
 /** Uma piscada a cada `BLINK_EVERY_MS`, com os olhos fechados por `BLINK_MS`. */
@@ -15,52 +31,98 @@ const BLINK_EVERY_MS = 2300;
 const BLINK_MS = 130;
 /** Colunas do rosto enquanto ela fala. */
 const TALK_COLUMNS = [2, 1, 2, 0] as const;
+/** Trepidação de 1 pixel com o carro andando. */
+const BUMP_MS = 210;
 
-/** Postes que aparecem pelos vidros: centro e raio do brilho. */
-const LAMPS = [
-  { x: 406, y: 61, radius: 17 },
-  { x: 257, y: 92, radius: 9 },
-] as const;
-const LAMP_FLICKER_MS = 160;
-const LAMP_ALPHAS = [0.1, 0.13, 0.11, 0.14, 0.12, 0.06, 0.13] as const;
+const OUTSIDE_TOP = 15;
+const OUTSIDE_HEIGHT = 130;
+/** As árvores do fundo correm mais devagar que os postes da calçada. */
+const OUTSIDE_SHARE = 0.4;
+/** Trecho da paisagem com o carro parado: copas e luzes nos vidros, sem poste cortado ao meio. */
+const OUTSIDE_STOP_X = 40;
+const LAMPS_STOP_X = 260;
+/** Largura das bordas fixas, que tapam a fresta quando o carro balança. */
+const EDGE = 6;
 
-/** A Del no banco de trás, em tela cheia: respira, pisca e fala. */
+/** A Del no banco de trás, em tela cheia: respira, pisca, sorri e fala, com a rua atrás dos vidros. */
 export class Cabin implements OpeningView {
-  private readonly container: Phaser.GameObjects.Container;
+  readonly container: Phaser.GameObjects.Container;
+  private readonly outside: Phaser.GameObjects.TileSprite;
+  private readonly lamps: Phaser.GameObjects.TileSprite;
+  private readonly inside: Phaser.GameObjects.Container;
   private readonly picture: Phaser.GameObjects.Image;
   private readonly face: Phaser.GameObjects.Image;
-  private readonly glow: Phaser.GameObjects.Graphics;
+  private readonly light: Phaser.GameObjects.Image;
   private elapsedMs = 0;
 
-  constructor(scene: Phaser.Scene) {
+  /** `isRiding`: começa com o carro andando; senão, ele já está parado e ela vai responder. */
+  constructor(
+    scene: Phaser.Scene,
+    private readonly isRiding: boolean,
+  ) {
+    const strip = (key: string): Phaser.GameObjects.TileSprite =>
+      scene.add.tileSprite(0, OUTSIDE_TOP, GAME_WIDTH, OUTSIDE_HEIGHT, key).setOrigin(0);
+    this.outside = strip(CABIN_OUTSIDE.key);
+    this.lamps = strip(CABIN_LAMPS.key);
+    const edges = [0, GAME_WIDTH - EDGE].map((x) =>
+      scene.add
+        .image(0, 0, CABIN_SHEET.key, 0)
+        .setOrigin(0)
+        .setCrop(x, 0, EDGE, CABIN_SHEET.frameHeight),
+    );
     this.picture = scene.add.image(0, 0, CABIN_SHEET.key, 0).setOrigin(0);
-    this.face = scene.add.image(FACE_X, FACE_Y, CABIN_FACE_SHEET.key, 0).setOrigin(0);
-    this.glow = scene.add
-      .graphics()
-      .fillStyle(hexToNumber(PALETTE.lampLight))
-      .setBlendMode(Phaser.BlendModes.ADD);
-    for (const { x, y, radius } of LAMPS) {
-      this.glow.fillCircle(x, y, radius).fillCircle(x, y, Math.round(radius * 0.6));
-    }
-    this.container = scene.add.container(0, 0, [this.picture, this.face, this.glow]);
+    this.face = scene.add.image(FACE.x, FACE.y, CABIN_FACE_SHEET.key, 0).setOrigin(0);
+    this.light = scene.add
+      .image(LIGHT.x, LIGHT.y, CABIN_LIGHT_SHEET.key, 0)
+      .setOrigin(0)
+      .setBlendMode('ADD');
+    this.inside = scene.add.container(0, 0, [this.picture, this.face, this.light]);
+    this.container = scene.add.container(0, 0, [this.outside, this.lamps, ...edges, this.inside]);
     this.step(0, false);
   }
 
   step(elapsedMs: number, isDelTalking: boolean): void {
     this.elapsedMs += elapsedMs;
     const breath = Math.floor(this.elapsedMs / BREATH_MS) % 2;
-    const mouth = isDelTalking ? (cycle(TALK_COLUMNS, this.elapsedMs / MOUTH_FRAME_MS) ?? 0) : 0;
-    const isBlinking = this.elapsedMs % BLINK_EVERY_MS > BLINK_EVERY_MS - BLINK_MS;
     this.picture.setFrame(breath);
-    this.face.setY(FACE_Y + breath).setFrame(mouth + (isBlinking ? FACE_COLUMNS : 0));
-    this.glow.setAlpha(cycle(LAMP_ALPHAS, this.elapsedMs / LAMP_FLICKER_MS));
+    this.face
+      .setY(FACE.y + breath)
+      .setFrame(this.mouth(isDelTalking) + (this.isBlinking() ? FACE_COLUMNS : 0));
+    this.ride();
   }
 
-  destroy(): void {
-    this.container.destroy();
+  private mouth(isDelTalking: boolean): number {
+    if (isDelTalking) {
+      return TALK_COLUMNS[Math.floor(this.elapsedMs / MOUTH_FRAME_MS) % TALK_COLUMNS.length] ?? 0;
+    }
+    return !this.isRiding && this.elapsedMs > SILENCE_SMILE_MS ? SMILE_COLUMN : 0;
   }
-}
 
-function cycle(values: readonly number[], position: number): number | undefined {
-  return values[Math.floor(position) % values.length];
+  private isBlinking(): boolean {
+    if (!this.isRiding && this.elapsedMs < SILENCE_BLINK.endMs) {
+      return this.elapsedMs >= SILENCE_BLINK.startMs;
+    }
+    return this.elapsedMs % BLINK_EVERY_MS > BLINK_EVERY_MS - BLINK_MS;
+  }
+
+  /** A frente do carro fica à esquerda, então a rua passa para a direita. */
+  private ride(): void {
+    const elapsedMs = this.isRiding ? this.elapsedMs : Infinity;
+    const left = this.isRiding ? rideDistance(RIDE_STOP_MS) - rideDistance(elapsedMs) : 0;
+    this.outside.setTilePosition(Math.round(OUTSIDE_STOP_X + left * OUTSIDE_SHARE), 0);
+    this.lamps.setTilePosition(Math.round(LAMPS_STOP_X + left), 0);
+
+    const isMoving = left > RIDE_SPEED / 100;
+    const bump = isMoving && Math.floor(elapsedMs / BUMP_MS) % 3 === 0 ? 1 : 0;
+    this.inside.setPosition(this.isRiding ? Math.round(rideSway(elapsedMs)) : 0, bump);
+
+    const passing = RIDE_LIGHTS.find(
+      ({ startMs, durationMs }) => elapsedMs >= startMs && elapsedMs < startMs + durationMs,
+    );
+    this.light.setVisible(passing !== undefined);
+    if (passing) {
+      const share = (elapsedMs - passing.startMs) / passing.durationMs;
+      this.light.setFrame(Math.floor(share * LIGHT_FRAMES));
+    }
+  }
 }

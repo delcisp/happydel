@@ -56,7 +56,7 @@ const EXTRAS: readonly Extra[] = [
 
 /** O que a Del vê pela janela: o Teatro e o Largo aceso, com gente andando e conversando. */
 export class WindowView implements OpeningView {
-  private readonly container: Phaser.GameObjects.Container;
+  readonly container: Phaser.GameObjects.Container;
   private readonly far: Phaser.GameObjects.Image;
   private readonly near: Phaser.GameObjects.Image;
   private readonly people: readonly Phaser.GameObjects.Image[];
@@ -94,9 +94,5 @@ export class WindowView implements OpeningView {
         ?.setPosition(farX + Math.round(x + (speed * this.elapsedMs) / 1000), y)
         .setFrame((look + (isSmall ? SMALL_ROW : 0)) * SHEET_COLUMNS + column);
     });
-  }
-
-  destroy(): void {
-    this.container.destroy();
   }
 }

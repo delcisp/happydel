@@ -224,7 +224,7 @@ LUZ_MONUMENTO = [(-2.5, 77.5, 5, 2.6), (-2.5, 74, 2.6, 2.6)]  # só na peça: ba
 
 # Pontos onde ficam personagens e lugares: pés, em metros
 PONTOS = {
-    "del_inicio": (19, 66), "carro_parada": (42.7, 69),
+    "del_inicio": (25.875, 68.75), "carro_parada": (42.7, 69),
     "manauara_mesa": (-70, 91.3), "luiz_felipe": (-70, 60),
     "marcos": (6, 15.5), "barraca_boa": (-66, 103.4), "barraca_momo": (-60, 103.4),
     "palco": (-34.5, 1.5), "publico": (-35.5, 8), "monumento": (-2.5, 81.5),
@@ -267,5 +267,5 @@ ROTULOS = {
     "Palco": (-35, -7), "Público": (-36, 8.5), "Marcos": (6, 17.5),
     "Monumento": (-2.5, 84), "Galeria do Largo": (0, 118),
     "Rua José Clemente": (-62, 36), "Rua 10 de Julho": (41, 26), "Rua Costa Azevedo": (-14, 109),
-    "Largo de São Sebastião": (-4, 92), "Carro da chegada": (39, 72), "Del começa aqui": (14, 68),
+    "Largo de São Sebastião": (-4, 92), "Carro da chegada": (39, 72), "Del começa aqui": (25.875, 70.5),
 }

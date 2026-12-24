@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/display';
-import { CABIN_FADE_MS, LETTERBOX_HEIGHT, LETTERBOX_MS } from '../config/opening';
+import { DISSOLVE_MS, LETTERBOX_HEIGHT, LETTERBOX_MS } from '../config/opening';
 import { hexToNumber, PALETTE } from '../config/palette';
 import { SCENE_KEYS } from '../config/sceneKeys';
 import { DEL_LINE, type OpeningLine } from '../data/opening';
@@ -11,17 +11,19 @@ import { WindowView } from '../ui/windowView';
 import { useScreenCamera } from './screenCamera';
 
 /** Ordem de desenho: a cena ilustrada fica em 0 e as falas, por cima das faixas. */
-const SHADE_DEPTH = 1;
 const BARS_DEPTH = 2;
 
-const VIEWS = { cabin: Cabin, window: WindowView } as const;
+const VIEWS: Readonly<Record<OpeningViewName, (scene: Phaser.Scene) => OpeningView>> = {
+  ride: (scene) => new Cabin(scene, true),
+  window: (scene) => new WindowView(scene),
+  answer: (scene) => new Cabin(scene, false),
+};
 
 /** Faixas de cinema, cenas ilustradas e falas da abertura, por cima da OpeningScene. */
 export class OpeningUIScene extends Phaser.Scene {
   private bars!: readonly Phaser.GameObjects.Rectangle[];
   private speech: SpeechBox | null = null;
   private line: OpeningLine | null = null;
-  private shade!: Phaser.GameObjects.Rectangle;
   private view: OpeningView | null = null;
   /** Cena ilustrada na tela; `null` no mapa. */
   viewName: OpeningViewName | null = null;
@@ -36,11 +38,6 @@ export class OpeningUIScene extends Phaser.Scene {
     this.line = null;
     this.view = null;
     this.viewName = null;
-    this.shade = this.add
-      .rectangle(0, 0, GAME_WIDTH, GAME_HEIGHT, hexToNumber(PALETTE.nightSky))
-      .setOrigin(0)
-      .setAlpha(0)
-      .setDepth(SHADE_DEPTH);
     const color = hexToNumber(PALETTE.delHair);
     this.bars = [0, GAME_HEIGHT - LETTERBOX_HEIGHT].map((y) =>
       this.add.rectangle(0, y, GAME_WIDTH, LETTERBOX_HEIGHT, color).setOrigin(0).setDepth(BARS_DEPTH),
@@ -59,16 +56,52 @@ export class OpeningUIScene extends Phaser.Scene {
     this.speech = new SpeechBox(this, line);
   }
 
-  /** Escurece (1) ou clareia (0) tudo o que está atrás das faixas. */
-  fadeShade(alpha: 0 | 1): void {
-    this.tweens.add({ targets: this.shade, alpha, duration: CABIN_FADE_MS });
+  /** Corte direto para outra cena ilustrada. */
+  cutTo(name: OpeningViewName): void {
+    this.view?.container.destroy();
+    this.view = VIEWS[name](this);
+    this.viewName = name;
   }
 
-  /** Troca a cena ilustrada, ou volta ao mapa com `null`. Fazer com a tela escura. */
-  showView(name: OpeningViewName | null): void {
-    this.view?.destroy();
-    this.view = name && new VIEWS[name](this);
-    this.viewName = name;
+  /** A cena ilustrada aparece aos poucos por cima do mapa. */
+  dissolveTo(name: OpeningViewName): void {
+    this.cutTo(name);
+    if (this.view) {
+      this.fade(this.view.container, 0, 1);
+    }
+  }
+
+  /** A cena ilustrada some aos poucos e mostra o mapa que está atrás. */
+  dissolveToMap(): void {
+    const { view } = this;
+    this.viewName = null;
+    if (view) {
+      this.fade(view.container, 1, 0, () => {
+        view.container.destroy();
+        this.view = null;
+      });
+    }
+  }
+
+  /** O conjunto inteiro como uma imagem só; o alfa peça por peça mostraria a rua através do carro. */
+  private fade(
+    container: Phaser.GameObjects.Container,
+    from: number,
+    to: number,
+    onComplete?: () => void,
+  ): void {
+    container.enableFilters().setFiltersForceComposite(true);
+    const { filterCamera } = container;
+    filterCamera.setAlpha(from);
+    this.tweens.add({
+      targets: filterCamera,
+      alpha: to,
+      duration: DISSOLVE_MS,
+      onComplete: () => {
+        container.setFiltersForceComposite(false);
+        onComplete?.();
+      },
+    });
   }
 
   hush(): void {
