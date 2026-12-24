@@ -1,6 +1,6 @@
 # Changelog
 
-## Etapa 6: abertura (rascunho, sem PR, aguardando aprovação)
+## Etapa 6: abertura (aprovada em 24/12/2026)
 - Cena animada no mapa: o carro chega à Paróquia, as duas falas, a Del desce, o carro vai embora e ela anda até o Largo.
 - Carro prata sem marca, retratos do motorista e da Del e caixa de fala sem escolhas.
 - A conversa acontece em uma cena ilustrada, com a imagem escolhida pela Delciane em 24/12/2026; vira 2D quando a Del desce.

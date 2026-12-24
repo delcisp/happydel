@@ -1,6 +1,6 @@
 # Abertura
 
-Estado: rascunho da Etapa 6, aguardando aprovação da Delciane. Dura cerca de 29 s e não aceita comandos. Não há opção de pular, por decisão dela.
+Estado: Etapa 6, aprovada pela Delciane em 24/12/2026, ainda sem som. Dura cerca de 29 s e não aceita comandos. Não há opção de pular, por decisão dela.
 
 ## Roteiro
 | Tempo | O que acontece |

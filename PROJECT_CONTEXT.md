@@ -6,6 +6,7 @@
 - Etapa 3 (personagem): aprovada em 23/12/2026, com o merge do PR 3. Os retratos da Del para os diálogos ficam para a Etapa 5.
 - Etapa 4 (mapa): aprovada em 24/12/2026, com o merge do PR 7. Planta em blocos aprovada em 23/12/2026, com o merge do PR 5. Estilo da arte aprovado por ela no mesmo dia, com o pedido de mais luzes.
 - Etapa 5 (personagens e conversas): aprovada em 24/12/2026, com o merge do PR 8. Tela inicial nova aprovada no mesmo dia; em seguida, a banda no palco.
+- Etapa 6 (abertura): aprovada pela Delciane em 24/12/2026, sem som por enquanto. Inclui mais gente na rua e no Largo, com duplas tirando foto uma da outra.
 
 ## Decisões aprovadas na Etapa 1
 | Tema | Decisão |
@@ -37,7 +38,6 @@
 **Jurídico:** pontos e conferência antes de publicar em `docs/juridico.md`.
 **Arte do mapa, a conferir:** cores do Manauara House; remate e placas do monumento; desenho da cúpula do Teatro, do relógio e dos sinos da Paróquia; quiosques verdes; fotos próprias do Largo, para deixar parecido; letreiros de comércios reais; dúvidas da planta em `docs/planta.md`. Medidas do Largo: resolvidas com o OpenStreetMap.
 **Antes da Etapa 5:** fala exata do Luiz Felipe; falas originais de Beatriz Lorena, Isabele e Wesley (hoje provisórias); fala da Caipirinha da Boa; grafia das falas; jogar no celular ou não.
-**Antes da Etapa 6:** carro (cor, modelo, sentido de chegada); aparência do motorista.
 **Antes da Etapa 7:** sons da praça e das barracas.
 **Antes da Etapa 9:** confirmar que o e-mail do aviso de privacidade existe e é dela.
 
