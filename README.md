@@ -4,7 +4,7 @@ Jogo 2D em pixel art, visto de cima, que se passa à noite no Largo de São Seba
 
 ## Em que ponto está
 
-**Etapa 2 de 9: configuração técnica.** O que abre hoje é uma **tela técnica de teste**, não o jogo: uma grade com um marcador que anda. Ela serve para conferir se tudo funciona no seu computador. A Del, o mapa do Largo, os personagens e o som entram nas próximas etapas.
+**Etapa 3 de 9: personagem.** O que abre hoje é uma **tela de teste**, não o jogo: a Del andando sobre uma grade. O mapa do Largo, os personagens e o som entram nas próximas etapas.
 
 ## O que instalar antes
 

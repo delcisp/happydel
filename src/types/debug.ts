@@ -1,14 +1,22 @@
+import type { Direction } from '../systems/walk';
+
 export interface DebugPoint {
   readonly x: number;
   readonly y: number;
+}
+
+/** Posição dos pés da Del no mundo, em pixels inteiros, e o que ela está fazendo. */
+export interface DebugPlayer extends DebugPoint {
+  readonly direction: Direction;
+  readonly isWalking: boolean;
 }
 
 /** Leitura do estado do jogo para testes. Só existe com `?debug` na URL. */
 export interface HappyDelDebug {
   /** Chaves das cenas ativas, na ordem de desenho. */
   readonly activeScenes: readonly string[];
-  /** Centro do marcador de teste no mundo; `null` fora da WorldScene. */
-  readonly marker: DebugPoint | null;
+  /** `null` fora da WorldScene. */
+  readonly player: DebugPlayer | null;
   /** Canto superior esquerdo da câmera no mundo; `null` fora da WorldScene. */
   readonly camera: DebugPoint | null;
 }

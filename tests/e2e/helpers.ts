@@ -1,9 +1,9 @@
 import { expect, type Page } from '@playwright/test';
-import type { DebugPoint } from '../../src/types/debug';
+import type { DebugPlayer, DebugPoint } from '../../src/types/debug';
 
 export interface Frame {
   readonly time: number;
-  readonly marker: DebugPoint;
+  readonly player: DebugPlayer;
   readonly camera: DebugPoint;
 }
 
@@ -22,7 +22,7 @@ export async function openTestScreen(page: Page): Promise<void> {
   await expect.poll(() => activeScenes(page)).toEqual(['WorldScene', 'UIScene']);
 }
 
-/** Lê marcador e câmera a cada quadro, durante `durationMs`. */
+/** Lê a Del e a câmera a cada quadro, durante `durationMs`. */
 export async function recordFrames(page: Page, durationMs: number): Promise<Frame[]> {
   return page.evaluate(
     (duration) =>
@@ -31,9 +31,9 @@ export async function recordFrames(page: Page, durationMs: number): Promise<Fram
         const start = performance.now();
         const tick = (): void => {
           const time = performance.now() - start;
-          const { marker, camera } = window.__HAPPYDEL__ ?? {};
-          if (marker && camera) {
-            frames.push({ time, marker, camera });
+          const { player, camera } = window.__HAPPYDEL__ ?? {};
+          if (player && camera) {
+            frames.push({ time, player, camera });
           }
           if (time < duration) {
             requestAnimationFrame(tick);
@@ -50,7 +50,7 @@ export async function recordFrames(page: Page, durationMs: number): Promise<Fram
 export async function readFrame(page: Page): Promise<Frame> {
   const frame = (await recordFrames(page, 0))[0];
   if (!frame) {
-    throw new Error('Marcador ou câmera indisponível: a WorldScene não está ativa.');
+    throw new Error('Del ou câmera indisponível: a WorldScene não está ativa.');
   }
   return frame;
 }

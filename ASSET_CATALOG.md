@@ -21,10 +21,21 @@ Noite: céu `#0f1833`, sombra `#1b2a4e`. Pedra: `#2e3348`, `#c9c3b4`. Teatro: `#
 Luzes: poste `#ffc766`, branca `#fff1d0`, palco `#d9547e`.
 
 ## Assets do jogo
-Nenhum asset final ainda. A tela de teste da Etapa 2 usa formas desenhadas por código.
+Todos os quadros da Del ficam em uma folha só: `public/assets/sprites/del/del-sheet.png`. As fontes ficam em `assets-src/sprites/del/`.
 
-| Asset | Arquivo | Fonte editável | Medidas | Status |
-| --- | --- | --- | --- | --- |
-| Del parada, de frente | `public/assets/sprites/del/del-front-idle.png` | `assets-src/sprites/del/del-front-idle.txt` | Quadro 32 × 56, figura de 46 px, pés em y=54, 20 cores, sem sombra | aguardando aprovação |
+| Asset | Lugar na folha | Fonte editável | Status |
+| --- | --- | --- | --- |
+| Del parada, de frente | Linha 0, coluna 0 | `del-front-idle.txt` | aprovado em 23/12/2026 |
+| Del de frente: respiração e caminhada | Linha 0, colunas 1 a 5 | `del-front-idle.txt`, `del-front.txt` | aguardando aprovação |
+| Del para a esquerda | Linha 1 | `del-left.txt`, `del-side.txt` | aguardando aprovação |
+| Del para a direita | Linha 2 | `del-right.txt`, `del-side.txt` | aguardando aprovação |
+| Del de costas | Linha 3 | `del-back.txt` | aguardando aprovação |
 
-Para gerar os sprites da Del de novo: `python3 assets-src/sprites/del/build.py` (precisa de Python 3 com Pillow). A sombra fica por conta do código.
+### Contrato da folha da Del
+- 192 × 224 px: 6 colunas × 4 linhas, quadros de 32 × 56.
+- Linhas: 0 baixo (frente), 1 esquerda, 2 direita, 3 cima (costas).
+- Colunas: 0 e 1 repouso; 2 contato com a perna direita à frente, 3 passagem, 4 contato com a perna esquerda à frente, 5 passagem. O ritmo fica em `src/config/walk.ts`.
+- Figura de 46 px (y=9 a y=54). O corpo desce 1 px na respiração e nos contatos. O pé de apoio encosta em y=54 em todos os quadros; eixo dos pés em x=16,5.
+- 20 cores, transparência só total ou nenhuma, sem sombra (a sombra fica por conta do código).
+
+Para gerar a folha de novo: `python3 assets-src/sprites/del/build.py` (precisa de Python 3 com Pillow). A frente aprovada não pode mudar: `del-front-idle.txt` só é editado com novo pedido da Delciane.

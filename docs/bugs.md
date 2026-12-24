@@ -1,8 +1,8 @@
 # Bugs
 
-Estado: Etapa 2, verificação de 23/12/2026, na versão de produção (`npm run preview`), Chromium 159 sem janela, Linux.
+BUG-01, BUG-02 e BUG-04: verificação da Etapa 2, em 23/12/2026. BUG-03, BUG-05 e BUG-06: Etapa 3, em 24/12/2026. Tudo na versão de produção (`npm run preview`), Chromium 159 sem janela, Linux.
 
-Nenhum bug impede o uso da Etapa 2. BUG-01 e BUG-04 foram corrigidos e têm teste automático, mas faltam confirmar em monitor e Mac reais. BUG-02 e BUG-03 continuam abertos: o primeiro só afeta computador sem WebGL; o segundo será decidido na Etapa 3, com o movimento da Del.
+Nenhum bug impede o uso. BUG-01, BUG-03 e BUG-04 foram corrigidos e têm teste automático; falta confirmar o BUG-01 em um monitor real e o BUG-04 em um Mac. O BUG-02 continua aberto e só afeta computador sem WebGL. BUG-05 e BUG-06 foram corrigidos.
 
 ## BUG-01: em tela cheia com escala de 175%, o jogo fica um tamanho menor do que caberia (corrigido)
 - **Gravidade:** baixa (visual).
@@ -20,22 +20,21 @@ Nenhum bug impede o uso da Etapa 2. BUG-01 e BUG-04 foram corrigidos e têm test
 - **Obtido:** "Enter" em branco sobre creme, quase invisível. O resto do título aparece, com todos os textos em branco puro.
 - **Causa:** a cor da fonte vem de `setTint`, que não tem efeito no modo Canvas do Phaser.
 
-## BUG-03: abaixo de uns 15 quadros por segundo, o marcador anda mais devagar
-- **Gravidade:** baixa hoje; vale decidir na Etapa 3, porque a Del pode herdar o cálculo.
+## BUG-03: abaixo de uns 15 quadros por segundo, o movimento ficava mais lento (corrigido na Etapa 3)
+- **Gravidade:** baixa.
 - **Passos:** ocupar o processador a cada quadro e segurar uma seta.
-- **Esperado:** 96 px/s em qualquer taxa de quadros.
-- **Obtido:**
+- **Causa:** a suavização do tempo entre quadros do Phaser (`TimeStep.smoothDelta`), que troca intervalos longos por um valor menor.
+- **Correção:** o movimento usa o tempo real entre quadros (`rawDelta`), com teto de 250 ms por quadro. Depois de um travamento a Del avança no máximo 20 px.
+- **Limite que fica:** abaixo de 4 quadros por segundo ela ainda anda mais devagar, por causa do teto.
+- **Teste automático:** velocidade a ~8 quadros por segundo e travamento de 1,5 s, em `tests/e2e/movement.spec.ts`.
 
-| Quadros por segundo | Velocidade (px/s) |
-| --- | --- |
-| 60 | 96 |
-| 27 | 96 |
-| 19 | 96 |
-| 14 | 82 |
-| 10 | 33 |
-| 6 | 10 |
-
-- **Causa provável:** a suavização do tempo entre quadros do Phaser (`TimeStep.smoothDelta`). Ela também evita saltos depois de um travamento: com 1,5 s de travamento o marcador andou só 10 px.
+| Quadros por segundo | Antes (esperado 96 px/s) | Agora (esperado 80 px/s) |
+| --- | --- | --- |
+| 27 a 29 | 96 | 80 |
+| 14 a 16 | 82 | 80 |
+| 10 a 11 | 33 | 80 |
+| 6 | 10 | 80 |
+| 5 | não medido | 80 |
 
 ## BUG-04: no macOS, Command + letra pode deixar o marcador andando sozinho (corrigido, a confirmar em um Mac)
 - **Gravidade:** média, se confirmado.
@@ -44,3 +43,17 @@ Nenhum bug impede o uso da Etapa 2. BUG-01 e BUG-04 foram corrigidos e têm test
 - **Obtido na simulação:** o marcador continua andando até a tecla ser apertada de novo ou a janela perder o foco.
 - **Como foi visto:** eventos enviados por script, imitando o macOS, que não avisa quando a letra é solta com Command apertado. **Não foi testado em um Mac.**
 - **Relacionado:** Ctrl + S no Windows e no Linux também move o marcador enquanto a tecla está apertada, mas ele para ao soltar.
+
+## BUG-05: nas bordas esquerda e direita, a Del fica com até 4 px cortados (corrigido)
+- **Gravidade:** baixa (visual; a área de teste sai na Etapa 4).
+- **Passos:** na tela de teste, andar até a borda esquerda e apertar para baixo; repetir na borda direita.
+- **Esperado:** figura inteira na tela, como diz o comentário de `TEST_BOUNDS`.
+- **Obtido:** na borda esquerda, virada para baixo, somem 3 px da bolsa e do cabelo; na direita, 2 px do cabelo. Virada para a esquerda junto à borda direita, somem de 3 a 4 px do cabelo.
+- **Causa:** a folga de `TEST_BOUNDS` (`WorldScene.ts`) é de 10 px, mas a figura chega a 14 px para cada lado do eixo dos pés.
+- **Correção:** folga de 14 px.
+
+## BUG-06: o título ainda diz "Etapa 2 · tela de teste" (corrigido)
+- **Gravidade:** baixa (texto).
+- **Passos:** abrir o jogo e olhar o canto superior esquerdo do título.
+- **Esperado:** "Etapa 3".
+- **Causa:** texto fixo em `src/ui/titleScreen.ts`, linha 21.

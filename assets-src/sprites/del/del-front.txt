@@ -1,0 +1,39 @@
+# Pernas da Del andando de frente. O corpo vem de del-front-idle.txt.
+# Perna A (direita da Del, esquerda da imagem) na frente. O outro passo é o espelho.
+part contact 9 38
+..KjjjJnJjjJK..
+..KjjjJKJjjJK..
+..KjjjJKJjjJK..
+..KjjjJKJjjJK..
+..KjjjJKJjjJK..
+..KjjJJKJjjJK..
+..KjjjJKJjjnK..
+..KjjjJKJjnnK..
+..KjjjnKnJJnK..
+..KJjjnKnnnnK..
+..KJnnnKNNNNK..
+.KJjjjJKwwwwK..
+.KNNNNNNKwwwK..
+.KwWWWWwKKKK...
+.KWWWWWWwK.....
+.KwwwwwwwK.....
+..KKKKKKK......
+# Perna A apoiada, a outra sobe para passar.
+part pass 9 38
+..KjjjJnJjjJK..
+..KjjjJKJjjJK..
+..KjjjJKJjjJK..
+..KjjjJKJjjJK..
+..KjjjJKJjjJK..
+..KjjJJKjjjJK..
+..KjjjJKjjjnK..
+..KjjjJKJnnnKK.
+..KJjjnKJjjjJK.
+.KKJnnJKNNNNNK.
+.KJjjjJKwWWWwK.
+.KNNNNNKWWWWwK.
+.KwWWWwKWWWWwK.
+KWWWWWwKwwwwwK.
+KWWWWWwKKKKKK..
+KwwwwwwK.......
+.KKKKKK........
