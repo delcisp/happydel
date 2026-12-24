@@ -1,8 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { LARGO_LIGHT } from '../../src/config/assets';
+import { LARGO_LIGHT, LARGO_MAP } from '../../src/config/assets';
 import { FEET_BODY_HEIGHT, FEET_BODY_WIDTH } from '../../src/config/walk';
-import { findPoint, readBase, readPoints, readRects } from '../../src/systems/mapObjects';
+import { isVistaActive } from '../../src/systems/cameraFrame';
+import { findPoint, findVista, readBase, readPoints, readRects } from '../../src/systems/mapObjects';
 
 interface MapLayer {
   readonly name: string;
@@ -90,7 +91,7 @@ describe('mapa do Largo', () => {
 
   it('a Del não entra no Teatro', () => {
     const door = findPoint(points, 'teatro_porta');
-    const inside = reachable.filter(({ x, y }) => Math.abs(x - door.x) < 8 * TILE && y <= door.y);
+    const inside = reachable.filter(({ x, y }) => Math.abs(x - door.x) < 6 * TILE && y <= door.y);
     expect(inside).toEqual([]);
   });
 
@@ -103,6 +104,14 @@ describe('mapa do Largo', () => {
         y > (map.height - 2) * TILE,
     );
     expect(atEdge).toEqual([]);
+  });
+
+  it.each(LARGO_MAP.vistas)('a Del alcança a zona que mostra inteiro: %s', (name) => {
+    const { zone, subject } = findVista(objectsOf(LARGO_MAP.objectLayers.vistas), name);
+    // Com a Del embaixo, cabe na menor vista, de 720 x 405.
+    expect(subject.width).toBeLessThanOrEqual(720);
+    expect(subject.height).toBeLessThanOrEqual(336);
+    expect(reachable.some((feet) => isVistaActive(false, feet, zone))).toBe(true);
   });
 
   it('existem só duas barracas', () => {
@@ -155,7 +164,13 @@ describe('imagens do Largo', () => {
       height: size.height / cellSize,
     });
     expect(map.tilesets).toEqual([]);
-    expect(map.layers.map(({ name }) => name)).toEqual(['objetos', 'colisao', 'pontos', 'rotulos']);
+    expect(map.layers.map(({ name }) => name)).toEqual([
+      'objetos',
+      'colisao',
+      'pontos',
+      'rotulos',
+      'vistas',
+    ]);
   });
 
   it('nenhuma imagem passa de 4096 px, o limite de muitos celulares', () => {

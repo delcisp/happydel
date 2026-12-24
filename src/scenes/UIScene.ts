@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { SCENE_KEYS } from '../config/sceneKeys';
 import { createTestHud } from '../ui/testHud';
+import { useScreenCamera } from './screenCamera';
 
 /** Interface desenhada por cima da WorldScene, sem acompanhar a câmera dela. */
 export class UIScene extends Phaser.Scene {
@@ -9,6 +10,7 @@ export class UIScene extends Phaser.Scene {
   }
 
   create(): void {
+    useScreenCamera(this);
     createTestHud(this);
   }
 }

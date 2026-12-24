@@ -1,9 +1,8 @@
-"""Obras do Largo: palco, quiosques, balaustradas, jardins, escadas, grades e verdes. Sem texto nem marca."""
+"""Obras do Largo: palco, quiosques, balaustradas, grades e verdes. Sem texto nem marca."""
 import math
 
 from PIL import Image, ImageDraw
 
-import pisos
 from barracas import CREME, TABUA, copo
 from base import T, Peca, Tela, ladrilha, rgba, sorte
 from casario import BARRO, LUZ, escurece, telha
@@ -122,62 +121,6 @@ def grama(v):
     return t.im
 
 
-def jardim(largura, altura, semente=0):
-    """Gramado com meio-fio de pedra, canteiro oval no meio e moitas soltas perto das bordas."""
-    w, h = largura * T, altura * T
-    tiles = {v: grama(v) for v in range(6)}
-    t = Tela(w, h)
-    t.im.paste(ladrilha(tiles, w, h, lambda i, j: int(sorte(i, j, semente, 43) * 6)))
-    cx, cy, rx, ry = w // 2, h // 2, w * .24, h * .2
-    for y in range(h):
-        for x in range(w):
-            r = math.hypot((x - cx) / rx, (y - cy) / ry)
-            r2 = math.hypot((x - cx) / (rx + 3), (y - cy) / (ry + 3))
-            sombra = math.hypot((x - cx) / (rx + 5), (y - 3 - cy) / (ry + 5))
-            if r < 1:
-                t.p(x, y, "#4a3440" if sorte(x // 2, y, 44) < .8 else "#5d424a")
-            elif r2 < 1:
-                t.p(x, y, PEDRA[3] if y < cy else PEDRA[2])
-            elif sombra < 1:
-                t.p(x, y, "#2a5c45")
-            elif (math.sin(x / 23 + semente) + math.sin(y / 17 + x / 41)) > .75 and t.px[x, y] == rgba("#3b7a50"):
-                t.p(x, y, "#418354")  # manchas largas de grama clara
-    itens = []
-    k = 0
-    for raio, a, b, florida in ((.8, 6, 5, .8), (.42, 8, 6, .3), (0, 10, 8, 0)):  # canteiro em anéis
-        n = max(1, round(math.pi * (rx + ry) * raio / 13))
-        for i in range(n):
-            k += 1
-            ang = math.tau * (i + (sorte(semente, k, 45) - .5) * .5) / n
-            itens.append((round(cy - 1 + math.sin(ang) * raio * ry), round(cx + math.cos(ang) * raio * rx), a, b, k, florida))
-    for k in range(round((largura + altura) * .8)):  # moitas em volta
-        a, b = sorte(semente, k, 47), 15 + int(sorte(semente, k, 48) ** 2 * 20)
-        lado = k % 4
-        x = (b, w - b)[lado] if lado < 2 else round(12 + a * (w - 24))
-        y = round(12 + a * (h - 24)) if lado < 2 else (b, h - b)[lado - 2]
-        if math.hypot((x - cx) / (rx + 14), (y - cy) / (ry + 14)) > 1:
-            itens.append((y, x, 7 + int(sorte(k, 49) * 5), 6 + int(sorte(k, 50) * 3), 90 + k, .3))
-    for y, x, a, b, k, florida in sorted(itens):
-        for xx in range(-a, a + 1):  # sombra no gramado
-            for yy in range(b - 2, b + 3):
-                if (xx / a) ** 2 + ((yy - b + 1) / 4) ** 2 < 1:
-                    t.p(x + xx + 1, y + yy, "#234f42" if k >= 90 else "#34263a")
-        tufo(t, x, y, a, b, semente * 500 + k)
-        if sorte(semente, k, 51) < florida:
-            cor = FLORES[int(sorte(semente, k // 3, 52) * 3)]
-            for n in range(2 + k % 2):
-                flor(t, x + round((sorte(k, n, 53) - .5) * a * 1.3), y - 1 - round(sorte(k, n, 54) * b * .7), cor)
-    for y in range(h):  # meio-fio
-        for x in range(w):
-            borda = min(x, y, w - 1 - x, h - 1 - y)
-            if borda < 3:
-                junta = (x if min(y, h - 1 - y) < 3 else y) % T == 0
-                t.p(x, y, PEDRA[1] if junta or borda == 2 else PEDRA[3] if borda == 0 else PEDRA[2])
-            elif borda == 3 and y < h - 4 and x < w - 4:
-                t.p(x, y, "#2a5c45")
-    return Peca(t.im, (0, h))
-
-
 # --- Pedra e metal ---------------------------------------------------------------
 def pilar(t, x, y, h):
     """Pilar de 16 px de largura: tampa creme vista de cima e face rosa."""
@@ -253,41 +196,13 @@ def muro_em_pe(t, x0, y0, h):
 
 def muro(largura, altura):
     """Balaustrada rosa e creme. Há pilar em cada ponta, e por isso dois trechos se emendam na quina.
-    Com 2 de altura ganha parede embaixo; a partir de 3 x 3 vira balcão fechado com piso de terraço."""
+    Com 2 de altura ganha parede embaixo."""
     w, h = largura * T, altura * T
     t = Tela(w, h)
-    if largura >= 3 and altura >= 3:
-        t.im.paste(ladrilha(pisos.tiles(), w, h, lambda i, j: ("terraco", i % 2, j % 2)))
-        t.im.alpha_composite(Image.new("RGBA", (w - 32, 5), rgba("#1b1a45", 90)), (16, 16))
-        t.im.alpha_composite(Image.new("RGBA", (4, h - 53), rgba("#1b1a45", 90)), (16, 21))
-        muro_deitado(t, 0, 0, w, T)
-        muro_em_pe(t, 0, 0, h)
-        muro_em_pe(t, w - T, 0, h)
-        muro_deitado(t, 0, h - 32, w, 32)
-    elif largura > altura:
+    if largura > altura:
         muro_deitado(t, 0, 0, w, h)
     else:
         muro_em_pe(t, 0, 0, h)
-    return Peca(t.im, (0, h))
-
-
-def escada(largura, altura):
-    """Degraus de pedra de meio tile, com quina clara, espelho escuro e desgaste no meio."""
-    w, h = largura * T, altura * T
-    t = Tela(w, h, PEDRA[2])
-    for n, y in enumerate(range(0, h, 8)):
-        t.r(0, y, w, 5, PEDRA[2])
-        t.r(0, y, w, 1, PEDRA[1])  # sombra do degrau de cima
-        t.r(0, y + 4, w, 1, PEDRA[4])
-        t.r(0, y + 5, w, 3, "#6c6d82")
-        t.r(0, y + 7, w, 1, PEDRA[0])
-        for x in range((n % 2) * 12 + 6, w, 24):
-            t.r(x, y + 1, 1, 6, PEDRA[1])
-        for k in range(largura):
-            x = int(sorte(n, k, 61) * w)
-            t.r(x, y + 2, 2 + k % 3, 1, PEDRA[3] if k % 2 else "#9a979d")
-            if sorte(n, k, 62) < .25:
-                t.r(x, y + 4, 2, 1, PEDRA[3])
     return Peca(t.im, (0, h))
 
 

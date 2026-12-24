@@ -1,12 +1,11 @@
-"""Prédios do Largo: casarões, bares, frente do Tambaqui de Boa, Teatro Amazonas e a pedra da Paróquia."""
+"""Prédios do Largo: casarões, bares, frente do Tambaqui de Boa e a pedra da Paróquia."""
 import colorsys
 import math
 from functools import lru_cache
 
 from PIL import Image, ImageDraw
 
-import largo_dados as d
-from base import CONTORNO, T, Peca, Tela, ladrilha, rgba, sorte
+from base import CONTORNO, Tela, ladrilha, rgba, sorte
 from casario import BARRO, LUZ, MADEIRA, escurece, telha
 
 ROSA = ("#7a3850", "#a04e62", "#c86c78", "#de8a8c", "#f2b0a6")
@@ -77,21 +76,6 @@ def agua(w, h, tons, recuo, cume):
             cumeeira(t, x, h - 1, abs(x - recuo), cume, tons)
     cumeeira(t, recuo, cume, w - 1 - recuo, cume, tons)
     im.alpha_composite(t.im)
-    return im
-
-
-def telhado(w, h, tons, n, corpos=1):
-    """Lote fundo vira vários telhados em sequência, com calha entre eles."""
-    im = Image.new("RGBA", (w, h))
-    for k in range(corpos):
-        y0, y1 = h * k // corpos, h * (k + 1) // corpos
-        alto = y1 - y0
-        recuo = min(w // 2 - 8, alto // 2, (0, 40, 64)[(n + k) % 3])
-        im.paste(agua(w, alto, tons, recuo, round(alto * (.3 + .08 * sorte(n, k)))), (0, y0))
-        if k:
-            t = Tela(w, 6, tons[0])
-            t.r(0, 1, w, 2, PEDRA[1])
-            im.paste(t.im, (0, y0 - 3))
     return im
 
 
@@ -281,7 +265,7 @@ def sacada(t, x, y, w, c):
 
 
 # --- Casarões ------------------------------------------------------------------------
-def fachada(w, h, n, c, mold, folha, tons, portas_acesas=False):
+def fachada(w, h, n, c, mold, folha, tons):
     """Fachada variada pelo número da casa. Sobram 14 px no alto para o frontão."""
     A = 14
     t, b = Tela(w, h + A), Tela(w, h + A)
@@ -360,7 +344,7 @@ def fachada(w, h, n, c, mold, folha, tons, portas_acesas=False):
     for i, cx in enumerate(centros):
         aceso = sorte(n, i, 11) < .55
         if i == entrada or (i + n) % 2 == 0:
-            vao(t, b, cx, chao - alto, larg, alto, "porta", arco, mold, folha, aceso or portas_acesas)
+            vao(t, b, cx, chao - alto, larg, alto, "porta", arco, mold, folha, True)
         else:
             vao(t, b, cx, chao - alto, 16, alto - 17, "janela" if aceso else "fechada", arco, mold, folha, aceso)
     if topo == "beiral":
@@ -375,34 +359,6 @@ def rampa_telha(cor, n):
     """Telha de barro tingida pela cor da planta."""
     base = rampa(cor)
     return tuple(mistura(b, c, .28 + .22 * sorte(n, 5)) for b, c in zip(BARRO, (base[0], base[1], base[2], base[3], base[3])))
-
-
-def casarao(nome, largura, profundidade, altura, cor, moldura, cor_telhado):
-    n = ord(nome[-1]) + (3 if "_do_" in nome else 0)
-    w, h, a = largura * T, profundidade * T, altura * T
-    c, mold, tons = rampa(cor), rampa(moldura), rampa_telha(cor_telhado, n)
-    im, brilho = Image.new("RGBA", (w, h)), Image.new("RGBA", (w, h))
-    im.paste(telhado(w, h - a, tons, n, max(1, round((h - a) / 170))), (0, 0))
-    t = Tela(w, h)
-    if n % 4 != 1:  # platibanda dos lados, vista de cima
-        for x0, claro in ((0, c[3]), (w - 5, c[2])):
-            t.r(x0, 0, 5, h - a, claro)
-            t.r(x0 + (4 if x0 == 0 else 0), 0, 1, h - a, c[1])
-    if h - a > 96 and n % 3 == 0:  # claraboia
-        x, y = w // 2 - 14 + n % 5 * 9, round((h - a) * .82) - 14
-        t.r(x, y, 28, 18, tons[0])
-        t.r(x + 1, y, 26, 16, mold[3])
-        luz = Tela(w, h)
-        vidro(t, luz, x + 3, y + 2, 22, 12, n % 2 == 0, 4)
-        brilho.alpha_composite(luz.im)
-    im.alpha_composite(t.im)
-    corpo, luz = fachada(w, a, n, c, mold, FOLHAS[n % 5], tons)
-    im.alpha_composite(corpo, (0, h - a - 14))
-    brilho.alpha_composite(luz, (0, h - a - 14))
-    linhas = ImageDraw.Draw(im)
-    for x in (0, w - 1):
-        linhas.line((x, 0, x, h), fill=rgba("#2f2035"))
-    return Peca(im, (0, h), brilho, faixa=(w, 6 - h, 7, h - 6))
 
 
 def salao(t, b, x, y, folhas):
@@ -438,30 +394,6 @@ def frente_bar(w, a, n, c, mold, folhas):
     for i in range(vaos):
         salao(t, b, round((i + .5) * w / vaos) - 17, a - 51, folhas)
     return t.im, b.im
-
-
-def bar(nome, largura, profundidade, altura, cor, moldura, cor_telhado):
-    """Casa térrea com vãos abertos e toldo listrado. Sem letreiro."""
-    n = ord(nome[-1])
-    w, h, a = largura * T, profundidade * T, altura * T
-    c, mold, folhas = rampa(cor), rampa(moldura), FOLHAS[n % 5]
-    im, brilho = Image.new("RGBA", (w, h)), Image.new("RGBA", (w, h))
-    im.paste(telhado(w, h - a, rampa_telha(cor_telhado, n), n), (0, 0))
-    corpo, luz = frente_bar(w, a, n, c, mold, folhas)
-    t = Tela(w, a)
-    for x in range(2, w - 2):  # toldo
-        tom = folhas if (x - 2) // 8 % 2 else CREME
-        t.r(x, 11, 1, 9, tom[3])
-        t.r(x, 20, 1, 4 if (x - 2) % 8 in (0, 7) else 5, tom[2])
-        t.p(x, 11, tom[4])
-    sombra(t, 2, 25, w - 4, 4, 80)
-    corpo.alpha_composite(t.im)
-    im.paste(corpo, (0, h - a))
-    brilho.paste(luz, (0, h - a))
-    linhas = ImageDraw.Draw(im)
-    for x in (0, w - 1):
-        linhas.line((x, 0, x, h), fill=rgba("#2f2035"))
-    return Peca(im, (0, h), brilho, faixa=(w, 6 - h, 7, h - 6))
 
 
 def frente_tambaqui(w, a):
@@ -508,249 +440,6 @@ def frente_tambaqui(w, a):
             if t.px[x, y] in (rgba(BRANCO[1]), rgba(BRANCO[2]), rgba(BRANCO[3])) or t.px[x, y][2] > 180 and t.px[x, y][0] > 150:
                 t.p(x, y, AZUL[3] if y == 119 else AZUL[2])
     return t.im, b.im
-
-
-# --- Teatro Amazonas -------------------------------------------------------------------
-def desenho_da_cupula(lin, u):
-    """Cor da escama na fileira `lin`; `u` é a distância, em escamas, ao eixo do losango."""
-    if lin < 2 or lin in (3, 15, 21) or lin > 23:
-        return OURO
-    if lin in (2, 16):
-        return AZUL
-    if lin < 15:
-        if 4.5 - u + (15 - lin) * .8 < 2.6:  # pontas entre os losangos
-            return OURO
-        k = u + abs(lin - 9) * .8
-        return OURO if k < 1.4 else AZUL if k < 2.9 else OURO if k < 4 else VERDE
-    if lin < 21:
-        k = lin - 17 - (4 - u)
-        return OURO if abs(k) < .6 else VERDE if k > 0 else AZUL
-    return AZUL if u > 3 else VERDE
-
-
-def cupula(t, cx, topo, base, raio):
-    """Meia esfera coberta de escamas redondas, com a luz vinda da esquerda."""
-    for y in range(topo, base):
-        v = (base - y - .5) / (base - topo)
-        meia = raio * math.sqrt(1 - v ** 2.1)
-        lat = math.asin(v) / (math.pi / 2) * 26
-        for x in range(round(cx - meia), round(cx + meia)):
-            s = max(-1, min(1, (x + .5 - cx) / meia))
-            volta = math.asin(s) / math.pi * 36
-            lin = int(lat)
-            fx = (volta + lin % 2 * .5) % 1
-            queda = (2 * fx - 1) ** 2 * .5  # a ponta redonda deixa ver a fileira de baixo
-            fy = lat - lin - queda
-            if fy < 0 and lin:
-                lin -= 1
-                fx, fy = (volta + lin % 2 * .5) % 1, lat - lin
-            eixo = math.floor(volta + lin % 2 * .5) + .5 - lin % 2 * .5
-            tons = desenho_da_cupula(lin, abs((eixo + 4.5) % 9 - 4.5))
-            luz = 2.7 - 1.7 * abs(s + .3) ** 1.5 + v * .4 + ((x + y) % 2 - .5) * .3
-            if fy < .17 or (fy > .8 and lin == int(lat) - 1):
-                luz -= 1.2  # vão entre escamas
-            elif fy < .5 and .3 < fx < .6:
-                luz += .9
-            t.p(x, y, tons[max(0, min(4, round(luz)))])
-
-
-def janela_nobre(t, b, cx, y, w, h, aceso, porta=False):
-    """Vão em arco pleno do Teatro, com caixilho creme."""
-    vao(t, b, cx, y, w, h, "porta" if porta else "fechada", "pleno", CREME, MADEIRA + ("#a87058",), aceso)
-    if porta:
-        return
-    v, l = Tela(w, h, CREME[2]), Tela(w, h)
-    vidro(v, l, 1, 1, w - 2, w // 2 - 1, aceso, 3, 20)
-    vidro(v, l, 1, w // 2 + 2, w - 2, h - w // 2 - 3, aceso, 2, 9)
-    encaixa(t, b, v, l, cx - w // 2, y, "pleno")
-
-
-def teatro():
-    """Corpo e pórtico em uma imagem só; a parte ao lado do pórtico, no terraço, fica vazia."""
-    x0, y0, x1, y1 = d.TEATRO["corpo"]
-    px0, py0, px1, py1 = d.TEATRO["portico"]
-    w, h, corpo = (x1 - x0) * T, (py1 - y0) * T, (y1 - y0) * T
-    esq, larg, alto = (px0 - x0) * T, (px1 - px0) * T, (py0 - y0) * T
-    eixo = esq + larg // 2
-    t, b = Tela(w, h), Tela(w, h)
-    tons = tuple(mistura(c, "#7a3050", .3) for c in BARRO)
-    ala = corpo - 176
-
-    t.im.paste(agua(w, ala, tons, 150, 150), (0, 0))
-    for x, claro in ((0, CREME[3]), (w - 7, CREME[2])):  # platibanda dos lados
-        t.r(x, 0, 7, ala, claro)
-        t.r(x + (6 if x == 0 else 0), 0, 1, ala, CREME[0])
-        for y in range(8, ala, 32):
-            t.r(x, y, 7, 5, CREME[4])
-            t.r(x, y + 5, 7, 1, CREME[1])
-
-    # tambor da cúpula, com óculos e cornija
-    sombra(t, eixo - 134, 296, 276, 14, 110)
-    t.r(eixo - 130, 238, 260, 62, ROSA[2])
-    t.r(eixo - 130, 238, 26, 62, ROSA[3])
-    t.r(eixo + 104, 238, 26, 62, ROSA[1])
-    cornija(t, eixo - 134, 232, 268, CREME, True)
-    cornija(t, eixo - 132, 292, 264, CREME)
-    t.r(eixo - 132, 296, 264, 4, CREME[1])
-    for i in range(10):
-        pilastra(t, eixo - 128 + round(i * 27.8), 240, 6, 52, CREME)
-    for i in range(9):
-        cx = eixo - 111 + round(i * 27.8)
-        vao(t, b, cx, 251, 10, 30, "fechada", "pleno", CREME, FOLHAS[1], False)
-        b.r(cx - 3, 256, 6, 24, LUZ[1])
-        b.r(cx - 2, 253, 4, 3, LUZ[0])
-        b.r(cx - 2, 264, 4, 14, LUZ[2])
-        b.im.paste((0, 0, 0, 0), (cx, 253, cx + 1, 281))
-        b.im.paste((0, 0, 0, 0), (cx - 3, 266, cx + 3, 267))
-    cup = Tela(w, h)
-    cupula(cup, eixo, 52, 232, 124)
-    # lanterna
-    cup.r(eixo - 20, 50, 40, 6, OURO[2])
-    cup.r(eixo - 20, 50, 40, 2, OURO[4])
-    cup.r(eixo - 15, 28, 30, 22, CREME[2])
-    cup.r(eixo - 18, 25, 36, 3, CREME[4])
-    cup.r(eixo - 17, 28, 34, 1, CREME[0])
-    for i in range(24):
-        meia = round(14 * math.sqrt(1 - (i / 14) ** 2)) if i < 13 else 1
-        c = (OURO, VERDE)[i // 3 % 2] if i < 13 else OURO
-        cup.r(eixo - meia, 24 - i, 2 * meia, 1, c[2])
-        cup.r(eixo - meia + 1, 24 - i, max(1, meia // 2), 1, c[4])
-        cup.r(eixo + meia // 2, 24 - i, meia // 2, 1, c[1])
-    for i in range(5):
-        x = eixo - 14 + i * 6
-        cup.r(x, 30, 1, 20, CREME[4])
-        cup.r(x + 4, 30, 1, 20, CREME[0])
-    t.im.alpha_composite(cup.im)
-    acesa = cup.im.copy()  # a cúpula é iluminada por refletores: parte da cor dela não escurece
-    acesa.putalpha(acesa.getchannel("A").point(lambda v: v * 165 // 255))
-    b.im.alpha_composite(acesa)
-    for i in range(4):
-        b.r(eixo - 13 + i * 6, 31, 3, 18, LUZ[2])
-        b.r(eixo - 13 + i * 6, 31, 3, 3, LUZ[1])
-
-    # alas
-    parede(t, 0, ala, w, 176, ROSA, 9)
-    balaustrada(t, 0, ala, w, CREME, 14, 48)
-    cornija(t, 0, ala + 14, w, CREME, True)
-    sombra(t, 0, ala + 21, w, 4, 80)
-    cornija(t, 0, ala + 91, w, CREME)
-    sombra(t, 0, ala + 95, w, 3, 70)
-    for yy in range(corpo - 74, corpo - 10, 9):  # térreo com juntas de pedra
-        t.r(0, yy, w, 1, ROSA[1])
-        t.r(0, yy + 1, w, 1, ROSA[3])
-    t.r(0, corpo - 10, w, 10, CREME[1])
-    t.r(0, corpo - 10, w, 2, CREME[3])
-    t.r(0, corpo - 1, w, 1, CREME[0])
-    for ini, fim, n in ((0, esq, 2), (esq + larg, w, 3)):
-        passo = (fim - ini) / n
-        for i in range(n):
-            cx = round(ini + (i + .5) * passo)
-            janela_nobre(t, b, cx, ala + 36, 22, 46, sorte(ini, i, 3) < .75)
-            janela_nobre(t, b, cx, ala + 109, 22, 48, sorte(ini, i, 5) < .6)
-        for i in range(n + 1):
-            x = round(ini + i * passo) - 4
-            x = min(max(x, ini + 1 if ini else 1), fim - 9)
-            pilastra(t, x, ala + 21, 8, 70, CREME)
-            pilastra(t, x, ala + 95, 8, 71, CREME)
-
-    # pórtico: paredes, dois andares de colunas e térreo de cinco arcos
-    sombra(t, esq + larg, ala + 14, 7, 162, 90)
-    Y = alto
-    parede(t, esq, Y + 64, larg, h - Y - 64, ROSA, 4)
-    t.r(esq, Y + 80, larg, 48, ROSA[1])
-    t.r(esq, Y + 144, larg, 80, ROSA[1])
-    passo = 51
-    vaos = [eixo + (i - 2) * passo for i in range(5)]
-    for i, cx in enumerate(vaos):
-        t.r(cx - 18, Y + 80, 36, 48, ROSA[2])
-        t.r(cx - 18, Y + 144, 36, 80, ROSA[2])
-        janela_nobre(t, b, cx, Y + 90, 20, 36, i in (0, 2, 4))
-        janela_nobre(t, b, cx, Y + 158, 24, 58, i != 3)
-    sombra(t, esq, Y + 80, larg, 8, 110)
-    sombra(t, esq, Y + 144, larg, 10, 110)
-    for i in range(6):
-        x = eixo + round((i - 2.5) * passo)
-        for dx in (-10, 2):
-            xx = min(max(x + dx, esq + 2 + (12 if dx > 0 else 0)), esq + larg - 10 - (12 if dx < 0 else 0))
-            coluna(t, xx, Y + 80, 7, 48, CREME)
-            coluna(t, xx, Y + 144, 8, 72, CREME)
-    for y in (Y + 64, Y + 128):  # entablamentos
-        t.r(esq, y, larg, 16, CREME[3])
-        cornija(t, esq - 3, y, larg + 6, CREME, True)
-        t.r(esq, y + 14, larg, 2, CREME[1])
-    balaustrada(t, esq, Y + 212, larg, CREME, 14, 51)
-    cornija(t, esq - 3, Y + 226, larg + 6, CREME, True)
-    t.r(esq, Y + 233, larg, 3, ROSA[1])
-    for k, yy in enumerate(range(Y + 236, h - 10, 9)):  # térreo de pedra aparelhada
-        t.r(esq, yy, larg, 9, ROSA[2])
-        t.r(esq, yy, larg, 1, ROSA[3])
-        t.r(esq, yy + 8, larg, 1, ROSA[1])
-        for x in range(esq + 10 + k % 2 * 13, esq + larg, 26):
-            t.r(x, yy, 1, 9, ROSA[1])
-    t.r(esq, h - 10, larg, 10, CREME[1])
-    t.r(esq, h - 10, larg, 2, CREME[3])
-    t.r(esq, h - 1, larg, 1, CREME[0])
-    for cx in vaos:
-        janela_nobre(t, b, cx, h - 80, 30, 80, True, True)
-    for i in range(6):  # pilastras e lanternas do térreo
-        x = min(max(eixo + round((i - 2.5) * passo) - 4, esq + 1), esq + larg - 9)
-        pilastra(t, x, Y + 236, 8, 90, CREME)
-        t.r(x + 2, Y + 268, 4, 2, CONTORNO)
-        t.r(x + 1, Y + 276, 6, 2, CONTORNO)
-        b.r(x + 2, Y + 270, 4, 6, LUZ[2])
-        b.r(x + 3, Y + 271, 2, 4, LUZ[3])
-
-    # frontão curvo
-    meia = larg // 2
-    for i in range(-meia, meia):
-        q = abs(i + .5) / meia
-        sobe = 58 * math.sqrt(1 - (q / .74) ** 2) if q < .74 else 0
-        yy = Y + 64 - max(round(sobe), 14)
-        x = eixo + i
-        t.r(x, yy, 1, Y + 64 - yy, ROSA[3])
-        for k, c in enumerate((CREME[4], CREME[4], CREME[3], CREME[3], CREME[1], CREME[2], CREME[2], ROSA[0], ROSA[1])):
-            if yy + k < Y + 64:
-                t.p(x, yy + k, c)
-        t.p(x, yy - 1, CREME[0])
-    # relevo: medalhão com raios e guirlandas
-    for i in range(-62, 63):
-        q = abs(i)
-        if q > 15:
-            yy = Y + 44 + round(5 * math.sin((q - 15) / 47 * math.pi * 2.5)) + q // 16
-            t.r(eixo + i, yy, 1, 3, CREME[3])
-            t.p(eixo + i, yy, CREME[4])
-            t.p(eixo + i, yy + 3, ROSA[1])
-            if q % 9 == 0:
-                t.r(eixo + i - 1, yy - 3, 3, 3, CREME[2])
-    for r, c in ((15, ROSA[1]), (14, CREME[4]), (12, CREME[2]), (10, OURO[1]), (9, OURO[2])):
-        for yy in range(-r, r + 1):
-            m = round(math.sqrt(r * r - yy * yy))
-            t.r(eixo - m, Y + 40 + yy, 2 * m, 1, c)
-    t.desenho(eixo - 6, Y + 34, ("#....##....#", "##...##...##", ".#..#++#..#.", ".##.#++#.##.", "..########..", "..#.#..#.#..",
-                                 "..#.#..#.#..", "..##.##.##..", "...######...", ".....##.....", "...######..."),
-              {"#": OURO[4], "+": OURO[3]})  # lira
-    for x, y in ((esq + 6, Y + 50), (esq + larg - 7, Y + 50), (eixo, Y + 6)):  # acrotérios
-        t.r(x - 5, y - 4, 10, 4, CREME[3])
-        t.r(x - 5, y - 4, 10, 1, CREME[4])
-        for k, m in enumerate((1, 3, 4, 4, 3, 2)):
-            t.r(x - m, y - 10 + k, 2 * m, 1, CREME[3])
-            t.r(x - m, y - 10 + k, m, 1, CREME[4])
-    linhas = ImageDraw.Draw(t.im)
-    for x, a, z in ((0, 0, corpo - 1), (w - 1, 0, corpo - 1), (esq, corpo, h - 1), (esq + larg - 1, corpo, h - 1)):
-        linhas.line((x, a, x, z), fill=rgba("#2f2035"))
-    return Peca(t.im, (0, h), b.im, faixa=(w, -h + 6, 7, corpo - 6))
-
-
-def luzes_teatro():
-    """Focos dos refletores em metros: térreo, colunas, frontão, tambor da cúpula e alas."""
-    x0, y0, x1, y1 = d.TEATRO["corpo"]
-    px0, py0, px1, py1 = d.TEATRO["portico"]
-    eixo = (px0 + px1) / 2
-    focos = [(eixo + (i - 2) * 3.2, py1 - .5, 2.4, 4.2) for i in range(5)]
-    focos += [(eixo + (i - 2.5) * 3.2, py0 + 13.5, 1.9, 5.4) for i in range(6)]
-    focos += [(eixo, py0 + 3.6, 6.4, 2.6), (eixo, py0 + 7, 9, 2.2), (eixo, y0 + 16.8, 8.6, 2)]
-    focos += [(x, y1 - .5, 2.4, 6.5) for x in (x0 + 3, px1 + 1.7, px1 + 5, px1 + 8.3)]
-    return focos
 
 
 # --- Pedra da Paróquia, montada em lado.py ----------------------------------------------------------------------------

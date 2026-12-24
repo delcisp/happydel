@@ -9,7 +9,7 @@ export const GAME_PARENT_ID = 'game';
 const ZOOM_ROUNDING_TOLERANCE = 0.001;
 
 /**
- * Zoom CSS do canvas para uma área disponível em pixels CSS.
+ * Pixels CSS que cada pixel do jogo ocupa em uma área disponível em pixels CSS.
  *
  * Usa o maior múltiplo inteiro de pixels físicos que cabe, para que cada pixel do jogo ocupe
  * sempre o mesmo número de pixels da tela. Só quando nem 1x cabe o zoom fica fracionário:
@@ -23,4 +23,15 @@ export function computeZoom(
   const fit = Math.min(availableWidth / GAME_WIDTH, availableHeight / GAME_HEIGHT);
   const physicalZoom = Math.floor(fit * devicePixelRatio + ZOOM_ROUNDING_TOLERANCE);
   return physicalZoom >= 1 ? physicalZoom / devicePixelRatio : fit;
+}
+
+/**
+ * Pixels do canvas por pixel do jogo com a câmera afastada, para o zoom de `computeZoom`.
+ *
+ * É o menor canvas em que a câmera pode ir à metade do zoom sem descartar pixels: 2 se cada pixel
+ * do jogo ocupa um número par de pixels físicos e, se for ímpar, a resolução física inteira.
+ */
+export function computeCanvasScale(zoom: number, devicePixelRatio: number): number {
+  const physicalZoom = Math.max(1, Math.round(zoom * devicePixelRatio));
+  return physicalZoom % 2 === 0 ? 2 : physicalZoom;
 }

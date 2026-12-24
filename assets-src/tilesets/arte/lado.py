@@ -133,7 +133,7 @@ def casarao_lado(nome, largura, profundidade, altura, cor, moldura, cor_telhado,
         y0, y1 = h * k // quantos, h * (k + 1) // quantos
         tons = rampa_telha(cor_telhado, n)
         teto = agua(y1 - y0, w - H, tons, (0, 46, 0, 60)[n % 4], round((w - H) * .42))
-        corpos.append((y0, y1, teto, *fachada(y1 - y0, 112 if dois else H, n, c, mold, FOLHAS[n % 5], tons, True)))
+        corpos.append((y0, y1, teto, *fachada(y1 - y0, 112 if dois else H, n, c, mold, FOLHAS[n % 5], tons)))
     return casa(w, h, H, H + (10 if dois else A), (c, mold, FOLHAS[n0 % 5]), corpos, ponta, direita)
 
 

@@ -44,10 +44,13 @@ def colisao():
     gy, gx = np.mgrid[GY0:GY1, GX0:GX1] + .5
     c.solido &= ~montar_arte.na_praca(gx, gy, d.PRACA["borda"])
     tx0, _, tx1, ty1 = d.TEATRO["portico"]
-    fechados = d.JARDINS + [d.TEATRO["corpo"], d.PAROQUIA["lote"], d.PALCO, d.MESA_AMIGOS, d.MONUMENTO]
+    fechados = d.JARDINS + [d.TEATRO["corpo"], d.PAROQUIA["lote"], d.PALCO, d.MESA_AMIGOS, *d.MONUMENTO_BLOCOS]
     fechados += [(tx0, d.TEATRO["corpo"][3], tx1, ty1 + 1)]  # pórtico e a grade na frente da porta
     fechados += [ret for ret, *_ in d.MUROS + d.GRADES + d.QUIOSQUES + list(d.PREDIOS.values())]
     fechados += list(d.BARRACAS.values())
+    # embaixo dos toldos a Del sumiria, entre as mesas e a parede
+    fechados += [(x0, y0 - 1, x1, y0) for k, ((x0, y0, x1, _), *_) in d.PREDIOS.items()
+                 if k.startswith("bar_") and montar_arte.na_costa_azevedo(x0, y0)]
     fechados += [(x, y, x + 2, y + 1) for x, y in d.MESAS_TAMBAQUI + d.MESAS_BARES]
     soltos = d.BANCOS_OSM + d.PLANTAS + d.LIXEIRAS_OSM + d.POSTES_OSM + d.POSTES_EXTRAS
     soltos += [(x, y) for x, y, _ in d.ARVORES_OSM] + montar_arte.bolas()
@@ -73,6 +76,8 @@ def salvar(c):
         "colisao": [objeto("", x * T, y * T, w * T, h * T) for x, y, w, h in montar_arte.retangulos(c.solido)],
         "pontos": [ponto(k, *p) for k, p in d.PONTOS.items()],
         "rotulos": [ponto(k, *p) for k, p in d.ROTULOS.items()],
+        "vistas": [objeto(k, (x0 - GX0) * T, (y0 - GY0) * T, (x1 - x0) * T, (y1 - y0) * T)
+                   for k, (x0, y0, x1, y1) in d.VISTAS.items()],
     }
     camadas = [dict(id=i, name=nome, type="objectgroup", x=0, y=0, opacity=1, visible=True, draworder="topdown",
                     objects=objs) for i, (nome, objs) in enumerate(grupos.items(), 1)]

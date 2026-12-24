@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { computeZoom, GAME_HEIGHT, GAME_WIDTH } from '../../src/config/display';
+import { computeCanvasScale, computeZoom, GAME_HEIGHT, GAME_WIDTH } from '../../src/config/display';
+import { vistaZoom } from '../../src/systems/cameraFrame';
 
 const SIZES = [
   [480, 270],
@@ -48,5 +49,25 @@ describe('computeZoom', () => {
 
   it('1097,14 px em 175% preenche 1920 px, apesar do arredondamento (BUG-01)', () => {
     expect(computeZoom(1097.142822, 617.142822, 1.75) * 1.75).toBeCloseTo(4, 3);
+  });
+});
+
+describe('computeCanvasScale', () => {
+  it.each(cases)('$width x $height em $ratio: pixel do canvas inteiro na tela', (testCase) => {
+    const { width, height, ratio } = testCase;
+    const zoom = computeZoom(width, height, ratio);
+    const canvasScale = computeCanvasScale(zoom, ratio);
+    const physicalPerCanvasPixel = (zoom * ratio) / canvasScale;
+    expect(physicalPerCanvasPixel).toBeCloseTo(Math.round(physicalPerCanvasPixel), 9);
+    // Com a câmera afastada, cada pixel do mapa ocupa a metade, arredondada para cima.
+    const physicalZoom = Math.round(zoom * ratio);
+    expect(vistaZoom(canvasScale) * physicalPerCanvasPixel).toBeCloseTo(
+      physicalZoom > 1 ? Math.ceil(physicalZoom / 2) : 0.5,
+      9,
+    );
+  });
+
+  it('nunca é menor que 1, mesmo quando 1x não cabe', () => {
+    expect(computeCanvasScale(computeZoom(240, 100, 1), 1)).toBe(1);
   });
 });
