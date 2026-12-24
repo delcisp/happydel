@@ -62,7 +62,7 @@ async function hasSquarePixels(page: Page, png: Buffer, size: number): Promise<b
 
 function expectPostcardSize(png: Buffer): void {
   expect(png.subarray(1, 4).toString()).toBe('PNG');
-  expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1920, 1080]);
+  expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([2400, 1350]);
 }
 
 for (const closeKey of ['e', 'Escape', 'Enter', 'Space']) {
@@ -106,7 +106,7 @@ test('P salva o postal no mapa e na vista, sem repetir', async ({ page }) => {
 
   const mapPng = await savePostcard(page);
   expectPostcardSize(mapPng);
-  expect(await hasSquarePixels(page, mapPng, 4)).toBe(true);
+  expect(await hasSquarePixels(page, mapPng, 5)).toBe(true);
 
   await page.waitForTimeout(500);
   await page.keyboard.down('p');
@@ -121,7 +121,7 @@ test('P salva o postal no mapa e na vista, sem repetir', async ({ page }) => {
   await expect.poll(() => viewProgress(page)).toBe(1);
   const viewPng = await savePostcard(page);
   expectPostcardSize(viewPng);
-  expect(await hasSquarePixels(page, viewPng, 4)).toBe(true);
+  expect(await hasSquarePixels(page, viewPng, 5)).toBe(true);
   expect(viewPng.equals(mapPng)).toBe(false);
   expect(problems).toEqual([]);
 });

@@ -8,6 +8,8 @@ import { aboveHead, createBalloon } from './balloon';
 import { addPixelText, PIXEL_TEXT_CAP_HEIGHT, PIXEL_TEXT_CAP_TOP } from './pixelFont';
 
 const SCREEN_MARGIN = 4;
+/** A fala de quem está no alto da tela desce até aqui, para baixo do aviso de teste. */
+const HIGHEST_TIP = 40;
 /** As outras peças da interface ficam em 0. */
 const BEHIND_INTERFACE = -1;
 const OUTLINE = [-1, 0, 1].flatMap((x) => [-1, 0, 1].map((y) => [x, y] as const));
@@ -32,7 +34,7 @@ export function createCallOverlay(scene: Phaser.Scene): void {
       // Perto da borda, a fala inteira continua na tela.
       const half = Math.ceil(mark.getBounds().width / 2) + SCREEN_MARGIN;
       mark
-        .setPosition(Math.min(Math.max(at.x, half), GAME_WIDTH - half), at.y)
+        .setPosition(Math.min(Math.max(at.x, half), GAME_WIDTH - half), Math.max(at.y, HIGHEST_TIP))
         .setVisible(true);
     }
   };

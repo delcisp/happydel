@@ -94,18 +94,16 @@ for (const { scale, viewport, seen } of SCREENS) {
   });
 }
 
-for (const [scale, viewport, width] of [
-  [1, { width: 500, height: 300 }, 640],
-  [2, { width: 1280, height: 720 }, 640],
-  [3, { width: 1500, height: 850 }, 720],
-  [4, { width: 1920, height: 1080 }, 640],
-] as const) {
+for (const { scale, viewport } of SCREENS) {
   test(`na frente do Teatro a câmera se afasta menos, com tela em ${scale}x`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await serveTestMap(page, [], TEST_VISTA, {}, [], {}, 'teatro');
     await openWorld(page);
     await walkPast(page, 'ArrowRight', TEST_VISTA.zone.x + 20);
-    await expectView(page, { width, height: (width * 9) / 16 });
+    await expectView(page, { width: 640, height: 360 });
+    if (scale === 4) {
+      await expectSharp(page, scale, 640);
+    }
     const frame = await readFrame(page);
     expect(isInside(TEST_VISTA.subject, frame.camera), 'Teatro inteiro na tela').toBe(true);
     expect(isPlayerSeen(frame)).toBe(true);

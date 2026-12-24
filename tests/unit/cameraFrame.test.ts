@@ -37,7 +37,7 @@ describe('vistaZoom', () => {
 
 describe('closeVistaZoom', () => {
   it('mostra mais que a câmera normal e nunca mais mapa que a outra vista', () => {
-    expect(SCALES.map(closeVistaZoom)).toEqual([0.75, 1.5, 2, 3, 3, 4, 5, 6]);
+    expect(SCALES.map(closeVistaZoom)).toEqual([0.75, 1.5, 2.25, 3, 3.75, 4.5, 5.25, 6]);
     for (const scale of SCALES) {
       expect(closeVistaZoom(scale)).toBeLessThan(scale);
       expect(closeVistaZoom(scale)).toBeGreaterThanOrEqual(vistaZoom(scale));

@@ -181,10 +181,10 @@ export class WorldScene extends Phaser.Scene {
   /** Refeito a cada quadro, então acompanha também o redimensionamento da janela. */
   private placeCamera(): void {
     // O canvas maior custa mais para desenhar, então só existe enquanto a câmera está afastada.
-    setCanvasDetail(this.scale, this.vistaProgress > 0);
+    const isClose = this.vista !== undefined && CLOSE_VISTAS.includes(this.vista.name);
+    setCanvasDetail(this.scale, this.vistaProgress === 0 ? 'jogo' : isClose ? 'janela' : 'metade');
     const figure = this.delFigure();
     const near = followFrame(figure, this.mapSize);
-    const isClose = this.vista !== undefined && CLOSE_VISTAS.includes(this.vista.name);
     const zoom = (isClose ? closeVistaZoom : vistaZoom)(canvasScale(this));
     this.cameraFrame = this.vista
       ? blendFrames(

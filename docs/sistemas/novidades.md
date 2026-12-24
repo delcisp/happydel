@@ -11,10 +11,10 @@ Estado: em revisão. Telescópio, violinista, postal da noite e chamadas das bar
 Quatro quadros de 400 ms no ponto `violinista`. Recebe a luz do mapa uma vez e barra a Del com a área dos pés, como os figurantes. Sem tecla E e sem fala.
 
 ## Postal da noite
-- **P** salva `happydel-postal.png`, de 1920 × 1080, no aparelho de quem joga. Vale no mapa e na vista do telescópio; não vale durante uma conversa, enquanto a vista fecha, na abertura nem na tela inicial (lá, P é "Privacidade"). Segurar P não repete, e a próxima foto só sai depois do clarão de 0,35 s.
+- **P** salva `happydel-postal.png`, de 2400 × 1350, no aparelho de quem joga. Vale no mapa e na vista do telescópio; não vale durante uma conversa, enquanto a vista fecha, na abertura nem na tela inicial (lá, P é "Privacidade"). Segurar P não repete, e a próxima foto só sai depois do clarão de 0,35 s.
 - A cena é desenhada de novo em uma textura fora da tela, sem a interface, e baixada por um link com `download`. Nada vai para servidor.
 - Moldura creme, com o letreiro e "Uma noite no centro de Manaus", textos da tela inicial.
-- **Zoom sempre inteiro:** de perto, 4 pixels por pixel do jogo; com a câmera afastada, 2. A moldura tapa as bordas da cena, e a Del sai sempre inteira. Com a câmera afastada, em alguns tamanhos de janela o postal mostra um pouco mais do mapa que a tela: a alternativa seria pixel de tamanhos diferentes.
+- **Zoom sempre inteiro:** de perto, 5 pixels por pixel do jogo; na frente do Teatro, 3; no monumento, 2 ou 3. A moldura tapa as bordas da cena, e a Del sai sempre inteira. Com a câmera afastada, em alguns tamanhos de janela o postal mostra um pouco mais do mapa que a tela: a alternativa seria pixel de tamanhos diferentes.
 
 ## Chamadas das barracas
 Falas em `VENDOR_CALLS`, em `src/data/calls.ts`, aprovadas pela Delciane em 24/12/2026. Os cinco donos novos (`StallOwner`) ficam nos pontos `dono_*`, atrás do balcão, sem conversa e sem tecla E.

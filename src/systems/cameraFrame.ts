@@ -24,12 +24,11 @@ export function vistaZoom(canvasScale: number): number {
 }
 
 /**
- * O mesmo para uma vista mais próxima: três quartos de `canvasScale`, inteiro a partir de 3x. Em 1x
- * e 2x não há inteiro que sirva, e a vista perde um pouco de nitidez para não ficar longe.
+ * O mesmo para uma vista mais próxima: três quartos de `canvasScale`, para mostrar o mesmo trecho
+ * em qualquer janela. Só é inteiro em múltiplos de 4; nas outras, perde um pouco de nitidez.
  */
 export function closeVistaZoom(canvasScale: number): number {
-  const zoom = canvasScale * 0.75;
-  return canvasScale < 3 ? zoom : Math.floor(zoom);
+  return canvasScale * 0.75;
 }
 
 /** Entra ao pisar na zona e só sai ao passar da folga em volta dela. */

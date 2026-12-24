@@ -112,7 +112,7 @@ export class OpeningScene extends Phaser.Scene {
 
     this.cameras.main.setOrigin(0).fadeIn(FADE_IN_MS, 15, 24, 51);
     // Antes do primeiro enquadramento, que depende do tamanho do canvas.
-    setCanvasDetail(this.scale, true);
+    setCanvasDetail(this.scale, 'metade');
     this.cameraTarget = () => this.arrivalFrame();
     this.cameraMs = 0;
     this.cameraFrom = this.arrivalFrame();
@@ -319,7 +319,7 @@ export class OpeningScene extends Phaser.Scene {
       const { x, y } = this.frame;
       this.frame = { ...this.frame, x: Math.round(x), y: Math.round(y) };
     }
-    setCanvasDetail(this.scale, this.frame.width !== GAME_WIDTH);
+    setCanvasDetail(this.scale, this.frame.width === GAME_WIDTH ? 'jogo' : 'metade');
     this.cameras.main
       .setZoom(this.scale.width / this.frame.width)
       .setScroll(this.frame.x, this.frame.y);
