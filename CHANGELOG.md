@@ -1,5 +1,9 @@
 # Changelog
 
+## Jurídico e conformidade (24/12/2026)
+- Agente `legal-reviewer`, que revisa cada etapa antes do PR.
+- Primeira revisão do projeto, em `docs/juridico.md`.
+
 ## Etapa 3: personagem (aguardando aprovação)
 - Del em quatro direções, com repouso e caminhada, a partir da frente aprovada.
 - Movimento com setas e WASD a 80 px/s, sombra e câmera, no lugar do marcador de teste.

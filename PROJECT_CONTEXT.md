@@ -28,6 +28,7 @@
 | Equipe | Subagentes reais, no máximo quatro ao mesmo tempo |
 
 ## Pendências da Delciane
+**Jurídico:** pontos e conferência antes de publicar em `docs/juridico.md`.
 **Antes da Etapa 4:** cores do Manauara House; mesa na calçada ou dentro; quiosques verdes; letreiros de comércios reais; medidas do Largo (OpenStreetMap ainda sem acesso).
 **Antes da Etapa 5:** roupas dos cinco personagens; fala exata do Luiz Felipe; fala da Barraca da Venezuelana; aparência dos vendedores; grafia das falas; jogar no celular ou não.
 **Antes da Etapa 6:** carro (cor, modelo, sentido de chegada); aparência do motorista.
