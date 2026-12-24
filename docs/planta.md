@@ -7,16 +7,16 @@ Os dados derivados do OpenStreetMap neste repositório (`largo_dados.py` e `larg
 ## Orientação e recorte
 Topo da tela = oeste real (Teatro) · direita = norte (Rua 10 de Julho) · esquerda = sul (Rua José Clemente) · embaixo = leste (Rua Costa Azevedo).
 
-Recorte em metros: gx de -88 a 66, gy de -30 a 124, ou 154 × 154 blocos. Para achar um ponto no arquivo: `x = (gx + 88) × 16`, `y = (gy + 30) × 16`. São 6 m a mais embaixo do que o previsto, para a câmera não mostrar vazio na Rua Costa Azevedo. O fundo do Teatro passa do topo.
+Recorte em metros: gx de -88 a 66, gy de -30 a 122, ou 154 × 152 blocos. Para achar um ponto no arquivo: `x = (gx + 88) × 16`, `y = (gy + 30) × 16`.
 
 As ruas acabam em grades brancas de metal, como a da foto `area_lateral_fachadas_ref`.
 
 ## Lugares
 | Lugar | Posição (gx, gy) | Fonte |
 | --- | --- | --- |
-| Teatro Amazonas | corpo -13 a 20, até 5; pórtico até 12 | OSM 794449274 |
+| Teatro Amazonas | corpo -8 a 14, de -6 a 9; pórtico até 12 | foto da frente enviada pela Delciane; menor que o real (OSM 794449274) para caber inteiro na tela |
 | Terraço, jardim, duas escadas e rampas | -30 a 33, até 44 | OSM 1361474875 (pista); fotos aéreas e da escadaria (resto) |
-| Monumento | -7 a 2, 72 a 81 | OSM 1155910709 |
+| Monumento | -7 a 2, 72 a 81 | OSM 1155910709; desenho pela foto da Delciane |
 | Praça das ondas | oval com centro em (-4, 79) | árvores e bancos do OSM; `largo_imagem_aerea_01` |
 | Paróquia de São Sebastião | 51 em diante, 55 a 77 | OSM 794449845 |
 | Manauara House | -84 a -72, 85 a 98 | OSM 1517246632; `area_lateral_fachadas_ref` |
@@ -35,7 +35,7 @@ Os outros prédios são casarões sem nome. A fonte de cada objeto está em `ass
 O OpenStreetMap não traz estes itens. Foram estimados olhando as referências, na maioria capturas do Google, sem decalque. São provisórios: fotos próprias ou medidas da Delciane devem substituí-los antes de publicar o jogo. As cores de cinco fachadas vieram das mesmas imagens: Tambaqui de Boa e os casarões `f`, `g`, `k` e `l`.
 - Largura de ruas e calçadas (o OSM só dá o eixo), balaustradas, jardim e escadas.
 - Quiosques verdes, bolas de pedra e grades. Só um quiosque tem medida no OSM.
-- Alturas das fachadas e cúpula, posta mais à frente para aparecer no recorte.
+- Alturas das fachadas.
 - Três casarões sem lote no OSM: (-88, 43), (51, 77) e (51, 92).
 - Três plantas baixas entre árvores muito juntas na borda da praça, para não sobrar vão estreito.
 
@@ -46,8 +46,9 @@ Decisão da Delciane em 23/12/2026: mais luzes. Posições estimadas nas zonas e
 - Ruas José Clemente e 10 de Julho: casas, bares e Paróquia com a fachada virada para o Largo, e não para o jogador, em fileiras sem área verde (decisão da Delciane em 23/12/2026). Alguns lotes cresceram até encostar no vizinho.
 - Quatro árvores a menos na parte de cima da praça (decisão da Delciane em 23/12/2026).
 - Rua Costa Azevedo: fileira fechada de casas e três bares, sem área verde (decisão da Delciane em 23/12/2026). A largura e a cor de cada casa são inventadas onde o OpenStreetMap não tem lote.
+- Bancos virados para dentro do Largo (decisão da Delciane em 23/12/2026).
 - 16 postes extras (`POSTES_EXTRAS`): praça, ruas laterais, Costa Azevedo, terraço do Teatro e mesa dos amigos. Ocupam 1 bloco cada.
-- Refletores no chão, sem colisão: monumento, Teatro, jardins baixos e balcão entre as escadas.
+- Refletores no chão, sem colisão: monumento, Teatro, vasos, jardins baixos e nicho entre as escadas.
 - Poças de luz nas portas e janelas acesas, nos quiosques, nos guarda-sóis do Tambaqui e no palco (rosa e âmbar).
 
 A noite e as poças já saem pintadas. `largo-luz.png` diz a cor que a Del recebe em cada ponto.
@@ -55,7 +56,7 @@ A noite e as poças já saem pintadas. `largo-luz.png` diz a cor que a Del receb
 ## Dúvidas
 - **Quiosque de açaí:** o OSM marca um em (-41, 38). Não foi desenhado, porque nenhuma foto o confirma.
 1. **Tambaqui de Boa:** a casa branca e azul é a quinta a partir da esquina nas fotos, o que leva ao lote de 50 a 62. O lote tem 12 m, mais largo do que a casa parece. O ponto do restaurante real no OSM cai no mesmo lote, mas nas fotos ele fica duas casas adiante.
-2. **Rua Costa Azevedo:** a frente real dá para a praça. No jogo a fachada fica virada para o jogador, para as casas e bares aparecerem; as mesas ficam na calçada do lado da praça.
+2. **Rua Costa Azevedo:** de frente para a praça, como na real (decisão da Delciane em 24/12/2026). A câmera vê as casas por trás; telhados, claraboias e caixas d'água são inventados.
 3. **Paróquia:** a porta dá para a Rua 10 de Julho, virada para o Largo, como na real.
 4. **Árvores:** as fotos aéreas mostram mais copas embaixo e à esquerda da praça do que o OSM marca.
 5. **Sentido do carro** na Rua 10 de Julho: pendente.

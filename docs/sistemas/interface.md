@@ -34,4 +34,6 @@ addPixelText(scene, x, y, 'É aqui?', PALETTE.whiteLight).setMaxWidth(400);
 - Todas as falas já aprovadas em `GAME_DESIGN.md` foram conferidas: nenhuma usa caractere que falte.
 
 ## Painel da etapa
+A `UIScene` tem câmera própria (`useScreenCamera`): a interface é sempre desenhada em 480 × 270 e não muda quando a câmera do mapa se afasta.
+
 O painel é uma faixa no alto à esquerda. Quando a Del chega perto dele, nos cantos do mundo, o painel passa para baixo, e vice-versa. Assim nunca cobre a Del. Por isso `testHud.ts` lê a posição na `WorldScene`; é provisório, para as entregas de teste.

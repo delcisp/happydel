@@ -1,5 +1,7 @@
-"""Objetos da praça: árvore, banco, lixeira, poste, mesa e monumento."""
+"""Objetos da praça: árvore, banco, lixeira, poste e mesa."""
 import math
+
+from PIL import Image
 
 from base import Peca, Tela, rgba, sorte
 from barracas import TABUA, copo
@@ -58,21 +60,59 @@ def arvore(semente=0):
     return Peca(t.im, (45, 98), None, (0, -4, 40, 13))
 
 
-def banco():
-    """Ripas de madeira em pés de ferro."""
+def banco(vira):
+    """Ripas de madeira em pés de ferro. `vira` é para onde olha quem senta: baixo, cima, esquerda ou direita."""
+    if vira in ("esquerda", "direita"):
+        return banco_de_lado(vira == "esquerda")
     t = Tela(24, 20)
-    for y, c in ((1, 4), (4, 3), (7, 3)):
-        t.r(1, y, 22, 2, TABUA[c])
-        t.r(1, y + 2, 22, 1, TABUA[0])
-    t.r(1, 10, 22, 3, TABUA[4])
-    t.r(1, 12, 22, 1, TABUA[2])
-    t.r(1, 13, 22, 1, TABUA[0])
-    for x in (2, 19):
-        t.r(x, 1, 1, 9, FERRO[2])
-        t.r(x, 14, 3, 5, FERRO[1])
-        t.r(x, 14, 1, 5, FERRO[2])
+    if vira == "cima":  # assento atrás, encosto de costas para quem vê
+        t.r(1, 1, 22, 2, TABUA[4])
+        t.r(1, 3, 22, 1, TABUA[1])
+        for y in (5, 8, 11):
+            t.r(1, y, 22, 2, TABUA[2])
+            t.r(1, y, 22, 1, TABUA[3])
+            t.r(1, y + 2, 22, 1, TABUA[0])
+        for x in (4, 18):  # ferros que seguram o encosto por trás
+            t.r(x, 4, 2, 15, FERRO[1])
+            t.r(x, 4, 1, 15, FERRO[2])
+    else:
+        for y, c in ((1, 4), (4, 3), (7, 3)):
+            t.r(1, y, 22, 2, TABUA[c])
+            t.r(1, y + 2, 22, 1, TABUA[0])
+        t.r(1, 10, 22, 3, TABUA[4])
+        t.r(1, 12, 22, 1, TABUA[2])
+        t.r(1, 13, 22, 1, TABUA[0])
+        for x in (2, 19):
+            t.r(x, 1, 1, 9, FERRO[2])
+            t.r(x, 14, 3, 5, FERRO[1])
+            t.r(x, 14, 1, 5, FERRO[2])
     t.contorna()
     return Peca(t.im, (12, 18), None, (0, -1, 13, 4))
+
+
+def banco_de_lado(espelha):
+    """Visto de cima e de lado: encosto à esquerda e assento à direita, ou o contrário."""
+    t = Tela(17, 34)
+    for y in (12, 28):  # pés da frente e de trás
+        t.r(3, y, 2, 5, FERRO[1])
+        t.r(13, y, 2, 5, FERRO[1])
+        t.r(13, y, 1, 5, FERRO[2])
+    t.r(5, 8, 10, 20, TABUA[4])  # assento, com as ripas ao comprido
+    for x in (8, 11):
+        t.r(x, 8, 1, 20, TABUA[1])
+    t.r(14, 8, 1, 20, TABUA[3])
+    t.r(5, 8, 1, 20, TABUA[1])  # sombra do encosto
+    t.r(5, 28, 10, 2, TABUA[2])
+    t.r(5, 29, 10, 1, TABUA[0])
+    t.r(1, 1, 2, 20, TABUA[4])  # alto do encosto
+    t.r(3, 1, 2, 20, TABUA[3])
+    t.r(1, 21, 4, 8, TABUA[2])  # ponta do encosto, com as três ripas
+    for y in (23, 26):
+        t.r(1, y, 4, 1, TABUA[0])
+    t.r(4, 20, 1, 11, FERRO[2])
+    t.contorna()
+    im = t.im.transpose(Image.Transpose.FLIP_LEFT_RIGHT) if espelha else t.im
+    return Peca(im, (8, 32), None, (0, -9, 9, 13))
 
 
 def lixeira():
@@ -187,76 +227,3 @@ def mesa_amigos():
     t.r(32, 21, 5, 2, "#e0a050")
     t.contorna()
     return Peca(t.im, (2, 47), None, (32, -8, 33, 12))
-
-
-def monumento():
-    """Três degraus, pedestal e coluna com capitel simples. O que fica no alto espera a Delciane."""
-    alto = 80  # quanto a coluna passa da área de 144 x 144
-    t = Tela(144, 144 + alto)
-    sulco, face, piso, claro, luz = PEDRA
-    pisado, espelho = "#94919a", "#6c6d82"  # degraus mais escuros que o pedestal
-
-    def bloco(x, y, w, h, frente, topo=claro, cara=piso, quina=luz):
-        """Pedra vista de cima e de frente: topo de h px, face de `frente` px e quina clara."""
-        t.r(x - 1, y - 1, w + 2, h + frente + 2, sulco)
-        t.r(x, y, w, h, topo)
-        t.r(x, y + h, w, frente, cara)
-        t.r(x, y + h - 1, w, 2, quina)
-        sombreado = face if cara == piso else sulco
-        t.r(x + w - 2, y + h + 1, 2, frente - 1, sombreado)
-        t.r(x, y + h + frente - 1, w, 1, sombreado)
-
-    def sombra(x, y, w, h):
-        for yy in range(y, y + h):
-            for xx in range(x, x + w):
-                if t.cheio(xx, yy):
-                    c = t.px[xx, yy]
-                    t.px[xx, yy] = (*(round(v * f) for v, f in zip(c[:3], (.66, .68, .78))), 255)
-
-    for i in range(3):  # degraus
-        x, w, base = i * 10, 144 - 20 * i, alto + 144 - 14 * i
-        bloco(x, alto + 8 * i, w, base - 7 - alto - 8 * i, 7, pisado, espelho, piso)
-        for k in range(12 + 4 * i, w - 4, 20):
-            t.r(x + k, base - 6, 1, 6, sulco)
-            t.r(x + k, base - 14, 1, 6, face)
-        t.r(x + 8, alto + 8 * i + 8, 1, base - 24 - alto - 8 * i, face)
-        t.r(x + w - 9, alto + 8 * i + 8, 1, base - 24 - alto - 8 * i, face)
-    chao = alto + 104
-    sombra(40, chao - 60, 76, 64)
-    # pedestal: base, corpo com almofadas e cornija
-    bloco(30, chao - 34, 84, 26, 8)
-    bloco(34, chao - 40, 76, 26, 6)
-    bloco(38, chao - 62, 68, 20, 34)
-    t.r(38, chao - 41, 68, 3, face)
-    for x, w in ((43, 13), (60, 24), (88, 13)):
-        t.r(x, chao - 34, w, 21, face)
-        t.r(x + 1, chao - 33, w - 1, 20, luz)
-        t.r(x + 1, chao - 33, w - 2, 19, claro)
-    bloco(32, chao - 70, 80, 22, 7)
-    # base da coluna e fuste
-    sombra(54, chao - 72, 46, 23)
-    bloco(48, chao - 80, 48, 18, 8)
-    bloco(52, chao - 86, 40, 16, 7)
-    fuste = (face, piso, claro, luz, luz, claro, claro, piso, piso, face, face, sulco)
-    pe = chao - 73
-    for y in range(pe):
-        meia = {1: 18, 2: 19, 3: 19, 4: 18, 5: 16, 6: 17, 7: 16}.get(pe - y, 14)
-        for x in range(-meia, meia):
-            c = fuste[(x + meia) * 12 // (2 * meia)]
-            if pe - y > 9 and (x + 14) % 4 == 3:  # caneluras
-                c = PEDRA[max(0, PEDRA.index(c) - 1)]
-            t.p(72 + x, y, c)
-        t.p(72 - meia - 1, y, sulco)
-        t.p(72 + meia, y, sulco)
-    for d, c in ((5, face), (8, sulco)):
-        t.r(56, pe - d, 32, 1, c)
-    t.r(53, pe, 38, 1, sulco)
-    # capitel: laje no alto e dois anéis que se fecham até o fuste
-    t.im.paste((0, 0, 0, 0), (0, 0, 144, 17))
-    for y, meia, c in ((14, 17, piso), (15, 17, piso), (16, 16, face), (12, 20, claro), (13, 20, piso)):
-        t.r(72 - meia, y, 2 * meia, 1, c)
-        t.p(72 - meia - 1, y, sulco)
-        t.p(72 + meia, y, sulco)
-    bloco(50, 1, 44, 5, 5)
-    t.contorna("#33344f")
-    return Peca(t.im, (0, 144 + alto), faixa=(144, -138, 6, 138))

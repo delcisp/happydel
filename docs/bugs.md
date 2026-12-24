@@ -102,4 +102,16 @@ Nenhum bug impede o uso. BUG-01, BUG-03 e BUG-04 foram corrigidos e têm teste a
 - **Gravidade:** baixa (visual).
 - **Passos:** dar a volta por trás do palco e parar em (-34,5, -5).
 - **Esperado:** dar para saber onde ela está.
-- **Obtido:** ela some por completo em uma faixa de uns 8 por 3 m, a maior do mapa. Também some, em áreas menores, atrás das três árvores grandes, como em (-36,8, 83).
+- **Obtido:** ela some por completo em uma faixa de uns 8 por 3 m, a maior do mapa. Também some, em áreas menores, atrás das três árvores grandes, como em (-36,8, 83), e da estátua do monumento, em (-2,6, 72).
+
+## BUG-13: guarda-sóis dos bares sem mesa à vista, e a Del coberta entre eles (corrigido)
+- **Gravidade:** média (visual).
+- **Passos:** andar pela calçada da Rua Costa Azevedo em frente aos três bares.
+- **Esperado:** ver as mesas e a Del.
+- **Obtido:** o toldo tapa as mesas, e a Del fica entre o guarda-sol e o toldo.
+- **Correção:** mesas 1 m mais perto da rua, toldo mais curto e a faixa embaixo dele fechada.
+
+## BUG-14: em janela de 1440 × 810, a ponta da cúpula do Teatro sai da tela (corrigido)
+- **Gravidade:** média (visual).
+- **Passos:** na vista do Teatro, descer até y = 784 do mapa.
+- **Correção:** zona da vista 2 m mais curta, para a câmera voltar antes disso.

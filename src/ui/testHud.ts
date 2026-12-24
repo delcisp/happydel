@@ -1,5 +1,5 @@
 import type Phaser from 'phaser';
-import { GAME_HEIGHT, TILE_SIZE } from '../config/display';
+import { GAME_HEIGHT, GAME_WIDTH, TILE_SIZE } from '../config/display';
 import { PALETTE } from '../config/palette';
 import { SCENE_KEYS } from '../config/sceneKeys';
 import { DEL_HEIGHT } from '../entities/Del';
@@ -61,12 +61,14 @@ function keepPlayerVisible(
   const update = (): void => {
     const player = world.getPlayer();
     const camera = world.getCameraPosition();
-    const playerX = player.x - camera.x;
-    const feetY = player.y - camera.y;
+    // Com a câmera afastada a Del fica menor na tela, e o painel não.
+    const scale = GAME_WIDTH / camera.width;
+    const playerX = (player.x - camera.x) * scale;
+    const feetY = (player.y - camera.y) * scale;
     const isCovered =
       playerX < panel.x + width + TILE_SIZE &&
       feetY > panel.y - TILE_SIZE &&
-      feetY - DEL_HEIGHT < panel.y + height + TILE_SIZE;
+      feetY - DEL_HEIGHT * scale < panel.y + height + TILE_SIZE;
     if (isCovered) {
       panel.setY(panel.y === top ? bottom : top);
     }

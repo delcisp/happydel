@@ -17,7 +17,7 @@ const game = new Phaser.Game({
   backgroundColor: PALETTE.nightSky,
   pixelArt: true,
   roundPixels: true,
-  // O zoom é calculado em BootScene; a centralização é do CSS de index.html.
+  // O tamanho e o zoom são calculados em BootScene; a centralização é do CSS de index.html.
   scale: { mode: Phaser.Scale.NONE },
   scene: [BootScene, PreloadScene, TitleScene, WorldScene, UIScene],
 });

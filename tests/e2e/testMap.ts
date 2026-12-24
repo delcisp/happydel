@@ -10,12 +10,24 @@ export const TEST_MAP = {
   wall: { x: 440, y: 150, width: 80, height: 2 },
 };
 
+/** A Del chega à zona andando uns 60 px para a direita. */
+export const TEST_VISTA = {
+  zone: { x: 540, y: 200, width: 200, height: 100 },
+  subject: { x: 400, y: 20, width: 384, height: 336 },
+};
+/** Fora do mapa: sem isto, os testes de movimento passariam pela vista. */
+const UNREACHABLE_VISTA = {
+  zone: { x: -1000, y: 0, width: 16, height: 16 },
+  subject: { x: 0, y: 0, width: 16, height: 16 },
+};
+
 const COLUMNS = 60;
 const ROWS = 34;
 
 export async function serveTestMap(
   page: Page,
   labels: readonly { name: string; x: number; y: number }[] = [],
+  vista: typeof TEST_VISTA = UNREACHABLE_VISTA,
 ): Promise<void> {
   const objectLayer = (name: string, objects: readonly object[]): object => ({
     type: 'objectgroup',
@@ -42,6 +54,12 @@ export async function serveTestMap(
       objectLayer('colisao', [{ id: 1, name: '', type: '', ...TEST_MAP.wall }]),
       objectLayer('pontos', [{ id: 2, name: 'del_inicio', type: '', point: true, ...TEST_MAP.start }]),
       objectLayer('rotulos', labels),
+      objectLayer('vistas', [
+        { id: 3, name: 'zona_teatro', type: '', ...vista.zone },
+        { id: 4, name: 'quadro_teatro', type: '', ...vista.subject },
+        { id: 5, name: 'zona_monumento', type: '', ...UNREACHABLE_VISTA.zone },
+        { id: 6, name: 'quadro_monumento', type: '', ...UNREACHABLE_VISTA.subject },
+      ]),
     ],
   };
   await page.route('**/assets/maps/largo.tmj', (route) => route.fulfill({ json: map }));

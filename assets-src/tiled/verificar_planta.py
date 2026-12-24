@@ -104,7 +104,7 @@ fundo, folha, luz = (Image.open(MAPAS / f"largo-{n}.png") for n in ("fundo", "ob
 quadros = json.loads((MAPAS / "largo-objetos.json").read_text(encoding="utf-8"))["frames"]
 if fundo.size != (W * T, H * T) or luz.size != (W * T // 8, H * T // 8):
     falhas.append(f"tamanho das imagens: fundo {fundo.size}, luz {luz.size}")
-if set(camada) != {"objetos", "colisao", "pontos", "rotulos"} or mapa["tilesets"]:
+if set(camada) != {"objetos", "colisao", "pontos", "rotulos", "vistas"} or mapa["tilesets"]:
     falhas.append(f"camadas fora do contrato: {sorted(camada)}")
 for o in camada["objetos"]["objects"]:
     q = quadros.get(o["name"], {}).get("frame")

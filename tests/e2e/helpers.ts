@@ -1,10 +1,10 @@
 import { expect, type Page } from '@playwright/test';
-import type { DebugPlayer, DebugPoint } from '../../src/types/debug';
+import type { DebugCamera, DebugPlayer } from '../../src/types/debug';
 
 export interface Frame {
   readonly time: number;
   readonly player: DebugPlayer;
-  readonly camera: DebugPoint;
+  readonly camera: DebugCamera;
 }
 
 export async function activeScenes(page: Page): Promise<string[]> {

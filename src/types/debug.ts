@@ -11,6 +11,12 @@ export interface DebugPlayer extends DebugPoint {
   readonly isWalking: boolean;
 }
 
+/** Trecho do mundo que a câmera mostra: canto superior esquerdo e tamanho, em pixels do mapa. */
+export interface DebugCamera extends DebugPoint {
+  readonly width: number;
+  readonly height: number;
+}
+
 /** Leitura do estado do jogo para testes. Só existe com `?debug` na URL. */
 export interface HappyDelDebug {
   /** Chaves das cenas ativas, na ordem de desenho. */
@@ -19,8 +25,8 @@ export interface HappyDelDebug {
   readonly player: DebugPlayer | null;
   /** Cor da luz que a Del recebe, em `0xrrggbb`; `null` fora da WorldScene. */
   readonly playerLight: number | null;
-  /** Canto superior esquerdo da câmera no mundo; `null` fora da WorldScene. */
-  readonly camera: DebugPoint | null;
+  /** `null` fora da WorldScene. */
+  readonly camera: DebugCamera | null;
 }
 
 declare global {

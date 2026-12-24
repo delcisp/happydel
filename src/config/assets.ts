@@ -25,8 +25,11 @@ export const LARGO_MAP = {
     collision: 'colisao',
     points: 'pontos',
     labels: 'rotulos',
+    vistas: 'vistas',
   },
   startPoint: 'del_inicio',
+  /** Cada nome tem `zona_` e `quadro_` na camada `vistas`. */
+  vistas: ['teatro', 'monumento'],
 } as const;
 
 /** Chão, prédios e tudo o que fica sempre atrás da Del, com a noite e as luzes já pintadas. */

@@ -4,7 +4,7 @@
 - Etapa 1 (planejamento): aprovada em 23/12/2026.
 - Etapa 2 (configuração técnica): aprovada em 23/12/2026.
 - Etapa 3 (personagem): aprovada em 23/12/2026, com o merge do PR 3. Os retratos da Del para os diálogos ficam para a Etapa 5.
-- Etapa 4 (mapa): em andamento. Planta em blocos aprovada em 23/12/2026, com o merge do PR 5. Estilo da arte aprovado por ela no mesmo dia, com o pedido de mais luzes. Mapa inteiro desenhado, aguardando aprovação no PR.
+- Etapa 4 (mapa): em andamento. Planta em blocos aprovada em 23/12/2026, com o merge do PR 5. Estilo da arte aprovado por ela no mesmo dia, com o pedido de mais luzes. Mapa com arte no PR 6, com merge em 24/12/2026 e correções pedidas por ela (Teatro, monumento e casas de baixo), que aguardam aprovação no PR seguinte.
 
 ## Decisões aprovadas na Etapa 1
 | Tema | Decisão |
@@ -15,7 +15,7 @@
 | Hospedagem | Cloudflare, site estático (Etapa 9). Trocado do Render pela Delciane em 23/12/2026 |
 | Escala | Tiles de 16 px, tela de 480 × 270, Del com 46 px de altura (escolha da Delciane em 23/12/2026), quadro de 32 × 56 para todos os personagens, portas com cerca de 4 tiles de altura |
 | Mapa | Teatro no topo, Paróquia à direita, Manauara House à esquerda, Galeria do Largo embaixo |
-| Fachadas laterais | Fileiras da esquerda e da direita, com a Paróquia, viradas para o Largo (mudança pedida pela Delciane em 23/12/2026). Teatro e Rua Costa Azevedo ficam virados para o jogador |
+| Fachadas laterais | As três fileiras, com a Paróquia, viradas para o Largo (pedidos da Delciane em 23 e 24/12/2026). A de baixo, na Rua Costa Azevedo, aparece por trás: telhados, toldos e portas acesas do lado da praça |
 | Tambaqui de Boa | Restaurante no lugar da casa branca e azul, com o NPC Luiz Felipe |
 | Palco | Na calçada da Rua José Clemente, ao lado do Teatro Amazonas |
 | Música do palco | "Corta-Jaca", de Chiquinha Gonzaga, em domínio público (escolha da Delciane em 23/12/2026). A gravação também precisa ser livre: versão nova para o jogo ou gravação antiga já liberada |

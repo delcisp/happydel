@@ -3,14 +3,27 @@ import { LARGO_BACKGROUND, LARGO_MAP } from '../config/assets';
 import { DEBUG_LABELS } from '../config/debug';
 import { SCENE_KEYS } from '../config/sceneKeys';
 import { Del, DEL_HALF_WIDTH, DEL_HEIGHT } from '../entities/Del';
+import {
+  blendFrames,
+  followFrame,
+  isVistaActive,
+  stepVista,
+  vistaFrame,
+  vistaZoom,
+  type Size,
+  type Vista,
+} from '../systems/cameraFrame';
+import type { Rect } from '../systems/collision';
 import { createDirectionInput } from '../systems/directionInput';
 import { lightAt, type LightMap } from '../systems/light';
-import { findPoint, readPoints, readRects } from '../systems/mapObjects';
+import { findPoint, findVista, readPoints, readRects } from '../systems/mapObjects';
 import type { Direction, WalkArea } from '../systems/walk';
-import type { DebugPlayer, DebugPoint } from '../types/debug';
+import type { DebugCamera, DebugPlayer } from '../types/debug';
 import { addMapLabels } from '../ui/mapLabels';
+import { setCanvasDetail } from './canvasSize';
 import { readLightMap } from './lightMap';
 import { addMapProps } from './mapProps';
+import { canvasScale } from './screenCamera';
 
 /** Linhas da sombra abaixo dos pés. */
 const SHADOW_BELOW_FEET = 2;
@@ -20,13 +33,21 @@ export class WorldScene extends Phaser.Scene {
   private readDirection!: () => Direction | null;
   private walkArea!: WalkArea;
   private lightMap!: LightMap;
+  private mapSize!: Size;
+  private vistas!: readonly Vista[];
+  /** A última em que a Del entrou; continua valendo enquanto a câmera volta. */
+  private vista: Vista | undefined;
+  private isInVista = false;
+  /** 0 é a câmera normal e 1, a vista. */
+  private vistaProgress = 0;
+  private cameraFrame!: Rect;
 
   constructor() {
     super(SCENE_KEYS.world);
   }
 
   create(): void {
-    const { key, objectLayers, startPoint } = LARGO_MAP;
+    const { key, objectLayers, startPoint, vistas } = LARGO_MAP;
     const map = this.make.tilemap({ key });
     const objectsOf = (name: string): Phaser.Types.Tilemaps.TiledObject[] => {
       const layer = map.getObjectLayer(name);
@@ -60,18 +81,59 @@ export class WorldScene extends Phaser.Scene {
 
     this.readDirection = createDirectionInput(this);
 
-    // Centraliza o corpo, não os pés.
-    this.cameras.main
-      .setBounds(0, 0, width, height)
-      .startFollow(this.del, true, 1, 1, 0, DEL_HEIGHT / 2);
+    this.mapSize = { width, height };
+    const vistaObjects = objectsOf(objectLayers.vistas);
+    this.vistas = vistas.map((name) => findVista(vistaObjects, name));
+    // Se ela já nasce na zona, a tela abre afastada, sem passagem.
+    this.checkVista();
+    this.vistaProgress = this.isInVista ? 1 : 0;
+    this.cameras.main.setOrigin(0);
+    this.placeCamera();
 
     this.scene.launch(SCENE_KEYS.ui);
   }
 
   override update(): void {
     // O `delta` que o Phaser entrega é suavizado e encolhe abaixo de ~15 quadros/s (BUG-03).
-    this.del.step(this.readDirection(), this.game.loop.rawDelta, this.walkArea);
+    const { rawDelta } = this.game.loop;
+    this.del.step(this.readDirection(), rawDelta, this.walkArea);
     this.lightDel();
+    this.checkVista();
+    this.vistaProgress = stepVista(this.vistaProgress, this.isInVista, rawDelta);
+    this.placeCamera();
+  }
+
+  private checkVista(): void {
+    const entered = this.vistas.find((vista) =>
+      isVistaActive(this.isInVista && vista === this.vista, this.del, vista.zone),
+    );
+    this.isInVista = entered !== undefined;
+    this.vista = entered ?? this.vista;
+  }
+
+  /** Refeito a cada quadro, então acompanha também o redimensionamento da janela. */
+  private placeCamera(): void {
+    // O canvas maior custa mais para desenhar, então só existe enquanto a câmera está afastada.
+    setCanvasDetail(this.scale, this.vistaProgress > 0);
+    const { x, y } = this.del;
+    const figure = {
+      x: x - DEL_HALF_WIDTH,
+      y: y - DEL_HEIGHT,
+      width: DEL_HALF_WIDTH * 2,
+      height: DEL_HEIGHT,
+    };
+    const near = followFrame(figure, this.mapSize);
+    const zoom = vistaZoom(canvasScale(this));
+    this.cameraFrame = this.vista
+      ? blendFrames(
+          near,
+          vistaFrame(this.vista.subject, figure, this.mapSize, zoom, this.scale),
+          this.vistaProgress,
+        )
+      : near;
+    this.cameras.main
+      .setZoom(this.scale.width / this.cameraFrame.width)
+      .setScroll(this.cameraFrame.x, this.cameraFrame.y);
   }
 
   /** O mapa já vem iluminado; a Del recebe a cor da luz do ponto em que pisa. */
@@ -88,8 +150,7 @@ export class WorldScene extends Phaser.Scene {
     return this.del.light;
   }
 
-  getCameraPosition(): DebugPoint {
-    const { x, y } = this.cameras.main.worldView;
-    return { x, y };
+  getCameraPosition(): DebugCamera {
+    return this.cameraFrame;
   }
 }

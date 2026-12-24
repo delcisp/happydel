@@ -15,12 +15,14 @@ RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ / "assets-src/tilesets/arte"))
 
 import barracas  # noqa: E402
+import costas  # noqa: E402
 import lado  # noqa: E402
 import luz  # noqa: E402
+import monumento  # noqa: E402
 import obras  # noqa: E402
 import pisos  # noqa: E402
 import praca  # noqa: E402
-import predios  # noqa: E402
+import teatro  # noqa: E402
 from base import T, rgba  # noqa: E402
 
 MAPAS = RAIZ / "public/assets/maps"
@@ -170,28 +172,27 @@ def cercas():
     tx0, _, tx1, ty1 = d.TEATRO["portico"]
     for faz, lista in ((obras.muro, d.MUROS), (obras.grade, d.GRADES + [((tx0, ty1, tx1, ty1 + 1), "")])):
         for ret, _ in lista:
-            x0, y0, x1, y1 = ret
-            if min(x1 - x0, y1 - y0) > 2:  # balcão: guarda-corpo em volta do piso
-                partes = [(x0, y0, x1, y0 + 1), (x0, y0, x0 + 1, y1), (x1 - 1, y0, x1, y1), (x0, y1 - 2, x1, y1)]
-            else:
-                partes = [ret]
-            for parte in partes:
-                yield parte, *do_retangulo(faz, parte)
+            yield ret, *do_retangulo(faz, ret)
 
 
 def rasteiras():
     """O que fica no nível do chão e recebe sombra."""
-    for ret in d.JARDINS:
-        yield do_retangulo(obras.jardim, ret)
-    for ret in d.ESCADAS:
-        yield do_retangulo(obras.escada, ret)
+    yield teatro.calcada()
+    yield teatro.frente(), teatro.FRENTE[0], teatro.FRENTE[3]
+    yield monumento.degraus(), *canto(d.MONUMENTO)
+
+
+def na_costa_azevedo(x0, y0):
+    """Fileira de baixo, vista por trás."""
+    return y0 >= 114 and x0 < 35
 
 
 def edificios():
     for nome, (ret, altura, cor, moldura, telhado, _) in d.PREDIOS.items():
         x0, y0, x1, y1 = ret
         esquerda = x0 == GX0 and y0 < 100  # Rua José Clemente
-        ponta = not any(o[0] == x0 and 0 <= o[1] - y1 <= 2 for o, *_ in d.PREDIOS.values())
+        # janelas na parede sul só na esquina; na borda do mapa elas olhariam para o jogador
+        ponta = y1 < GY1 and not any(o[0] == x0 and 0 <= o[1] - y1 <= 2 for o, *_ in d.PREDIOS.values())
         if nome == "manauara_house":
             peca = lado.manauara_lado(x1 - x0, y1 - y0)
         elif nome == "tambaqui_de_boa":
@@ -201,13 +202,11 @@ def edificios():
             peca = lado.bar_lado(nome, x1 - x0, y1 - y0, altura, cor, moldura, telhado, ponta, patio)
         elif esquerda or x0 == d.PAROQUIA["lote"][0]:  # de frente para o Largo
             peca = lado.casarao_lado(nome, x1 - x0, y1 - y0, altura, cor, moldura, telhado, ponta, esquerda)
-        elif nome.startswith("bar_"):
-            peca = predios.bar(nome, x1 - x0, y1 - y0, altura, cor, moldura, telhado)
-        else:
-            peca = predios.casarao(nome, x1 - x0, y1 - y0, altura, cor, moldura, telhado)
+        else:  # Rua Costa Azevedo
+            peca = costas.casa(nome, x1 - x0, y1 - y0, cor, moldura, telhado)
         yield peca, *canto(ret)
     yield lado.paroquia_lado(), *canto(d.PAROQUIA["lote"])
-    yield predios.teatro(), d.TEATRO["corpo"][0], d.TEATRO["portico"][3]
+    yield teatro.teatro(), d.TEATRO["corpo"][0], d.TEATRO["portico"][3]
 
 
 def em_pe():
@@ -225,13 +224,15 @@ def contornaveis():
     for i, (gx, gy, tam) in enumerate(d.ARVORES_OSM):
         yield "arvore", (praca.arvore if tam == 1 else obras.arvore_grande)(i), gx + .5, gy + 1
     for nome, faz, lista in (
-        ("banco", praca.banco, d.BANCOS_OSM), ("lixeira", praca.lixeira, d.LIXEIRAS_OSM),
+        ("lixeira", praca.lixeira, d.LIXEIRAS_OSM),
         ("planta", obras.planta, d.PLANTAS), ("bola", obras.bola, bolas()),
         ("poste", praca.poste, d.POSTES_OSM + d.POSTES_EXTRAS),
     ):
         peca = faz()
         for gx, gy in lista:
             yield nome, peca, gx + .5, gy + 1
+    for gx, gy, vira in d.BANCOS_OSM:
+        yield "banco", praca.banco(vira), gx + .5, gy + 1
     for ret, _ in d.QUIOSQUES:
         yield "quiosque", *do_retangulo(obras.quiosque, ret)
     for x, y in d.MESAS_TAMBAQUI + d.MESAS_BARES:
@@ -239,13 +240,16 @@ def contornaveis():
     for ret, *item in cercas():
         if sobe(item[0], ret):
             yield "cerca", *item
+    for nome, ((x0, y0, x1, _), _, cor, moldura, *_) in d.PREDIOS.items():
+        if na_costa_azevedo(x0, y0):
+            yield "beira", costas.beira(nome, x1 - x0, cor, moldura), x0, y0
     x0, y1 = canto(d.BARRACAS["barraca_boa"])
     yield "barraca_boa", barracas.barraca_boa(), x0, y1
     yield "barraca_momo", barracas.barraca_momo(), *canto(d.BARRACAS["barraca_momo"])
     yield "fio", barracas.fio(), x0 + 4, y1
     yield "palco", obras.palco(), *canto(d.PALCO)
     yield "mesa_amigos", praca.mesa_amigos(), *canto(d.MESA_AMIGOS)
-    yield "monumento", praca.monumento(), *canto(d.MONUMENTO)
+    yield "monumento", monumento.monumento(), d.MONUMENTO[0], d.FRENTE_BACIA
 
 
 # --- Luz -------------------------------------------------------------------------
@@ -271,14 +275,10 @@ def focos(casas):
     quente += [((x0 + x1) / 2, y1 - 1, 7, 6.4) for x0, _, x1, y1 in d.BARRACAS.values()]
     for casa in casas:
         quente += pocas_de_porta(*casa)
-    for ret, *_ in d.PREDIOS.values():
-        x0, y0, x1, _ = ret
-        if y0 >= 114 and x0 != d.PAROQUIA["lote"][0]:  # a frente real dá para cima, para a Rua Costa Azevedo
-            quente += [(x, y0 - .3, 2.6, 2) for x in np.arange(x0 + 2, x1, 4)]
     quente += [((x0 + x1) / 2, y1 + .4, max(2.8, (x1 - x0) / 2 + 1), 2.6) for (x0, _, x1, y1), _ in d.QUIOSQUES]
     quente += [(x + .5, y - .5, 6.5, 4) for x, y in d.REFLETORES_JARDIM]
     quente += [(x + 1, y + .8, 3.2, 2.8) for x, y in d.MESAS_TAMBAQUI + d.MESAS_BARES]
-    quente += [(-10, 5.6, 3.4, 2.6), (16, 5.6, 3.4, 2.6)]  # janelas das alas do Teatro
+    quente += [(-5.5, 9.8, 3.4, 2.4), (11.5, 9.8, 3.4, 2.4)]  # janelas das alas do Teatro
     x0, y0, x1, y1 = d.MONUMENTO
     quente += [((x0 + x1) / 2, y1 + .5, 7, 3.6)]
     x0, y0, x1, y1 = d.PALCO
@@ -312,7 +312,7 @@ def refletores_nas_fachadas(casas):
     for peca, gx, gy in casas:
         x, y = px(gx, gy)
         parede.paste(255, (x - peca.pe[0], y - peca.pe[1]), peca.im.getchannel("A"))
-    return soma_focos(predios.luzes_teatro() + lado.luzes_paroquia()) * (np.asarray(parede) > 0)
+    return soma_focos(teatro.luzes_teatro() + lado.luzes_paroquia()) * (np.asarray(parede) > 0)
 
 
 def em_degraus(somas, x0=0, y0=0):

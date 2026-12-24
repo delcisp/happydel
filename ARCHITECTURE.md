@@ -18,17 +18,19 @@ Estado: Etapa 4 (Del andando no mapa do Largo, com a arte e a luz). Tudo o que e
 ```
 index.html              página em pt-BR, fundo azul-marinho, canvas centralizado por CSS
 src/main.ts             cria o jogo e registra as cenas
-src/config/display.ts   480 × 270, tile de 16 px, cálculo do zoom (computeZoom)
+src/config/display.ts   480 × 270, tile de 16 px, cálculo do zoom e do tamanho do canvas
+src/config/camera.ts    tempo e folgas da câmera afastada
 src/config/palette.ts   cores de ASSET_CATALOG.md
 src/config/assets.ts    folhas de quadros e arquivos do mapa a carregar
 src/config/walk.ts      velocidade, ritmo do passo, teto de tempo por quadro e corpo dos pés
 src/config/sceneKeys.ts nomes das cenas
 src/config/debug.ts     leitura de ?debug na URL
 src/types/debug.ts      formato de window.__HAPPYDEL__
-src/scenes/             as cinco cenas, debugHook.ts, mapProps.ts e lightMap.ts
+src/scenes/             as cinco cenas, debugHook.ts, mapProps.ts, lightMap.ts, canvasSize.ts e screenCamera.ts
 src/systems/walk.ts     regras do movimento, sem Phaser (ver docs/sistemas/movimento.md)
 src/systems/collision.ts  colisão dos pés com os retângulos do mapa, sem Phaser
 src/systems/mapObjects.ts  leitura dos objetos do mapa, sem Phaser
+src/systems/cameraFrame.ts  o que a câmera mostra, sem Phaser (ver docs/sistemas/camera.md)
 src/systems/light.ts    cor da luz em um ponto do mapa, sem Phaser
 src/systems/directionInput.ts  setas e WASD
 src/entities/Del.ts     sprite, sombra e posição da Del
@@ -51,10 +53,10 @@ Cinco arquivos em `public/assets/maps/`, gerados por `assets-src/`. Os nomes fic
 
 | Arquivo | O que é |
 | --- | --- |
-| `largo-fundo.png` | 2464 × 2464 px: chão, prédios, sombras e luz. Tudo o que a Del nunca passa por trás |
+| `largo-fundo.png` | 2464 × 2432 px: chão, prédios, sombras e luz. Tudo o que a Del nunca passa por trás |
 | `largo-objetos.png` e `.json` | Atlas do Phaser (JSON hash) com cada objeto que ela contorna, já iluminado |
-| `largo-luz.png` | 308 × 308 px, um para cada 8 × 8 px do mapa: a cor que multiplica a Del. 255 não muda nada |
-| `largo.tmj` | Tiled JSON ortogonal de 154 × 154 tiles de 16 px, com `tilesets: []` e só camadas de objetos |
+| `largo-luz.png` | 308 × 304 px, um para cada 8 × 8 px do mapa: a cor que multiplica a Del. 255 não muda nada |
+| `largo.tmj` | Tiled JSON ortogonal de 154 × 152 tiles de 16 px, com `tilesets: []` e só camadas de objetos |
 
 Camadas de `largo.tmj`:
 
@@ -64,6 +66,7 @@ Camadas de `largo.tmj`:
 | `colisao` | retângulos | Onde ela não pisa |
 | `pontos` | pontos | `del_inicio`: onde ela nasce. Se faltar, o jogo para com erro |
 | `rotulos` | pontos | O nome do ponto é escrito no mapa, centrado nele, só com `?debug=nomes` |
+| `vistas` | retângulos | `zona_nome`: onde os pés da Del afastam a câmera. `quadro_nome`: o que precisa caber na tela, no máximo 720 × 405 px com a Del. Nomes: `teatro` e `monumento` |
 
 O jogo lê os arquivos ao abrir: mudar o mapa não pede mudança no código. A ordem de desenho é fundo, nomes e, por fim, a Del e os objetos pela linha do chão de cada um. Se faltar uma camada ou um desenho, o jogo para com erro; `tests/unit/largo.test.ts` confere isso antes.
 
@@ -79,6 +82,7 @@ createTestHud(scene: Phaser.Scene): void
 | --- | --- |
 | Zoom calculado por nós, com `Scale.NONE` | O `Scale.FIT` do Phaser usa zoom fracionário e deixa pixels de tamanhos diferentes. |
 | Zoom inteiro em pixels físicos, não em pixels CSS | Continua nítido com a tela do sistema em 125% ou 150%. |
+| Canvas de 480 × 270, maior só com a câmera afastada | Afastar a câmera em 480 × 270 descartaria pixels. Na resolução física o tempo todo, sem placa de vídeo, andar em 1920 × 1080 passava de 3,5 para 22 ms por quadro. Ver `docs/sistemas/camera.md`. |
 | Zoom fracionário só quando nem 1x cabe | O canvas nunca passa da janela. Nesse caso perde nitidez. |
 | Sobra em volta do canvas na cor do céu | É o custo do zoom inteiro. Em 1280 × 720 o jogo ocupa 960 × 540. |
 | `pixelArt` e `roundPixels` ligados | Sem suavização e sem posição quebrada. `pixelArt` já liga o outro; está explícito para não depender disso. |
@@ -99,7 +103,7 @@ createTestHud(scene: Phaser.Scene): void
 
 ## Depuração
 Funciona também na versão de produção, só com o parâmetro na URL.
-- `?debug` cria `window.__HAPPYDEL__`, somente leitura: `activeScenes` (nomes das cenas ativas), `player` (pés da Del no mundo, direção e se está andando), `playerLight` (cor da luz na Del) e `camera` (canto superior esquerdo no mundo). Os três últimos são `null` fora da WorldScene.
+- `?debug` cria `window.__HAPPYDEL__`, somente leitura: `activeScenes` (nomes das cenas ativas), `player` (pés da Del no mundo, direção e se está andando), `playerLight` (cor da luz na Del) e `camera` (trecho do mundo na tela: canto superior esquerdo e tamanho). Os três últimos são `null` fora da WorldScene.
 - `?debug=asset-error` faz o mesmo e pede um arquivo inexistente, para ver a tela de erro.
 - `?debug=nomes` faz o mesmo e escreve os nomes dos lugares no mapa.
 

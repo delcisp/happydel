@@ -54,11 +54,14 @@ Desenhado por código em `assets-src/tilesets/arte/` e montado por `assets-src/t
 | --- | --- |
 | `pisos.py` | Rua, calçada, granito, ondas, borda, terraço e faixa de pedestre, em tiles de 16 px |
 | `casario.py` | Telha de barro, cores comuns e a frente do Manauara House (sem letreiro) |
-| `predios.py` | Casarões e bares de frente para o jogador, frente do Tambaqui de Boa (sem letreiro) e Teatro Amazonas |
+| `costas.py` | Casas e bares da Rua Costa Azevedo vistos por trás: telhado e, em objeto à parte, a beira com platibanda, toldo, degraus e arandelas |
+| `predios.py` | Partes comuns de fachada e telhado, frente do Tambaqui de Boa (sem letreiro) e a pedra da Paróquia |
+| `teatro.py` | Teatro Amazonas de frente, calçada em volta dele, jardins, escadaria dupla e muro redondo com nicho. Referência: foto da frente enviada pela Delciane em 23/12/2026 |
 | `lado.py` | Prédios de frente para o Largo, com a fachada inclinada na borda do lote: Rua 10 de Julho (casarões e Paróquia) e Rua José Clemente (casarões, dois bares, Tambaqui de Boa e Manauara House) |
 | `barracas.py` | As duas barracas e o fio de lâmpadas |
-| `praca.py` | Árvore, banco, lixeira, poste, mesa dos amigos e monumento (sem estátua no alto) |
-| `obras.py` | Palco, quiosques, muros, grades, jardins, escadas, folhagem, bolas de pedra, guarda-sóis e refletores |
+| `praca.py` | Árvore, banco, lixeira, poste, mesa dos amigos |
+| `monumento.py` | Monumento do Largo pela foto da Delciane: degraus no chão e, em objeto à parte, bacia, pedestal e esculturas de bronze |
+| `obras.py` | Palco, quiosques, muros, grades, folhagem, bolas de pedra, guarda-sóis e refletores |
 | `luz.py` | Cores da noite e das poças de luz |
 
 Para gerar de novo: `python3 assets-src/tiled/gerar_planta.py` (Python 3 com Pillow e numpy). O resultado vai para `public/assets/maps/`; o contrato está em `ARCHITECTURE.md`.
