@@ -1,6 +1,6 @@
 # Changelog
 
-## Etapa 4: mapa (planta em blocos aguardando aprovação)
+## Etapa 4: mapa (planta em blocos aprovada em 23/12/2026)
 - Planta do Largo em blocos simples, com medidas do OpenStreetMap, no lugar da grade de teste.
 - Colisão com prédios, muros e objetos; copas e toldos cobrem a Del quando ela passa atrás.
 - Protótipo de luz noturna em `?debug=luz`.

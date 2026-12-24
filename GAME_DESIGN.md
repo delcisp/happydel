@@ -57,7 +57,7 @@ Em frente ao Teatro Amazonas. Parecido com o Wesley, com barba. Del não pode ac
 - "Ei! vem assistir eu guiando os turistas a conhecer o teatro, prometo falar em Frances"
 
 ## Barracas
-Só duas: **Caipirinha da Boa** e **Caipirinha da Momo** (nomes trocados pela Delciane em 23/12/2026; antes, Barraca da Venezuelana e Caipirinha da Morena). Ficam lado a lado, na rua, quase em frente ao Manauara House, um pouco mais para trás (decisão da Delciane em 23/12/2026; lido como o lado oposto ao Teatro, a confirmar). Produtos mencionados: caipirinha de 1 litro, copão de milho verde, chopp de vinho. Só conversa: sem compra, consumo, dinheiro ou inventário. Falas da Caipirinha da Boa: pendentes.
+Só duas: **Caipirinha da Boa** e **Caipirinha da Momo** (nomes trocados pela Delciane em 23/12/2026; antes, Barraca da Venezuelana e Caipirinha da Morena). Ficam lado a lado, na rua, quase em frente ao Manauara House, um pouco mais para trás (decisão da Delciane em 23/12/2026; lado oposto ao Teatro, posição aprovada na planta). Produtos mencionados: caipirinha de 1 litro, copão de milho verde, chopp de vinho. Só conversa: sem compra, consumo, dinheiro ou inventário. Falas da Caipirinha da Boa: pendentes.
 
 Texto final da **Caipirinha da Momo**, aprovado pela Delciane em 23/12/2026:
 - Vendedora: "Chegou a estrela do Largo! Aqui a caipirinha vem com carinho. Vai ser a caipirinha de 1 litro?"

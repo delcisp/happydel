@@ -4,7 +4,7 @@
 - Etapa 1 (planejamento): aprovada em 23/12/2026.
 - Etapa 2 (configuração técnica): aprovada em 23/12/2026.
 - Etapa 3 (personagem): aprovada em 23/12/2026, com o merge do PR 3. Os retratos da Del para os diálogos ficam para a Etapa 5.
-- Etapa 4 (mapa): em andamento. Primeiro a planta em blocos, aguardando aprovação; a arte final só começa depois dela.
+- Etapa 4 (mapa): em andamento. Planta em blocos aprovada em 23/12/2026, com o merge do PR 5. A arte começa por uma amostra de estilo; o mapa inteiro só é desenhado depois que a Delciane aprovar a amostra.
 
 ## Decisões aprovadas na Etapa 1
 | Tema | Decisão |
