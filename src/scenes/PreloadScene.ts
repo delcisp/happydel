@@ -73,6 +73,7 @@ export class PreloadScene extends Phaser.Scene {
       this.showLoadError(failedPaths);
       return;
     }
+    this.scene.launch(SCENE_KEYS.sound);
     this.scene.start(SCENE_KEYS.title);
   }
 

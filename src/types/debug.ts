@@ -1,3 +1,4 @@
+import type { SoundLevel } from '../config/sound';
 import type { Direction } from '../systems/walk';
 import type { OpeningViewName } from '../ui/openingView';
 
@@ -59,9 +60,19 @@ export interface DebugTelescope {
   readonly progress: number;
 }
 
+/** Os sons do Largo. */
+export interface DebugSound {
+  readonly isMuted: boolean;
+  /** Um por arquivo que carregou, na ordem de `src/data/audio.ts`. */
+  readonly channels: readonly (SoundLevel & {
+    readonly key: string;
+    readonly isPlaying: boolean;
+  })[];
+}
+
 /** Leitura do estado do jogo para testes. Só existe com `?debug` na URL. */
 export interface HappyDelDebug {
-  /** Chaves das cenas ativas, na ordem de desenho. */
+  /** Chaves das cenas ativas, na ordem de desenho. A dos sons fica de fora: está sempre ativa. */
   readonly activeScenes: readonly string[];
   /** `null` fora da abertura. */
   readonly opening: DebugOpening | null;
@@ -79,6 +90,8 @@ export interface HappyDelDebug {
   readonly violinist: DebugExtra | null;
   /** `null` fora da WorldScene. */
   readonly telescope: DebugTelescope | null;
+  /** `null` até os arquivos de som chegarem. */
+  readonly sound: DebugSound | null;
   /** Chamada de barraca na tela agora; `null` se todos estão calados. */
   readonly call: { readonly line: string; readonly isNear: boolean } | null;
 }
