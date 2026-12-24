@@ -4,6 +4,9 @@ import { GAME_HEIGHT, GAME_WIDTH } from '../config/display';
 import {
   ARRIVAL_SUBJECT,
   BEAT_MS,
+  CABIN_FADE_MS,
+  CABIN_LOOK_MS,
+  CABIN_SMILE_MS,
   CAMERA_CLOSE_IN_MS,
   CAMERA_FOLLOW_MS,
   CAR_CURB_OFFSET,
@@ -125,6 +128,7 @@ export class OpeningScene extends Phaser.Scene {
       car: { x: this.car.x, y: this.car.y },
       del: visible ? { x, y, direction, isWalking } : null,
       line: this.ui.spokenText,
+      isInCabin: this.ui.isInCabin,
       camera: this.frame,
     };
   }
@@ -138,10 +142,7 @@ export class OpeningScene extends Phaser.Scene {
     yield* this.arrive();
     yield* this.idle(BEAT_MS);
     this.car.setBraking(false);
-    yield* this.say(DRIVER_LINE);
-    yield* this.idle(BEAT_MS);
-    yield* this.say(DEL_LINE);
-    yield* this.idle(BEAT_MS);
+    yield* this.talkInCabin();
     yield* this.getOut();
     yield* this.leave();
     this.moveCamera(() => this.delFrame(), CAMERA_FOLLOW_MS);
@@ -171,6 +172,26 @@ export class OpeningScene extends Phaser.Scene {
   /** Com a câmera em zoom fracionário, o pixel inteiro do mapa faria o carro tremer (BUG-15). */
   private driveCar(y: number): void {
     this.car.driveTo(this.frame.width === GAME_WIDTH ? Math.round(y) : y);
+  }
+
+  /** A conversa, vista de dentro do carro. Quando a Del vai descer, volta ao mapa. */
+  private *talkInCabin(): Script {
+    yield* this.cutTo(true);
+    yield* this.idle(CABIN_LOOK_MS);
+    yield* this.say(DRIVER_LINE);
+    yield* this.idle(BEAT_MS);
+    yield* this.say(DEL_LINE);
+    yield* this.idle(CABIN_SMILE_MS);
+    yield* this.cutTo(false);
+    yield* this.idle(BEAT_MS);
+  }
+
+  private *cutTo(isCabin: boolean): Script {
+    this.ui.fadeShade(1);
+    yield* this.idle(CABIN_FADE_MS);
+    this.ui.showCabin(isCabin);
+    this.ui.fadeShade(0);
+    yield* this.idle(CABIN_FADE_MS);
   }
 
   private *say(line: OpeningLine): Script {

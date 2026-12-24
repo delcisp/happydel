@@ -33,6 +33,13 @@ export const SIDEWALK_X = 58;
 /** Quanto a figura fica mais baixa sentada. */
 export const SEATED_DROP = 14;
 
+/** Escurecer e clarear na troca entre o mapa e a cena dentro do carro. */
+export const CABIN_FADE_MS = 450;
+/** Tempo em que a cena aparece antes da primeira fala. */
+export const CABIN_LOOK_MS = 900;
+/** Quanto a Del continua sorrindo depois de responder. */
+export const CABIN_SMILE_MS = 700;
+
 export const LETTER_MS = 70;
 export const MOUTH_FRAME_MS = 130;
 /** A boca se mexe pelo menos este tempo, porque as falas são curtas. */

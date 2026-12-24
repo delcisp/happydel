@@ -24,6 +24,22 @@ export const CAR_SHEET: SpriteSheetAsset = {
 /** Luz dos faróis no chão. */
 export const CAR_BEAM = { key: 'farol', path: 'assets/sprites/abertura/farol.png' } as const;
 
+/** Del dentro do carro, em tela cheia: parada e respirando. */
+export const CABIN_SHEET: SpriteSheetAsset = {
+  key: 'cabine-del',
+  path: 'assets/sprites/abertura/cabine-del.png',
+  frameWidth: 480,
+  frameHeight: 270,
+};
+
+/** Rosto dela nessa cena. Colunas: boca fechada, entreaberta e aberta. Linhas: olhos abertos e fechados. */
+export const CABIN_FACE_SHEET: SpriteSheetAsset = {
+  key: 'cabine-rosto',
+  path: 'assets/sprites/abertura/cabine-rosto.png',
+  frameWidth: 46,
+  frameHeight: 40,
+};
+
 /** Retratos da abertura: uma linha por pessoa, com a boca fechada e aberta. */
 export const PORTRAIT_SHEET: SpriteSheetAsset = {
   key: 'retratos',
@@ -33,7 +49,13 @@ export const PORTRAIT_SHEET: SpriteSheetAsset = {
 };
 
 /** Folhas de quadros carregadas pela PreloadScene. */
-export const SPRITE_SHEETS: readonly SpriteSheetAsset[] = [DEL_SHEET, CAR_SHEET, PORTRAIT_SHEET];
+export const SPRITE_SHEETS: readonly SpriteSheetAsset[] = [
+  DEL_SHEET,
+  CAR_SHEET,
+  CABIN_SHEET,
+  CABIN_FACE_SHEET,
+  PORTRAIT_SHEET,
+];
 
 /** Mapa do Largo, exportado pelo Tiled em JSON. */
 export const LARGO_MAP = {

@@ -25,6 +25,8 @@ export interface DebugOpening {
   readonly del: DebugPlayer | null;
   /** Fala na tela. */
   readonly line: string | null;
+  /** Se a tela mostra a cena de dentro do carro. */
+  readonly isInCabin: boolean;
   readonly camera: DebugCamera;
 }
 

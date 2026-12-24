@@ -115,6 +115,18 @@ test('a abertura segue o roteiro e entrega a Del no Largo sem salto', async ({ p
     }
   });
 
+  await test.step('a conversa é dentro do carro, e o resto da cena, no mapa', () => {
+    for (const { line, isInCabin, del } of samples) {
+      if (line !== null) {
+        expect(isInCabin).toBe(true);
+      }
+      if (del !== null) {
+        expect(isInCabin).toBe(false);
+      }
+    }
+    expect(first.isInCabin).toBe(false);
+  });
+
   await test.step('a Del desce depois das falas, na calçada da igreja', () => {
     const outside = indexesWhere(samples, ({ del }) => del !== null);
     const [out = -1] = outside;

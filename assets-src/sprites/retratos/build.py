@@ -1,9 +1,8 @@
 """Gera a folha de retratos da caixa de fala da abertura.
 
 Uso, na raiz do projeto: python3 assets-src/sprites/retratos/build.py
-Folha: quadros de 60x60. Linhas: motorista, Del. Colunas: boca fechada, boca aberta.
+Folha: quadros de 60x60. Uma linha por pessoa (hoje só o motorista). Colunas: boca fechada, boca aberta.
 
-`del-animada.png` é a expressão "Animada" da ficha aprovada, reduzida à grade de pixels dela.
 O motorista é um personagem fictício, sem foto de referência.
 """
 from pathlib import Path
@@ -116,30 +115,14 @@ def driver_face(image: Image.Image, is_talking: bool) -> None:
     row(30, 37, 7, HAIR_DARK)
 
 
-def close_mouth(portrait: Image.Image) -> Image.Image:
-    """Troca a boca aberta da Del pelo sorriso fechado da expressão "Neutra" da ficha."""
-    image = portrait.copy()
-    draw = ImageDraw.Draw(image)
-    skin = image.getpixel((27, 37))
-    draw.rectangle((21, 39, 32, 47), skin)
-    lip, corner = "#b23a45", "#7d2b30"
-    draw.line((24, 44, 27, 44), lip)
-    draw.line((28, 43, 29, 43), lip)
-    draw.point([(23, 43), (30, 42), (31, 41)], corner)
-    draw.line((25, 45, 28, 45), "#cf6a55")
-    return image
-
-
 def main() -> None:
-    sheet = Image.new("RGBA", (SIZE * 2, SIZE * 2))
-    del_open = Image.open(SOURCE_DIR / "del-animada.png").convert("RGBA")
+    sheet = Image.new("RGBA", (SIZE * 2, SIZE))
     for column, is_talking in enumerate((False, True)):
         man = driver()
         driver_face(man, is_talking)
-        for row, portrait in enumerate((man, del_open if is_talking else close_mouth(del_open))):
-            cell = background()
-            cell.alpha_composite(portrait)
-            sheet.paste(cell, (column * SIZE, row * SIZE))
+        cell = background()
+        cell.alpha_composite(man)
+        sheet.paste(cell, (column * SIZE, 0))
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     sheet.save(OUTPUT)
 

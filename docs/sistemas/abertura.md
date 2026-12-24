@@ -1,11 +1,13 @@
 # Abertura
 
-Estado: rascunho da Etapa 6, aguardando aprovação da Delciane. Sem som. Dura cerca de 20 s e não aceita comandos.
+Estado: rascunho da Etapa 6, aguardando aprovação da Delciane. Sem som. Dura cerca de 23 s e não aceita comandos.
+
+Falta: a chegada do carro e o motorista também no estilo ilustrado. Dependem de imagens da Delciane; até lá, a chegada é no mapa e o motorista aparece no retrato da caixa.
 
 ## Roteiro
 1. A tela clareia com o Largo, a rua e a Paróquia. O carro entra por cima e vem reto pela Rua 10 de Julho.
 2. Ele freia, com as lanternas acesas, e para no ponto `carro_parada`. A câmera se aproxima.
-3. Motorista: "É aqui?" Del: "Sim, é aqui!"
+3. A tela escurece e abre a cena ilustrada, com a Del no banco de trás. Motorista: "É aqui?" Del: "Sim, é aqui!" Ela respira, pisca e mexe a boca. A tela escurece de novo e volta ao mapa.
 4. A porta de trás abre, a Del desce na calçada da igreja e a porta fecha.
 5. O carro segue reto e sai por baixo.
 6. Ela atravessa a rua até `del_inicio`, com a câmera atrás. As faixas pretas saem e a WorldScene assume, com a Del e a câmera no mesmo lugar.
@@ -20,6 +22,7 @@ Estado: rascunho da Etapa 6, aguardando aprovação da Delciane. Sem som. Dura c
 | `src/systems/carRide.ts` | Chegada e partida do carro, sem Phaser |
 | `src/entities/Car.ts` | Desenho do carro, porta, faróis e balanço do motor |
 | `src/ui/speechBox.ts` | Caixa de fala |
+| `src/ui/cabin.ts` | Cena ilustrada da Del no carro |
 
 ## Regras
 - `play()` é um gerador: cada `yield` espera o próximo quadro e recebe os milissegundos dele. A ordem do código é a ordem da cena.
