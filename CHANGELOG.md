@@ -1,5 +1,9 @@
 # Changelog
 
+## Banda no palco (em revisão)
+- Os quatro da Casa de Abelha tocando no palco: vocalista, baterista, guitarra e baixo, no compasso do público. Visual aprovado pela Delciane em 24/12/2026.
+- Palco no começo da calçada da Rua José Clemente, de frente para o Largo, com o público de costas para quem joga, a pedido da Delciane.
+
 ## Tela inicial (aprovada em 24/12/2026)
 - Tela inicial nova, a pedido da Delciane em 24/12/2026: o Largo à noite com o Teatro ao fundo, a Del de frente, letreiro em duas cores e as frases dela.
 - Jogar por clique ou Enter, e painel de controles por clique ou tecla C.

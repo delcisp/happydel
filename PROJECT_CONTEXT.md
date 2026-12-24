@@ -18,9 +18,9 @@
 | Mapa | Teatro no topo, Paróquia à direita, Manauara House à esquerda, Galeria do Largo embaixo |
 | Fachadas laterais | As três fileiras, com a Paróquia, viradas para o Largo (pedidos da Delciane em 23 e 24/12/2026). A de baixo, na Rua Costa Azevedo, aparece por trás: telhados, toldos e portas acesas do lado da praça |
 | Tambaqui de Boa | Restaurante no lugar da casa branca e azul, com o NPC Luiz Felipe |
-| Palco | Na calçada da Rua José Clemente, ao lado do Teatro Amazonas |
+| Palco | Na calçada da Rua José Clemente, ao lado do Teatro Amazonas, com a banda de frente e o público de costas para o Largo (24/12/2026) |
 | Música do palco | "Corta-Jaca", de Chiquinha Gonzaga, em domínio público (escolha da Delciane em 23/12/2026). A gravação também precisa ser livre: versão nova para o jogo ou gravação antiga já liberada |
-| Banda do palco | Casa de Abelha, com quatro integrantes: vocalista, baterista, guitarra e baixo (24/12/2026), nome fictício escolhido pela Delciane em 23/12/2026, no lugar do nome de uma banda real |
+| Banda do palco | Casa de Abelha, com quatro integrantes: vocalista, baterista, guitarra e baixo, todos negros (24/12/2026), nome fictício escolhido pela Delciane em 23/12/2026, no lugar do nome de uma banda real |
 | Som do palco | Baixo e abafado de longe, inteiro de perto (aprovado em 23/12/2026, para a Etapa 7) |
 | Conversas | Tecla E perto do NPC; caixa com ícone, nome, fala e escolhas da Del (23/12/2026, Etapa 5). Detalhes em `GAME_DESIGN.md` |
 | Tela inicial | Quase igual à tela do HappyMandy, jogo que era da própria Delciane, com o Teatro ao fundo e "Uma noite no centro de Manaus" (pedido dela em 24/12/2026). Exceção à regra 8 só para esta tela; textos em `GAME_DESIGN.md` |
