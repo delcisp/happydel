@@ -275,12 +275,12 @@ FIGURANTES = [
         (-9, 90.5, 15, 16), (17, 78, 17, 14), (-28, 84, 18, 5), (-50, 50, 8, 17), (47, -2, 19, 10), (-36, 33, 13, 2))
       for f in ((x, y, a, "direita", False, None), (x + 1.5, y, b, "esquerda", False, None))),
     # andando para o lado
-    (-30, 75, 14, "direita", False, -10), (-6, 87.5, 19, "direita", False, 11), (7, 64, 16, "esquerda", False, -11),
+    (-30, 75, 10, "direita", False, -10), (-6, 87.5, 19, "direita", False, 11), (7, 64, 16, "esquerda", False, -11),
     (-56, 109.5, 15, "direita", False, -44), (14, 111.75, 10, "esquerda", False, -12),
     # andando para cima e para baixo: praça, calçadas da Rua 10 de Julho, Rua José Clemente e lados do Teatro
     # Quem anda fica fora da tela de `del_inicio`: na passagem da abertura para o jogo, todos voltam ao começo.
     *((x, y, p, "frente" if ate > y else "costas", False, None, ate) for x, y, p, ate in (
-        (14, 58, 11, 98), (-21, 93, 8, 77), (47.5, 88, 6, 108), (48.5, 34, 17, 8), (31, 104, 18, 81), (31.5, 46, 9, 57),
+        (14, 58, 11, 98), (-21, 93, 8, 77), (47.5, 88, 6, 108), (48.5, 34, 17, 8), (31, 104, 2, 81), (31.5, 46, 9, 57),
         (-62, 20, 7, 44), (-60, 86, 12, 66), (-53, 40, 13, 62), (-46, 92, 0, 60), (-25, 10, 5, 40), (24, 40, 15, 16))),
 ]
 ROTULOS = {

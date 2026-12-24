@@ -151,3 +151,18 @@ Nenhum bug impede o uso. BUG-01, BUG-03 e BUG-04 foram corrigidos e têm teste a
 - **Esperado:** o clarão fica no chão, atrás dela.
 - **Obtido:** meia-lua vermelha sobre o alto da cabeça.
 - **Correção:** o carro apaga o freio antes de a porta abrir.
+
+## BUG-20: a figurante de saia comprida desliza na Rua 10 de Julho (corrigido)
+- **Gravidade:** baixa (visual). Figurantes novos, em 24/12/2026, como o BUG-21.
+- **Passos:** ir a (1870, 1950) do mapa, na calçada da Rua 10 de Julho, e olhar a pessoa 18 (saia laranja) subir ou descer.
+- **Esperado:** dá para ver os passos.
+- **Obtido:** só o corpo balança 1 px; a saia e os pés não mudam. Na folha, as colunas 17 e 18 são iguais pixel a pixel, e as 19 e 20 também.
+- **Causa provável:** `step_forward`, em `assets-src/sprites/figurantes/build.py`, não move nada da saia `longa` para baixo do joelho.
+- **Correção:** outra pessoa anda ali. Quem usa saia `longa` não deve andar para cima ou para baixo.
+
+## BUG-21: a mesma pessoa aparece duas vezes, lado a lado, na praça (corrigido)
+- **Gravidade:** baixa (visual).
+- **Passos:** ir a (1040, 1650) do mapa no começo do jogo.
+- **Esperado:** pessoas diferentes na mesma tela, fora do público do show.
+- **Obtido:** a pessoa 14 está na dupla de foto, em (976, 1616), e também passa andando a 64 px dela, entre (928, 1680) e (1248, 1680).
+- **Correção:** outra pessoa anda ali.

@@ -19,7 +19,7 @@ pessoa corpo=f desce=4 pele=morena cabelo=rabo:castanho acessorio=amarelo topo=a
 pessoa corpo=m desce=1 pele=clara cabelo=ondulado:castanho topo=camiseta:vinho baixo=calca:jeans calcado=tenis:cinza extra=barba danca=baixo
 pessoa corpo=f desce=3 largo=1 pele=retinta cabelo=turbante:preto acessorio=laranja topo=ciganinha:branco baixo=evase:roxo calcado=sandalia:couro extra=argola danca=alto
 pessoa corpo=m desce=2 largo=1 pele=parda cabelo=coroa:prata topo=camisa:verde estampa=xadrez:menta baixo=calca:marrom calcado=tenis:couro danca=baixo
-pessoa corpo=f desce=2 pele=negra cabelo=longo:preto topo=ciganinha:coral baixo=short:branco calcado=tenis:branco danca=alto
+pessoa corpo=f desce=2 pele=negra cabelo=afro:castanho topo=ciganinha:coral baixo=short:branco calcado=tenis:branco danca=alto
 pessoa corpo=m desce=1 pele=negra cabelo=curto:preto topo=regata:celeste baixo=bermuda:cinza calcado=tenis:laranja danca=alto
 pessoa corpo=f desce=1 pele=clara cabelo=rabo:mel acessorio=azul topo=blusa:azul estampa=listras:branco baixo=calca:marinho calcado=tenis:vermelho danca=baixo
 pessoa corpo=m desce=3 pele=parda cabelo=ondulado:preto topo=camiseta:verde baixo=calca:areia calcado=chinelo:couro danca=baixo
