@@ -41,7 +41,7 @@ Inspirado no African House. A frente dele é voltada para o Largo, e nessa calç
 | Maria Gabriela | Pele um pouco clara, escurecida um pouco a pedido da Delciane; cabelo longo, ruivo e enrolado; cropped, saia e botas | "amiga eu tava te esperando tantoo, bora pra o role?" |
 | Beatriz Lorena | Pele do mesmo tom da Del; baixa; cabelo preto e liso, menor que o da Del; rosto um pouco diferente do da Del; cropped vermelho e saia | "Oi, Del! Que bom te ver por aqui!" (provisória) |
 | Isabele | Pele branca; cabelo castanho enrolado; corselet e saia | "Oi, Del! A noite tá bonita hoje, né?" (provisória) |
-| Wesley | Homem; pele mais clara; óculos; cabelo curto e enroladinho; sem barba; camisa preta | "E aí, Del! Vai dar uma volta pelo Largo?" (provisória) |
+| Wesley | Homem; pele mais clara; cabelo curto e enroladinho; sem barba; camisa preta | "E aí, Del! Vai dar uma volta pelo Largo?" (provisória) |
 
 Tons de pele e roupas da mesa: decisão da Delciane em 23/12/2026. As cores que ela não citou são proposta.
 
@@ -55,7 +55,7 @@ Restaurante na fileira do Manauara House, no lugar da casa branca e azul (decis�
 - A Del não come nem compra: ouve o convite e segue (confirmado pela Delciane).
 
 ## Marcos
-Em frente ao Teatro Amazonas. Parecido com o Wesley, com barba. Del não pode aceitar o convite nem entrar no Teatro.
+Em frente ao Teatro Amazonas. Parecido com o Wesley, com barba e óculos, vestido de guia turístico (óculos do Marcos, e não do Wesley: decisão da Delciane em 23/12/2026). Del não pode aceitar o convite nem entrar no Teatro.
 - "Ei! vem assistir eu guiando os turistas a conhecer o teatro, prometo falar em Frances"
 
 ## Barracas
