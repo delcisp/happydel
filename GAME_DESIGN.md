@@ -67,7 +67,7 @@ Texto final da **Caipirinha da Momo**, aprovado pela Delciane em 23/12/2026:
 As duas opções fecham a conversa.
 
 ## Palco
-Show ao ar livre da banda Casa de Carapanã, na Rua José Clemente, ao lado do Teatro Amazonas. O palco é uma estrutura montada na própria calçada (decisão da Delciane em 23/12/2026). Público dançando em frente, balançando de leve de um lado para o outro (ideia 4, aprovada em 23/12/2026), com gente parada nas bordas e caminho livre para a Del. Integrantes, instrumentos e repertório próprio da banda: não inventar.
+Show ao ar livre da banda fictícia Casa de Abelha, na Rua José Clemente, ao lado do Teatro Amazonas. O palco é uma estrutura montada na própria calçada (decisão da Delciane em 23/12/2026). Público dançando em frente, balançando de leve de um lado para o outro (ideia 4, aprovada em 23/12/2026), com gente parada nas bordas e caminho livre para a Del. Integrantes, instrumentos e repertório próprio da banda: não inventar.
 - **Música do palco:** composição de Chiquinha Gonzaga, em domínio público (decisão da Delciane em 23/12/2026). Qual música: pendente.
 - **Som por distância:** de longe, o show chega baixo e abafado; perto do palco, chega inteiro (ideia 1 da pesquisa de jogos, aprovada pela Delciane em 23/12/2026).
 

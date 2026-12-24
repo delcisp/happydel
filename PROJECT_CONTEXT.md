@@ -18,6 +18,7 @@
 | Tambaqui de Boa | Restaurante no lugar da casa branca e azul, com o NPC Luiz Felipe |
 | Palco | Na calçada da Rua José Clemente, ao lado do Teatro Amazonas |
 | Música do palco | Chiquinha Gonzaga, em domínio público (escolha da Delciane em 23/12/2026). A gravação também precisa ser livre: versão nova para o jogo ou gravação antiga já liberada |
+| Banda do palco | Casa de Abelha, nome fictício escolhido pela Delciane em 23/12/2026, no lugar do nome de uma banda real |
 | Som do palco | Baixo e abafado de longe, inteiro de perto (aprovado em 23/12/2026, para a Etapa 7) |
 | Conversas | Tecla E perto do NPC; caixa com ícone, nome, fala e escolhas da Del (23/12/2026, Etapa 5). Detalhes em `GAME_DESIGN.md` |
 | Tela inicial | Estilo da imagem enviada pela Delciane em 23/12/2026, descrito em `GAME_DESIGN.md`. É uma tela do HappyMandy, jogo da própria Delciane: exceção pedida por ela à regra 8, só para o estilo desta tela |
@@ -36,7 +37,7 @@
 **Antes da Etapa 5:** roupas dos cinco personagens; fala exata do Luiz Felipe; falas originais de Beatriz Lorena, Isabele e Wesley (hoje provisórias); fala da Caipirinha da Boa; aparência dos vendedores; grafia das falas; jogar no celular ou não.
 **Antes da Etapa 6:** carro (cor, modelo, sentido de chegada); aparência do motorista.
 **Antes da Etapa 7:** qual música da Chiquinha Gonzaga; sons da praça e das barracas.
-**Antes da Etapa 9:** autorização para usar o nome Casa de Carapanã.
+**Antes da Etapa 9:** e-mail de contato para o aviso de privacidade.
 
 ## Para o próximo ciclo
 A Delciane pediu em 23/12/2026 para rever estas ideias só depois de encerrar o ciclo atual (Etapa 9). Não implementar antes; reapresentar a ela.

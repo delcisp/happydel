@@ -5,6 +5,7 @@
 - Primeira revisão do projeto, em `docs/juridico.md`.
 - Aviso de privacidade e créditos do mapa em uma página própria, aberta pela tela de título (clique ou tecla P).
 - Falas provisórias para Beatriz Lorena, Isabele e Wesley. Barracas renomeadas: Caipirinha da Boa e Caipirinha da Momo.
+- Banda do palco renomeada para Casa de Abelha, nome fictício.
 
 ## Etapa 3: personagem (aguardando aprovação)
 - Del em quatro direções, com repouso e caminhada, a partir da frente aprovada.

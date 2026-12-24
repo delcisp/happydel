@@ -21,7 +21,7 @@ Feita por um agente, não por advogado: não é parecer jurídico. Este arquivo 
 | Aviso do Phaser (obrigação) | A licença MIT exige que o aviso acompanhe o jogo. O `build` testado **remove** esse aviso. | Incluir os avisos do Phaser e do eventemitter3 em um arquivo público, com link nos créditos. | DevOps | `LICENSE.md` do Phaser |
 | Classificação indicativa (obrigação provável) | Jogo só digital é autoclassificado, sem pedido prévio. A regra antiga dispensava jogo de navegador; não achamos essa dispensa na atual. Também não achamos exceção para jogo gratuito. | Perguntar ao Ministério da Justiça como classificar um jogo gratuito de navegador. Contar que há oferta de bebida alcoólica, sem consumo. Mostrar a faixa ao abrir. | Delciane, com apoio da equipe | [Portaria 1.048/2025][port], arts. 5º, 45 e 50 |
 | Crianças e adolescentes (acompanhar a regra) | A lei vale para o que é direcionado a menores ou de "acesso provável" por eles. Este jogo não parece ser direcionado, e não tem conta, chat, compra, anúncio nem coleta. | Manter assim e informar a faixa etária. Rever se algo mudar. | Equipe | [ECA Digital][eca], arts. 1º, 6º, 8º e 39; [Marco dos Games][games], arts. 15 a 17 |
-| Nome da banda (risco) | O jogo cita uma banda real. | Autorização por escrito, dizendo que a música do palco não é dela. Sem resposta, trocar o nome. | Delciane | [Código Civil][cc], arts. 17 a 20; [Lei de Marcas][lpi], arts. 124, 129 e 189 |
+| Nome da banda (risco baixo) | O nome da banda real foi trocado por um fictício, escolhido pela Delciane em 23/12/2026. Uma busca na web não achou banda com o nome novo; o registro de marcas não foi consultado. | Não copiar integrantes, logotipo nem músicas de banda real. Conferir no INPI se o jogo render dinheiro. | Equipe | [Lei de Marcas][lpi], arts. 124, 129 e 189 |
 | Comércios (risco) | Os nomes são fictícios, por decisão da Delciane, mas dois ainda lembram comércios reais. Não consultamos o registro de marcas. | Não copiar logotipo nem letreiro. Conferir os nomes no INPI ou usar nomes mais distantes, sobretudo se o jogo render dinheiro. | Delciane e pixel artist | [Lei de Marcas][lpi], arts. 132, 189 e 195 |
 | Música do palco (obrigação) | A compositora escolhida morreu em 1935: a obra dela está em domínio público. Letra de outro autor, arranjo novo e gravação têm direitos próprios. | Escolher peça só dela, partir da partitura original e fazer gravação própria, com autorização escrita de quem tocar. Guardar a origem. | Delciane e áudio | [Lei 9.610][lda], arts. 14, 41, 90, 93 e 96 |
 | Tela inicial inspirada em outro jogo (risco baixo) | Estilo e ideia são livres; desenho, personagens e textos não. O outro jogo é da própria Delciane, então não há autorização a pedir. | Nada. Continua valendo a regra do projeto: só o estilo. | Resolvido | [Lei 9.610][lda], arts. 7º, 8º e 29 |
@@ -48,7 +48,6 @@ Feita por um agente, não por advogado: não é parecer jurídico. Este arquivo 
 ## Conferência antes de publicar
 
 - [ ] Um "sim" por escrito de cada pessoa retratada, ou personagem trocado
-- [ ] Autorização da banda, ou outro nome
 - [ ] Nomes dos comércios conferidos
 - [ ] Nenhuma imagem do Google ou da internet no jogo; mapa sem decalque
 - [ ] Créditos: OpenStreetMap, Phaser, eventemitter3 e música
