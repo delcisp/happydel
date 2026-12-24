@@ -1,6 +1,6 @@
 # Changelog
 
-## Banda no palco (em revisão)
+## Banda no palco (aprovada em 24/12/2026)
 - Os quatro da Casa de Abelha tocando no palco: vocalista, baterista, guitarra e baixo, no compasso do público. Visual aprovado pela Delciane em 24/12/2026.
 - Palco no começo da calçada da Rua José Clemente, de frente para o Largo, com o público de costas para quem joga, a pedido da Delciane.
 

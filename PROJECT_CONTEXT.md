@@ -25,6 +25,7 @@
 | Conversas | Tecla E perto do NPC; caixa com ícone, nome, fala e escolhas da Del (23/12/2026, Etapa 5). Detalhes em `GAME_DESIGN.md` |
 | Tela inicial | Quase igual à tela do HappyMandy, jogo que era da própria Delciane, com o Teatro ao fundo e "Uma noite no centro de Manaus" (pedido dela em 24/12/2026). Exceção à regra 8 só para esta tela; textos em `GAME_DESIGN.md` |
 | Ideias da pesquisa de jogos | Aprovadas: 1 a 5 (23/12/2026). A 5, luz em duas camadas, só se não pesar |
+| Cenário da Etapa 7 | Luz do monumento, do Teatro e da igreja, postes misturados, mesas perto dos bares, jardim do Teatro e mais gente andando e sentada (24/12/2026). Plano em `docs/etapa-7.md` |
 | Barracas | Caipirinha da Boa e Caipirinha da Momo (nomes de 23/12/2026). As duas lado a lado na Rua José Clemente, quase em frente ao Manauara House, um pouco mais para trás |
 | GitHub | Repositório público `happydel` (escolha da Delciane); fotos e referências nunca são enviadas, um PR por entrega; a Delciane revisa e faz o merge |
 | Autorizações | A Delciane confirmou em 23/12/2026 que as pessoas retratadas autorizaram. Foto de pessoa nunca vai para o repositório |
