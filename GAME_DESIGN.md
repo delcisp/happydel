@@ -2,6 +2,15 @@
 
 Fonte: especificação da Delciane de 23/12/2026. Só entra aqui o que ela definiu. As falas estão copiadas letra por letra.
 
+## Tela inicial
+Referência de estilo escolhida pela Delciane em 23/12/2026. O que aproveitar:
+- Ilustração do Largo à noite ocupando a tela, com o Teatro ao fundo, o calçamento em ondas no centro e os postes acesos.
+- Título grande em letras de pixel, em duas cores, com sombra, e uma linha menor embaixo.
+- Botão "Jogar" em destaque no centro e "Controles" discreto logo abaixo.
+- Personagem de costas, na parte de baixo, olhando para o Largo: aqui, a Del.
+
+A tela é de outro projeto, o HappyMandy. Vale só o estilo: nome, personagens, frases e desenho não são copiados. As frases da tela do HappyDel ficam pendentes. A proposta visual passa pela Delciane antes da arte final.
+
 ## Abertura (sem controle do jogador)
 Carro de aplicativo aparece em uma rua, faz a curva e estaciona paralelo à calçada, em frente à Paróquia de São Sebastião.
 - Motorista: "É aqui?"
@@ -19,10 +28,10 @@ Decisão da Delciane em 23/12/2026 (ideia 3), com uma imagem enviada por ela com
 - A Del se aproxima do NPC e o jogador aperta **E** para interagir. O "Oi!" coletivo da mesa continua automático, por aproximação.
 - Um indicador aparece perto de quem conversa, nunca nos figurantes.
 - Caixa larga na parte de baixo da tela: ícone ou retrato em um quadro à esquerda, nome em destaque, fala, e as escolhas da Del lado a lado, com uma setinha.
-- Todo diálogo com NPC tem duas ou mais opções de resposta da Del, e segue conforme a escolha.
+- Todo diálogo com NPC tem duas ou mais opções de resposta da Del, e segue conforme a escolha. **Neste ciclo, só a Caipirinha da Morena tem escolhas**; os outros mostram apenas a fala aprovada, e as escolhas deles ficam para o próximo ciclo (decisão da Delciane em 23/12/2026).
 - **A Del nunca fica:** ela está explorando. Toda opção termina com ela seguindo caminho, seja recusando, seja deixando para mais tarde. "Mais tarde" não cria missão nem cobrança depois.
 - Nenhuma escolha leva a compra, bebida, missão ou entrada no Teatro.
-- As escolhas e as respostas precisam da aprovação da Delciane antes de entrar no jogo. Os textos que aparecem na imagem de referência ainda não são falas aprovadas.
+- As escolhas e as respostas precisam da aprovação da Delciane antes de entrar no jogo. Da imagem de referência, só valem os textos registrados em Barracas.
 
 ## Manauara House
 Inspirado no African House. Uma mesa com quatro personagens. Ao se aproximar da mesa, todos dizem "Oi!". Cada um tem sua fala, independente das outras.
@@ -46,8 +55,14 @@ Em frente ao Teatro Amazonas. Parecido com o Wesley, com barba. Del não pode ac
 - "Ei! vem assistir eu guiando os turistas a conhecer o teatro, prometo falar em Frances"
 
 ## Barracas
-Só duas: **Barraca da Venezuelana** e **Caipirinha da Morena**. Ficam lado a lado, na rua, quase em frente ao Manauara House, um pouco mais para trás (decisão da Delciane em 23/12/2026; lido como o lado oposto ao Teatro, a confirmar). Produtos mencionados: caipirinha de 1 litro, copão de milho verde, chopp de vinho. Só conversa: sem compra, consumo, dinheiro ou inventário. Falas dos vendedores: pendentes.
-- Caipirinha da Morena, direção dada pela Delciane em 23/12/2026: uma opção recusa, a outra é do tipo "mais tarde eu vou querer essa caipirinha!". Texto final a confirmar com ela.
+Só duas: **Barraca da Venezuelana** e **Caipirinha da Morena**. Ficam lado a lado, na rua, quase em frente ao Manauara House, um pouco mais para trás (decisão da Delciane em 23/12/2026; lido como o lado oposto ao Teatro, a confirmar). Produtos mencionados: caipirinha de 1 litro, copão de milho verde, chopp de vinho. Só conversa: sem compra, consumo, dinheiro ou inventário. Falas da Barraca da Venezuelana: pendentes.
+
+Texto final da **Caipirinha da Morena**, aprovado pela Delciane em 23/12/2026:
+- Vendedora: "Chegou a estrela do Largo! Aqui a caipirinha vem com carinho. Vai ser a caipirinha de 1 litro?"
+- Opção 1 da Del: "Só passei pra dar um oi."
+- Opção 2 da Del: "Mais tarde eu vou querer essa caipirinha!"
+
+As duas opções fecham a conversa.
 
 ## Palco
 Show ao ar livre da banda Casa de Carapanã, na Rua José Clemente, ao lado do Teatro Amazonas. O palco é uma estrutura montada na própria calçada (decisão da Delciane em 23/12/2026). Público dançando em frente, balançando de leve de um lado para o outro (ideia 4, aprovada em 23/12/2026), com gente parada nas bordas e caminho livre para a Del. Integrantes, instrumentos e repertório próprio da banda: não inventar.
