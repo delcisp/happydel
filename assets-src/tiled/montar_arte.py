@@ -16,6 +16,7 @@ sys.path.insert(0, str(RAIZ / "assets-src/tilesets/arte"))
 
 import barracas  # noqa: E402
 import casario  # noqa: E402
+import lado  # noqa: E402
 import luz  # noqa: E402
 import obras  # noqa: E402
 import pisos  # noqa: E402
@@ -194,12 +195,15 @@ def edificios():
             peca = casario.manauara_house()
         elif nome == "tambaqui_de_boa":
             peca = predios.tambaqui()
+        elif x0 == d.PAROQUIA["lote"][0]:  # Rua 10 de Julho: de frente para o Largo
+            encostado = any(o[0] == x0 and 0 <= o[1] - y1 <= 2 for o, *_ in d.PREDIOS.values())
+            peca = lado.casarao_lado(nome, x1 - x0, y1 - y0, altura, cor, moldura, telhado, not encostado)
         elif nome.startswith("bar_"):
             peca = predios.bar(nome, x1 - x0, y1 - y0, altura, cor, moldura, telhado)
         else:
             peca = predios.casarao(nome, x1 - x0, y1 - y0, altura, cor, moldura, telhado)
         yield peca, *canto(ret)
-    yield predios.paroquia(), *canto(d.PAROQUIA["lote"])
+    yield lado.paroquia_lado(), *canto(d.PAROQUIA["lote"])
     yield predios.teatro(), d.TEATRO["corpo"][0], d.TEATRO["portico"][3]
 
 
@@ -246,6 +250,9 @@ def contornaveis():
 # --- Luz -------------------------------------------------------------------------
 def pocas_de_porta(peca, x, y):
     """Uma poça por vão aceso no térreo, achada no brilho da peça."""
+    if peca.focos is not None:
+        yield from ((x + dx, y + dy, rx, ry) for dx, dy, rx, ry in peca.focos)
+        return
     na_calcada = any(x0 <= x + 1 < x1 and y0 <= y < y1 for _, (x0, y0, x1, y1), _ in d.CHAO)
     dy, ry = (.3, 2.4) if na_calcada else (-.7, 1.3)  # sem calçada na frente, a luz fica na parede
     if peca.brilho is None:
@@ -265,12 +272,11 @@ def focos(casas):
         quente += pocas_de_porta(*casa)
     for ret, *_ in d.PREDIOS.values():
         x0, y0, x1, _ = ret
-        if y0 >= 114:  # a frente real dá para cima, para a Rua Costa Azevedo
+        if y0 >= 114 and x0 != d.PAROQUIA["lote"][0]:  # a frente real dá para cima, para a Rua Costa Azevedo
             quente += [(x, y0 - .3, 2.6, 2) for x in np.arange(x0 + 2, x1, 4)]
     quente += [((x0 + x1) / 2, y1 + .4, max(2.8, (x1 - x0) / 2 + 1), 2.6) for (x0, _, x1, y1), _ in d.QUIOSQUES]
     quente += [(x + .5, y - .5, 6.5, 4) for x, y in d.REFLETORES_JARDIM]
     quente += [(x + 1, y + .8, 3.2, 2.8) for x, y in d.MESAS_TAMBAQUI + d.MESAS_BARES]
-    quente += [(d.PAROQUIA["porta_rua"][0] - .5, 66, 3, 4)]
     quente += [(-10, 5.6, 3.4, 2.6), (16, 5.6, 3.4, 2.6)]  # janelas das alas do Teatro
     x0, y0, x1, y1 = d.MONUMENTO
     quente += [((x0 + x1) / 2, y1 + .5, 7, 3.6)]
@@ -305,7 +311,7 @@ def refletores_nas_fachadas(casas):
     for peca, gx, gy in casas:
         x, y = px(gx, gy)
         parede.paste(255, (x - peca.pe[0], y - peca.pe[1]), peca.im.getchannel("A"))
-    return soma_focos(predios.luzes_teatro() + predios.luzes_paroquia()) * (np.asarray(parede) > 0)
+    return soma_focos(predios.luzes_teatro() + lado.luzes_paroquia()) * (np.asarray(parede) > 0)
 
 
 def em_degraus(somas, x0=0, y0=0):

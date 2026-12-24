@@ -63,6 +63,7 @@ class Peca:
     brilho: Image.Image | None = None
     sombra: tuple | None = None  # elipse no chão: centro relativo ao pé e raios
     faixa: tuple | None = None  # sombra reta de prédio: x, y relativos ao pé, largura e altura
+    focos: list | None = None  # poças de luz das portas em metros, a partir do pé: x, y, raio x, raio y
 
 
 def ladrilha(tiles, w, h, escolhe):

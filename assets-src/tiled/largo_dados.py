@@ -119,10 +119,11 @@ ESCADAS = [(-7, 36, -2, 44), (8, 36, 13, 44)]
 
 # --- Objetos -------------------------------------------------------------------
 # (gx, gy, tamanho)
+# Saíram (-13, 54), (-8, 53), (-5, 54) e (0, 54): decisão da Delciane em 23/12/2026, menos árvores na parte de cima.
 ARVORES_OSM = [
     (-27, 55, 1), (-40, 16, 1), (-42, 46, 1), (-43, 55, 1),
-    (-19, 54, 1), (-13, 54, 1), (-11, 54, 1), (-8, 53, 1), (-5, 54, 1), (-2, 54, 1),
-    (0, 54, 1), (6, 54, 1), (14, 54, 1), (22, 61, 1), (22, 71, 1), (22, 81, 1),
+    (-19, 54, 1), (-11, 54, 1), (-2, 54, 1),
+    (6, 54, 1), (14, 54, 1), (22, 61, 1), (22, 71, 1), (22, 81, 1),
     (24, 97, 1), (20, 103, 1), (5, 104, 1), (-8, 104, 1), (-13, 104, 1), (-20, 103, 1),
     (-30, 103, 1), (-42, 103, 2), (-56, 100, 1), (-69, 22, 1), (-37, 84, 2), (-33, 88, 2),
 ]
@@ -154,7 +155,7 @@ LIXEIRAS_OSM = [(-12, 57), (-9, 57), (-2, 57), (2, 57), (22, 64), (24, 82), (-1,
 
 # Plantas baixas entre troncos a menos de 2 m um do outro: sem elas sobraria um vão
 # por onde a Del mal passa. Estimadas (há canteiros nas fotos, não nestes pontos).
-PLANTAS = [(-14, 54), (-12, 54), (-1, 54)]
+PLANTAS = [(-12, 54), (-1, 54)]
 # Terrenos com árvores e jardins atrás do alcance da Del
 VERDES = [
     ((-76, 18, -72, 43), "largo_entorno_rua_fachadas_02; largo_casa_luppi_entorno_01"),

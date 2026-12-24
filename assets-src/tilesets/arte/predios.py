@@ -1,4 +1,4 @@
-"""Prédios do Largo: casarões, Tambaqui de Boa, Teatro Amazonas e Paróquia de São Sebastião."""
+"""Prédios do Largo: casarões, Tambaqui de Boa, Teatro Amazonas e a pedra da Paróquia."""
 import colorsys
 import math
 from functools import lru_cache
@@ -281,7 +281,7 @@ def sacada(t, x, y, w, c):
 
 
 # --- Casarões ------------------------------------------------------------------------
-def fachada(w, h, n, c, mold, folha, tons):
+def fachada(w, h, n, c, mold, folha, tons, portas_acesas=False):
     """Fachada variada pelo número da casa. Sobram 14 px no alto para o frontão."""
     A = 14
     t, b = Tela(w, h + A), Tela(w, h + A)
@@ -360,7 +360,7 @@ def fachada(w, h, n, c, mold, folha, tons):
     for i, cx in enumerate(centros):
         aceso = sorte(n, i, 11) < .55
         if i == entrada or (i + n) % 2 == 0:
-            vao(t, b, cx, chao - alto, larg, alto, "porta", arco, mold, folha, aceso)
+            vao(t, b, cx, chao - alto, larg, alto, "porta", arco, mold, folha, aceso or portas_acesas)
         else:
             vao(t, b, cx, chao - alto, 16, alto - 17, "janela" if aceso else "fechada", arco, mold, folha, aceso)
     if topo == "beiral":
@@ -764,7 +764,7 @@ def luzes_teatro():
     return focos
 
 
-# --- Paróquia ----------------------------------------------------------------------------
+# --- Pedra da Paróquia, montada em lado.py ----------------------------------------------------------------------------
 def cantaria(t, x, y, w, h, n=0):
     """Parede de pedra em fiadas."""
     for k, yy in enumerate(range(y, y + h, 10)):
@@ -783,134 +783,7 @@ def cantaria(t, x, y, w, h, n=0):
             t.r(x, yy + 9, w, 1, mistura(PEDRA[1], PEDRA[2], .4))
 
 
-def paroquia():
-    """Fachada virada para o jogador; a porta de verdade, da rua, é o degrau no lado esquerdo."""
-    x0, y0, x1, y1 = d.PAROQUIA["lote"]
-    w, h, a = (x1 - x0) * T, (y1 - y0) * T, d.PAROQUIA["fachada"] * T
-    t, b = Tela(w, h), Tela(w, h)
-    topo, N0, N1 = h - a, T, 176  # a nave ocupa de N0 a N1 e a torre, dali até o fim
-    eixo = (N0 + N1) // 2
-    ardosia = ("#343a58", "#48506e", "#5d6885", "#75829c", "#a0abb8")
-    t.im.paste(agua(w - N0, topo + 8, ardosia, 56, 64), (N0, 0))
-    # embasamento do lado da rua, com o degrau da porta lateral
-    t.r(0, 0, N0, h, PEDRA[3])
-    for y in range(0, h, 24):
-        t.r(0, y, N0, 1, PEDRA[1])
-    t.r(N0 - 4, 0, 4, h, PEDRA[1])
-    t.r(0, 0, 1, h, PEDRA[4])
-    dx0, dy0, dx1, dy1 = d.PAROQUIA["porta_rua"]
-    ya, yb = (dy0 - y0) * T, (dy1 - y0) * T
-    t.r(0, ya, N0, yb - ya, PEDRA[2])
-    for i in range(4):
-        t.r(i * 4, ya, 1, yb - ya, PEDRA[4])
-        t.r(i * 4 + 3, ya, 1, yb - ya, PEDRA[1])
-    for y in (ya - 4, yb):
-        t.r(0, y, N0, 5, PEDRA[4])
-        t.r(0, y + 4, N0, 1, PEDRA[0])
-    b.r(N0 - 3, ya + 10, 3, yb - ya - 24, LUZ[1])
-    b.r(N0 - 2, ya + 14, 2, yb - ya - 32, LUZ[2])
-
-    # nave
-    cantaria(t, N0, topo, N1 - N0, a)
-    meia = (N1 - N0) // 2
-    for i in range(-meia, meia):  # frontão de empena com ombros
-        q = abs(i + .5) / meia
-        sobe = round(58 * (1 - q / .72)) if q < .72 else 0
-        yy = topo + 12 - max(sobe, 6)
-        x = eixo + i
-        t.r(x, yy, 1, topo + 12 - yy, PEDRA[2])
-        for k, c in enumerate((4, 4, 3, 3, 1, 0)):
-            t.p(x, yy + k, PEDRA[c])
-    cornija(t, N0, topo + 12, N1 - N0, PEDRA, True)
-    sombra(t, N0, topo + 19, N1 - N0, 3, 70)
-    t.r(eixo - 1, topo - 62, 3, 18, PEDRA[4])  # cruz
-    t.r(eixo - 5, topo - 57, 11, 3, PEDRA[4])
-    t.r(eixo + 1, topo - 54, 1, 10, PEDRA[1])
-    t.r(eixo - 5, topo - 54, 11, 1, PEDRA[1])
-    for r, c in ((11, PEDRA[4]), (9, PEDRA[1]), (7, VIDRO[1])):  # nicho do frontão
-        for yy in range(-r, r + 1):
-            m = round(math.sqrt(r * r - yy * yy))
-            t.r(eixo - m, topo - 12 + yy, 2 * m, 1, c)
-    t.r(eixo - 1, topo - 19, 2, 14, PEDRA[3])
-    t.r(eixo - 7, topo - 13, 14, 2, PEDRA[3])
-    # rosácea
-    cy = topo + 47
-    for r, c in ((23, PEDRA[0]), (22, PEDRA[4]), (20, PEDRA[3]), (18, PEDRA[1]), (17, PEDRA[0])):
-        for yy in range(-r, r):
-            m = round(math.sqrt(r * r - (yy + .5) ** 2))
-            t.r(eixo - m, cy + yy, 2 * m, 1, c)
-    for yy in range(-16, 16):
-        for xx in range(-16, 16):
-            r, ang = math.hypot(xx + .5, yy + .5), (math.atan2(yy + .5, xx + .5) / math.pi * 4 + 8.5) % 1
-            if r > 15.5 or 4.5 < r < 6 or (r >= 6 and abs(ang - .5) > .5 - 1.1 / r * 1.3):
-                continue
-            c = LUZ[3] if r < 3 else LUZ[2] if r < 4.6 else LUZ[2] if r < 10 else "#7fb4c8" if (r < 13) else LUZ[1]
-            b.p(eixo + xx, cy + yy, c)
-    for i, cx in enumerate((eixo - 52, eixo + 52)):
-        janela_nobre_pedra(t, b, cx, topo + 32, 14, 32, i == 0)
-    cornija(t, N0, topo + 76, N1 - N0, PEDRA)
-    sombra(t, N0, topo + 80, N1 - N0, 2, 70)
-    for x in (N0 + 1, eixo - 30, eixo + 22, N1 - 9):
-        pilastra(t, x, topo + 20, 8, 56, PEDRA)
-        pilastra(t, x, topo + 80, 8, a - 90, PEDRA)
-    # torre
-    TX, larg = N1, w - N1
-    ty = topo - 80
-    sombra(t, TX - 6, ty + 6, 6, topo - ty, 90)
-    cantaria(t, TX, ty, larg, h - ty, 5)
-    t.r(TX, ty, 3, h - ty, PEDRA[4])
-    t.r(w - 5, ty, 5, h - ty, PEDRA[1])
-    for y in (ty, topo + 12, topo + 76):
-        cornija(t, TX - 3 if y != ty else TX - 4, y, larg + 4, PEDRA, True)
-        sombra(t, TX, y + 7, larg, 3, 70)
-    cx = TX + larg // 2
-    for k in (-13, 13):  # sineira
-        janela_nobre_pedra(t, b, cx + k, ty + 18, 16, 46, True, sino=True)
-    balaustrada(t, TX + 1, topo - 6, larg - 2, PEDRA, 12)
-    for r, c in ((13, PEDRA[0]), (12, PEDRA[4]), (10, PEDRA[1])):  # relógio
-        for yy in range(-r, r):
-            m = round(math.sqrt(r * r - (yy + .5) ** 2))
-            t.r(cx - m, topo + 47 + yy, 2 * m, 1, c)
-    for yy in range(-9, 9):
-        m = round(math.sqrt(81 - (yy + .5) ** 2))
-        b.r(cx - m, topo + 47 + yy, 2 * m, 1, LUZ[3] if yy < 3 else LUZ[2])
-    b.r(cx - 1, topo + 40, 2, 8, CONTORNO)
-    b.r(cx, topo + 47, 5, 2, CONTORNO)
-    janela_nobre_pedra(t, b, cx, topo + 96, 18, 40, False)
-    # coruchéu
-    for i in range(48):
-        m = max(1, round((larg // 2 - 3) * (1 - i / 48) ** 1.15))
-        y = ty - 1 - i
-        t.r(cx - m, y, 2 * m, 1, ardosia[1])
-        t.r(cx - m, y, m, 1, ardosia[3 if i % 6 else 2])
-        t.r(cx - m // 3, y, max(1, m // 2), 1, ardosia[2 if i % 6 else 1])
-        t.p(cx - m, y, ardosia[4])
-        t.p(cx + m, y, ardosia[0])
-    t.r(cx - 1, ty - 64, 2, 17, PEDRA[4])
-    t.r(cx - 4, ty - 60, 8, 2, PEDRA[4])
-    for x in (TX + 1, w - 7):
-        t.r(x, ty - 12, 6, 12, PEDRA[3])
-        t.r(x, ty - 12, 2, 12, PEDRA[4])
-        t.r(x + 1, ty - 16, 4, 4, PEDRA[3])
-        t.r(x + 2, ty - 18, 2, 2, PEDRA[4])
-
-    # embasamento e três portas
-    t.r(0, h - 10, w, 10, PEDRA[1])
-    t.r(0, h - 10, w, 2, PEDRA[3])
-    t.r(0, h - 1, w, 1, PEDRA[0])
-    vao(t, b, eixo, h - 72, 32, 72, "porta", "pleno", PEDRA, FOLHAS[1], True)
-    for cx in (eixo - 52, eixo + 52):
-        vao(t, b, cx, h - 58, 24, 58, "porta", "pleno", PEDRA, FOLHAS[1], cx < eixo)
-    for cx in (eixo - 26, eixo + 26):  # lanternas
-        t.r(cx - 2, h - 52, 4, 2, CONTORNO)
-        b.r(cx - 2, h - 50, 4, 6, LUZ[2])
-        b.r(cx - 1, h - 49, 2, 4, LUZ[3])
-    linhas = ImageDraw.Draw(t.im)
-    linhas.line((w - 1, 0, w - 1, h), fill=rgba("#2f2035"))
-    return Peca(t.im, (0, h), b.im, faixa=(w, 6 - h, 7, h - 6))
-
-
-def janela_nobre_pedra(t, b, cx, y, w, h, aceso, sino=False):
+def janela_pedra(t, b, cx, y, w, h, aceso, sino=False):
     """Janela alta da Paróquia ou vão da torre com sino."""
     vao(t, b, cx, y, w, h, "fechada", "pleno", PEDRA, PEDRA, aceso)
     v, l = Tela(w, h, VIDRO[0]), Tela(w, h)
@@ -926,11 +799,3 @@ def janela_nobre_pedra(t, b, cx, y, w, h, aceso, sino=False):
     else:
         vidro(v, l, 1, 1, w - 2, h - 2, aceso, 2, 8)
     encaixa(t, b, v, l, cx - w // 2, y, "pleno")
-
-
-def luzes_paroquia():
-    """Focos dos refletores em metros: portas, torre e degrau da rua."""
-    x0, _, x1, y1 = d.PAROQUIA["lote"]
-    eixo = x0 + 6
-    return [(eixo - 3.2, y1 - .3, 2.3, 4), (eixo, y1 - .3, 2.8, 6), (eixo + 3.2, y1 - .3, 2.3, 4),
-            (x1 - 2, y1 - .5, 2.2, 7), (x1 - 2, y1 - 11.5, 2.6, 4), (x0 + .3, y1 - 11, 2.4, 2.8)]

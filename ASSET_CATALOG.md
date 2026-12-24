@@ -54,7 +54,8 @@ Desenhado por código em `assets-src/tilesets/arte/` e montado por `assets-src/t
 | --- | --- |
 | `pisos.py` | Rua, calçada, granito, ondas, borda, terraço e faixa de pedestre, em tiles de 16 px |
 | `casario.py` | Telhado, porta, fachada e Manauara House (sem letreiro) |
-| `predios.py` | Casarões, Tambaqui de Boa (sem letreiro), Teatro Amazonas e Paróquia |
+| `predios.py` | Casarões, Tambaqui de Boa (sem letreiro) e Teatro Amazonas |
+| `lado.py` | Rua 10 de Julho de frente para o Largo: casarões e Paróquia, com a fachada inclinada na borda esquerda do lote |
 | `barracas.py` | As duas barracas e o fio de lâmpadas |
 | `praca.py` | Árvore, banco, lixeira, poste, mesa dos amigos e monumento (sem estátua no alto) |
 | `obras.py` | Palco, quiosques, muros, grades, jardins, escadas, folhagem, bolas de pedra, guarda-sóis e refletores |
