@@ -16,6 +16,7 @@ sys.path.insert(0, str(RAIZ / "assets-src/tilesets/arte"))
 
 import barracas  # noqa: E402
 import costas  # noqa: E402
+import feira  # noqa: E402
 import lado  # noqa: E402
 import luz  # noqa: E402
 import monumento  # noqa: E402
@@ -190,6 +191,7 @@ def rasteiras():
     yield teatro.calcada()
     yield teatro.frente(), teatro.FRENTE[0], teatro.FRENTE[3]
     yield monumento.degraus(), *canto(d.MONUMENTO)
+    yield praca.estojo(), *d.ESTOJO
 
 
 def na_costa_azevedo(x0, y0):
@@ -229,10 +231,16 @@ def em_pe():
         yield obras.refletor(), x + .5, y + 1
 
 
+def acesa(gx, gy):
+    """A árvore deste lugar tem luzinhas?"""
+    return d.LUZINHAS and (gx, gy) in d.ARVORES_COM_LUZINHAS
+
+
 def contornaveis():
     """(nome, peça, x, y) de cada objeto que a Del contorna."""
     for i, (gx, gy, tam) in enumerate(d.ARVORES_OSM):
-        yield "arvore", (praca.arvore if tam == 1 else obras.arvore_grande)(i), gx + .5, gy + 1
+        peca = praca.arvore(i, acesa(gx, gy)) if tam == 1 else obras.arvore_grande(i)
+        yield "arvore", peca, gx + .5, gy + 1
     for nome, faz, lista in (
         ("lixeira", praca.lixeira, d.LIXEIRAS_OSM),
         ("planta", obras.planta, d.PLANTAS), ("bola", obras.bola, bolas()),
@@ -244,6 +252,7 @@ def contornaveis():
         yield "poste", POSTES[modelo](), gx + .5, gy + 1
     for gx, gy, vira in d.BANCOS_OSM:
         yield "banco", praca.banco(vira), gx + .5, gy + 1
+    yield "telescopio", praca.telescopio(), d.TELESCOPIO[0] + .5, d.TELESCOPIO[1] + 1
     for ret, _ in d.QUIOSQUES:
         yield "quiosque", *do_retangulo(obras.quiosque, ret)
     for x, y in d.MESAS_TAMBAQUI + d.MESAS_BARES:
@@ -256,12 +265,14 @@ def contornaveis():
     for nome, ((x0, y0, x1, _), _, cor, moldura, *_) in d.PREDIOS.items():
         if na_costa_azevedo(x0, y0):
             yield "beira", costas.beira(nome, x1 - x0, cor, moldura), x0, y0
-    for nome, faz in (("barraca_boa", barracas.barraca_boa), ("barraca_momo", barracas.barraca_momo)):
+    for nome, faz in {"barraca_boa": barracas.barraca_boa, "barraca_momo": barracas.barraca_momo, **feira.FEIRA}.items():
         (x0, y1), (fundo, frente) = canto(d.BARRACAS[nome]), faz()
-        yield f"{nome}_fundo", fundo, x0, y1 - 1  # a vendedora fica entre o fundo e o balcão
+        if fundo:
+            yield f"{nome}_fundo", fundo, x0, y1 - 1  # quem vende fica entre o fundo e o balcão
         yield nome, frente, x0, y1
-    x0, y1 = canto(d.BARRACAS["barraca_boa"])
-    yield "fio", barracas.fio(), x0 + 4, y1
+    for nome in ("barraca_boa", "barraca_kikao"):
+        x0, y1 = canto(d.BARRACAS[nome])
+        yield "fio", barracas.fio(), x0 + 4, y1
     yield "palco", obras.palco(), *canto(d.PALCO)
     yield "mesa_amigos", praca.mesa_amigos(), *canto(d.MESA_AMIGOS)
     yield "monumento", monumento.monumento(), d.MONUMENTO[0], d.FRENTE_BACIA
@@ -296,6 +307,8 @@ def focos(casas):
     quente += [(x + 1, y + .8, 3.2, 2.8) for x, y in d.MESAS_TAMBAQUI + d.MESAS_BARES]
     quente += [(x + 1, y + .6, 2.6, 2.2) for x, y in d.MESAS_MADEIRA]
     quente += [(-5.5, 9.8, 3.4, 2.4), (11.5, 9.8, 3.4, 2.4)]  # janelas das alas do Teatro
+    quente += [d.LUZ_VIOLINISTA]
+    quente += [(x + .5, y + 1.1, 2.9, 1.9) for x, y, _ in d.ARVORES_OSM if acesa(x, y)]
     x0, y0, x1, y1 = d.MONUMENTO
     quente += [((x0 + x1) / 2, y1 + .5, 7, 3.6)]
     x0, y0, x1, y1 = d.PALCO
@@ -433,7 +446,8 @@ def pinta_objetos(objetos, somas):
         linhas, colunas = np.clip(np.arange(y, y + alt), 0, ALT - 1), np.clip(np.arange(x, x + larg), 0, LARG - 1)
         aqui = {k: s[np.ix_(linhas, colunas)] for k, s in somas.items()}
         # luz que pega só no objeto, não no chão atrás dele
-        proprios = {"monumento": d.LUZ_MONUMENTO, "mesa_guarda_sol": [(gx + 1, gy - 3.5, 3.4, 2.6)]}.get(nome, [])
+        proprios = {"monumento": d.LUZ_MONUMENTO, "mesa_guarda_sol": [(gx + 1, gy - 3.5, 3.4, 2.6)],
+                    "arvore": [(gx, gy - 2.2, 1.9, 2.1)] if peca.brilho else []}.get(nome, [])
         aqui["quente"] = aqui["quente"] + soma_focos(proprios, x, y, larg, alt)
         im = acende(peca.im, peca.brilho, em_degraus(aqui, x, y))
         cx0, cy0, cx1, cy1 = im.getbbox()

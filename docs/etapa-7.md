@@ -75,7 +75,7 @@ Posições em metros do mapa (gx, gy). **(est.)** = estimativa minha, sem medida
 
 ## Decidido e em aberto
 - Escolha da Delciane em 24/12/2026: itens 1, 3, 4, 5, 7 (mesas perto dos bares) e 8, mais gente andando e sentada nas mesas dos bares e nos bancos. O item 2, jatos da fonte, ficou de fora.
-- Luzinhas nas árvores: ela pediu só a imagem. Esperando a resposta; fora da prévia até lá.
+- Luzinhas nas árvores: ela pediu primeiro a imagem e aprovou no mesmo dia. Estão em 14 árvores.
 - Segunda fila de mesas na pista da Rua Costa Azevedo: não entra, a menos que ela peça.
 - A tela inicial fica como foi aprovada, sem acompanhar o Teatro mais claro.
 - Começa depois da abertura (Etapa 6). Gente andando e duplas tirando foto vêm da branch da abertura; aqui só entram as poses sentadas. Os limites de pessoas e de caminhada citados acima são os da main e mudam com essa branch.

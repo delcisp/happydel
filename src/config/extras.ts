@@ -1,6 +1,10 @@
 /** Tempo de cada um dos dois quadros da dança. */
 export const DANCE_FRAME_MS = 450;
 
+/** Arco do violinista: quatro quadros, em ritmo calmo. */
+export const VIOLIN_FRAMES = 4;
+export const VIOLIN_FRAME_MS = 400;
+
 /**
  * Atraso de cada figurante em relação ao compasso, repetido em roda pela ordem no mapa.
  * Bem menor que `DANCE_FRAME_MS`: ninguém dança junto demais, mas todos seguem a mesma música.

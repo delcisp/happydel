@@ -1,10 +1,16 @@
 import Phaser from 'phaser';
 import { LARGO_BACKGROUND, LARGO_MAP } from '../config/assets';
+import { CLOSE_VISTAS } from '../config/camera';
 import { DEBUG_LABELS } from '../config/debug';
 import { SCENE_KEYS } from '../config/sceneKeys';
+import { STALL_OWNERS, VENDOR_CALLS } from '../data/calls';
 import { Del, DEL_HALF_WIDTH, DEL_HEIGHT } from '../entities/Del';
+import { StallOwner } from '../entities/StallOwner';
+import { Violinist } from '../entities/Violinist';
+import { NO_CALLS, stepCalls, type Call, type Caller, type CallState } from '../systems/calls';
 import {
   blendFrames,
+  closeVistaZoom,
   followFrame,
   isVistaActive,
   stepVista,
@@ -17,6 +23,7 @@ import type { Rect } from '../systems/collision';
 import { createDirectionInput } from '../systems/directionInput';
 import { lightAt, type LightMap } from '../systems/light';
 import { findPoint, findVista, readPoints, readRects } from '../systems/mapObjects';
+import { postcardShot, type PostcardShot } from '../systems/postcard';
 import type { Direction, WalkArea } from '../systems/walk';
 import type { DebugCamera, DebugExtra, DebugPlayer } from '../types/debug';
 import { addMapLabels } from '../ui/mapLabels';
@@ -27,6 +34,7 @@ import { canvasScale } from './screenCamera';
 import { WorldBand } from './worldBand';
 import { WorldExtras } from './worldExtras';
 import { WorldTalk } from './worldTalk';
+import { WorldTelescope } from './worldTelescope';
 
 /** Linhas da sombra abaixo dos pés. */
 const SHADOW_BELOW_FEET = 2;
@@ -35,6 +43,11 @@ export class WorldScene extends Phaser.Scene {
   private del!: Del;
   /** NPCs e conversas; a UIScene lê daqui o que desenhar. */
   talk!: WorldTalk;
+  telescope!: WorldTelescope;
+  private violinist!: Violinist;
+  private stallOwners!: readonly StallOwner[];
+  private callers!: readonly Caller[];
+  private calls: CallState = NO_CALLS;
   private crowd!: WorldExtras;
   private band!: WorldBand;
   private readDirection!: () => Direction | null;
@@ -54,7 +67,7 @@ export class WorldScene extends Phaser.Scene {
   }
 
   create(): void {
-    const { key, objectLayers, startPoint, vistas } = LARGO_MAP;
+    const { key, objectLayers, startPoint, telescopePoint, violinistPoint, vistas } = LARGO_MAP;
     const map = this.make.tilemap({ key });
     const objectsOf = (name: string): Phaser.Types.Tilemaps.TiledObject[] => {
       const layer = map.getObjectLayer(name);
@@ -78,9 +91,22 @@ export class WorldScene extends Phaser.Scene {
     this.del = new Del(this, start.x, start.y);
     this.lightMap = readLightMap(this);
     this.lightDel();
-    this.talk = new WorldTalk(this, this.del, points, this.lightMap);
+    this.telescope = new WorldTelescope(this.del, findPoint(points, telescopePoint));
+    this.talk = new WorldTalk(this, this.del, points, this.lightMap, this.telescope);
     this.crowd = new WorldExtras(this, objectsOf(objectLayers.extras), this.lightMap);
     this.band = new WorldBand(this, points);
+    this.violinist = new Violinist(this, findPoint(points, violinistPoint));
+    this.violinist.setLight(lightAt(this.lightMap, this.violinist.x, this.violinist.y));
+    this.stallOwners = STALL_OWNERS.map((name, row) => {
+      const owner = new StallOwner(this, findPoint(points, name), row);
+      owner.setLight(lightAt(this.lightMap, owner.x, owner.y));
+      return owner;
+    });
+    this.callers = VENDOR_CALLS.map(({ point, lines }) => {
+      const { x, y } = findPoint(points, point);
+      return { x: Math.round(x), y: Math.round(y), lines };
+    });
+    this.calls = NO_CALLS;
     this.walkArea = {
       // Folga para a figura e a sombra não saírem do mapa.
       minX: DEL_HALF_WIDTH,
@@ -89,7 +115,7 @@ export class WorldScene extends Phaser.Scene {
       maxY: height - SHADOW_BELOW_FEET,
       obstacles: [
         ...readRects(objectsOf(objectLayers.collision)),
-        ...[...this.talk.npcs, ...this.crowd.extras].map(({ feetBody }) => feetBody),
+        ...[...this.talk.npcs, ...this.crowd.extras, this.violinist].map(({ feetBody }) => feetBody),
       ],
     };
 
@@ -111,7 +137,8 @@ export class WorldScene extends Phaser.Scene {
     // O `delta` que o Phaser entrega é suavizado e encolhe abaixo de ~15 quadros/s (BUG-03).
     const { rawDelta } = this.game.loop;
     const isTalking = this.talk.conversation !== null;
-    this.del.step(isTalking ? null : this.readDirection(), rawDelta, this.walkArea);
+    const isWaiting = isTalking || this.telescope.isBusy;
+    this.del.step(isWaiting ? null : this.readDirection(), rawDelta, this.walkArea);
     this.lightDel();
     this.talk.update(rawDelta);
     this.checkVista();
@@ -120,6 +147,27 @@ export class WorldScene extends Phaser.Scene {
     this.placeCamera();
     this.crowd.update(rawDelta, this.del, this.cameraFrame);
     this.band.update();
+    this.violinist.play(this.time.now);
+    this.stallOwners.forEach((owner) => owner.breathe(this.time.now));
+    const isQuiet = this.talk.conversation !== null || this.telescope.isBusy;
+    this.calls = stepCalls(this.calls, this.del, this.cameraFrame, this.callers, isQuiet, rawDelta);
+  }
+
+  /** Chamada de dono de barraca na tela agora. */
+  get currentCall(): (Omit<Call, 'caller'> & { readonly caller: Caller }) | null {
+    const { current } = this.calls;
+    const caller = current && this.callers[current.caller];
+    return current && caller ? { ...current, caller } : null;
+  }
+
+  /** O que o postal mostra: o mapa como está agora, sem a interface. */
+  takePicture(): PostcardShot & { readonly objects: readonly Phaser.GameObjects.GameObject[] } {
+    const shot = postcardShot(this.cameraFrame, this.delFigure(), this.mapSize);
+    // A foto pode mostrar mais que a tela, e quem estava fora dela não era desenhado.
+    this.crowd.update(0, this.del, shot.frame);
+    this.children.depthSort();
+    const objects = this.children.list.filter((object) => object.willRender(this.cameras.main));
+    return { ...shot, objects };
   }
 
   private checkVista(): void {
@@ -134,15 +182,10 @@ export class WorldScene extends Phaser.Scene {
   private placeCamera(): void {
     // O canvas maior custa mais para desenhar, então só existe enquanto a câmera está afastada.
     setCanvasDetail(this.scale, this.vistaProgress > 0);
-    const { x, y } = this.del;
-    const figure = {
-      x: x - DEL_HALF_WIDTH,
-      y: y - DEL_HEIGHT,
-      width: DEL_HALF_WIDTH * 2,
-      height: DEL_HEIGHT,
-    };
+    const figure = this.delFigure();
     const near = followFrame(figure, this.mapSize);
-    const zoom = vistaZoom(canvasScale(this));
+    const isClose = this.vista !== undefined && CLOSE_VISTAS.includes(this.vista.name);
+    const zoom = (isClose ? closeVistaZoom : vistaZoom)(canvasScale(this));
     this.cameraFrame = this.vista
       ? blendFrames(
           near,
@@ -153,6 +196,12 @@ export class WorldScene extends Phaser.Scene {
     this.cameras.main
       .setZoom(this.scale.width / this.cameraFrame.width)
       .setScroll(this.cameraFrame.x, this.cameraFrame.y);
+  }
+
+  private delFigure(): Rect {
+    const { x, y } = this.del;
+    const width = DEL_HALF_WIDTH * 2;
+    return { x: x - DEL_HALF_WIDTH, y: y - DEL_HEIGHT, width, height: DEL_HEIGHT };
   }
 
   /** O mapa já vem iluminado; a Del recebe a cor da luz do ponto em que pisa. */
@@ -177,6 +226,11 @@ export class WorldScene extends Phaser.Scene {
       isVisible,
       light,
     }));
+  }
+
+  getViolinist(): DebugExtra {
+    const { x, y, frameIndex: frame, visible: isVisible, light } = this.violinist;
+    return { x, y, frame, isVisible, light };
   }
 
   getCameraPosition(): DebugCamera {

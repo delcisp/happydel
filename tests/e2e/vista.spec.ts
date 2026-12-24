@@ -94,6 +94,24 @@ for (const { scale, viewport, seen } of SCREENS) {
   });
 }
 
+for (const [scale, viewport, width] of [
+  [1, { width: 500, height: 300 }, 640],
+  [2, { width: 1280, height: 720 }, 640],
+  [3, { width: 1500, height: 850 }, 720],
+  [4, { width: 1920, height: 1080 }, 640],
+] as const) {
+  test(`na frente do Teatro a câmera se afasta menos, com tela em ${scale}x`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await serveTestMap(page, [], TEST_VISTA, {}, [], {}, 'teatro');
+    await openWorld(page);
+    await walkPast(page, 'ArrowRight', TEST_VISTA.zone.x + 20);
+    await expectView(page, { width, height: (width * 9) / 16 });
+    const frame = await readFrame(page);
+    expect(isInside(TEST_VISTA.subject, frame.camera), 'Teatro inteiro na tela').toBe(true);
+    expect(isPlayerSeen(frame)).toBe(true);
+  });
+}
+
 test('a vista continua certa ao redimensionar a janela', async ({ page }) => {
   await serveTestMap(page, [], TEST_VISTA);
   await openWorld(page);

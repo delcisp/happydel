@@ -106,7 +106,7 @@ TEATRO = dict(corpo=(-8, -6, 14, 9), portico=(-3, 9, 9, 12), altura=18,
               fonte="foto da frente enviada pela Delciane em 23/12/2026")
 # A câmera se afasta quando a Del pisa na zona, para mostrar o quadro inteiro.
 VISTAS = {
-    "zona_teatro": (-15, 12, 21, 17), "quadro_teatro": (-9, -7, 15, 14),
+    "zona_teatro": (-15, 12, 21, 16), "quadro_teatro": (-9, -7, 15, 14),
     "zona_monumento": (-9, 81, 4, 88), "quadro_monumento": (-9, 67, 4, 82),
 }
 
@@ -141,6 +141,12 @@ ARVORES_OSM = [
     (24, 97, 1), (20, 103, 1), (5, 104, 1), (-8, 104, 1), (-13, 104, 1), (-20, 103, 1),
     (-30, 103, 1), (-42, 103, 2), (-56, 100, 1), (-69, 22, 1), (-37, 84, 2), (-33, 88, 2),
 ]
+# Luzinhas no tronco e nos galhos baixos, aprovadas pela Delciane em 24/12/2026. `False` apaga todas, com a luz no chão.
+LUZINHAS = True
+ARVORES_COM_LUZINHAS = {
+    (-27, 55), (-19, 54), (-11, 54), (-2, 54), (6, 54), (14, 54), (22, 61), (22, 71), (22, 81), (24, 97),
+    (5, 104), (-8, 104), (-20, 103), (-56, 100),
+}
 # (-30, 100) do OSM fica de fora: está colada na de (-30, 103) e fecharia a passagem.
 # Sem modelo, o poste é o de lanterna. "curvo": lanterna pendurada, com o braço para a rua; "branco": alto, de luz
 # branca. Modelos da Etapa 7 (docs/etapa-7.md); os lugares não mudaram.
@@ -177,6 +183,10 @@ LIXEIRAS_OSM = [(-12, 57), (-9, 57), (-2, 57), (2, 57), (22, 64), (24, 82), (-1,
 # Plantas baixas entre troncos a menos de 2 m um do outro: sem elas sobraria um vão
 # por onde a Del mal passa. Estimadas (há canteiros nas fotos, não nestes pontos).
 PLANTAS = [(-12, 54), (-1, 54)]
+
+# Telescópio de moeda apontado para o Teatro: pedido da Delciane em 24/12/2026, posição escolhida.
+# Meio metro à esquerda do eixo do poste (3, 54), para a linha até o Teatro passar entre ele e a copa.
+TELESCOPIO = (1, 60)
 
 # Quiosques verdes fechados, só cenário: (retângulo, fonte)
 QUIOSQUES = [
@@ -220,12 +230,21 @@ MESAS_MADEIRA = [(-70, 50), (-70, 56), (-70, 73), (-70, 76), (-70, 94), (-70, 97
 # Decisão da Delciane em 24/12/2026: no começo da calçada, com a banda de frente e o público de costas para o Largo
 PALCO = (-57, 0, -48, 6)
 AREA_PUBLICO = (-57, 7, -45, 17)
-BARRACAS = {"barraca_boa": (-68, 102, -64, 104), "barraca_momo": (-62, 102, -58, 104)}
+BARRACAS = {
+    "barraca_boa": (-68, 102, -64, 104), "barraca_momo": (-62, 102, -58, 104),
+    # Produtos aprovados pela Delciane em 24/12/2026; lugares escolhidos pela equipe. Kikão e churrasquinho fazem
+    # a feirinha com as duas Caipirinhas; as outras ficam espalhadas na praça e na calçada da Rua 10 de Julho.
+    "barraca_kikao": (-56, 88, -52, 90), "barraca_churrasquinho": (-50, 88, -46, 90),
+    "barraca_tacaca": (-21, 68, -17, 70), "barraca_pipoca": (12, 84, 15, 86), "barraca_cupuacu": (28, 91, 32, 93),
+}
 MESA_AMIGOS = (-72, 89, -68, 91)  # calçada da frente, na Rua José Clemente
 MONUMENTO = (-7, 72, 2, 81)  # OSM 1155910709
 # Colisão redonda, em retângulos: os cantos ficam livres. FRENTE_BACIA é onde a Del passa de trás para a frente.
 MONUMENTO_BLOCOS = [(-5, 72, 0, 81), (-6, 73, 1, 80), (-7, 74, 2, 79)]
 FRENTE_BACIA = 78.25
+# Luz suave no violinista e em quem assiste (24/12/2026)
+LUZ_VIOLINISTA = (18, 46, 3.6, 2.6)
+ESTOJO = (19.25, 46.125)  # aberto no chão, sem colisão
 # Refletores no chão, sem colisão (decisão da Delciane em 23/12/2026: mais luzes)
 REFLETORES = [(-6, 80), (0, 80), (-6, 10), (11, 10)]
 REFLETORES_JARDIM = [(-8, 27), (13, 27), (-10.5, 38), (15.5, 38), (2.5, 42)]  # vasos, jardins baixos e nicho
@@ -244,9 +263,16 @@ PONTOS = {
     "npc_isabele": (-67.75, 89), "npc_wesley": (-66.75, 91.75),
     "npc_luiz_felipe": (-70, 60), "npc_marcos": (6, 14.5),
     "npc_vendedora_boa": (-66, 103.875), "npc_vendedora_momo": (-60, 103.875),
+    # As cinco barracas de comida: a frente do balcão e os pés de quem vende, atrás dele
+    "barraca_tacaca": (-19, 71), "barraca_churrasquinho": (-48, 91), "barraca_kikao": (-54, 91),
+    "barraca_cupuacu": (30, 94), "barraca_pipoca": (13.5, 87),
+    "dono_tacaca": (-19, 69.5), "dono_churrasquinho": (-48, 89.5), "dono_kikao": (-54, 89.5),
+    "dono_cupuacu": (30, 92.5), "dono_pipoca": (13.9375, 85.5),
     # A banda, em cima do palco; "palco_ordem" é a linha que decide quem fica atrás dele
     "palco_ordem": (-52.5, .0625), "banda_vocalista": (-52.5, 3.875), "banda_baterista": (-52.5, 1.75),
     "banda_guitarra": (-54.25, 3.125), "banda_baixo": (-50.75, 3.125),
+    # Pedidos da Delciane em 24/12/2026. O telescópio é o pé do pedestal
+    "telescopio": (1.5, 60.75), "violinista": (18, 45.5),
 }
 # Figurantes: (gx, gy, pessoa, pose, dança, até gx, até gy, foto). Pessoa é a linha da folha, de 0 a 19.
 # Lugares escolhidos para dar vida às cenas, sem fonte: não são pessoas reais.
@@ -262,6 +288,10 @@ FIGURANTES = [
     (-50, 16.75, 10, "costas", False, None),
     # clientes das barracas; o meio do balcão fica livre
     (-67.5, 105.25, 11, "costas", False, None), (-58.25, 105.25, 7, "costas", False, None),
+    *((gx, gy, p, "costas", False, None) for gx, gy, p in (
+        (-55.5, 91.25, 17), (-49.5, 91.25, 14), (-46.25, 91.25, 3), (-20.5, 71.25, 16), (-17.25, 71.25, 19),
+        (28.5, 94.25, 4), (31.5, 94.25, 9))),
+    (11, 86.25, 10, "direita", False, None), (16.25, 86.25, 5, "esquerda", False, None),
     # conversando na praça, nas ruas e no Tambaqui
     (-17, 62, 5, "direita", False, None), (-15.5, 62, 8, "esquerda", False, None),
     (5, 91, 12, "direita", False, None), (6.5, 91, 4, "esquerda", False, None),
@@ -269,8 +299,11 @@ FIGURANTES = [
     (-71, 54.5, 10, "direita", False, None), (-69.5, 54.5, 6, "esquerda", False, None),
     # perto da Paróquia
     (47, 74, 11, "direita", False, None), (49.5, 74, 7, "esquerda", False, None), (48.25, 73, 5, "frente", False, None),
+    # em volta do violinista, com o meio livre para quem joga ver
+    (15.75, 46.25, 8, "direita", False, None), (16.5, 48.25, 13, "costas", False, None),
+    (20.75, 47.5, 14, "esquerda", False, None),
     # andando
-    (-24, 108, 0, "direita", False, 16), (-24, 48, 1, "direita", False, 22),
+    (-24, 108, 0, "direita", False, 16), (-24, 48, 1, "direita", False, 11),
     (-22, 95.5, 2, "direita", False, 12), (-54, 20, 3, "direita", False, -44),
     # Mais gente na rua e no Largo, a pedido da Delciane em 24/12/2026.
     # Duplas tirando foto uma da outra: monumento, Teatro, escadaria, praça e Paróquia
@@ -284,18 +317,19 @@ FIGURANTES = [
         (-9, 90.5, 15, 16), (17, 78, 17, 14), (-28, 84, 18, 5), (-50, 50, 8, 17), (47, -2, 19, 10), (-36, 33, 13, 2))
       for f in ((x, y, a, "direita", False, None), (x + 1.5, y, b, "esquerda", False, None))),
     # andando para o lado
-    (-30, 75, 10, "direita", False, -10), (-6, 87.5, 19, "direita", False, 11), (7, 64, 16, "esquerda", False, -11),
+    (-30, 75, 10, "direita", False, -10), (-6, 87.5, 19, "direita", False, 9), (7, 64, 16, "esquerda", False, -11),
     (-56, 109.5, 15, "direita", False, -44), (14, 111.75, 10, "esquerda", False, -12),
     # andando para cima e para baixo: praça, calçadas da Rua 10 de Julho, Rua José Clemente e lados do Teatro
     # Quem anda fica fora da tela de `del_inicio`: na passagem da abertura para o jogo, todos voltam ao começo.
     *((x, y, p, "frente" if ate > y else "costas", False, None, ate) for x, y, p, ate in (
-        (14, 58, 11, 98), (-21, 93, 8, 77), (47.5, 88, 6, 108), (48.5, 34, 17, 8), (31, 104, 2, 81), (31.5, 46, 9, 57),
-        (-62, 20, 7, 44), (-60, 86, 12, 66), (-53, 40, 13, 62), (-46, 92, 0, 60), (-25, 10, 5, 40), (24, 40, 15, 16))),
+        (14, 58, 11, 80), (-21, 93, 8, 77), (47.5, 88, 6, 108), (48.5, 34, 17, 8), (31, 111, 2, 99), (31.5, 46, 9, 57),
+        (-62, 20, 7, 44), (-60, 86, 12, 66), (-53, 40, 13, 62), (-46, 82, 0, 60), (-25, 10, 5, 40), (24, 40, 15, 16))),
 ]
 ROTULOS = {
     "Teatro Amazonas": (2, -12), "Paróquia de São Sebastião": (56, 58),
     "Manauara House": (-78, 86.5), "Mesa dos amigos": (-66, 92.3), "Tambaqui de Boa": (-79, 52),
     "Caipirinha da Boa": (-66, 98), "Caipirinha da Momo": (-58, 106),
+    "Tacacá": (-19, 73), "Churrasquinho": (-48, 93), "Kikão": (-54, 93), "Doce de cupuaçu": (30, 96), "Pipoca": (13.5, 89),
     "Palco": (-52.5, -6), "Público": (-52.5, 12), "Marcos": (6, 17.5),
     "Monumento": (-2.5, 84), "Galeria do Largo": (0, 118),
     "Rua José Clemente": (-62, 36), "Rua 10 de Julho": (41, 26), "Rua Costa Azevedo": (-14, 109),

@@ -22,6 +22,8 @@ N é quantos pixels físicos cada pixel do jogo ocupa na janela. Parada, a image
 
 Com a câmera normal o canvas é sempre 480 × 270, ampliado pelo CSS. Ele cresce no primeiro quadro da passagem e encolhe no fim da volta; o tamanho do jogo na tela não muda.
 
+**Teatro, mais perto** (pedido da Delciane em 24/12/2026: "quero mais proximo pois o teatro ele eh enorme"): mostra 640 × 360 px do mapa, e 720 × 405 com N = 3. As vistas assim ficam em `CLOSE_VISTAS`. Com N = 1 e 2 o zoom é fracionário (0,75 e 1,5), e os pixels saem de tamanhos um pouco diferentes: não há zoom inteiro entre o de perto e o de longe. O monumento e a abertura seguem a tabela.
+
 ## Arquivos
 | Arquivo | O que faz |
 | --- | --- |

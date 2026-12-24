@@ -112,6 +112,22 @@ export const BAND_SHEET: SpriteSheetAsset = {
   frameHeight: 56,
 };
 
+/** Violinista da rua em frente ao Teatro: quatro quadros tocando. */
+export const VIOLINIST_SHEET: SpriteSheetAsset = {
+  key: 'violinista',
+  path: 'assets/sprites/violinista/violinista-sheet.png',
+  frameWidth: 32,
+  frameHeight: 56,
+};
+
+/** Donos das barracas que não conversam, um por linha, na ordem de `STALL_OWNERS`. */
+export const STALL_OWNER_SHEET: SpriteSheetAsset = {
+  key: 'donos',
+  path: 'assets/sprites/donos/donos-sheet.png',
+  frameWidth: 32,
+  frameHeight: 56,
+};
+
 /** Folhas de quadros carregadas pela PreloadScene. */
 export const SPRITE_SHEETS: readonly SpriteSheetAsset[] = [
   DEL_SHEET,
@@ -126,10 +142,19 @@ export const SPRITE_SHEETS: readonly SpriteSheetAsset[] = [
   NPC_SHEET,
   EXTRA_SHEET,
   BAND_SHEET,
+  VIOLINIST_SHEET,
+  STALL_OWNER_SHEET,
 ];
 
 /** Ilustração da tela inicial, sem a Del e sem os textos. */
 export const TITLE_BACKGROUND = { key: 'titulo-fundo', path: 'assets/ui/titulo-fundo.png' } as const;
+
+/** Frente do Teatro pelo telescópio, em tela cheia, e as luzes que cintilam por cima. */
+export const THEATRE_VIEW = { key: 'vista-teatro', path: 'assets/ui/vista-teatro.png' } as const;
+export const THEATRE_VIEW_GLOW = {
+  key: 'vista-teatro-brilho',
+  path: 'assets/ui/vista-teatro-brilho.png',
+} as const;
 
 /** Mapa do Largo, exportado pelo Tiled em JSON. */
 export const LARGO_MAP = {
@@ -145,6 +170,8 @@ export const LARGO_MAP = {
   },
   startPoint: 'del_inicio',
   carStopPoint: 'carro_parada',
+  telescopePoint: 'telescopio',
+  violinistPoint: 'violinista',
   /** Cada nome tem `zona_` e `quadro_` na camada `vistas`. */
   vistas: ['teatro', 'monumento'],
 } as const;

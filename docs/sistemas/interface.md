@@ -19,6 +19,8 @@ Estado: Etapa 5. A tela inicial foi aprovada pela Delciane em 24/12/2026. O pain
 | `privacyLink.ts` | "Privacidade" na tela de título: abre `public/privacidade.html` em outra aba, por clique ou tecla P |
 | `testHud.ts` | Painel com a etapa e as teclas |
 | `talkOverlay.ts` | Indicador da tecla E, balões "Oi!" e abertura da caixa (ver `conversas.md`) |
+| `balloon.ts` | Balão creme do "Oi!" e das chamadas |
+| `callOverlay.ts`, `telescopeView.ts`, `postcard.ts` | Ver `novidades.md` |
 | `dialogueBox.ts` | Caixa de conversa |
 | `mapLabels.ts` | Nomes dos lugares no mapa, só com `?debug=nomes` |
 

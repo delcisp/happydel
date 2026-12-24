@@ -1,6 +1,6 @@
 # Arquitetura
 
-Estado: Etapa 5 (NPCs e conversas no mapa do Largo). Tudo o que está em "Estrutura" já existe; o que falta está em "Planejado".
+Estado: Etapa 7 (ambientação do Largo). Tudo o que está em "Estrutura" já existe; o que falta está em "Planejado".
 
 ## Tecnologia
 | Item | Versão |
@@ -25,15 +25,19 @@ src/config/assets.ts    folhas de quadros e arquivos do mapa a carregar
 src/config/walk.ts      velocidade, ritmo do passo, teto de tempo por quadro e corpo dos pés
 src/config/talk.ts      distâncias da conversa e do "Oi!", tempo do balão
 src/config/extras.ts    ritmo, velocidade e distâncias dos figurantes
+src/config/telescope.ts, postcard.ts, calls.ts  novidades da Etapa 7 (ver docs/sistemas/novidades.md)
 src/config/sceneKeys.ts nomes das cenas
 src/config/debug.ts     leitura de ?debug na URL
 src/types/debug.ts      formato de window.__HAPPYDEL__
 src/scenes/             as cinco cenas, debugHook.ts, mapProps.ts, lightMap.ts, canvasSize.ts e screenCamera.ts
 src/scenes/worldTalk.ts  NPCs do mapa e a conversa aberta (ver docs/sistemas/conversas.md)
 src/scenes/worldExtras.ts  figurantes do mapa (ver docs/sistemas/figurantes.md)
+src/scenes/worldTelescope.ts  telescópio e a vista que ele abre
 src/data/npcs.ts        os oito NPCs e as falas aprovadas
+src/data/calls.ts       chamadas das barracas; falas aprovadas e os donos da folha `donos-sheet.png`
 src/systems/talk.ts     regras da conversa e do "Oi!", sem Phaser
 src/systems/extras.ts   regras dos figurantes, sem Phaser
+src/systems/telescope.ts, postcard.ts, calls.ts  regras das novidades da Etapa 7, sem Phaser
 src/systems/walk.ts     regras do movimento, sem Phaser (ver docs/sistemas/movimento.md)
 src/systems/collision.ts  colisão dos pés com os retângulos do mapa, sem Phaser
 src/systems/mapObjects.ts  leitura dos objetos do mapa, sem Phaser
@@ -44,6 +48,7 @@ src/entities/Character.ts  sprite, sombra e luz, comuns à Del, aos NPCs e aos f
 src/entities/Del.ts     movimento da Del
 src/entities/Npc.ts     respiração, corpo e altura de um NPC
 src/entities/Extra.ts   dança, respiração e passeio de um figurante
+src/entities/Violinist.ts  violinista: só toca e barra a Del
 src/ui/                 telas, fonte de pixels própria e formas (ver docs/sistemas/interface.md)
 ```
 
@@ -57,7 +62,7 @@ BootScene → PreloadScene → TitleScene → OpeningScene + OpeningUIScene → 
 - **TitleScene:** chama `createTitleScreen(scene, onStart)`; `onStart` abre a OpeningScene.
 - **OpeningScene e OpeningUIScene:** a abertura, aprovada em 24/12/2026. Ver `docs/sistemas/abertura.md`.
 - **WorldScene:** o mapa do Largo, a Del, os NPCs, os figurantes e a câmera.
-- **UIScene:** fica por cima da WorldScene, com câmera própria, e chama `createTestHud(scene)` e `createTalkOverlay(scene)`.
+- **UIScene:** fica por cima da WorldScene, com câmera própria, e desenha o aviso de teste, as chamadas, as conversas e a vista do telescópio. Também ouve a tecla P do postal.
 
 ## Contrato do mapa
 Cinco arquivos em `public/assets/maps/`, gerados por `assets-src/`. Os nomes ficam em `src/config/assets.ts`.
@@ -75,7 +80,7 @@ Camadas de `largo.tmj`:
 | --- | --- | --- |
 | `objetos` | retângulos | `name` é o desenho no atlas; `x` e `y`, o canto superior esquerdo. A propriedade `base` é a linha do chão, em px: o objeto cobre a Del quando ela está acima dessa linha |
 | `colisao` | retângulos | Onde ela não pisa |
-| `pontos` | pontos | `del_inicio`: onde ela nasce. `npc_` e o id de `src/data/npcs.ts`: os pés de cada NPC. Se faltar algum, o jogo para com erro |
+| `pontos` | pontos | `del_inicio`: onde ela nasce. `npc_` e o id de `src/data/npcs.ts`: os pés de cada NPC. `telescopio`: o pé dele. `violinista`: os pés. Se faltar algum, o jogo para com erro |
 | `rotulos` | pontos | O nome do ponto é escrito no mapa, centrado nele, só com `?debug=nomes` |
 | `vistas` | retângulos | `zona_nome`: onde os pés da Del afastam a câmera. `quadro_nome`: o que precisa caber na tela, no máximo 720 × 405 px com a Del. Nomes: `teatro` e `monumento` |
 | `figurantes` | pontos | Os pés de cada figurante, com `pessoa`, `pose`, `danca` e, em quem anda, `ate_x` ou `ate_y`; em quem senta, `sentado` e `ordem`. Valores em `docs/sistemas/figurantes.md`; um inválido para o jogo com erro |
@@ -87,6 +92,9 @@ O jogo lê os arquivos ao abrir: mudar o mapa não pede mudança no código. A o
 createTitleScreen(scene: Phaser.Scene, onStart: () => void): void
 createTestHud(scene: Phaser.Scene): void
 createTalkOverlay(scene: Phaser.Scene): void
+createCallOverlay(scene: Phaser.Scene): void
+createTelescopeView(scene: Phaser.Scene): void
+createPostcardKey(scene: Phaser.Scene): void
 ```
 `onStart` deve ser chamado uma vez. O que for criado pela `scene` (objetos, teclas, tweens) é limpo pelo Phaser quando ela termina; ouvintes em `window` ou `document` não são.
 
@@ -114,16 +122,18 @@ createTalkOverlay(scene: Phaser.Scene): void
 | Luz pintada nas imagens; só a Del recebe tinta | Ver "Luz". |
 | Indicador, balões e caixa na UIScene, projetados do mapa | Ficam em 480 × 270 e legíveis com a câmera afastada. |
 | A câmera volta ao normal durante a conversa | Na vista a Del fica no pé da tela, onde a caixa a cobriria. |
+| Postal pintado em uma textura fora da tela, não copiado do canvas | A interface não precisa sumir por um quadro, e o tamanho e o zoom não dependem da janela. |
 | Paleta em `#rrggbb` com `hexToNumber` | Textos do Phaser pedem CSS e formas pedem número. |
 | `@types/node` instalado | Os arquivos de configuração e de teste rodam em Node e passam pela mesma checagem de tipos. |
 | Som do próprio Phaser, sem Howler; sem banco de dados | Aprovado na Etapa 1. |
 
 ## Depuração
 Funciona também na versão de produção, só com o parâmetro na URL.
-- `?debug` cria `window.__HAPPYDEL__`, somente leitura: `activeScenes` (nomes das cenas ativas), `player` (pés da Del no mundo, direção e se está andando), `playerLight` (cor da luz na Del), `camera` (trecho do mundo na tela: canto superior esquerdo e tamanho) `talk` (conversa aberta, indicador e "Oi!") e `extras` (figurantes, na ordem do mapa: pés, quadro, luz e se aparece). Os cinco últimos são `null` fora da WorldScene.
+- `?debug` cria `window.__HAPPYDEL__`, somente leitura: `activeScenes` (nomes das cenas ativas), `player` (pés da Del no mundo, direção e se está andando), `playerLight` (cor da luz na Del), `camera` (trecho do mundo na tela: canto superior esquerdo e tamanho), `talk` (conversa aberta, indicador e "Oi!"), `extras` (figurantes, na ordem do mapa: pés, quadro, luz e se aparece), `violinist` (igual) e `telescope` (indicador, vista aberta e andamento). Os sete últimos são `null` fora da WorldScene.
 - `?debug=asset-error` faz o mesmo e pede um arquivo inexistente, para ver a tela de erro.
 - `?debug=nomes` faz o mesmo, escreve os nomes dos lugares no mapa e pula a abertura.
 - `?debug=sem-abertura` faz o mesmo e pula só a abertura.
+- `call`, em `window.__HAPPYDEL__`: chamada de barraca na tela agora.
 - `opening`, em `window.__HAPPYDEL__`: carro, Del, fala e câmera; `null` fora da abertura.
 
 ## Luz

@@ -52,7 +52,7 @@ def colisao():
     fechados += [(x0, y0 - 1, x1, y0) for k, ((x0, y0, x1, _), *_) in d.PREDIOS.items()
                  if k.startswith("bar_") and montar_arte.na_costa_azevedo(x0, y0)]
     fechados += [(x, y, x + 2, y + 1) for x, y in d.MESAS_TAMBAQUI + d.MESAS_BARES + d.MESAS_MADEIRA]
-    soltos = d.PLANTAS + d.LIXEIRAS_OSM + [(x, y) for x, y, *_ in d.POSTES_OSM + d.POSTES_EXTRAS]
+    soltos = [d.TELESCOPIO] + d.PLANTAS + d.LIXEIRAS_OSM + [(x, y) for x, y, *_ in d.POSTES_OSM + d.POSTES_EXTRAS]
     soltos += [(x, y) for x, y, _ in d.ARVORES_OSM] + montar_arte.bolas()
     # de lado, o banco ocupa dois blocos de comprido
     fechados += [(x, y - (vira in ("esquerda", "direita")), x + 1, y + 1) for x, y, vira in d.BANCOS_OSM]

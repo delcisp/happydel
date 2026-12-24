@@ -137,6 +137,10 @@ for (const file of [
   'sprites/abertura/janela-del.png',
   'sprites/npcs/npcs-sheet.png',
   'sprites/banda/banda-sheet.png',
+  'sprites/violinista/violinista-sheet.png',
+  'sprites/donos/donos-sheet.png',
+  'ui/vista-teatro.png',
+  'ui/vista-teatro-brilho.png',
 ]) {
   test(`sem ${file} aparece a tela de erro`, async ({ page }) => {
     // Como o servidor de verdade responde a um arquivo que não existe: 200 com a página.

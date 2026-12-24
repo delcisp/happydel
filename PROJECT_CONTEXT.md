@@ -28,7 +28,7 @@
 | Tela inicial | Quase igual à tela do HappyMandy, jogo que era da própria Delciane, com o Teatro ao fundo e "Uma noite no centro de Manaus" (pedido dela em 24/12/2026). Exceção à regra 8 só para esta tela; textos em `GAME_DESIGN.md` |
 | Ideias da pesquisa de jogos | Aprovadas: 1 a 5 (23/12/2026). A 5, luz em duas camadas, só se não pesar |
 | Cenário da Etapa 7 | Luz do monumento, do Teatro e da igreja, postes misturados, mesas perto dos bares, jardim do Teatro e mais gente andando e sentada (24/12/2026). Plano em `docs/etapa-7.md` |
-| Novidades da Etapa 7 | Telescópio no Largo apontado para o Teatro: E abre uma vista bonita da frente dele. Violinista na rua em frente ao Teatro, com dois ou três assistindo. Postal da noite (ideia 11). Donos das barracas chamam para comprar, em balão rápido ou texto discreto (ideia 12). Mais barracas, com produtos regionais: quais e com que falas, a Delciane aprova antes (24/12/2026) |
+| Novidades da Etapa 7 | Telescópio no Largo apontado para o Teatro: E abre uma vista bonita da frente dele. Violinista na rua em frente ao Teatro, com dois ou três assistindo. Postal da noite (ideia 11). Donos das barracas chamam para comprar, em balão rápido ou texto discreto (ideia 12). Cinco barracas novas, sem nome próprio: tacacá, churrasquinho, kikão, doce de cupuaçu e pipoca, com falas aprovadas (24/12/2026). Luzinhas nas árvores: aprovadas pelo "o resto aqui aprovado" dela, e fáceis de tirar (`LUZINHAS`) |
 | Barracas | Caipirinha da Boa e Caipirinha da Momo (nomes de 23/12/2026). As duas lado a lado na Rua José Clemente, quase em frente ao Manauara House, um pouco mais para trás |
 | GitHub | Repositório público `happydel` (escolha da Delciane); fotos e referências nunca são enviadas, um PR por entrega; a Delciane revisa e faz o merge |
 | Autorizações | A Delciane confirmou em 23/12/2026 que as pessoas retratadas autorizaram. Foto de pessoa nunca vai para o repositório |
@@ -41,7 +41,7 @@
 **Jurídico:** pontos e conferência antes de publicar em `docs/juridico.md`.
 **Arte do mapa, a conferir:** cores do Manauara House; remate e placas do monumento; desenho da cúpula do Teatro, do relógio e dos sinos da Paróquia; quiosques verdes; fotos próprias do Largo, para deixar parecido; letreiros de comércios reais; dúvidas da planta em `docs/planta.md`. Medidas do Largo: resolvidas com o OpenStreetMap.
 **Antes da Etapa 5:** fala exata do Luiz Felipe; falas originais de Beatriz Lorena, Isabele e Wesley (hoje provisórias); fala da Caipirinha da Boa; grafia das falas; jogar no celular ou não.
-**Na Etapa 7:** sons da praça e das barracas; música do violinista; barracas novas e as falas delas.
+**Na Etapa 7:** sons da praça e das barracas; música do violinista.
 **Antes da Etapa 9:** confirmar que o e-mail do aviso de privacidade existe e é dela.
 
 ## Para o próximo ciclo
