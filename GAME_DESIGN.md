@@ -12,6 +12,16 @@ Del sai, o carro vai embora, ela caminha até o Largo com a câmera atrás. O co
 ## Exploração
 Livre, sem missão nem ordem. Conversas opcionais e repetíveis. Nenhum evento automático depois delas.
 
+**Guia por som e luz** (ideia 2, aprovada em 23/12/2026): quando o controle é liberado, já se ouve o show ao longe e se vê a luz do palco. Sem seta e sem objetivo.
+
+## Conversas
+Decisão da Delciane em 23/12/2026 (ideia 3), com uma imagem enviada por ela como referência da caixa.
+- A Del se aproxima do NPC e o jogador aperta **E** para interagir. O "Oi!" coletivo da mesa continua automático, por aproximação.
+- Um indicador aparece perto de quem conversa, nunca nos figurantes.
+- Caixa larga na parte de baixo da tela: ícone ou retrato em um quadro à esquerda, nome em destaque, fala, e as escolhas da Del lado a lado, com uma setinha.
+- O diálogo segue conforme a escolha. Nenhuma escolha leva a compra, bebida, missão ou entrada no Teatro.
+- As escolhas e as respostas são escritas pela Delciane. Sem elas, a conversa mostra só a fala aprovada. Os textos que aparecem na imagem de referência não são falas aprovadas.
+
 ## Manauara House
 Inspirado no African House. Uma mesa com quatro personagens. Ao se aproximar da mesa, todos dizem "Oi!". Cada um tem sua fala, independente das outras.
 
@@ -37,7 +47,7 @@ Em frente ao Teatro Amazonas. Parecido com o Wesley, com barba. Del não pode ac
 Só duas: **Barraca da Venezuelana** e **Caipirinha da Morena**. Ficam lado a lado, na rua, quase em frente ao Manauara House, um pouco mais para trás (decisão da Delciane em 23/12/2026; lido como o lado oposto ao Teatro, a confirmar). Produtos mencionados: caipirinha de 1 litro, copão de milho verde, chopp de vinho. Só conversa: sem compra, consumo, dinheiro ou inventário. Falas dos vendedores: pendentes.
 
 ## Palco
-Show ao ar livre da banda Casa de Carapanã, na Rua José Clemente, ao lado do Teatro Amazonas. O palco é uma estrutura montada na própria calçada (decisão da Delciane em 23/12/2026). Público dançando em frente. Integrantes, instrumentos e repertório próprio da banda: não inventar.
+Show ao ar livre da banda Casa de Carapanã, na Rua José Clemente, ao lado do Teatro Amazonas. O palco é uma estrutura montada na própria calçada (decisão da Delciane em 23/12/2026). Público dançando em frente, balançando de leve de um lado para o outro (ideia 4, aprovada em 23/12/2026), com gente parada nas bordas e caminho livre para a Del. Integrantes, instrumentos e repertório próprio da banda: não inventar.
 - **Música do palco:** composição de Chiquinha Gonzaga, em domínio público (decisão da Delciane em 23/12/2026). Qual música: pendente.
 - **Som por distância:** de longe, o show chega baixo e abafado; perto do palco, chega inteiro (ideia 1 da pesquisa de jogos, aprovada pela Delciane em 23/12/2026).
 
@@ -46,3 +56,5 @@ Dançando, conversando, clientes, vendedores, pedestres e pessoas perto da Paró
 
 ## Atmosfera
 Noite urbana e vibrante: céu azul-marinho, luzes amarelas, brancas e coloridas, sem neon futurista.
+
+Luz em duas camadas (ideia 5, aprovada em 23/12/2026): azul-marinho em tudo e poças de luz quente nos postes, nas barracas e no palco. **Se pesar demais no desempenho, não entra.** Testar na Etapa 4.
