@@ -80,7 +80,7 @@ As duas opções fecham a conversa.
 Show ao ar livre da banda fictícia Casa de Abelha, na Rua José Clemente, ao lado do Teatro Amazonas. O palco é uma estrutura montada na própria calçada (decisão da Delciane em 23/12/2026), ao lado da fila de bolas de pedra. Palco e banda ficam de frente para o Largo, na parte de baixo da tela, e o público assiste de costas para o Largo (24/12/2026). Público dançando em frente, balançando de leve de um lado para o outro (ideia 4, aprovada em 23/12/2026), com gente parada nas bordas e caminho livre para a Del.
 - **Integrantes** (Delciane, 24/12/2026): quatro. Vocalista, baterista, um na guitarra e um no baixo. Os quatro são negros. Sem nome e sem conversa. Aparência aprovada no mesmo dia.
 - **Repertório próprio da banda:** não inventar.
-- **Música do palco:** "Corta-Jaca" ("Gaúcho"), de Chiquinha Gonzaga, em domínio público (decisão da Delciane em 23/12/2026). Só instrumental, em versão nova feita a partir da partitura original.
+- **Música do palco:** "Corta-Jaca" ("Gaúcho"), de Chiquinha Gonzaga, em domínio público (decisão da Delciane em 23/12/2026). Em versão nova, feita a partir da partitura original. De longe toca só o instrumental; quando a Del se aproxima, o vocalista canta (decisão da Delciane em 24/12/2026, para a Etapa 7).
 - **Som por distância:** de longe, o show chega baixo e abafado; perto do palco, chega inteiro (ideia 1 da pesquisa de jogos, aprovada pela Delciane em 23/12/2026).
 
 ## Figurantes

@@ -5,7 +5,7 @@
 - Etapa 2 (configuração técnica): aprovada em 23/12/2026.
 - Etapa 3 (personagem): aprovada em 23/12/2026, com o merge do PR 3. Os retratos da Del para os diálogos ficam para a Etapa 5.
 - Etapa 4 (mapa): aprovada em 24/12/2026, com o merge do PR 7. Planta em blocos aprovada em 23/12/2026, com o merge do PR 5. Estilo da arte aprovado por ela no mesmo dia, com o pedido de mais luzes.
-- Etapa 5 (personagens e conversas): aprovada em 24/12/2026, com o merge do PR 8. Tela inicial nova aprovada no mesmo dia; em seguida, a banda no palco.
+- Etapa 5 (personagens e conversas): aprovada em 24/12/2026, com o merge do PR 8. Tela inicial e banda no palco aprovadas no mesmo dia, com o merge dos PRs 9 e 10. As falas provisórias ficam como estão por enquanto.
 
 ## Decisões aprovadas na Etapa 1
 | Tema | Decisão |
@@ -19,7 +19,7 @@
 | Fachadas laterais | As três fileiras, com a Paróquia, viradas para o Largo (pedidos da Delciane em 23 e 24/12/2026). A de baixo, na Rua Costa Azevedo, aparece por trás: telhados, toldos e portas acesas do lado da praça |
 | Tambaqui de Boa | Restaurante no lugar da casa branca e azul, com o NPC Luiz Felipe |
 | Palco | Na calçada da Rua José Clemente, ao lado do Teatro Amazonas, com a banda de frente e o público de costas para o Largo (24/12/2026) |
-| Música do palco | "Corta-Jaca", de Chiquinha Gonzaga, em domínio público (escolha da Delciane em 23/12/2026). A gravação também precisa ser livre: versão nova para o jogo ou gravação antiga já liberada |
+| Música do palco | "Corta-Jaca", de Chiquinha Gonzaga, em domínio público (escolha da Delciane em 23/12/2026). Instrumental de longe; quando a Del se aproxima, o vocalista canta (24/12/2026). Falta confirmar se a letra também está livre: ver `docs/juridico.md`. A gravação também precisa ser livre: versão nova para o jogo ou gravação antiga já liberada |
 | Banda do palco | Casa de Abelha, com quatro integrantes: vocalista, baterista, guitarra e baixo, todos negros (24/12/2026), nome fictício escolhido pela Delciane em 23/12/2026, no lugar do nome de uma banda real |
 | Som do palco | Baixo e abafado de longe, inteiro de perto (aprovado em 23/12/2026, para a Etapa 7) |
 | Conversas | Tecla E perto do NPC; caixa com ícone, nome, fala e escolhas da Del (23/12/2026, Etapa 5). Detalhes em `GAME_DESIGN.md` |
