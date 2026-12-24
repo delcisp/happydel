@@ -34,7 +34,7 @@
 
 ## Pendências da Delciane
 **Jurídico:** pontos e conferência antes de publicar em `docs/juridico.md`.
-**Antes da Etapa 4:** cores do Manauara House; mesa na calçada ou dentro; quiosques verdes; letreiros de comércios reais; dúvidas da planta em `docs/planta.md`. Medidas do Largo: resolvidas com o OpenStreetMap.
+**Antes da Etapa 4:** cores do Manauara House; quiosques verdes; letreiros de comércios reais; dúvidas da planta em `docs/planta.md`. Medidas do Largo: resolvidas com o OpenStreetMap.
 **Antes da Etapa 5:** roupas dos cinco personagens; fala exata do Luiz Felipe; falas originais de Beatriz Lorena, Isabele e Wesley (hoje provisórias); fala da Caipirinha da Boa; aparência dos vendedores; grafia das falas; jogar no celular ou não.
 **Antes da Etapa 6:** carro (cor, modelo, sentido de chegada); aparência do motorista.
 **Antes da Etapa 7:** sons da praça e das barracas.

@@ -20,7 +20,7 @@ As ruas acabam em grades brancas de metal, como a da foto `area_lateral_fachadas
 | Praça das ondas | oval com centro em (-4, 79) | árvores e bancos do OSM; `largo_imagem_aerea_01` |
 | Paróquia de São Sebastião | 51 em diante, 55 a 77 | OSM 794449845 |
 | Manauara House | -84 a -72, 85 a 98 | OSM 1517246632; `area_lateral_fachadas_ref` |
-| Mesa dos amigos | -77 a -73, 98 a 100 | decisão da Delciane |
+| Mesa dos amigos | -72 a -68, 89 a 91 | decisão da Delciane em 23/12/2026: na frente do Manauara House, que é o lado do Largo (Rua José Clemente) |
 | Tambaqui de Boa | -88 a -72, 50 a 62 | OSM 1517246637; ver Dúvidas |
 | Galeria do Largo | -6 a 5, a partir de 114 | OSM 1517249597 e ponto com o nome |
 | Caipirinha da Boa e Caipirinha da Momo | -68 a -64 e -62 a -58, 99 a 101 | decisão da Delciane |
@@ -44,11 +44,10 @@ Ajustes em dados do OSM: dois bancos e duas lixeiras andaram 1 m, e uma árvore 
 ## Dúvidas
 - **Quiosque de açaí:** o OSM marca um em (-41, 38). Não foi desenhado, porque nenhuma foto o confirma.
 1. **Tambaqui de Boa:** a casa branca e azul é a quinta a partir da esquina nas fotos, o que leva ao lote de 50 a 62. O lote tem 12 m, mais largo do que a casa parece. O ponto do restaurante real no OSM cai no mesmo lote, mas nas fotos ele fica duas casas adiante.
-2. **Mesa dos amigos:** o Manauara House é de esquina e tem calçada em duas ruas. A mesa ficou na de baixo, com a fachada desenhada logo atrás.
-3. **Galeria do Largo:** a frente real dá para a praça, então a Del vê o telhado e a beirada, não a fachada.
-4. **Paróquia:** a porta real dá para a Rua 10 de Julho. O degrau da porta está ali; a fachada desenhada fica virada para baixo.
-5. **Árvores:** as fotos aéreas mostram mais copas embaixo e à esquerda da praça do que o OSM marca.
-6. **Sentido do carro** na Rua 10 de Julho: pendente.
+2. **Galeria do Largo:** a frente real dá para a praça, então a Del vê o telhado e a beirada, não a fachada.
+3. **Paróquia:** a porta real dá para a Rua 10 de Julho. O degrau da porta está ali; a fachada desenhada fica virada para baixo.
+4. **Árvores:** as fotos aéreas mostram mais copas embaixo e à esquerda da praça do que o OSM marca.
+5. **Sentido do carro** na Rua 10 de Julho: pendente.
 
 ## Refazer e conferir
 `python3 assets-src/tiled/gerar_planta.py` recria `largo.tmj` e `blocos.png` (Python 3 com Pillow).
