@@ -1,4 +1,4 @@
-# Wesley: óculos, cabelo curto e enroladinho, sem barba. Camisa azul aberta, camiseta branca e bermuda.
+# Wesley: óculos, cabelo curto e enroladinho, sem barba. Camisa preta aberta, camiseta branca e bermuda.
 color D 8a5138 pele, sombra funda
 color d cb8f6c pele, sombra
 color i 5a3a2a íris
@@ -10,10 +10,10 @@ color H 3a2922 cabelo, base
 color h 664a3a cabelo, claro
 color g a57c5b cabelo, brilho
 color f 4a2430 armação
-color 1 1f4f7c camisa, dobra
-color 2 3180b0 camisa, sombra
-color 3 55b2d8 camisa, base
-color 4 9adcf0 camisa, luz
+color 1 0f0e13 camisa, dobra
+color 2 1e1c24 camisa, sombra
+color 3 302d38 camisa, base
+color 4 4f4b5a camisa, luz
 color u d6cdd2 camiseta, sombra
 color v fdf6ee camiseta
 color 5 6b5236 bermuda, dobra

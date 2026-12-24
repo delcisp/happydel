@@ -108,6 +108,19 @@ part cuff_f 11 48
 78887K78887
 55555K55555
 
+part skirt_f 10 37
+..887777766..
+..877777766..
+.88777677666.
+.87777677766.
+.87767776766.
+8877677767666
+5555555555555
+
+part midriff 13 35
+SsssssS
+dSsssSd
+
 part skin_legs_f 12 43
 SssdKSssd
 SssdKSssd
@@ -122,6 +135,17 @@ part shoes_f 10 50
 zzzzzyKzzzzzy
 zzzzzyKzzzzzy
 yyyyyyKyyyyyy
+
+part boots_f 10 45
+..yyyyKyyyy..
+..zzzyKzzzy..
+..zzzyKzzzy..
+..zzzyKzzzy..
+..zzzyKzzzy..
+.zzzzyKzzzzy.
+zzzzzyKzzzzzy
+zzzzzyKzzzzzy
+xxxxxxKxxxxxx
 
 part sandals_f 10 50
 ..SsdKSssd...
