@@ -1,4 +1,4 @@
-# Uma linha por figurante, na ordem das linhas da folha. As quatro primeiras também caminham.
+# Uma linha por figurante, na ordem das linhas da folha.
 #   corpo   f ou m
 #   desce   quantos px a pessoa é mais baixa que o corpo inteiro
 #   largo   quantos px o corpo é mais largo
@@ -19,6 +19,12 @@ pessoa corpo=f desce=4 pele=morena cabelo=rabo:castanho acessorio=amarelo topo=a
 pessoa corpo=m desce=1 pele=clara cabelo=ondulado:castanho topo=camiseta:vinho baixo=calca:jeans calcado=tenis:cinza extra=barba danca=baixo
 pessoa corpo=f desce=3 largo=1 pele=retinta cabelo=turbante:preto acessorio=laranja topo=ciganinha:branco baixo=evase:roxo calcado=sandalia:couro extra=argola danca=alto
 pessoa corpo=m desce=2 largo=1 pele=parda cabelo=coroa:prata topo=camisa:verde estampa=xadrez:menta baixo=calca:marrom calcado=tenis:couro danca=baixo
+pessoa corpo=f desce=2 pele=negra cabelo=longo:preto topo=ciganinha:coral baixo=short:branco calcado=tenis:branco danca=alto
+pessoa corpo=m desce=1 pele=negra cabelo=curto:preto topo=regata:celeste baixo=bermuda:cinza calcado=tenis:laranja danca=alto
+pessoa corpo=f desce=1 pele=clara cabelo=rabo:mel acessorio=azul topo=blusa:azul estampa=listras:branco baixo=calca:marinho calcado=tenis:vermelho danca=baixo
+pessoa corpo=m desce=3 pele=parda cabelo=ondulado:preto topo=camiseta:verde baixo=calca:areia calcado=chinelo:couro danca=baixo
+pessoa corpo=f desce=2 pele=escura cabelo=cachos:preto topo=alcas:turquesa baixo=longa:laranja calcado=sandalia:couro extra=argola danca=alto
+pessoa corpo=m desce=0 largo=1 pele=morena cabelo=bone:castanho acessorio=petroleo topo=camisa:coral estampa=flores:amarelo baixo=bermuda:jeans calcado=tenis:branco extra=barba danca=baixo
 
 # pele: sombra funda, sombra, base, luz, boca
 tom clara    8a5138 cb8f6c ebb690 fbd5b0 b0604e

@@ -41,12 +41,18 @@ const npcs = NPCS.map((data) => {
   return { ...data, x: Math.round(x), y: Math.round(y) };
 });
 const extras = readExtras(objectsOf('figurantes'));
-const standing = extras.filter(({ walkToX }) => walkToX === null);
+const standing = extras.filter(({ walkTo }) => walkTo === null);
 /** Quem anda, com a faixa inteira por onde os pés passam. */
-const strollers = extras.flatMap(({ x, y, walkToX }) =>
-  walkToX === null
+const strollers = extras.flatMap(({ x, y, walkTo }) =>
+  walkTo === null
     ? []
-    : [{ ...feetBodyAt({ x: Math.min(x, walkToX), y }), width: Math.abs(walkToX - x) + FEET_BODY_WIDTH }],
+    : [
+        {
+          ...feetBodyAt({ x: Math.min(x, walkTo.x), y: Math.min(y, walkTo.y) }),
+          width: Math.abs(walkTo.x - x) + FEET_BODY_WIDTH,
+          height: Math.abs(walkTo.y - y) + FEET_BODY_HEIGHT,
+        },
+      ],
 );
 const walls = readRects(objectsOf('colisao'));
 // As faixas inteiras contam como parede: onde quer que cada um esteja, a Del tem por onde passar.

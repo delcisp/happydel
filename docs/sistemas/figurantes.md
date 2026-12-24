@@ -1,11 +1,13 @@
 # Figurantes
 
-Estado: Etapa 5. Pessoas sem nome nem história: dançam, ficam paradas ou passeiam. Nunca têm a tecla E, balão ou conversa.
+Estado: Etapa 5. Pessoas sem nome nem história: dançam, ficam paradas, passeiam ou tiram foto uma da outra. Nunca têm a tecla E, balão ou conversa.
 
 ## Regras
 - **Dança:** dois quadros, 450 ms cada, no mesmo compasso. Cada um atrasa de 0 a 120 ms, sempre o mesmo tanto.
 - **Parados** respiram, cada um a seu tempo.
-- **Quem anda** vai e volta na horizontal a 32 px/s (a Del anda a 80) e para 1,5 s em cada ponta. Com a Del até 28 px adiante, ele para de lado e espera; nunca encosta nela por conta própria.
+- **Quem anda** vai e volta em linha reta, para os lados ou para cima e para baixo, a 32 px/s (a Del anda a 80) e para 1,5 s em cada ponta. Com a Del até 28 px adiante, ele para e espera; nunca encosta nela por conta própria.
+- **Duplas de foto** (pedido da Delciane em 24/12/2026): um ergue o celular e o outro posa com o braço para cima; o flash dispara, e na vez seguinte trocam. Cada vez dura 4,2 s. Os dois ficam de frente um para o outro, na mesma linha do mapa: é ela que põe a dupla no mesmo tempo, e cada linha tem o seu atraso.
+- Ninguém fica na pista da Rua 10 de Julho nem no caminho da Del na abertura: o carro e ela passam sem conferir colisão.
 - Todos barram a Del com a área dos pés, como os NPCs. A colisão de quem anda acompanha a posição.
 - A luz vem de `largo-luz.png` no ponto dos pés: uma vez para quem fica no lugar, a cada quadro para quem anda.
 - Só quem aparece na câmera é animado e desenhado. Quem anda continua andando fora dela.
@@ -18,15 +20,16 @@ Camada `figurantes` de `largo.tmj`, obrigatória. Cada ponto são os pés de um 
 
 | Propriedade | Valor |
 | --- | --- |
-| `pessoa` | Inteiro de 0 a 13: a linha na folha |
+| `pessoa` | Inteiro de 0 a 19: a linha na folha |
 | `pose` | `frente`, `costas`, `esquerda` ou `direita` |
 | `danca` | Verdadeiro ou falso; só de frente ou de costas |
-| `ate_x` | Só em quem anda (pessoas 0 a 3): a outra ponta do caminho, em px do mapa |
+| `ate_x` ou `ate_y` | Só em quem anda: a outra ponta do caminho, em px do mapa |
+| `foto` | Só nas duplas de foto: `primeiro` ou `segundo` a tirar. Pose `direita` ou `esquerda` |
 
 Valor inválido para o jogo com um erro que diz qual figurante é. `tests/unit/largo.test.ts` confere se ninguém pisa em obstáculo ou em outra pessoa, e se a Del chega a todos os lugares mesmo com os caminhos inteiros de quem anda bloqueados.
 
 ## Folha
-`public/assets/sprites/figurantes/figurantes-sheet.png`, 14 × 14 quadros de 32 × 56, pés como os da Del. Colunas: 0-1 frente, 2-3 costas, 4-5 lado direito, 6-7 dança de costas, 8-9 dança de frente, 10-13 caminhada para a direita. A esquerda é a direita espelhada; o eixo dos pés passa da coluna 16 para a 15 do quadro, e o código desloca 1 px para os pés não saírem do lugar.
+`public/assets/sprites/figurantes/figurantes-sheet.png`, 21 colunas × 20 pessoas, quadros de 32 × 56, pés como os da Del. Colunas: 0-1 frente, 2-3 costas, 4-5 lado direito, 6-7 dança de costas, 8-9 dança de frente, 10-13 caminhada para a direita, 14 celular erguido, 15 flash, 16 posando, 17-18 passos para baixo, 19-20 passos para cima. A esquerda é a direita espelhada; o eixo dos pés passa da coluna 16 para a 15 do quadro, e o código desloca 1 px para os pés não saírem do lugar.
 
 ## Arquivos
 | Arquivo | O que faz |

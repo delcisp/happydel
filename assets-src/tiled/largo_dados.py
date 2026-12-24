@@ -239,7 +239,7 @@ PONTOS = {
     "palco_ordem": (-52.5, .0625), "banda_vocalista": (-52.5, 3.875), "banda_baterista": (-52.5, 1.75),
     "banda_guitarra": (-54.25, 3.125), "banda_baixo": (-50.75, 3.125),
 }
-# Figurantes: (gx, gy, pessoa, pose, dança, até gx). Pessoa é a linha da folha; só 0 a 3 andam.
+# Figurantes: (gx, gy, pessoa, pose, dança, até gx, até gy, foto). Pessoa é a linha da folha, de 0 a 19.
 # Lugares escolhidos para dar vida às cenas, sem fonte: não são pessoas reais.
 FIGURANTES = [
     # público do show, de frente para o palco, com um corredor no meio
@@ -263,6 +263,25 @@ FIGURANTES = [
     # andando
     (-24, 108, 0, "direita", False, 16), (-24, 48, 1, "direita", False, 22),
     (-22, 95.5, 2, "direita", False, 12), (-54, 20, 3, "direita", False, -44),
+    # Mais gente na rua e no Largo, a pedido da Delciane em 24/12/2026.
+    # Duplas tirando foto uma da outra: monumento, Teatro, escadaria, praça e Paróquia
+    *(f for x, y, a, b in (
+        (-10.5, 83, 0, 7), (4, 82.5, 6, 1), (-6.5, 16.75, 12, 19), (1.75, 45.5, 16, 17),
+        (-27, 71, 14, 15), (46.5, 61.5, 4, 3), (-52, 80, 18, 9))
+      for f in ((x, y, a, "direita", False, None, None, "primeiro"),
+                (x + 2.5, y, b, "esquerda", False, None, None, "segundo"))),
+    # conversando
+    *(f for x, y, a, b in (
+        (-9, 90.5, 15, 16), (17, 78, 17, 14), (-28, 84, 18, 5), (-50, 50, 8, 17), (47, -2, 19, 10), (-36, 33, 13, 2))
+      for f in ((x, y, a, "direita", False, None), (x + 1.5, y, b, "esquerda", False, None))),
+    # andando para o lado
+    (-30, 75, 14, "direita", False, -10), (-6, 87.5, 19, "direita", False, 11), (7, 64, 16, "esquerda", False, -11),
+    (-56, 109.5, 15, "direita", False, -44), (14, 111.75, 10, "esquerda", False, -12),
+    # andando para cima e para baixo: praça, calçadas da Rua 10 de Julho, Rua José Clemente e lados do Teatro
+    # Quem anda fica fora da tela de `del_inicio`: na passagem da abertura para o jogo, todos voltam ao começo.
+    *((x, y, p, "frente" if ate > y else "costas", False, None, ate) for x, y, p, ate in (
+        (14, 58, 11, 98), (-21, 93, 8, 77), (47.5, 88, 6, 108), (48.5, 34, 17, 8), (31, 104, 18, 81), (31.5, 46, 9, 57),
+        (-62, 20, 7, 44), (-60, 86, 12, 66), (-53, 40, 13, 62), (-46, 92, 0, 60), (-25, 10, 5, 40), (24, 40, 15, 16))),
 ]
 ROTULOS = {
     "Teatro Amazonas": (2, -12), "Paróquia de São Sebastião": (56, 58),

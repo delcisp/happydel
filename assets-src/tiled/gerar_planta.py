@@ -72,10 +72,14 @@ def salvar(c):
     def ponto(nome, gx, gy):
         return objeto(nome, round((gx - GX0) * T, 2), round((gy - GY0) * T, 2), point=True)
 
-    def figurante(gx, gy, pessoa, pose, danca, ate):
+    def figurante(gx, gy, pessoa, pose, danca, ate, ate_y=None, foto=None):
         props = [("pessoa", "int", pessoa), ("pose", "string", pose), ("danca", "bool", danca)]
         if ate is not None:
             props.append(("ate_x", "int", round((ate - GX0) * T)))
+        if ate_y is not None:
+            props.append(("ate_y", "int", round((ate_y - GY0) * T)))
+        if foto:
+            props.append(("foto", "string", foto))
         return ponto("figurante", gx, gy) | dict(properties=[dict(name=n, type=t, value=v) for n, t, v in props])
 
     grupos = {

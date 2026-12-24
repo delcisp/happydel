@@ -4,7 +4,9 @@ Uso, na raiz do projeto: python3 assets-src/sprites/figurantes/build.py
 Folha: quadros de 32x56, uma pessoa por linha. Colunas:
   0-1 frente, 2-3 costas, 4-5 lado direito: parado e respiração
   6-7 costas dançando, 8-9 frente dançando: para a esquerda e para a direita da imagem
-  10-13 caminhada para a direita (contato, passagem, contato, passagem), só nas linhas 0 a 3
+  10-13 caminhada para a direita (contato, passagem, contato, passagem)
+  14-15 tirando foto para a direita: celular erguido e flash; 16 posando para a foto, com o braço para cima
+  17-18 passos para baixo e 19-20 passos para cima; entre um passo e outro vai o quadro parado
 
 As pessoas ficam em pessoas.txt e os desenhos em partes.txt. A leitura, o contorno e a respiração
 são os de npcs/build.py; as partes comuns vêm de npcs/comum.txt e as pernas e braços de perfil,
@@ -21,7 +23,7 @@ from build import AXIS, HEIGHT, WIDTH, Pixels, breathe, outline, place, read  # 
 
 SOURCE_DIR = SPRITES / "figurantes"
 OUTPUT = SPRITES.parents[1] / "public/assets/sprites/figurantes/figurantes-sheet.png"
-COLUMNS, WALKERS = 14, 4
+COLUMNS = 21
 Colors = dict[str, tuple[int, ...]]
 Person = dict[str, str]
 
@@ -31,6 +33,15 @@ FAR = dict(zip("sSd876zyWw", "SdD765yxww"))  # braço e perna do lado de longe
 SLEEVE = dict(zip("sSd", "321"))
 CURL = [(0.4, 1.2, 1.0, 0.0, -1.0), (1.1, 0.2, -0.9, 0.5, -1.0), (0.6, -0.8, 0.3, -0.2, -1.1), (-0.9, 0.0, -0.4, -1.2, -0.4)]  # um cacho
 SOFT_HAIR = ("afro", "coroa")  # sem linha escura entre o cabelo e a pele
+AIMING_ARM = {  # braço esticado na altura do rosto e braço erguido em "V", os dois de perfil
+    "mira": (15, 26, [".........ss", "......sssSS", "...ssssSSd.", ".sssSSSd...", ".sSSdd.....", "..dd......."]),
+    "pose": (15, 18, [
+        ".........s.s", ".........s.s", ".........sss", ".........sSd", ".........sSd", "........ssS.", "........sSd.",
+        "........sSd.", ".......ssS..", ".......sSd..", ".......sSd..", "......ssSd..", ".ssssssSd...", ".sSSSSSd....", "..ddddd.....",
+    ]),
+}
+SLEEVE_END = 19  # até que coluna a manga cobre esses braços
+PHONE, PHONE_SCREEN, FLASH = (24, 22, 32, 255), (150, 206, 255, 255), (255, 255, 255, 255)
 STEPS = [  # pernas longe e perto, braços longe e perto, descida do corpo
     ("leg_back", "leg_front", "arm_front", "arm_back", 1),
     ("leg_swing", "leg_support", None, "arm_idle", 0),
@@ -254,8 +265,16 @@ class Figure:
                 result[(x, y)] = SKIN_LEG[key]
         return recolor(result, FAR) if far else result
 
-    def profile(self, step: int | None = None) -> Image.Image:
-        """Lado direito: parado ou em um dos quatro quadros da caminhada."""
+    def raised_arm(self, name: str) -> Pixels:
+        left, top, rows = AIMING_ARM[name]
+        arm = {(left + x, top + y): key for y, row in enumerate(rows) for x, key in enumerate(row) if key != "."}
+        if self.top in ("camiseta", "camisa", "blusa"):
+            cloth = {spot: SLEEVE[key] for spot, key in arm.items() if spot[0] <= SLEEVE_END and spot[1] > 25}
+            arm |= printed(cloth, self.pattern, 1)
+        return arm
+
+    def profile(self, step: int | None = None, raised: str | None = None) -> Image.Image:
+        """Lado direito: parado, com um braço erguido ou em um dos quatro quadros da caminhada."""
         part = self.parts
         if step is None:
             legs, far_arm, near_arm, down = [self.side_leg("leg_idle", False)], None, "arm_idle", 0
@@ -275,9 +294,41 @@ class Figure:
         if far_arm:
             layers.append((recolor(arm(far_arm), FAR | dict(zip("321", "211"))), True))
         top = printed(part[f"{self.top}.{self.body}.lado"], self.pattern, 1)
-        layers += [(self.moved(top, 0, dy), True), (arm(near_arm), True)]
+        near = self.moved(self.raised_arm(raised), 0, dy - (1 if self.man else 0)) if raised else arm(near_arm)
+        layers.append((self.moved(top, 0, dy), True))
+        if not raised:
+            layers.append((near, True))
         layers = [(widen(pixels, self.wide, True), lined) for pixels, lined in layers]
-        return self.paint([*self.hair_back("lado", dy), *layers, *self.head("lado", dy)])
+        # O braço erguido passa na frente do rosto e do cabelo.
+        front = [(near, True)] if raised else []
+        return self.paint([*self.hair_back("lado", dy), *layers, *self.head("lado", dy), *front])
+
+    def photo(self, has_flash: bool) -> Image.Image:
+        image = self.profile(raised="mira")
+        top = 20 + self.drop - (1 if self.man else 0)
+        for y in range(top, top + 8):
+            image.putpixel((26, y), PHONE_SCREEN if top < y < top + 7 else PHONE)
+            image.putpixel((27, y), PHONE)
+        if has_flash:
+            for dx, dy in ((0, 0), (1, 0), (2, 0), (0, -1), (0, 1), (1, -1), (1, 1), (1, -2), (1, 2), (3, 0)):
+                image.putpixel((28 + dx, top + 2 + dy), FLASH)
+        return image
+
+    def step_forward(self, view: str, side: int) -> Image.Image:
+        """Passo para baixo ou para cima: um pé sai do chão, e o corpo desce 1 px."""
+        still = self.upright(view)
+        result = Image.new("RGBA", still.size)
+        knee = 48
+        result.paste(still.crop((0, 0, WIDTH, knee - 1)), (0, 1))
+        if self.bottom == "longa":  # a saia comprida esconde os pés
+            result.paste(still.crop((0, knee, WIDTH, HEIGHT)), (0, knee))
+            return result
+        half = (0, AXIS) if side < 0 else (AXIS + 1, WIDTH)
+        other = (AXIS, WIDTH) if side < 0 else (0, AXIS + 1)
+        result.paste(still.crop((other[0], knee, other[1], HEIGHT)), (other[0], knee))
+        lifted = still.crop((half[0], knee + 2, half[1], HEIGHT))
+        result.paste(lifted, (half[0], knee))
+        return result
 
     def dance(self, view: str, way: int) -> Image.Image:
         """Balanço: os pés ficam, o joelho dobra e o corpo vai 2 px para um lado."""
@@ -293,13 +344,14 @@ class Figure:
         return result
 
 
-def frames(figure: Figure, walks: bool) -> list[Image.Image]:
+def frames(figure: Figure) -> list[Image.Image]:
     result = []
     for still in (figure.upright("frente"), figure.upright("costas"), figure.profile()):
         result += [still, breathe(still, figure.waist)]
     result += [figure.dance(view, way) for view in ("costas", "frente") for way in (-1, 1)]
-    if walks:
-        result += [figure.profile(step) for step in range(len(STEPS))]
+    result += [figure.profile(step) for step in range(len(STEPS))]
+    result += [figure.photo(False), figure.photo(True), figure.profile(raised="pose")]
+    result += [figure.step_forward(view, side) for view in ("frente", "costas") for side in (-1, 1)]
     return result
 
 
@@ -308,7 +360,7 @@ def main() -> None:
     sheet = Image.new("RGBA", (WIDTH * COLUMNS, HEIGHT * len(people)))
     for row, person in enumerate(people):
         figure = Figure(person, parts, palette_of(person, base, tones))
-        for column, image in enumerate(frames(figure, row < WALKERS)):
+        for column, image in enumerate(frames(figure)):
             sheet.paste(image, (column * WIDTH, row * HEIGHT))
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     sheet.save(OUTPUT)

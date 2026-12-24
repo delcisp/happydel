@@ -19,6 +19,14 @@ export const EXTRA_WALK_PX_PER_FRAME = 6;
 /** Parada em cada ponta do caminho. */
 export const EXTRA_PAUSE_MS = 1500;
 
+/** Quem tira foto do outro: a vez de cada um, o intervalo sem pose no começo dela e o flash. */
+export const PHOTO_TURN_MS = 4200;
+export const PHOTO_SWAP_MS = 700;
+export const PHOTO_FLASH = { startMs: 2600, endMs: 2780 } as const;
+
+/** Atraso de uma dupla em relação à outra, por pixel de altura no mapa: os dois da dupla têm o mesmo `y`. */
+export const PHOTO_OFFSET_MS_PER_PX = 13;
+
 /**
  * Distância entre os pés em que quem anda para diante da Del. Precisa passar dos 12 px do corpo
  * mais os 8 px do maior passo (`MAX_STEP_MS`), para nunca encostar nela por conta própria.

@@ -2,10 +2,12 @@ import type Phaser from 'phaser';
 import { EXTRA_SHEET } from '../config/assets';
 import { feetBodyAt, type Point, type Rect } from '../systems/collision';
 import {
+  photoFrame,
   standingFrame,
   startStroll,
   stepStroll,
   strollFrame,
+  strollPath,
   type ExtraData,
   type StrollPath,
   type StrollState,
@@ -19,7 +21,7 @@ import { Character } from './Character';
  */
 const BODY_STEPS_PER_PX = 16;
 
-/** Figurante: dança, respira ou passeia. Nunca conversa. `index` é a ordem dele no mapa. */
+/** Figurante: dança, respira, tira foto ou passeia. Nunca conversa. `index` é a ordem dele no mapa. */
 export class Extra extends Character {
   private readonly path: StrollPath | null;
   private stroll: StrollState | null;
@@ -30,12 +32,11 @@ export class Extra extends Character {
     private readonly extra: ExtraData,
     private readonly index: number,
   ) {
-    const { x, y, pose, walkToX } = extra;
+    const { x, y, pose, walkTo } = extra;
     super(scene, x, y, EXTRA_SHEET.key, standingFrame(extra, index, 0));
     this.movingBody = { ...feetBodyAt(extra) };
-    this.path =
-      walkToX === null ? null : { y, minX: Math.min(x, walkToX), maxX: Math.max(x, walkToX) };
-    this.stroll = walkToX === null ? null : startStroll({ x, walkToX });
+    this.path = walkTo && strollPath(extra, walkTo);
+    this.stroll = walkTo && startStroll(extra, walkTo);
     this.animate(0);
     if (!this.stroll) {
       this.faceSide(pose === 'esquerda');
@@ -62,18 +63,22 @@ export class Extra extends Character {
       return;
     }
     this.stroll = stepStroll(this.stroll, this.path, del, elapsedMs);
-    const { x } = this.stroll;
-    this.setX(Math.round(x));
-    this.movingBody.x = feetBodyAt({
+    const { x, y } = this.stroll;
+    this.setPosition(Math.round(x), Math.round(y)).setDepth(this.y);
+    const { x: bodyX, y: bodyY } = feetBodyAt({
       x: Math.round(x * BODY_STEPS_PER_PX) / BODY_STEPS_PER_PX,
-      y: this.y,
-    }).x;
+      y: Math.round(y * BODY_STEPS_PER_PX) / BODY_STEPS_PER_PX,
+    });
+    this.movingBody.x = bodyX;
+    this.movingBody.y = bodyY;
   }
 
   animate(timeMs: number): void {
     if (this.stroll) {
       this.sprite.setFrame(strollFrame(this.stroll, this.extra.person, this.index, timeMs));
       this.faceSide(this.stroll.direction === 'left');
+    } else if (this.extra.photoTurn) {
+      this.sprite.setFrame(photoFrame(this.extra, this.extra.photoTurn, this.index, timeMs));
     } else {
       this.sprite.setFrame(standingFrame(this.extra, this.index, timeMs));
     }
