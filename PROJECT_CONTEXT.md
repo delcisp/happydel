@@ -6,7 +6,7 @@
 - Etapa 3 (personagem): aprovada em 23/12/2026, com o merge do PR 3. Os retratos da Del para os diálogos ficam para a Etapa 5.
 - Etapa 4 (mapa): aprovada em 24/12/2026, com o merge do PR 7. Planta em blocos aprovada em 23/12/2026, com o merge do PR 5. Estilo da arte aprovado por ela no mesmo dia, com o pedido de mais luzes.
 - Etapa 5 (personagens e conversas): aprovada em 24/12/2026, com o merge do PR 8. Tela inicial e banda no palco aprovadas no mesmo dia, com o merge dos PRs 9 e 10. As falas provisórias ficam como estão por enquanto.
-- Etapa 6 (abertura): aprovada em 24/12/2026.
+- Etapa 6 (abertura): aprovada pela Delciane em 24/12/2026, sem som por enquanto. Inclui mais gente na rua e no Largo, com duplas tirando foto uma da outra.
 - Etapa 7 (ambientação): em andamento. Cenário primeiro (`docs/etapa-7.md`), sons depois.
 
 ## Decisões aprovadas na Etapa 1

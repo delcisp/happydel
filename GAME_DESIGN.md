@@ -25,7 +25,7 @@ Carro de aplicativo vem em linha reta pela Rua 10 de Julho e para paralelo à ca
 - Antes de responder, a Del olha pela janela e vê o Teatro e o Largo iluminado, cheio de gente andando e conversando, com um som leve de fundo de música, risadas e conversas (pedido da Delciane em 24/12/2026). O som fica para depois: a primeira versão foi recusada, e por enquanto a cena é muda.
 - Del: "Sim, é aqui!"
 
-O motorista é um figurante fictício, autorizado pela Delciane em 24/12/2026. O visual dele e o carro prata foram aprovados com a abertura, no mesmo dia.
+O motorista é um figurante fictício, autorizado pela Delciane em 24/12/2026. O visual dele e o carro prata foram aprovados com a abertura, em 24/12/2026.
 
 Del sai, o carro vai embora, ela caminha até o Largo com a câmera atrás. Quando ela pisa no calçamento em ondas, a câmera se afasta, mostra o Largo aceso e volta para ela; só então o controle é liberado (pedido da Delciane em 24/12/2026). Sem opção de pular a abertura.
 

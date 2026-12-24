@@ -55,7 +55,7 @@ BootScene → PreloadScene → TitleScene → OpeningScene + OpeningUIScene → 
 - **BootScene:** ajusta o canvas à janela e acompanha o redimensionamento.
 - **PreloadScene:** carrega `SPRITE_SHEETS` e os arquivos do mapa. Se algo falhar, mostra a mensagem em português com o arquivo.
 - **TitleScene:** chama `createTitleScreen(scene, onStart)`; `onStart` abre a OpeningScene.
-- **OpeningScene e OpeningUIScene:** a abertura. Ver `docs/sistemas/abertura.md`.
+- **OpeningScene e OpeningUIScene:** a abertura, aprovada em 24/12/2026. Ver `docs/sistemas/abertura.md`.
 - **WorldScene:** o mapa do Largo, a Del, os NPCs, os figurantes e a câmera.
 - **UIScene:** fica por cima da WorldScene, com câmera própria, e chama `createTestHud(scene)` e `createTalkOverlay(scene)`.
 

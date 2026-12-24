@@ -51,7 +51,7 @@ Todos os quadros da Del ficam em uma folha só: `public/assets/sprites/del/del-s
 
 Para gerar a folha de novo: `python3 assets-src/sprites/del/build.py` (precisa de Python 3 com Pillow). A frente aprovada não pode mudar: `del-front-idle.txt` só é editado com novo pedido da Delciane.
 
-### Abertura (aprovados em 24/12/2026)
+### Abertura (aprovada em 24/12/2026)
 | Arquivo em `public/assets/sprites/abertura/` | Conteúdo | Fonte |
 | --- | --- | --- |
 | `carro.png` | Carro prata sem marca: três quadros da porta, faróis e luz de freio, 88 × 104 px cada | `assets-src/sprites/carro/build.py` |
