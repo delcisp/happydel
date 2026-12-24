@@ -4,7 +4,6 @@ import {
   LARGO_BACKGROUND,
   LARGO_LIGHT,
   LARGO_MAP,
-  LARGO_MURMUR,
   LARGO_PROPS,
   SPRITE_SHEETS,
   WINDOW_CAR,
@@ -39,7 +38,6 @@ export class PreloadScene extends Phaser.Scene {
       this.load.image(key, path);
     }
     this.load.atlas(LARGO_PROPS.key, `${LARGO_PROPS.path}.png`, `${LARGO_PROPS.path}.json`);
-    this.load.audio(LARGO_MURMUR.key, LARGO_MURMUR.path);
     this.load.tilemapTiledJSON(LARGO_MAP.key, LARGO_MAP.path);
   }
 

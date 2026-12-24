@@ -14,7 +14,7 @@ A tela é de outro projeto, o HappyMandy. Vale só o estilo: nome, personagens, 
 ## Abertura (sem controle do jogador)
 Carro de aplicativo vem em linha reta pela Rua 10 de Julho e para paralelo à calçada, em frente à Paróquia de São Sebastião (sem curva: mudança da Delciane em 24/12/2026). **Estilo (decisão da Delciane em 24/12/2026):** o começo é ilustrado, no estilo da imagem da Del no carro gerada por ela no Gemini, e vira 2D quando a Del sai do carro e atravessa a rua até o Largo.
 - Motorista: "É aqui?"
-- Antes de responder, a Del olha pela janela e vê o Teatro e o Largo iluminado, cheio de gente andando e conversando, com um som leve de fundo de música, risadas e conversas (pedido da Delciane em 24/12/2026).
+- Antes de responder, a Del olha pela janela e vê o Teatro e o Largo iluminado, cheio de gente andando e conversando, com um som leve de fundo de música, risadas e conversas (pedido da Delciane em 24/12/2026). O som fica para depois: a primeira versão foi recusada, e por enquanto a cena é muda.
 - Del: "Sim, é aqui!"
 
 O motorista é um figurante fictício, autorizado pela Delciane em 24/12/2026. O visual dele e o carro prata aguardam aprovação.

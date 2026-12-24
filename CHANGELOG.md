@@ -4,7 +4,7 @@
 - Cena animada no mapa: o carro chega à Paróquia, as duas falas, a Del desce, o carro vai embora e ela anda até o Largo.
 - Carro prata sem marca, retratos do motorista e da Del e caixa de fala sem escolhas.
 - A conversa acontece em uma cena ilustrada, com a imagem escolhida pela Delciane em 24/12/2026; vira 2D quando a Del desce.
-- Depois do "É aqui?", a Del olha pela janela: Teatro, Largo aceso e gente, com som leve de fundo, a pedido da Delciane.
+- Depois do "É aqui?", a Del olha pela janela: Teatro, Largo aceso e gente, a pedido da Delciane. Ainda sem som.
 
 ## Etapa 4: mapa (arte aguardando aprovação)
 - Planta do Largo com medidas do OpenStreetMap, aprovada em 23/12/2026.

@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { DEL_SHEET, LARGO_BACKGROUND, LARGO_MAP, LARGO_MURMUR } from '../config/assets';
+import { DEL_SHEET, LARGO_BACKGROUND, LARGO_MAP } from '../config/assets';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/display';
 import {
   ARRIVAL_SUBJECT,
@@ -11,14 +11,12 @@ import {
   CAMERA_FOLLOW_MS,
   CAR_CURB_OFFSET,
   CAR_LEAVING_MS,
-  CROSSING_MS,
   DOOR_FRAME_MS,
   DOOR_X,
   FADE_IN_MS,
   GET_OUT_MS,
+  LETTERBOX_MS,
   LINE_MS,
-  MURMUR_FADE_MS,
-  MURMUR_VOLUME,
   SEATED_DROP,
   SEATED_X,
   SIDEWALK_X,
@@ -70,8 +68,6 @@ export class OpeningScene extends Phaser.Scene {
   private lightMap!: LightMap;
   private mapSize!: Size;
   private script!: Script;
-  private murmur = { volume: 0 };
-  private murmurSound: Phaser.Sound.WebAudioSound | Phaser.Sound.HTML5AudioSound | Phaser.Sound.NoAudioSound | null = null;
 
   private frame!: Rect;
   private cameraFrom!: Rect;
@@ -115,7 +111,6 @@ export class OpeningScene extends Phaser.Scene {
     this.placeCamera(0);
 
     this.scene.launch(SCENE_KEYS.openingUi);
-    this.startMurmur();
     this.script = this.play();
     this.script.next(0);
   }
@@ -136,7 +131,6 @@ export class OpeningScene extends Phaser.Scene {
       del: visible ? { x, y, direction, isWalking } : null,
       line: this.ui.spokenText,
       view: this.ui.viewName,
-      murmurVolume: this.murmur.volume,
       camera: this.frame,
     };
   }
@@ -154,12 +148,10 @@ export class OpeningScene extends Phaser.Scene {
     yield* this.getOut();
     yield* this.leave();
     this.moveCamera(() => this.delFrame(), CAMERA_FOLLOW_MS);
-    this.fadeMurmur(MURMUR_VOLUME.largo, CROSSING_MS);
     yield* this.walkTo(this.start.x);
     this.turnDown();
     this.ui.openBars();
-    this.fadeMurmur(0, MURMUR_FADE_MS);
-    yield* this.idle(MURMUR_FADE_MS);
+    yield* this.idle(LETTERBOX_MS);
     this.scene.stop(SCENE_KEYS.openingUi);
     this.scene.start(SCENE_KEYS.world);
   }
@@ -186,44 +178,25 @@ export class OpeningScene extends Phaser.Scene {
 
   /** A conversa, vista de dentro do carro. Antes de responder, a Del olha a praça pela janela. */
   private *talkInCabin(): Script {
-    yield* this.cutTo('cabin', MURMUR_VOLUME.cabin);
+    yield* this.cutTo('cabin');
     yield* this.idle(CABIN_LOOK_MS);
     yield* this.say(DRIVER_LINE);
-    yield* this.cutTo('window', MURMUR_VOLUME.window);
+    yield* this.cutTo('window');
     yield* this.idle(WINDOW_LOOK_MS);
-    yield* this.cutTo('cabin', MURMUR_VOLUME.answer);
+    yield* this.cutTo('cabin');
     yield* this.say(DEL_LINE);
     yield* this.idle(CABIN_SMILE_MS);
-    yield* this.cutTo(null, MURMUR_VOLUME.street);
+    yield* this.cutTo(null);
     yield* this.idle(BEAT_MS);
   }
 
-  /** Escurece, troca a cena ilustrada (`null` é o mapa) e clareia, com o som de fundo no volume dela. */
-  private *cutTo(view: OpeningViewName | null, volume: number): Script {
+  /** Escurece, troca a cena ilustrada (`null` é o mapa) e clareia. */
+  private *cutTo(view: OpeningViewName | null): Script {
     this.ui.fadeShade(1);
-    this.fadeMurmur(volume, MURMUR_FADE_MS);
     yield* this.idle(CABIN_FADE_MS);
     this.ui.showView(view);
     this.ui.fadeShade(0);
     yield* this.idle(CABIN_FADE_MS);
-  }
-
-  private startMurmur(): void {
-    this.murmur = { volume: 0 };
-    this.murmurSound = this.cache.audio.exists(LARGO_MURMUR.key)
-      ? this.sound.add(LARGO_MURMUR.key, { loop: true, volume: 0 })
-      : null;
-    this.murmurSound?.play();
-    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.murmurSound?.destroy());
-  }
-
-  private fadeMurmur(volume: number, duration: number): void {
-    this.tweens.add({
-      targets: this.murmur,
-      volume,
-      duration,
-      onUpdate: () => this.murmurSound?.setVolume(this.murmur.volume),
-    });
   }
 
   private *say(line: OpeningLine): Script {

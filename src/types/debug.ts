@@ -28,8 +28,6 @@ export interface DebugOpening {
   readonly line: string | null;
   /** Cena ilustrada na tela; `null` no mapa. */
   readonly view: OpeningViewName | null;
-  /** Volume do som de fundo, de 0 a 1. */
-  readonly murmurVolume: number;
   readonly camera: DebugCamera;
 }
 

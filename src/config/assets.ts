@@ -53,9 +53,6 @@ export const WINDOW_PEOPLE_SHEET: SpriteSheetAsset = {
   frameHeight: 44,
 };
 
-/** Conversas, risadas e música ao longe. Sem este arquivo o jogo segue mudo. */
-export const LARGO_MURMUR = { key: 'largo-ao-longe', path: 'assets/audio/largo-ao-longe.mp3' } as const;
-
 /** Retratos da abertura: uma linha por pessoa, com a boca fechada e aberta. */
 export const PORTRAIT_SHEET: SpriteSheetAsset = {
   key: 'retratos',

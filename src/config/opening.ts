@@ -40,12 +40,6 @@ export const CABIN_LOOK_MS = 900;
 /** Quanto tempo ela olha a praça pela janela. */
 export const WINDOW_LOOK_MS = 5200;
 
-/** Volume do som de fundo em cada momento, de 0 a 1: leve no carro e mais claro na rua. */
-export const MURMUR_VOLUME = { cabin: 0.12, window: 0.34, answer: 0.16, street: 0.28, largo: 0.38 } as const;
-/** Tempo da travessia até o Largo, em que o som vai crescendo. */
-export const CROSSING_MS = 5000;
-export const MURMUR_FADE_MS = 1200;
-
 /** Quanto a Del continua sorrindo depois de responder. */
 export const CABIN_SMILE_MS = 700;
 

@@ -1,6 +1,6 @@
 # Abertura
 
-Estado: rascunho da Etapa 6, aguardando aprovação da Delciane. Dura cerca de 31 s e não aceita comandos.
+Estado: rascunho da Etapa 6, aguardando aprovação da Delciane. Dura cerca de 30 s e não aceita comandos.
 
 Falta: a chegada do carro e o motorista também no estilo ilustrado. Dependem de imagens da Delciane; até lá, a chegada é no mapa e o motorista aparece no retrato da caixa.
 
@@ -27,7 +27,7 @@ Falta: a chegada do carro e o motorista também no estilo ilustrado. Dependem de
 | `src/ui/openingView.ts` | O que toda cena ilustrada tem |
 
 ## Som
-`public/assets/audio/largo-ao-longe.mp3`: conversas sem palavras, risadas e música abafada, em volta de 32 s. Começa leve dentro do carro, sobe quando ela olha pela janela e cresce na travessia (volumes em `MURMUR_VOLUME`). Some quando o controle é liberado: o som do Largo é da Etapa 7. A música é um acompanhamento provisório, e não a do palco. Sem o arquivo, a cena segue muda.
+Nenhum, por enquanto. A Delciane ouviu em 24/12/2026 um som de fundo sintetizado e não gostou. Para a Etapa 7, usar gravações de verdade com licença livre, e não vozes sintetizadas.
 
 ## Regras
 - Na vista da janela o Teatro aparece de frente, para ser reconhecido. Da calçada da Paróquia, na planta, ele ficaria de lado.

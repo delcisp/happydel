@@ -134,16 +134,10 @@ test('a abertura segue o roteiro e entrega a Del no Largo sem salto', async ({ p
     ]);
   });
 
-  await test.step('ela olha pela janela entre as duas falas, com o som mais alto', () => {
+  await test.step('ela olha pela janela entre as duas falas', () => {
     const window = indexesWhere(samples, ({ view }) => view === 'window');
     expect(window[0]).toBeGreaterThan(driver.at(-1) ?? Infinity);
     expect(window.at(-1)).toBeLessThan(answer[0] ?? -1);
-    const loudest = (indexes: readonly number[]): number =>
-      Math.max(...indexes.map((i) => samples[i]?.murmurVolume ?? 0));
-    expect(first.murmurVolume).toBe(0);
-    expect(loudest(driver)).toBeGreaterThan(0);
-    expect(loudest(window)).toBeGreaterThan(loudest(driver));
-    expect(last.murmurVolume, 'some antes de liberar o controle').toBeLessThan(0.05);
   });
 
   await test.step('a Del desce depois das falas, na calçada da igreja', () => {
