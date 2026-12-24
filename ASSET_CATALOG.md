@@ -39,7 +39,7 @@ Todos os quadros da Del ficam em uma folha só: `public/assets/sprites/del/del-s
 | Del de costas | Linha 3 | `del-back.txt` | aguardando aprovação |
 | Personagens que conversam, de frente (64 × 448, 2 colunas × 8 linhas) | `public/assets/sprites/npcs/npcs-sheet.png` | `assets-src/sprites/npcs/` (`build.py` gera a folha) | aguardando aprovação |
 | Figurantes: 14 pessoas de frente, costas e lado direito, dançando e caminhando (448 × 784, 14 colunas × 14 linhas; colunas em `build.py`) | `public/assets/sprites/figurantes/figurantes-sheet.png` | `assets-src/sprites/figurantes/` (`build.py` gera a folha) | aguardando aprovação |
-| Fundo da tela inicial (480 × 270) | `public/assets/ui/titulo-fundo.png` | `assets-src/telas/titulo.py` | aguardando aprovação |
+| Fundo da tela inicial (480 × 270) | `public/assets/ui/titulo-fundo.png` | `assets-src/telas/titulo.py` | aprovado em 24/12/2026 |
 
 ### Contrato da folha da Del
 - 192 × 224 px: 6 colunas × 4 linhas, quadros de 32 × 56.

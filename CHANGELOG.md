@@ -1,6 +1,6 @@
 # Changelog
 
-## Tela inicial (em revisão)
+## Tela inicial (aprovada em 24/12/2026)
 - Tela inicial nova, a pedido da Delciane em 24/12/2026: o Largo à noite com o Teatro ao fundo, a Del de costas, letreiro em duas cores e as frases dela.
 - Jogar por clique ou Enter, e painel de controles por clique ou tecla C.
 

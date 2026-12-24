@@ -5,7 +5,7 @@
 - Etapa 2 (configuração técnica): aprovada em 23/12/2026.
 - Etapa 3 (personagem): aprovada em 23/12/2026, com o merge do PR 3. Os retratos da Del para os diálogos ficam para a Etapa 5.
 - Etapa 4 (mapa): aprovada em 24/12/2026, com o merge do PR 7. Planta em blocos aprovada em 23/12/2026, com o merge do PR 5. Estilo da arte aprovado por ela no mesmo dia, com o pedido de mais luzes.
-- Etapa 5 (personagens e conversas): aprovada em 24/12/2026, com o merge do PR 8. Tela inicial nova em revisão; em seguida, a banda no palco.
+- Etapa 5 (personagens e conversas): aprovada em 24/12/2026, com o merge do PR 8. Tela inicial nova aprovada no mesmo dia; em seguida, a banda no palco.
 
 ## Decisões aprovadas na Etapa 1
 | Tema | Decisão |

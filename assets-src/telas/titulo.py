@@ -78,7 +78,7 @@ def ceu():
     brilha = luz.load()
     for n in range(130):
         x, y = int(sorte(n, 1) * W), int(sorte(n, 2) ** 1.3 * (RIO - 6))
-        if 118 < x < 362 and y > 18 or y < 20 and (x < 140 or x > 390):
+        if y < 20 and (x < 140 or x > 390):
             continue  # lugar de texto
         brilha[x, y] = rgba(("#8f9bd0", "#c9cff0", "#fff1d0")[n % 3])
         if n % 19 == 0:
@@ -378,7 +378,6 @@ def escurece(im):
     y, x = np.mgrid[0:H, 0:W].astype(np.float32)
     centro = np.clip(1.15 - ((x - EIXO) / 190) ** 2 - ((y - 88) / 96) ** 2, 0, 1)
     fator = (.88 - .42 * centro)[..., None]
-    fator[17:37, 197:283] *= .72  # a cúpula clara atrás da primeira linha de texto
     fator = np.round(fator * 24) / 24
     return Image.fromarray((np.asarray(im.convert("RGB")) * fator).astype(np.uint8))
 

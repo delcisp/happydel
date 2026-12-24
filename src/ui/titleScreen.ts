@@ -1,6 +1,6 @@
 import type Phaser from 'phaser';
 import { DEL_SHEET, TITLE_BACKGROUND } from '../config/assets';
-import { GAME_HEIGHT, GAME_WIDTH } from '../config/display';
+import { GAME_WIDTH } from '../config/display';
 import { hexToNumber, PALETTE } from '../config/palette';
 import { sheetFrame } from '../systems/walk';
 import { createControlsPanel } from './controlsPanel';
@@ -11,13 +11,11 @@ import { addTitleLogo } from './titleLogo';
 
 const CENTER_X = GAME_WIDTH / 2;
 const MARGIN = 8;
-const TAGLINE_Y = 23;
 const LOGO_Y = 37;
 const SUBTITLE_Y = 101;
 const PHRASE_Y = 115;
 const BUTTON = { x: CENTER_X - 58, y: 143, width: 116, height: 26 } as const;
 const CONTROLS_Y = 177;
-const FOOTER_Y = GAME_HEIGHT - 14;
 const SPACED_LETTERS = 2;
 
 const DEL_FEET_Y = 266;
@@ -27,8 +25,6 @@ const BREATH_MS = 500;
 const HEART_MS = 700;
 
 /** Desenhos pequenos que a fonte não tem. */
-const STAR = ['...#...', '...#...', '#######', '.#####.', '..###..', '.##.##.', '.#...#.'];
-const SPARK = ['...#...', '...#...', '..###..', '#######', '..###..', '...#...', '...#...'];
 const HEART = ['.##...##.', '####.####', '#########', '#########', '.#######.', '..#####..', '...###...', '....#....'];
 const PLAY = ['##......', '####....', '######..', '########', '########', '######..', '####....', '##......'];
 const ENTER = ['......#', '......#', '..#...#', '.##...#', '#######', '.##....', '..#....'];
@@ -39,10 +35,6 @@ export function createTitleScreen(scene: Phaser.Scene, onStart: () => void): voi
   scene.add.image(0, 0, TITLE_BACKGROUND.key).setOrigin(0);
   addDel(scene);
 
-  const tagline = addSpacedText(scene, TAGLINE_Y, 'SUA PEQUENA GRANDE AVENTURA', PALETTE.lampLight);
-  addShape(scene, STAR, tagline.left - 13, TAGLINE_Y, PALETTE.lampLight);
-  addShape(scene, STAR, tagline.right + 6, TAGLINE_Y, PALETTE.lampLight);
-
   const logo = addTitleLogo(scene, CENTER_X, LOGO_Y);
   addHeart(scene, logo.x + logo.width + 1, LOGO_Y - 5);
 
@@ -50,10 +42,6 @@ export function createTitleScreen(scene: Phaser.Scene, onStart: () => void): voi
   addCenteredText(scene, PHRASE_Y, 'Tem música no ar, amigos na praça', PALETTE.whiteLight);
   addCenteredText(scene, PHRASE_Y + 12, 'e uma noite inteira esperando por você.', PALETTE.whiteLight);
 
-  addShape(scene, SPARK, MARGIN, FOOTER_Y, PALETTE.lampLight);
-  addShadowText(scene, MARGIN + 12, FOOTER_Y, 'Feito de pixels & boas memórias', PALETTE.whiteLight);
-  const ending = addShadowText(scene, 0, FOOTER_Y, 'APERTE PLAY. SINTA-SE EM CASA.', PALETTE.whiteLight);
-  ending.setX(GAME_WIDTH - MARGIN - ending.width);
   addShadowText(scene, MARGIN, MARGIN, 'Mapa: © OpenStreetMap', PALETTE.stoneLight);
   addPrivacyLink(scene);
 
@@ -169,16 +157,9 @@ function addCenteredText(scene: Phaser.Scene, y: number, text: string, color: st
 }
 
 /** Linha centralizada com as letras afastadas. */
-function addSpacedText(
-  scene: Phaser.Scene,
-  y: number,
-  text: string,
-  color: string,
-): { left: number; right: number } {
+function addSpacedText(scene: Phaser.Scene, y: number, text: string, color: string): void {
   const label = addShadowText(scene, 0, y, text, color).setLetterSpacing(SPACED_LETTERS);
-  const left = Math.round(CENTER_X - label.width / 2);
-  label.setX(left);
-  return { left, right: left + Math.round(label.width) };
+  label.setX(Math.round(CENTER_X - label.width / 2));
 }
 
 /** Pinta um desenho de texto, um pixel por `#`. */
