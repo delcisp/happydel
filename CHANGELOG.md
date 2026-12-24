@@ -1,6 +1,10 @@
 # Changelog
 
-## Etapa 5: personagens e conversas (em andamento)
+## Tela inicial (aprovada em 24/12/2026)
+- Tela inicial nova, a pedido da Delciane em 24/12/2026: o Largo à noite com o Teatro ao fundo, a Del de frente, letreiro em duas cores e as frases dela.
+- Jogar por clique ou Enter, e painel de controles por clique ou tecla C.
+
+## Etapa 5: personagens e conversas (aprovada em 24/12/2026)
 - Oito personagens que conversam, com o visual aprovado pela Delciane em 24/12/2026.
 - Conversas com a tecla E, caixa com retrato e as duas respostas da Del na Caipirinha da Momo. "Oi!" automático na mesa dos amigos.
 - Barracas divididas em fundo e balcão, para as vendedoras ficarem dentro delas.

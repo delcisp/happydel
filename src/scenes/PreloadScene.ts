@@ -5,6 +5,7 @@ import {
   LARGO_MAP,
   LARGO_PROPS,
   SPRITE_SHEETS,
+  TITLE_BACKGROUND,
   type SpriteSheetAsset,
 } from '../config/assets';
 import { DEBUG_FORCE_ASSET_ERROR } from '../config/debug';
@@ -19,7 +20,7 @@ const REQUESTED_SHEETS: readonly SpriteSheetAsset[] = DEBUG_FORCE_ASSET_ERROR
     ]
   : SPRITE_SHEETS;
 
-const IMAGES = [LARGO_BACKGROUND, LARGO_LIGHT] as const;
+const IMAGES = [TITLE_BACKGROUND, LARGO_BACKGROUND, LARGO_LIGHT] as const;
 
 export class PreloadScene extends Phaser.Scene {
   constructor() {

@@ -32,6 +32,9 @@ export const EXTRA_SHEET: SpriteSheetAsset = {
 /** Folhas de quadros carregadas pela PreloadScene. */
 export const SPRITE_SHEETS: readonly SpriteSheetAsset[] = [DEL_SHEET, NPC_SHEET, EXTRA_SHEET];
 
+/** Ilustração da tela inicial, sem a Del e sem os textos. */
+export const TITLE_BACKGROUND = { key: 'titulo-fundo', path: 'assets/ui/titulo-fundo.png' } as const;
+
 /** Mapa do Largo, exportado pelo Tiled em JSON. */
 export const LARGO_MAP = {
   key: 'largo',
