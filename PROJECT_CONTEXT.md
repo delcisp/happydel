@@ -5,7 +5,7 @@
 - Etapa 2 (configuração técnica): aprovada em 23/12/2026.
 - Etapa 3 (personagem): aprovada em 23/12/2026, com o merge do PR 3. Os retratos da Del para os diálogos ficam para a Etapa 5.
 - Etapa 4 (mapa): aprovada em 24/12/2026, com o merge do PR 7. Planta em blocos aprovada em 23/12/2026, com o merge do PR 5. Estilo da arte aprovado por ela no mesmo dia, com o pedido de mais luzes.
-- Etapa 5 (personagens e conversas): em andamento. Visual dos oito personagens aprovado em 24/12/2026; conversas com a tecla E funcionando.
+- Etapa 5 (personagens e conversas): aprovada em 24/12/2026, com o merge do PR 8. Tela inicial nova aprovada no mesmo dia; em seguida, a banda no palco.
 
 ## Decisões aprovadas na Etapa 1
 | Tema | Decisão |
@@ -18,12 +18,12 @@
 | Mapa | Teatro no topo, Paróquia à direita, Manauara House à esquerda, Galeria do Largo embaixo |
 | Fachadas laterais | As três fileiras, com a Paróquia, viradas para o Largo (pedidos da Delciane em 23 e 24/12/2026). A de baixo, na Rua Costa Azevedo, aparece por trás: telhados, toldos e portas acesas do lado da praça |
 | Tambaqui de Boa | Restaurante no lugar da casa branca e azul, com o NPC Luiz Felipe |
-| Palco | Na calçada da Rua José Clemente, ao lado do Teatro Amazonas |
+| Palco | Na calçada da Rua José Clemente, ao lado do Teatro Amazonas, com a banda de frente e o público de costas para o Largo (24/12/2026) |
 | Música do palco | "Corta-Jaca", de Chiquinha Gonzaga, em domínio público (escolha da Delciane em 23/12/2026). A gravação também precisa ser livre: versão nova para o jogo ou gravação antiga já liberada |
-| Banda do palco | Casa de Abelha, nome fictício escolhido pela Delciane em 23/12/2026, no lugar do nome de uma banda real |
+| Banda do palco | Casa de Abelha, com quatro integrantes: vocalista, baterista, guitarra e baixo, todos negros (24/12/2026), nome fictício escolhido pela Delciane em 23/12/2026, no lugar do nome de uma banda real |
 | Som do palco | Baixo e abafado de longe, inteiro de perto (aprovado em 23/12/2026, para a Etapa 7) |
 | Conversas | Tecla E perto do NPC; caixa com ícone, nome, fala e escolhas da Del (23/12/2026, Etapa 5). Detalhes em `GAME_DESIGN.md` |
-| Tela inicial | Estilo da imagem enviada pela Delciane em 23/12/2026, descrito em `GAME_DESIGN.md`. É uma tela do HappyMandy, jogo da própria Delciane: exceção pedida por ela à regra 8, só para o estilo desta tela |
+| Tela inicial | Quase igual à tela do HappyMandy, jogo que era da própria Delciane, com o Teatro ao fundo e "Uma noite no centro de Manaus" (pedido dela em 24/12/2026). Exceção à regra 8 só para esta tela; textos em `GAME_DESIGN.md` |
 | Ideias da pesquisa de jogos | Aprovadas: 1 a 5 (23/12/2026). A 5, luz em duas camadas, só se não pesar |
 | Barracas | Caipirinha da Boa e Caipirinha da Momo (nomes de 23/12/2026). As duas lado a lado na Rua José Clemente, quase em frente ao Manauara House, um pouco mais para trás |
 | GitHub | Repositório público `happydel` (escolha da Delciane); fotos e referências nunca são enviadas, um PR por entrega; a Delciane revisa e faz o merge |

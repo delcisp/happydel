@@ -2,7 +2,7 @@ import type Phaser from 'phaser';
 import { GAME_WIDTH } from '../config/display';
 import { PALETTE } from '../config/palette';
 import { addPixelText, PIXEL_TEXT_CAP_TOP } from './pixelFont';
-import { createKeyCap } from './shapes';
+import { addClickZone, createKeyCap } from './shapes';
 
 const PRIVACY_PAGE = 'privacidade.html';
 const MARGIN = 8;
@@ -18,11 +18,7 @@ export function addPrivacyLink(scene: Phaser.Scene): void {
   const labelX = keyX - GAP - Math.round(label.width);
   label.setX(labelX);
 
-  scene.add
-    .zone(labelX - 4, 0, GAME_WIDTH - labelX + 4, 26)
-    .setOrigin(0)
-    .setInteractive({ useHandCursor: true })
-    .on('pointerup', openPrivacyPage);
+  addClickZone(scene, labelX - 4, 0, GAME_WIDTH - labelX + 4, 26, openPrivacyPage);
   scene.input.keyboard?.on('keydown-P', (event: KeyboardEvent) => {
     if (!event.repeat && !event.ctrlKey && !event.metaKey && !event.altKey) {
       openPrivacyPage();

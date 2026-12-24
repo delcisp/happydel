@@ -24,6 +24,7 @@ import { setCanvasDetail } from './canvasSize';
 import { readLightMap } from './lightMap';
 import { addMapProps } from './mapProps';
 import { canvasScale } from './screenCamera';
+import { WorldBand } from './worldBand';
 import { WorldExtras } from './worldExtras';
 import { WorldTalk } from './worldTalk';
 
@@ -35,6 +36,7 @@ export class WorldScene extends Phaser.Scene {
   /** NPCs e conversas; a UIScene lê daqui o que desenhar. */
   talk!: WorldTalk;
   private crowd!: WorldExtras;
+  private band!: WorldBand;
   private readDirection!: () => Direction | null;
   private walkArea!: WalkArea;
   private lightMap!: LightMap;
@@ -78,6 +80,7 @@ export class WorldScene extends Phaser.Scene {
     this.lightDel();
     this.talk = new WorldTalk(this, this.del, points, this.lightMap);
     this.crowd = new WorldExtras(this, objectsOf(objectLayers.extras), this.lightMap);
+    this.band = new WorldBand(this, points);
     this.walkArea = {
       // Folga para a figura e a sombra não saírem do mapa.
       minX: DEL_HALF_WIDTH,
@@ -116,6 +119,7 @@ export class WorldScene extends Phaser.Scene {
     this.vistaProgress = stepVista(this.vistaProgress, this.isInVista && !isTalking, rawDelta);
     this.placeCamera();
     this.crowd.update(rawDelta, this.del, this.cameraFrame);
+    this.band.update();
   }
 
   private checkVista(): void {

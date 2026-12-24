@@ -7,9 +7,17 @@ Referência de estilo escolhida pela Delciane em 23/12/2026. O que aproveitar:
 - Ilustração do Largo à noite ocupando a tela, com o Teatro ao fundo, o calçamento em ondas no centro e os postes acesos.
 - Título grande em letras de pixel, em duas cores, com sombra, e uma linha menor embaixo.
 - Botão "Jogar" em destaque no centro e "Controles" discreto logo abaixo.
-- Personagem de costas, na parte de baixo, olhando para o Largo: aqui, a Del.
+- Personagem na parte de baixo: aqui, a Del, de frente para quem joga (pedido da Delciane em 24/12/2026; na referência, a personagem está de costas).
 
-A tela é de outro projeto, o HappyMandy. Vale só o estilo: nome, personagens, frases e desenho não são copiados. As frases da tela do HappyDel ficam pendentes. A proposta visual passa pela Delciane antes da arte final.
+A tela de referência é do HappyMandy, jogo da própria Delciane, que ela apagou. Em 24/12/2026 ela pediu a tela do HappyDel quase igual, com o Teatro ao fundo e "centro de Manaus" no lugar de "Largo". Aprovada em 24/12/2026, sem três frases da tela antiga, que ela mandou retirar e não substituir. O desenho é novo, feito para o HappyDel.
+
+Textos, na ordem da tela:
+- "HappyDel", com "Happy" em creme e "Del" em rosa
+- "UMA NOITE NO CENTRO DE MANAUS"
+- "Tem música no ar, amigos na praça" / "e uma noite inteira esperando por você."
+- "Jogar" e "Controles"
+
+Nos cantos de cima ficam o crédito obrigatório do mapa (© OpenStreetMap) e "Privacidade".
 
 ## Abertura (sem controle do jogador)
 Carro de aplicativo vem em linha reta pela Rua 10 de Julho e para paralelo à calçada, em frente à Paróquia de São Sebastião (sem curva: mudança da Delciane em 24/12/2026). **Estilo (decisão da Delciane em 24/12/2026):** o começo é ilustrado, no estilo da imagem da Del no carro gerada por ela no Gemini, e vira 2D quando a Del sai do carro e atravessa a rua até o Largo.
@@ -72,7 +80,9 @@ Texto final da **Caipirinha da Momo**, aprovado pela Delciane em 23/12/2026:
 As duas opções fecham a conversa.
 
 ## Palco
-Show ao ar livre da banda fictícia Casa de Abelha, na Rua José Clemente, ao lado do Teatro Amazonas. O palco é uma estrutura montada na própria calçada (decisão da Delciane em 23/12/2026). Público dançando em frente, balançando de leve de um lado para o outro (ideia 4, aprovada em 23/12/2026), com gente parada nas bordas e caminho livre para a Del. Integrantes, instrumentos e repertório próprio da banda: não inventar.
+Show ao ar livre da banda fictícia Casa de Abelha, na Rua José Clemente, ao lado do Teatro Amazonas. O palco é uma estrutura montada na própria calçada (decisão da Delciane em 23/12/2026), ao lado da fila de bolas de pedra. Palco e banda ficam de frente para o Largo, na parte de baixo da tela, e o público assiste de costas para o Largo (24/12/2026). Público dançando em frente, balançando de leve de um lado para o outro (ideia 4, aprovada em 23/12/2026), com gente parada nas bordas e caminho livre para a Del.
+- **Integrantes** (Delciane, 24/12/2026): quatro. Vocalista, baterista, um na guitarra e um no baixo. Os quatro são negros. Sem nome e sem conversa. Aparência aprovada no mesmo dia.
+- **Repertório próprio da banda:** não inventar.
 - **Música do palco:** "Corta-Jaca" ("Gaúcho"), de Chiquinha Gonzaga, em domínio público (decisão da Delciane em 23/12/2026). Só instrumental, em versão nova feita a partir da partitura original.
 - **Som por distância:** de longe, o show chega baixo e abafado; perto do palco, chega inteiro (ideia 1 da pesquisa de jogos, aprovada pela Delciane em 23/12/2026).
 

@@ -104,6 +104,14 @@ export const PORTRAIT_SHEET: SpriteSheetAsset = {
   frameHeight: 60,
 };
 
+/** A banda Casa de Abelha, um músico por linha, na ordem de `BAND`. */
+export const BAND_SHEET: SpriteSheetAsset = {
+  key: 'banda',
+  path: 'assets/sprites/banda/banda-sheet.png',
+  frameWidth: 64,
+  frameHeight: 56,
+};
+
 /** Folhas de quadros carregadas pela PreloadScene. */
 export const SPRITE_SHEETS: readonly SpriteSheetAsset[] = [
   DEL_SHEET,
@@ -117,7 +125,11 @@ export const SPRITE_SHEETS: readonly SpriteSheetAsset[] = [
   WINDOW_PEOPLE_SHEET,
   NPC_SHEET,
   EXTRA_SHEET,
+  BAND_SHEET,
 ];
+
+/** Ilustração da tela inicial, sem a Del e sem os textos. */
+export const TITLE_BACKGROUND = { key: 'titulo-fundo', path: 'assets/ui/titulo-fundo.png' } as const;
 
 /** Mapa do Largo, exportado pelo Tiled em JSON. */
 export const LARGO_MAP = {

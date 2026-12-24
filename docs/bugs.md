@@ -100,7 +100,8 @@ Nenhum bug impede o uso. BUG-01, BUG-03 e BUG-04 foram corrigidos e têm teste a
 
 ## BUG-12: a Del some inteira atrás do palco (aberto)
 - **Gravidade:** baixa (visual).
-- **Passos:** dar a volta por trás do palco e parar em (-34,5, -5).
+- **Atualização em 24/12/2026:** o palco mudou de lugar. O problema continua logo ao norte dele, agora perto de (-52,5, -1).
+- **Passos:** dar a volta por trás do palco e parar em (-52,5, -1).
 - **Esperado:** dar para saber onde ela está.
 - **Obtido:** ela some por completo em uma faixa de uns 8 por 3 m, a maior do mapa. Também some, em áreas menores, atrás das três árvores grandes, como em (-36,8, 83), e da estátua do monumento, em (-2,6, 72).
 

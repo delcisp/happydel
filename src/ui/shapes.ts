@@ -68,3 +68,31 @@ export function createKeyCap(scene: Phaser.Scene, x: number, y: number, label: s
     setPressed: (pressed) => face.setY(pressed ? 1 : 0),
   };
 }
+
+/** Área clicável, com a mão no cursor. Só vale o botão esquerdo, ou o toque, apertado e solto nela. */
+export function addClickZone(
+  scene: Phaser.Scene,
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  onClick: () => void,
+): Phaser.GameObjects.Zone {
+  let isPressed = false;
+  return scene.add
+    .zone(x, y, width, height)
+    .setOrigin(0)
+    .setInteractive({ useHandCursor: true })
+    .on('pointerdown', (pointer: Phaser.Input.Pointer) => {
+      isPressed = pointer.button === 0;
+    })
+    .on('pointerout', () => {
+      isPressed = false;
+    })
+    .on('pointerup', (pointer: Phaser.Input.Pointer) => {
+      if (isPressed && pointer.button === 0) {
+        onClick();
+      }
+      isPressed = false;
+    });
+}

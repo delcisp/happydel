@@ -209,8 +209,9 @@ MESAS_TAMBAQUI = [(-64, 52), (-60, 52), (-64, 56), (-60, 56), (-64, 60), (-60, 6
 MESAS_BARES = [(-41, 112), (-36, 112), (-23, 112), (-18, 112), (19, 112), (24, 112)]
 
 # --- Decisões da Delciane --------------------------------------------------------
-PALCO = (-39, -4, -30, 2)
-AREA_PUBLICO = (-42, 3, -30, 13)
+# Decisão da Delciane em 24/12/2026: no começo da calçada, com a banda de frente e o público de costas para o Largo
+PALCO = (-57, 0, -48, 6)
+AREA_PUBLICO = (-57, 7, -45, 17)
 BARRACAS = {"barraca_boa": (-68, 102, -64, 104), "barraca_momo": (-62, 102, -58, 104)}
 MESA_AMIGOS = (-72, 89, -68, 91)  # calçada da frente, na Rua José Clemente
 MONUMENTO = (-7, 72, 2, 81)  # OSM 1155910709
@@ -227,26 +228,29 @@ PONTOS = {
     "del_inicio": (25.875, 68.75), "carro_parada": (42.7, 69),
     "manauara_mesa": (-70, 91.3), "luiz_felipe": (-70, 60),
     "marcos": (6, 15.5), "barraca_boa": (-66, 103.4), "barraca_momo": (-60, 103.4),
-    "palco": (-34.5, 1.5), "publico": (-35.5, 8), "monumento": (-2.5, 81.5),
+    "palco": (-52.5, 6.75), "publico": (-52.5, 11.5), "monumento": (-2.5, 81.5),
     "teatro_porta": (3, 12), "paroquia_porta": (50.5, 66),
     # Quem conversa. A posição em volta da mesa é estimada: três atrás dela e um na ponta.
     "npc_maria_gabriela": (-71.25, 89), "npc_beatriz_lorena": (-69.5, 89),
     "npc_isabele": (-67.75, 89), "npc_wesley": (-66.75, 91.75),
     "npc_luiz_felipe": (-70, 60), "npc_marcos": (6, 14.5),
     "npc_vendedora_boa": (-66, 103.875), "npc_vendedora_momo": (-60, 103.875),
+    # A banda, em cima do palco; "palco_ordem" é a linha que decide quem fica atrás dele
+    "palco_ordem": (-52.5, .0625), "banda_vocalista": (-52.5, 3.875), "banda_baterista": (-52.5, 1.75),
+    "banda_guitarra": (-54.25, 3.125), "banda_baixo": (-50.75, 3.125),
 }
 # Figurantes: (gx, gy, pessoa, pose, dança, até gx). Pessoa é a linha da folha; só 0 a 3 andam.
 # Lugares escolhidos para dar vida às cenas, sem fonte: não são pessoas reais.
 FIGURANTES = [
     # público do show, de frente para o palco, com um corredor no meio
     *((gx, gy, p, "costas", True, None) for gx, gy, p in (
-        (-39.5, 4.5, 4), (-37.5, 5, 9), (-32.75, 4.5, 6), (-31, 5, 12),
-        (-38.5, 7, 11), (-36.75, 7.5, 5), (-33, 7, 8), (-31, 7.5, 13),
-        (-39.75, 9.5, 7), (-37.75, 9.75, 10), (-32.75, 9.5, 4), (-31, 10, 9))),
+        (-56.25, 8.75, 4), (-54.25, 9.25, 9), (-50.75, 8.75, 6), (-48.75, 9.25, 12),
+        (-55.5, 11.25, 11), (-53.75, 11.75, 5), (-51, 11.25, 8), (-49, 11.75, 13),
+        (-56.25, 13.75, 7), (-54.25, 14, 10), (-50.5, 13.75, 4), (-48.5, 14.25, 9))),
     # parados nas bordas
-    (-42.5, 6.5, 13, "direita", False, None), (-43.25, 10, 6, "direita", False, None),
-    (-37.75, 12, 8, "costas", False, None), (-36, 12.5, 12, "costas", False, None),
-    (-32, 12.75, 10, "costas", False, None),
+    (-46.5, 11, 13, "costas", False, None), (-46.25, 14.5, 6, "costas", False, None),
+    (-55.5, 16.25, 8, "costas", False, None), (-53.75, 16.75, 12, "costas", False, None),
+    (-50, 16.75, 10, "costas", False, None),
     # clientes das barracas; o meio do balcão fica livre
     (-67.5, 105.25, 11, "costas", False, None), (-58.25, 105.25, 7, "costas", False, None),
     # conversando na praça, nas ruas e no Tambaqui
@@ -264,7 +268,7 @@ ROTULOS = {
     "Teatro Amazonas": (2, -12), "Paróquia de São Sebastião": (56, 58),
     "Manauara House": (-78, 86.5), "Mesa dos amigos": (-66, 92.3), "Tambaqui de Boa": (-79, 52),
     "Caipirinha da Boa": (-66, 98), "Caipirinha da Momo": (-58, 106),
-    "Palco": (-35, -7), "Público": (-36, 8.5), "Marcos": (6, 17.5),
+    "Palco": (-52.5, -6), "Público": (-52.5, 12), "Marcos": (6, 17.5),
     "Monumento": (-2.5, 84), "Galeria do Largo": (0, 118),
     "Rua José Clemente": (-62, 36), "Rua 10 de Julho": (41, 26), "Rua Costa Azevedo": (-14, 109),
     "Largo de São Sebastião": (-4, 92), "Carro da chegada": (39, 72), "Del começa aqui": (25.875, 70.5),

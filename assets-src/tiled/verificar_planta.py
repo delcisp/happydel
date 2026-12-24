@@ -20,7 +20,8 @@ PASSO = 4                       # malha de 4 px
 CORPO_L, CORPO_A = 12, 8        # corpo da Del, com os pés no centro da base
 TOLERANCIA = 1.5 * T
 VELOCIDADE = 80
-SEM_ACESSO = {"teatro_porta"}   # a Del não entra no Teatro
+# a Del não entra no Teatro nem sobe no palco
+SEM_ACESSO = {"teatro_porta", "banda_vocalista", "banda_baterista", "banda_guitarra", "banda_baixo"}
 
 solido = [bytearray(W * T) for _ in range(H * T)]
 for o in camada["colisao"]["objects"]:

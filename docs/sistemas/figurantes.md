@@ -10,6 +10,9 @@ Estado: Etapa 5. Pessoas sem nome nem história: dançam, ficam paradas ou passe
 - A luz vem de `largo-luz.png` no ponto dos pés: uma vez para quem fica no lugar, a cada quadro para quem anda.
 - Só quem aparece na câmera é animado e desenhado. Quem anda continua andando fora dela.
 
+## Banda no palco
+Quatro músicos em cima do palco, só animados: `src/systems/band.ts` e `src/scenes/worldBand.ts`. Quatro quadros de 225 ms, então o público balança no mesmo compasso. Os lugares são os pontos `banda_*` do mapa, e `palco_ordem` é a linha que decide quem cobre quem: só quem está ao norte do palco fica atrás dele. Folha de 4 × 4 quadros de 64 × 56, gerada por `python3 assets-src/sprites/banda/build.py`.
+
 ## Mapa
 Camada `figurantes` de `largo.tmj`, obrigatória. Cada ponto são os pés de um figurante:
 
