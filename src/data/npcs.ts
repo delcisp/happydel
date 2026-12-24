@@ -13,9 +13,14 @@ export interface NpcData {
   readonly talk: Talk | null;
   /** Diz "Oi!" quando a Del chega à mesa dos amigos. */
   readonly greets: boolean;
+  /** Linha da folha com a pose dele no mapa, quando não é a do retrato. */
+  readonly mapRow?: number;
 }
 
-/** Os oito NPCs, na ordem das linhas da folha. Falas copiadas letra por letra de GAME_DESIGN.md. */
+/**
+ * Os oito NPCs, na ordem das linhas da folha; depois delas vêm as duas vendedoras de lado.
+ * Falas copiadas letra por letra de GAME_DESIGN.md.
+ */
 export const NPCS: readonly NpcData[] = [
   {
     id: 'maria_gabriela',
@@ -56,7 +61,7 @@ export const NPCS: readonly NpcData[] = [
     greets: false,
   },
   // Fala pendente.
-  { id: 'vendedora_boa', talk: null, greets: false },
+  { id: 'vendedora_boa', talk: null, greets: false, mapRow: 8 },
   {
     id: 'vendedora_momo',
     talk: {
@@ -65,6 +70,7 @@ export const NPCS: readonly NpcData[] = [
       choices: ['Só passei pra dar um oi.', 'Mais tarde eu vou querer essa caipirinha!'],
     },
     greets: false,
+    mapRow: 9,
   },
 ];
 

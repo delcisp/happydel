@@ -25,4 +25,4 @@ Estado: Etapa 5. Oito NPCs parados no Largo; seis conversam. Luiz Felipe e a ven
 Edite `talk` em `src/data/npcs.ts`; com `talk: null` o NPC não conversa. O texto precisa estar em `GAME_DESIGN.md`, entre aspas: `tests/unit/npcs.test.ts` compara letra por letra e confere se cabe (duas linhas de fala; escolhas em uma fileira só).
 
 ## Folha e mapa
-`public/assets/sprites/npcs/npcs-sheet.png`: 2 colunas (repouso) × 8 linhas de 32 × 56, pés como os da Del. O retrato é o recorte da cabeça do quadro em repouso, em 2x e sem a luz da noite; o alto da cabeça é medido no próprio desenho. A posição de cada um é o ponto `npc_id` da camada `pontos`.
+`public/assets/sprites/npcs/npcs-sheet.png`: 2 colunas (repouso) × 10 linhas de 32 × 56, pés como os da Del. As duas últimas são as vendedoras de lado, usadas no mapa (`mapRow`); o retrato delas continua de frente. O retrato é o recorte da cabeça do quadro em repouso, em 2x e sem a luz da noite; o alto da cabeça é medido no próprio desenho. A posição de cada um é o ponto `npc_id` da camada `pontos`.

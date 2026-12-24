@@ -1,6 +1,6 @@
 # Novidades da Etapa 7
 
-Estado: em revisão. Telescópio, violinista, postal da noite e chamadas das barracas (pedidos da Delciane em 24/12/2026). Tudo sem som.
+Estado: aprovadas em 24/12/2026; as barracas de lado estão em revisão. Telescópio, violinista, postal da noite e chamadas das barracas (pedidos da Delciane em 24/12/2026). Tudo sem som.
 
 ## Telescópio
 - A até 48 px dele a tecla E aparece por cima, como nos NPCs. Um NPC com fala mais perto da Del que o telescópio fica com a tecla.

@@ -2,6 +2,7 @@
 
 Uso, na raiz do projeto: python3 assets-src/sprites/npcs/build.py
 Folha: quadros de 32x56, um personagem por linha. Colunas: 0 parado, 1 respiração.
+As oito primeiras linhas são de frente (ORDER); as duas últimas, as vendedoras de perfil para a direita (perfil.py).
 
 Cada personagem tem cores, camadas e desenhos próprios; os comuns ficam em comum.txt.
   color <tecla> <hex> <descrição>
@@ -85,10 +86,12 @@ def breathe(image: Image.Image, waist: int) -> Image.Image:
 
 
 def main() -> None:
+    from perfil import SELLERS, seller  # aqui dentro porque perfil.py usa funções deste arquivo
+
     common, base, _, _ = read("comum")
-    sheet = Image.new("RGBA", (WIDTH * 2, HEIGHT * len(ORDER)))
-    for row, name in enumerate(ORDER):
-        image, waist = idle(name, common, base)
+    figures = [idle(name, common, base) for name in ORDER] + [seller(name) for name in SELLERS]
+    sheet = Image.new("RGBA", (WIDTH * 2, HEIGHT * len(figures)))
+    for row, (image, waist) in enumerate(figures):
         sheet.paste(image, (0, row * HEIGHT))
         sheet.paste(breathe(image, waist), (WIDTH, row * HEIGHT))
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)

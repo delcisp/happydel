@@ -37,13 +37,13 @@ Todos os quadros da Del ficam em uma folha só: `public/assets/sprites/del/del-s
 | Del para a esquerda | Linha 1 | `del-left.txt`, `del-side.txt` | aprovado |
 | Del para a direita | Linha 2 | `del-right.txt`, `del-side.txt` | aprovado |
 | Del de costas | Linha 3 | `del-back.txt` | aprovado |
-| Personagens que conversam, de frente (64 × 448, 2 colunas × 8 linhas) | `public/assets/sprites/npcs/npcs-sheet.png` | `assets-src/sprites/npcs/` (`build.py` gera a folha) | aprovado |
+| Personagens que conversam, de frente (linhas 0 a 7), e as vendedoras da Boa e da Momo de perfil para a direita (linhas 8 e 9) (64 × 560, 2 colunas × 10 linhas) | `public/assets/sprites/npcs/npcs-sheet.png` | `assets-src/sprites/npcs/` (`build.py` gera a folha; `perfil.py` faz o perfil) | aprovado; perfis aguardam aprovação |
 | Figurantes: 20 pessoas de frente, costas e lado direito, dançando, caminhando, tirando foto e sentadas (864 × 1120, 27 colunas × 20 linhas; colunas em `build.py`) | `public/assets/sprites/figurantes/figurantes-sheet.png` | `assets-src/sprites/figurantes/` (`build.py` gera a folha) | aprovado; poses sentadas aguardam aprovação |
 | Banda Casa de Abelha: vocalista, baterista, guitarra e baixo (256 × 224, 4 colunas × 4 linhas) | `public/assets/sprites/banda/banda-sheet.png` | `assets-src/sprites/banda/build.py` | aprovado em 24/12/2026 |
 | Fundo da tela inicial (480 × 270) | `public/assets/ui/titulo-fundo.png` | `assets-src/telas/titulo.py` | aprovado em 24/12/2026 |
 | Vista do telescópio (480 × 270) e, em arquivo à parte com fundo transparente, estrelas, janelas e lâmpadas que cintilam | `public/assets/ui/vista-teatro.png`, `vista-teatro-brilho.png` | `assets-src/telas/vista_teatro.py` | aguarda aprovação |
 | Violinista da rua em frente ao Teatro, de frente, com o arco indo e voltando (128 × 56, 4 quadros de 32 × 56). Pessoa inventada | `public/assets/sprites/violinista/violinista-sheet.png` | `assets-src/sprites/violinista/build.py` | aguarda aprovação |
-| Donos das cinco barracas de comida, de frente: parado e respiração (64 × 280, 2 colunas × 5 linhas de 32 × 56: tacacá, churrasquinho, kikão, doce de cupuaçu, pipoca). Pessoas inventadas | `public/assets/sprites/donos/donos-sheet.png` | `assets-src/sprites/donos/build.py` | aguarda aprovação |
+| Donos das cinco barracas de comida, de perfil, virados para o Largo (churrasquinho e kikão para a direita; os outros para a esquerda): parado e respiração (64 × 280, 2 colunas × 5 linhas de 32 × 56: tacacá, churrasquinho, kikão, doce de cupuaçu, pipoca). Pessoas inventadas | `public/assets/sprites/donos/donos-sheet.png` | `assets-src/sprites/donos/build.py` | aguarda aprovação |
 
 ### Contrato da folha da Del
 - 192 × 224 px: 6 colunas × 4 linhas, quadros de 32 × 56.
@@ -79,8 +79,8 @@ Desenhado por código em `assets-src/tilesets/arte/` e montado por `assets-src/t
 | `predios.py` | Partes comuns de fachada e telhado, frente do Tambaqui de Boa (sem letreiro) e a pedra da Paróquia |
 | `teatro.py` | Teatro Amazonas de frente, em salmão claro com refletores no pé das colunas (Etapa 7), calçada em volta dele, jardins com duas estátuas de bronze de pose própria e plantas pontudas, escadaria dupla e muro redondo com nicho. Referência: foto da frente enviada pela Delciane em 23/12/2026 |
 | `lado.py` | Prédios de frente para o Largo, com a fachada inclinada na borda do lote: Rua 10 de Julho (casarões e Paróquia) e Rua José Clemente (casarões, dois bares, Tambaqui de Boa e Manauara House). Etapa 7: relógio azul e luz branca no alto da Paróquia |
-| `barracas.py` | As duas barracas de caipirinha e o fio de lâmpadas |
-| `feira.py` | As cinco barracas de comida (Etapa 7): tacacá, churrasquinho, kikão, doce de cupuaçu e carrinho de pipoca. Cada uma com teto próprio e, nas quatro maiores, uma escultura da comida em cima, sem texto nem marca |
+| `barracas.py` | As duas barracas de caipirinha de frente, só para a tela inicial; cores e produtos comuns |
+| `barracas_lado.py` | As sete barracas do mapa, vistas de lado e com a frente para o Largo (pedido da Delciane em 24/12/2026): kikão, churrasquinho e as duas caipirinhas olham para a direita; tacacá, pipoca e doce de cupuaçu, para a esquerda. Mesmas cores, lonas e enfeites já aprovados, sem texto nem marca. O ângulo novo aguarda aprovação |
 | `praca.py` | Árvore, com ou sem luzinhas (Etapa 7), banco, lixeira, telescópio de moeda sem marca, estojo de violino aberto (Etapa 7), mesa dos amigos, três postes (lanterna, curvo e alto de luz branca) e mesa dobrável de madeira com duas cadeiras vazias (Etapa 7) |
 | `monumento.py` | Monumento do Largo pela foto da Delciane: degraus no chão e, em objeto à parte, bacia, pedestal e esculturas de bronze, com a do alto acesa (Etapa 7) |
 | `obras.py` | Palco, quiosques, muros, grades, folhagem, bolas de pedra, guarda-sóis e refletores |

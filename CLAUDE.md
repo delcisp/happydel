@@ -9,7 +9,7 @@ Leia antes de trabalhar: `PROJECT_CONTEXT.md` (estado e decisões), `GAME_DESIGN
 3. Não invente memórias, falas, nomes, personagens, repertório ou geografia. O que falta fica como pendência.
 4. Preserve as falas letra por letra, inclusive a grafia.
 5. Não altere o visual aprovado da Del (`03_personagem_del/del_character_sheet_aprovado.png` no pacote de referências).
-6. Casa Luppi não aparece no jogo. São sete barracas, aprovadas pela Delciane em 24/12/2026: as duas Caipirinhas, tacacá, churrasquinho, kikão, doce de cupuaçu e pipoca. Nenhuma outra sem aprovação dela.
+6. Casa Luppi não aparece no jogo. São sete barracas, aprovadas pela Delciane em 24/12/2026: as duas Caipirinhas, tacacá, churrasquinho, kikão, doce de cupuaçu e pipoca. Nenhuma outra sem aprovação dela. Todas nas laterais, viradas para o Largo, nunca dentro dele.
 7. Del não compra, não bebe e não entra no Teatro Amazonas.
 8. Não misture HappyMandy ou outros projetos. As referências do HappyMandy foram excluídas e não podem ser usadas.
 9. Nada de arte final antes da aprovação visual.

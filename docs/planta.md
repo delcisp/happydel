@@ -23,11 +23,9 @@ As ruas acabam em grades brancas de metal, como a da foto `area_lateral_fachadas
 | Mesa dos amigos | -72 a -68, 89 a 91 | decisão da Delciane em 23/12/2026: na frente do Manauara House, que é o lado do Largo (Rua José Clemente) |
 | Tambaqui de Boa | -88 a -72, 50 a 62 | OSM 1517246637; ver Dúvidas |
 | Galeria do Largo | -6 a 5, a partir de 114 | OSM 1517249597 e ponto com o nome |
-| Caipirinha da Boa e Caipirinha da Momo | -68 a -64 e -62 a -58, 102 a 104 | decisão da Delciane; recuadas 3 m em 23/12/2026 |
-| Kikão e churrasquinho | -56 a -52 e -50 a -46, 88 a 90 | barracas aprovadas pela Delciane em 24/12/2026; lugar escolhido pela equipe: feirinha com as Caipirinhas |
-| Tacacá | -21 a -17, 68 a 70 | idem; na praça das ondas, à esquerda do monumento |
-| Pipoca | 12 a 15, 84 a 86 | idem; perto do monumento |
-| Doce de cupuaçu | 28 a 32, 91 a 93 | idem; na calçada da Rua 10 de Julho |
+| Caipirinha da Boa e Caipirinha da Momo | -63 a -60; 94 a 97 e 102 a 105 | decisões da Delciane: lado a lado, na rua, quase em frente ao Manauara House; viradas para o Largo desde 24/12/2026 |
+| Kikão e churrasquinho | -63 a -60; 68 a 71 e 76 a 79 | decisão da Delciane em 24/12/2026: barracas só nas laterais, viradas para o Largo; lugar exato escolhido pela equipe |
+| Tacacá, pipoca e doce de cupuaçu | 31 a 34; 76 a 79, 86 a 89 e 96 a 99 | mesma decisão; na beira da calçada da Rua 10 de Julho |
 | Palco e público | -39 a -30, -4 a 2; público até 13 | decisão da Delciane |
 | Marcos | (6, 15) | decisão da Delciane |
 | Carro da chegada | (43, 64 a 69) | decisão da Delciane; `igreja_sao_sebastiao_fachada_frontal` |
