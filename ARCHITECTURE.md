@@ -51,10 +51,10 @@ Cinco arquivos em `public/assets/maps/`, gerados por `assets-src/`. Os nomes fic
 
 | Arquivo | O que é |
 | --- | --- |
-| `largo-fundo.png` | 2464 × 2432 px: chão, prédios, sombras e luz. Tudo o que a Del nunca passa por trás |
+| `largo-fundo.png` | 2464 × 2464 px: chão, prédios, sombras e luz. Tudo o que a Del nunca passa por trás |
 | `largo-objetos.png` e `.json` | Atlas do Phaser (JSON hash) com cada objeto que ela contorna, já iluminado |
-| `largo-luz.png` | 308 × 304 px, um para cada 8 × 8 px do mapa: a cor que multiplica a Del. 255 não muda nada |
-| `largo.tmj` | Tiled JSON ortogonal de 154 × 152 tiles de 16 px, com `tilesets: []` e só camadas de objetos |
+| `largo-luz.png` | 308 × 308 px, um para cada 8 × 8 px do mapa: a cor que multiplica a Del. 255 não muda nada |
+| `largo.tmj` | Tiled JSON ortogonal de 154 × 154 tiles de 16 px, com `tilesets: []` e só camadas de objetos |
 
 Camadas de `largo.tmj`:
 
@@ -91,7 +91,7 @@ createTestHud(scene: Phaser.Scene): void
 | Sem ajuda de quina | O corpo tem 12 px e os vãos, 32: sobram 20 px. |
 | Última tecla apertada define a direção | Quatro direções, sem diagonal. |
 | Erro de carregamento detectado pela textura ausente | O evento `loaderror` não dispara quando o servidor responde 200 com HTML no lugar da imagem. Para o mapa, confere o cache de tilemaps; para o atlas, se há recortes. Visto no `vite preview`. |
-| Fundo do mapa em uma imagem só, sem tiles | A arte e a luz são pintadas ponto a ponto e quase não se repetem. Uma imagem de 2464 × 2432 ocupa uns 23 MB de memória de vídeo e fica abaixo do limite de 4096 px. |
+| Fundo do mapa em uma imagem só, sem tiles | A arte e a luz são pintadas ponto a ponto e quase não se repetem. Uma imagem de 2464 × 2464 ocupa uns 23 MB de memória de vídeo e fica abaixo do limite de 4096 px. |
 | Luz pintada nas imagens; só a Del recebe tinta | Ver "Luz". |
 | Paleta em `#rrggbb` com `hexToNumber` | Textos do Phaser pedem CSS e formas pedem número. |
 | `@types/node` instalado | Os arquivos de configuração e de teste rodam em Node e passam pela mesma checagem de tipos. |

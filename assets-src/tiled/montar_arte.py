@@ -194,6 +194,8 @@ def edificios():
             peca = casario.manauara_house()
         elif nome == "tambaqui_de_boa":
             peca = predios.tambaqui()
+        elif nome.startswith("bar_"):
+            peca = predios.bar(nome, x1 - x0, y1 - y0, altura, cor, moldura, telhado)
         else:
             peca = predios.casarao(nome, x1 - x0, y1 - y0, altura, cor, moldura, telhado)
         yield peca, *canto(ret)
@@ -227,7 +229,7 @@ def contornaveis():
             yield nome, peca, gx + .5, gy + 1
     for ret, _ in d.QUIOSQUES:
         yield "quiosque", *do_retangulo(obras.quiosque, ret)
-    for x, y in d.MESAS_TAMBAQUI:
+    for x, y in d.MESAS_TAMBAQUI + d.MESAS_BARES:
         yield "mesa_guarda_sol", obras.mesa_guarda_sol(), x, y + 1
     for ret, *item in cercas():
         if sobe(item[0], ret):
@@ -261,13 +263,13 @@ def focos(casas):
     quente += [((x0 + x1) / 2, y1 - 1, 7, 6.4) for x0, _, x1, y1 in d.BARRACAS.values()]
     for casa in casas:
         quente += pocas_de_porta(*casa)
-    for ret, altura, *_ in d.PREDIOS.values():
+    for ret, *_ in d.PREDIOS.values():
         x0, y0, x1, _ = ret
-        if not altura and y0 > 0:  # a frente dá para cima, para a Rua Costa Azevedo
+        if y0 >= 114:  # a frente real dá para cima, para a Rua Costa Azevedo
             quente += [(x, y0 - .3, 2.6, 2) for x in np.arange(x0 + 2, x1, 4)]
     quente += [((x0 + x1) / 2, y1 + .4, max(2.8, (x1 - x0) / 2 + 1), 2.6) for (x0, _, x1, y1), _ in d.QUIOSQUES]
     quente += [(x + .5, y - .5, 6.5, 4) for x, y in d.REFLETORES_JARDIM]
-    quente += [(x + 1, y + .8, 3.2, 2.8) for x, y in d.MESAS_TAMBAQUI]
+    quente += [(x + 1, y + .8, 3.2, 2.8) for x, y in d.MESAS_TAMBAQUI + d.MESAS_BARES]
     quente += [(d.PAROQUIA["porta_rua"][0] - .5, 66, 3, 4)]
     quente += [(-10, 5.6, 3.4, 2.6), (16, 5.6, 3.4, 2.6)]  # janelas das alas do Teatro
     x0, y0, x1, y1 = d.MONUMENTO

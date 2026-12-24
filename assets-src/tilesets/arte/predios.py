@@ -416,6 +416,57 @@ def casarao(nome, largura, profundidade, altura, cor, moldura, cor_telhado):
     return Peca(im, (0, h), brilho, faixa=(w, 6 - h, 7, h - 6))
 
 
+def salao(t, b, x, y, folhas):
+    """Vão largo de bar aberto, com folhas recolhidas e salão aceso. Ocupa 40 x 54 px."""
+    t.r(x - 3, y - 3, 40, 54, folhas[3])
+    t.r(x - 3, y - 3, 1, 54, folhas[4])
+    t.r(x + 36, y - 3, 1, 54, folhas[1])
+    t.r(x - 4, y - 5, 42, 2, folhas[4])
+    t.r(x, y, 34, 51, MADEIRA[0])
+    veneziana(t, x, y, 7, 49, folhas)
+    veneziana(t, x + 27, y, 7, 49, folhas)
+    b.r(x + 8, y + 1, 18, 34, LUZ[0])
+    b.r(x + 8, y + 5, 18, 24, LUZ[1])
+    b.r(x + 10, y + 9, 14, 14, LUZ[2])
+    b.r(x + 16, y + 1, 1, 5, MADEIRA[0])  # pendente
+    b.r(x + 13, y + 6, 7, 2, MADEIRA[1])
+    b.r(x + 14, y + 8, 5, 2, LUZ[3])
+    b.r(x + 8, y + 35, 18, 14, "#a85a38")  # piso e mesa
+    b.r(x + 8, y + 35, 18, 1, "#7a3f36")
+    b.r(x + 10, y + 31, 14, 3, "#d98a4a")
+    b.r(x + 10, y + 34, 14, 1, MADEIRA[1])
+    b.r(x + 12, y + 35, 2, 8, MADEIRA[1])
+    b.r(x + 20, y + 35, 2, 8, MADEIRA[1])
+    t.r(x - 3, y + 49, 40, 2, BRANCO[4])
+
+
+def bar(nome, largura, profundidade, altura, cor, moldura, cor_telhado):
+    """Casa térrea com vãos abertos e toldo listrado. Sem letreiro."""
+    n = ord(nome[-1])
+    w, h, a = largura * T, profundidade * T, altura * T
+    c, mold, folhas = rampa(cor), rampa(moldura), FOLHAS[n % 5]
+    im, brilho = Image.new("RGBA", (w, h)), Image.new("RGBA", (w, h))
+    im.paste(telhado(w, h - a, rampa_telha(cor_telhado, n), n), (0, 0))
+    t, b = Tela(w, a), Tela(w, a)
+    parede(t, 0, 0, w, a, c, n)
+    cornija(t, 0, 0, w, mold, True)
+    vaos = w // 46
+    for i in range(vaos):
+        salao(t, b, round((i + .5) * w / vaos) - 17, 29, folhas)
+    for x in range(2, w - 2):  # toldo
+        tom = folhas if (x - 2) // 8 % 2 else CREME
+        t.r(x, 11, 1, 9, tom[3])
+        t.r(x, 20, 1, 4 if (x - 2) % 8 in (0, 7) else 5, tom[2])
+        t.p(x, 11, tom[4])
+    sombra(t, 2, 25, w - 4, 4, 80)
+    im.paste(t.im, (0, h - a))
+    brilho.paste(b.im, (0, h - a))
+    linhas = ImageDraw.Draw(im)
+    for x in (0, w - 1):
+        linhas.line((x, 0, x, h), fill=rgba("#2f2035"))
+    return Peca(im, (0, h), brilho, faixa=(w, 6 - h, 7, h - 6))
+
+
 def tambaqui():
     """Casa branca e azul com varanda corrida no andar de cima. O letreiro é pendência."""
     x0, gy0, x1, gy1 = d.PREDIOS["tambaqui_de_boa"][0]
@@ -452,26 +503,7 @@ def tambaqui():
     # térreo aberto: vãos largos com folhas azuis recolhidas e salão aceso
     for i, cx in enumerate(vaos):
         x, y = cx - 17, 77
-        t.r(x - 3, y - 3, 40, 54, AZUL[3])
-        t.r(x - 3, y - 3, 1, 54, AZUL[4])
-        t.r(x + 36, y - 3, 1, 54, AZUL[1])
-        t.r(x - 4, y - 5, 42, 2, AZUL[4])
-        t.r(x, y, 34, 51, MADEIRA[0])
-        veneziana(t, x, y, 7, 49, AZUL)
-        veneziana(t, x + 27, y, 7, 49, AZUL)
-        b.r(x + 8, y + 1, 18, 34, LUZ[0])
-        b.r(x + 8, y + 5, 18, 24, LUZ[1])
-        b.r(x + 10, y + 9, 14, 14, LUZ[2])
-        b.r(x + 16, y + 1, 1, 5, MADEIRA[0])  # pendente
-        b.r(x + 13, y + 6, 7, 2, MADEIRA[1])
-        b.r(x + 14, y + 8, 5, 2, LUZ[3])
-        b.r(x + 8, y + 35, 18, 14, "#a85a38")  # piso e mesa
-        b.r(x + 8, y + 35, 18, 1, "#7a3f36")
-        b.r(x + 10, y + 31, 14, 3, "#d98a4a")
-        b.r(x + 10, y + 34, 14, 1, MADEIRA[1])
-        b.r(x + 12, y + 35, 2, 8, MADEIRA[1])
-        b.r(x + 20, y + 35, 2, 8, MADEIRA[1])
-        t.r(x - 3, 126, 40, 2, BRANCO[4])
+        salao(t, b, x, y, AZUL)
     for i in range(6):  # arandelas entre os vãos
         x = min(max(i * w // 5, 5), w - 5)
         t.r(x - 2, 82, 4, 2, CONTORNO)

@@ -48,7 +48,7 @@ def colisao():
     fechados += [(tx0, d.TEATRO["corpo"][3], tx1, ty1 + 1)]  # pórtico e a grade na frente da porta
     fechados += [ret for ret, *_ in d.MUROS + d.GRADES + d.QUIOSQUES + d.VERDES + list(d.PREDIOS.values())]
     fechados += list(d.BARRACAS.values())
-    fechados += [(x, y, x + 2, y + 1) for x, y in d.MESAS_TAMBAQUI]
+    fechados += [(x, y, x + 2, y + 1) for x, y in d.MESAS_TAMBAQUI + d.MESAS_BARES]
     soltos = d.BANCOS_OSM + d.PLANTAS + d.LIXEIRAS_OSM + d.POSTES_OSM + d.POSTES_EXTRAS
     soltos += [(x, y) for x, y, _ in d.ARVORES_OSM] + montar_arte.bolas()
     for ret in fechados + [(x, y, x + 1, y + 1) for x, y in soltos]:

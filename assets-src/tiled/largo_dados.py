@@ -8,13 +8,14 @@ Fontes: "OSM <número>" = objeto do OpenStreetMap (© colaboradores do OpenStree
 nome de foto = arquivo em references/; "decisão" = pedido da Delciane em GAME_DESIGN.md.
 """
 
-RECORTE = (-88, -30, 66, 122)
+RECORTE = (-88, -30, 66, 124)
 
 # --- Chão, na ordem de pintura -------------------------------------------------
 # (tipo, retângulo, fonte)
 CHAO = [
+    ("calcada", (-88, 122, 66, 124), "decisão da Delciane em 23/12/2026: pé das casas da Rua Costa Azevedo"),
     ("calcada", (-72, -30, -68, 98), "OSM postes em gx -69; largo_entorno_rua_fachadas_02"),
-    ("rua", (-68, -30, -58, 122), "OSM Rua José Clemente; largo_entorno_rua_fachadas_01"),
+    ("rua", (-68, -30, -58, 124), "OSM Rua José Clemente; largo_entorno_rua_fachadas_01"),
     ("pedra", (-58, -30, -30, 107), "largo_entorno_rua_fachadas_01; largo_imagem_aerea_01"),
     ("rua", (-86, -4, -72, 7), "OSM Rua Barroso"),
     ("calcada", (-68, 43, -66, 98), "OSM postes em gx -66 e -65"),
@@ -23,13 +24,13 @@ CHAO = [
     ("pedra", (-58, 98, -34, 107), "area_lateral_fachadas_ref"),
     ("calcada", (-59, 112, 34, 114), "largo_praca_vista_arvores_02"),
     ("calcada", (-88, 112, -67, 116), "OSM 1517249740"),
-    ("rua", (-67, 112, -59, 122), "OSM Rua Marçal"),
+    ("rua", (-67, 112, -59, 124), "OSM Rua Marçal"),
     ("rua", (-34, 44, 35, 51), "OSM 830762686; largo_rua_lateral_casa_luppi"),
     ("calcada", (-34, 51, 35, 107), "largo_arvores_bancos_area_sombra"),
     ("calcada", (26, 51, 35, 114), "igreja_sao_sebastiao_rua_aproximacao"),
     ("calcada", (33, -30, 35, 45), "largo_imagem_aerea_02"),
-    ("rua", (35, -30, 44, 122), "OSM Rua Dez de Julho, eixo em gx 40, e poste em gx 44"),
-    ("calcada", (44, -30, 51, 122), "igreja_sao_sebastiao_fachada_frontal"),
+    ("rua", (35, -30, 44, 124), "OSM Rua Dez de Julho, eixo em gx 40, e poste em gx 44"),
+    ("calcada", (44, -30, 51, 124), "igreja_sao_sebastiao_fachada_frontal"),
     ("rua", (44, 44, 66, 53), "OSM Rua Tapajós"),
     ("calcada", (51, 41, 66, 44), "OSM 1517252470"),
     ("calcada", (51, 53, 66, 55), "OSM 794449845"),
@@ -77,13 +78,21 @@ PREDIOS = {
     "casarao_n": ((51, 92, 66, 106), 5, "#94716a", "#c0b4a6", "#6b3f3f",
                   "OSM pontos de comércio em gy 97; sem lote no OSM"),
     "casarao_o": ((51, 106, 66, 115), 5, "#8c5f62", "#c0b4a6", "#6b3f3f", "OSM 1390129673"),
-    # Rua Costa Azevedo: a frente real dá para a praça, então a tela mostra o telhado
-    "galeria_do_largo": ((-6, 114, 5, 122), 0, "#4f8f72", "#d8d2c0", "#6d3b38",
+    # Rua Costa Azevedo: fileira fechada de casas e bares, com a fachada virada para o jogador
+    "casarao_t": ((-88, 116, -83, 122), 5, "#6f8a78", "#c9c3b4", "#5b4a45", "decisão da Delciane em 23/12/2026: casas e bares, sem verde"),
+    "casarao_s": ((-83, 116, -67, 122), 5, "#8c7f70", "#c9c3b4", "#5b4a45", "OSM 1517249740"),
+    "casarao_r": ((-59, 114, -47, 122), 5, "#9b7f8c", "#c9c3b4", "#54505f", "OSM 1517249600"),
+    "casarao_u": ((-47, 114, -42, 122), 5, "#5f7fae", "#c8b06f", "#40506e", "decisão da Delciane em 23/12/2026: casas e bares, sem verde"),
+    "bar_a": ((-42, 114, -33, 122), 5, "#b08a4e", "#d8d2c0", "#6b3f3f", "OSM 1517249598; decisão da Delciane em 23/12/2026: casas e bares, sem verde"),
+    "casarao_v": ((-33, 114, -24, 122), 5, "#8f8b90", "#b9b3ae", "#54505f", "decisão da Delciane em 23/12/2026: casas e bares, sem verde"),
+    "bar_b": ((-24, 114, -15, 122), 5, "#5b8f77", "#d3cfc0", "#6b3f3f", "decisão da Delciane em 23/12/2026: casas e bares, sem verde"),
+    "casarao_w": ((-15, 114, -6, 122), 5, "#97745f", "#c0ab98", "#5b4a45", "decisão da Delciane em 23/12/2026: casas e bares, sem verde"),
+    "galeria_do_largo": ((-6, 114, 5, 122), 5, "#4f8f72", "#d8d2c0", "#6d3b38",
                          "OSM 1517249597 e ponto Galeria do Largo; largo_praca_vista_arvores_02"),
-    "casarao_p": ((5, 114, 29, 122), 0, "#a56f7c", "#d8d2c0", "#5b3038", "OSM 1517249596"),
-    "casarao_q": ((-42, 115, -36, 122), 0, "#8f8b90", "#b9b3ae", "#54505f", "OSM 1517249598"),
-    "casarao_r": ((-59, 114, -47, 122), 0, "#9b7f8c", "#c9c3b4", "#54505f", "OSM 1517249600"),
-    "casarao_s": ((-83, 116, -67, 122), 0, "#8c7f70", "#c9c3b4", "#5b4a45", "OSM 1517249740"),
+    "casarao_p": ((5, 114, 18, 122), 5, "#a56f7c", "#d8d2c0", "#5b3038", "OSM 1517249596"),
+    "bar_c": ((18, 114, 27, 122), 5, "#9a6a78", "#d8d2c0", "#5b3038", "OSM 1517249596; decisão da Delciane em 23/12/2026: casas e bares, sem verde"),
+    "casarao_x": ((27, 114, 35, 122), 5, "#7c7a86", "#a5a2a4", "#4c4553", "decisão da Delciane em 23/12/2026: casas e bares, sem verde"),
+    "casarao_y": ((51, 115, 66, 122), 5, "#6d8db0", "#c9ced4", "#5a4350", "decisão da Delciane em 23/12/2026: casas e bares, sem verde"),
 }
 
 PAROQUIA = dict(lote=(51, 55, 66, 77), fachada=10, porta_rua=(51, 64, 52, 68),
@@ -148,7 +157,6 @@ LIXEIRAS_OSM = [(-12, 57), (-9, 57), (-2, 57), (2, 57), (22, 64), (24, 82), (-1,
 PLANTAS = [(-14, 54), (-12, 54), (-1, 54)]
 # Terrenos com árvores e jardins atrás do alcance da Del
 VERDES = [
-    ((-36, 114, -6, 122), "largo_imagem_aerea_01; largo_praca_vista_arvores_02"),
     ((-76, 18, -72, 43), "largo_entorno_rua_fachadas_02; largo_casa_luppi_entorno_01"),
 ]
 
@@ -171,7 +179,7 @@ BOLAS = [
 GRADES = [
     ((-72, -20, -30, -19), "fim da Rua José Clemente"),
     ((33, -20, 51, -19), "fim da Rua 10 de Julho, lado do Teatro"),
-    ((29, 116, 51, 117), "fim da Rua 10 de Julho, lado da Galeria"),
+    ((35, 116, 51, 117), "fim da Rua 10 de Julho, lado da Galeria"),
     ((-75, -7, -74, 7), "Rua Barroso"),
     ((-83, 98, -82, 116), "Rua Costa Azevedo"),
     ((-67, 116, -59, 117), "Rua Marçal"),
@@ -181,6 +189,9 @@ GRADES = [
 ]
 # Mesas com guarda-sol branco do Tambaqui (tambaqui_de_boa_fachada_ref)
 MESAS_TAMBAQUI = [(-64, 52), (-60, 52), (-64, 56), (-60, 56), (-64, 60), (-60, 60)]
+
+# Mesas na calçada dos bares da Rua Costa Azevedo (decisão da Delciane em 23/12/2026)
+MESAS_BARES = [(-41, 113), (-36, 113), (-23, 113), (-18, 113), (19, 113), (24, 113)]
 
 # --- Decisões da Delciane --------------------------------------------------------
 PALCO = (-39, -4, -30, 2)
