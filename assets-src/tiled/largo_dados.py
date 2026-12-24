@@ -235,6 +235,31 @@ PONTOS = {
     "npc_luiz_felipe": (-70, 60), "npc_marcos": (6, 14.5),
     "npc_vendedora_boa": (-66, 103.875), "npc_vendedora_momo": (-60, 103.875),
 }
+# Figurantes: (gx, gy, pessoa, pose, dança, até gx). Pessoa é a linha da folha; só 0 a 3 andam.
+# Lugares escolhidos para dar vida às cenas, sem fonte: não são pessoas reais.
+FIGURANTES = [
+    # público do show, de frente para o palco, com um corredor no meio
+    *((gx, gy, p, "costas", True, None) for gx, gy, p in (
+        (-39.5, 4.5, 4), (-37.5, 5, 9), (-32.75, 4.5, 6), (-31, 5, 12),
+        (-38.5, 7, 11), (-36.75, 7.5, 5), (-33, 7, 8), (-31, 7.5, 13),
+        (-39.75, 9.5, 7), (-37.75, 9.75, 10), (-32.75, 9.5, 4), (-31, 10, 9))),
+    # parados nas bordas
+    (-42.5, 6.5, 13, "direita", False, None), (-43.25, 10, 6, "direita", False, None),
+    (-37.75, 12, 8, "costas", False, None), (-36, 12.5, 12, "costas", False, None),
+    (-32, 12.75, 10, "costas", False, None),
+    # clientes das barracas; o meio do balcão fica livre
+    (-67.5, 105.25, 11, "costas", False, None), (-58.25, 105.25, 7, "costas", False, None),
+    # conversando na praça, nas ruas e no Tambaqui
+    (-17, 62, 5, "direita", False, None), (-15.5, 62, 8, "esquerda", False, None),
+    (5, 91, 12, "direita", False, None), (6.5, 91, 4, "esquerda", False, None),
+    (-28.5, 112.75, 9, "direita", False, None), (-27, 112.75, 13, "esquerda", False, None),
+    (-71, 54.5, 10, "direita", False, None), (-69.5, 54.5, 6, "esquerda", False, None),
+    # perto da Paróquia
+    (47, 74, 11, "direita", False, None), (49.5, 74, 7, "esquerda", False, None), (48.25, 73, 5, "frente", False, None),
+    # andando
+    (-24, 108, 0, "direita", False, 16), (-24, 48, 1, "direita", False, 22),
+    (-22, 95.5, 2, "direita", False, 12), (-54, 20, 3, "direita", False, -44),
+]
 ROTULOS = {
     "Teatro Amazonas": (2, -12), "Paróquia de São Sebastião": (56, 58),
     "Manauara House": (-78, 86.5), "Mesa dos amigos": (-66, 92.3), "Tambaqui de Boa": (-79, 52),

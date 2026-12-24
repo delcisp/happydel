@@ -17,6 +17,16 @@ export interface DebugCamera extends DebugPoint {
   readonly height: number;
 }
 
+/** Um figurante, com os pés no ponto dado. */
+export interface DebugExtra extends DebugPoint {
+  /** Quadro mostrado, na folha. */
+  readonly frame: number;
+  /** Fora da câmera ele não é desenhado, e `frame` fica parado. */
+  readonly isVisible: boolean;
+  /** Cor da luz que recebe, em `0xrrggbb`. */
+  readonly light: number;
+}
+
 /** Conversas: ids dos NPCs, como em `src/data/npcs.ts`. */
 export interface DebugTalk {
   /** Com quem a Del conversa e a escolha marcada. */
@@ -39,6 +49,8 @@ export interface HappyDelDebug {
   readonly camera: DebugCamera | null;
   /** `null` fora da WorldScene. */
   readonly talk: DebugTalk | null;
+  /** Figurantes, na ordem do mapa; `null` fora da WorldScene. */
+  readonly extras: readonly DebugExtra[] | null;
 }
 
 declare global {

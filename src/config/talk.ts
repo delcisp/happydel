@@ -1,5 +1,5 @@
 /** Distância entre os pés para conversar, em pixels. Alcança as vendedoras através do balcão. */
-export const TALK_DISTANCE = 48;
+export const TALK_DISTANCE = 56;
 
 /** Distância até o amigo mais próximo que faz a mesa toda dizer "Oi!". */
 export const GREET_DISTANCE = 80;

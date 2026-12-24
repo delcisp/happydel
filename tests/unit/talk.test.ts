@@ -24,20 +24,27 @@ describe('nearestTalker', () => {
   it('escolhe o mais próximo, em qualquer ordem', () => {
     const near = talker('perto', 110);
     const far = talker('longe', 70);
-    expect(nearestTalker(FEET, [near, far])).toBe(near);
-    expect(nearestTalker(FEET, [far, near])).toBe(near);
+    expect(nearestTalker(FEET, 'down', [near, far])).toBe(near);
+    expect(nearestTalker(FEET, 'down', [far, near])).toBe(near);
   });
 
   it('alcança até TALK_DISTANCE', () => {
     const edge = talker('borda', FEET.x + TALK_DISTANCE);
-    expect(nearestTalker(FEET, [edge])).toBe(edge);
-    expect(nearestTalker(FEET, [talker('fora', FEET.x + TALK_DISTANCE + 1)])).toBeNull();
+    expect(nearestTalker(FEET, 'down', [edge])).toBe(edge);
+    expect(nearestTalker(FEET, 'down', [talker('fora', FEET.x + TALK_DISTANCE + 1)])).toBeNull();
+  });
+
+  it('prefere quem está para onde a Del olha', () => {
+    const near = talker('perto', 110);
+    const ahead = talker('à frente', 70);
+    expect(nearestTalker(FEET, 'left', [near, ahead])).toBe(ahead);
+    expect(nearestTalker(FEET, 'up', [near, ahead])).toBe(near);
   });
 
   it('ignora quem não tem fala, mesmo mais perto', () => {
     const near = talker('com fala', 130);
-    expect(nearestTalker(FEET, [silent(105), near])).toBe(near);
-    expect(nearestTalker(FEET, [silent(105)])).toBeNull();
+    expect(nearestTalker(FEET, 'down', [silent(105), near])).toBe(near);
+    expect(nearestTalker(FEET, 'down', [silent(105)])).toBeNull();
   });
 });
 

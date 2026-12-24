@@ -72,7 +72,7 @@ export class WorldTalk {
   /** Chamar depois do passo da Del. */
   update(elapsedMs: number): void {
     const feet: Point = this.del;
-    this.nearest = nearestTalker(feet, this.npcs);
+    this.nearest = nearestTalker(feet, this.del.direction, this.npcs);
     this.greeting = stepGreeting(this.greeting, feet, this.friends, elapsedMs);
     for (const npc of this.npcs) {
       npc.breathe(this.scene.time.now);

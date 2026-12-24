@@ -1,9 +1,9 @@
 import type Phaser from 'phaser';
 import { NPC_SHEET } from '../config/assets';
 import { NPC_IDLE_OFFSET_MS } from '../config/talk';
-import { FEET_BODY_HEIGHT, FEET_BODY_WIDTH, IDLE_FRAME_MS } from '../config/walk';
+import { IDLE_FRAME_MS } from '../config/walk';
 import type { NpcData, Talk } from '../data/npcs';
-import type { Point, Rect } from '../systems/collision';
+import { feetBodyAt, type Point, type Rect } from '../systems/collision';
 import { Character, FEET_Y } from './Character';
 
 const IDLE_FRAMES = 2;
@@ -34,12 +34,7 @@ export class Npc extends Character {
 
   /** O que a Del contorna: a área dos pés, do mesmo tamanho que a dela. */
   get feetBody(): Rect {
-    return {
-      x: this.x - FEET_BODY_WIDTH / 2,
-      y: this.y - FEET_BODY_HEIGHT,
-      width: FEET_BODY_WIDTH,
-      height: FEET_BODY_HEIGHT,
-    };
+    return feetBodyAt(this);
   }
 
   breathe(timeMs: number): void {

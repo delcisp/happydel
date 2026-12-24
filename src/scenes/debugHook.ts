@@ -22,6 +22,9 @@ export function installDebugHook(game: Phaser.Game): void {
     get camera() {
       return activeWorld()?.getCameraPosition() ?? null;
     },
+    get extras() {
+      return activeWorld()?.getExtras() ?? null;
+    },
     get talk() {
       const talk = activeWorld()?.talk;
       if (!talk) {

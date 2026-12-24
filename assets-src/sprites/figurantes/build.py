@@ -1,0 +1,318 @@
+"""Gera a folha dos figurantes: pessoas sem nome, montadas por partes e paletas.
+
+Uso, na raiz do projeto: python3 assets-src/sprites/figurantes/build.py
+Folha: quadros de 32x56, uma pessoa por linha. Colunas:
+  0-1 frente, 2-3 costas, 4-5 lado direito: parado e respiração
+  6-7 costas dançando, 8-9 frente dançando: para a esquerda e para a direita da imagem
+  10-13 caminhada para a direita (contato, passagem, contato, passagem), só nas linhas 0 a 3
+
+As pessoas ficam em pessoas.txt e os desenhos em partes.txt. A leitura, o contorno e a respiração
+são os de npcs/build.py; as partes comuns vêm de npcs/comum.txt e as pernas e braços de perfil,
+da caminhada da Del, com outras cores.
+"""
+import sys
+from pathlib import Path
+
+from PIL import Image
+
+SPRITES = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(SPRITES / "npcs"))
+from build import AXIS, HEIGHT, WIDTH, Pixels, breathe, outline, place, read  # noqa: E402
+
+SOURCE_DIR = SPRITES / "figurantes"
+OUTPUT = SPRITES.parents[1] / "public/assets/sprites/figurantes/figurantes-sheet.png"
+COLUMNS, WALKERS = 14, 4
+Colors = dict[str, tuple[int, ...]]
+Person = dict[str, str]
+
+FABRIC = dict(zip("jJnNWwG", "7665zyy"))  # perna da Del -> calça e tênis
+SKIN_LEG = dict(zip("jJnN", "sSdd"))
+FAR = dict(zip("sSd876zyWw", "SdD765yxww"))  # braço e perna do lado de longe
+SLEEVE = dict(zip("sSd", "321"))
+CURL = [(0.4, 1.2, 1.0, 0.0, -1.0), (1.1, 0.2, -0.9, 0.5, -1.0), (0.6, -0.8, 0.3, -0.2, -1.1), (-0.9, 0.0, -0.4, -1.2, -0.4)]  # um cacho
+SOFT_HAIR = ("afro", "coroa")  # sem linha escura entre o cabelo e a pele
+STEPS = [  # pernas longe e perto, braços longe e perto, descida do corpo
+    ("leg_back", "leg_front", "arm_front", "arm_back", 1),
+    ("leg_swing", "leg_support", None, "arm_idle", 0),
+    ("leg_front", "leg_back", None, "arm_front", 1),
+    ("leg_support", "leg_swing", None, "arm_idle", 0),
+]
+
+
+def load() -> tuple[dict[str, Pixels], Colors, dict[str, list[str]], list[Person]]:
+    parts, colors, _, _ = read("comum")
+    own, own_colors, _, _ = read(str(SOURCE_DIR / "partes"))
+    parts |= own
+    side, _, _, _ = read(str(SPRITES / "del/del-side"))
+    legs, _, _, _ = read(str(SPRITES / "del/del-right"))
+    for name, pixels in {**side, "leg_idle": legs["legs"]}.items():
+        parts[name] = {spot: key for spot, key in pixels.items() if key != "K"}
+    parts["braco_erguido"] = place("braco_dobrado@0,-2", parts) | {(20, 30): "s", (21, 30): "S"}
+    tones: dict[str, list[str]] = {}
+    people: list[Person] = []
+    for line in (SOURCE_DIR / "pessoas.txt").read_text(encoding="utf-8").splitlines():
+        word, *rest = line.split() or ["#"]
+        if word == "tom":
+            tones[rest[0]] = rest[1:]
+        elif word == "pessoa":
+            people.append(dict(item.split("=") for item in rest))
+    return parts, colors | own_colors, tones, people
+
+
+def palette_of(person: Person, base: Colors, tones: dict[str, list[str]]) -> Colors:
+    """Cada peça usa sempre as mesmas teclas; o tom escolhe as cores."""
+    slots = {
+        "pele": "DdSsm", "cabelo": "qHhg", "topo": "1234", "baixo": "5678",
+        "calcado": "xyz", "acessorio": "abc", "estampa": "tuv",
+    }
+    palette = dict(base)
+    for slot, keys in slots.items():
+        if slot in person:
+            for key, color in zip(keys, tones[person[slot].split(":")[-1]]):
+                palette[key] = (*bytes.fromhex(color), 255)
+    palette["n"] = palette["1"]
+    palette["f"] = (*(channel + (255 - channel) * 2 // 5 for channel in palette["s"][:3]), 255)
+    return palette
+
+
+def shade_hair(pixels: Pixels) -> Pixels:
+    """Dá luz às teclas l (liso) e o (enrolado): claro em cima à esquerda, sombra à direita e nas pontas."""
+    spots = [spot for spot, key in pixels.items() if key in "lo"]
+    if not spots:
+        return pixels
+    left, right = min(x for x, _ in spots), max(x for x, _ in spots)
+    top, bottom = min(y for _, y in spots), max(y for _, y in spots)
+    middle, half = (left + right) / 2, (right - left) / 2 + 0.5
+    result = dict(pixels)
+    for x, y in spots:
+        u, v = (x - middle) / half, y - top
+        if pixels[(x, y)] == "o":
+            light = 1.8 - u * 0.8 - v / 11 + CURL[y % 4][(x + y // 4 * 3) % 5]
+            result[(x, y)] = "qHhg"[max(0, min(3, round(light)))]
+        else:
+            shine = v - 3 + round(2 * u * u)
+            if shine in (0, 1) and -0.8 < u < 0.65:
+                key = "g" if shine == 0 and u < 0.35 else "h"
+            elif u > 0.75 or (y > bottom - 2 and v > 8) or (v > 6 and x % 4 == 1):
+                key = "q"
+            else:
+                key = "h" if u < -0.65 or (v > 6 and x % 4 == 3 and u < 0.3) else "H"
+            result[(x, y)] = key
+    return result
+
+
+def printed(pixels: Pixels, pattern: str, phase: int = 0) -> Pixels:
+    """Estampa sobre o tecido da roupa de cima."""
+    def key_at(x: int, y: int, key: str) -> str:
+        mark = {
+            "listras": y % 3 == 0,
+            "xadrez": y % 4 == 1 or x % 4 == 0,
+            "flores": y % 3 == 0 and (x + phase + y // 3 * 2) % 4 == 0,
+        }.get(pattern, False)
+        return ("u" if key in "12" else "v") if mark and key in "1234" else key
+    return {(x, y): key_at(x, y, key) for (x, y), key in pixels.items()}
+
+
+def recolor(pixels: Pixels, keys: dict[str, str]) -> Pixels:
+    return {spot: keys.get(key, key) for spot, key in pixels.items()}
+
+
+def widen(pixels: Pixels, amount: int, side: bool) -> Pixels:
+    """Alarga o corpo repetindo colunas: de frente, dos dois lados; de perfil, costas e depois barriga."""
+    for turn in range(amount):
+        grown: Pixels = {}
+        for (x, y), key in pixels.items():
+            if x <= 13 and not (side and turn):
+                grown[(x - 1, y)] = key
+            if x >= 19 and not (side and not turn):
+                grown[(x + 1, y)] = key
+            if 13 <= x <= 19 or side:
+                grown.setdefault((x, y), key)
+        pixels = grown
+    return pixels
+
+
+class Figure:
+    """Uma pessoa e as suas vistas."""
+
+    def __init__(self, person: Person, parts: dict[str, Pixels], palette: Colors) -> None:
+        self.person, self.parts, self.palette = person, parts, palette
+        self.body = person["corpo"]
+        self.man = self.body == "m"
+        self.drop, self.wide = int(person["desce"]), int(person.get("largo", 0))
+        self.hair, self.top, self.bottom, self.shoes = (
+            person[slot].split(":")[0] for slot in ("cabelo", "topo", "baixo", "calcado")
+        )
+        self.pattern = person.get("estampa", "").split(":")[0]
+        self.hem = (self.drop + 1) // 2 if self.man else 0  # a bermuda acompanha a altura
+        self.waist = (37 if self.man else 35) + self.drop
+
+    def moved(self, pixels: Pixels, dx: int = 0, dy: int = 0) -> Pixels:
+        return {(x + dx, y + dy): key for (x, y), key in pixels.items()}
+
+    def paint(self, layers: list[tuple[Pixels, bool]]) -> Image.Image:
+        figure: Pixels = {}
+        for pixels, lined in layers:
+            border = outline(pixels) if lined else pixels
+            if self.hair in SOFT_HAIR and any(key in "qHhg" for key in pixels.values()):
+                border = {spot: key for spot, key in border.items() if spot in pixels or spot not in figure}
+            figure |= border
+        image = Image.new("RGBA", (WIDTH, HEIGHT))
+        for spot, key in figure.items():
+            image.putpixel(spot, self.palette[key])  # fora do quadro dá erro, de propósito
+        return image
+
+    def head(self, view: str, dy: int) -> list[tuple[Pixels, bool]]:
+        """Rosto, barba, cabelo e brinco. A parte _tras do cabelo é desenhada antes do corpo, por hair_back."""
+        dy += -2 if self.man else 0
+        face = self.parts[f"face_{self.body}" if view == "frente" else f"cabeca.{self.body}.{view}"]
+        layers = [(self.moved(face, 0, dy), True)]
+        extra = self.parts.get(f"{self.person.get('extra')}.{view}", {})
+        if self.man:
+            layers.append((self.moved(extra, 0, dy), False))
+        for name in (f"{self.hair}.{view}", f"{self.hair}.{view}_cima"):
+            if name in self.parts:
+                layers.append((self.moved(shade_hair(self.parts[name]), 0, dy), self.hair != "careca"))
+        if not self.man:
+            layers.append((self.moved(extra, 0, dy), False))
+        return layers
+
+    def hair_back(self, view: str, dy: int) -> list[tuple[Pixels, bool]]:
+        pixels = shade_hair(self.parts.get(f"{self.hair}.{view}_tras", {}))
+        return [(self.moved(pixels, 0, dy - (2 if self.man else 0)), True)]
+
+    def sleeve(self, arm: Pixels, start: int) -> Pixels:
+        """Manga desenhada sobre o próprio braço, nas linhas de cima."""
+        rows = {"camiseta": 6, "blusa": 5, "camisa": 7}.get(self.top, 0)
+        cloth = {(x, y): SLEEVE.get(key, key) for (x, y), key in arm.items() if y < start + rows}
+        hem = {spot: "2" if key == "3" else "1" for spot, key in cloth.items() if spot[1] == start + rows - 1}
+        return arm | printed(cloth | hem, self.pattern, 1)
+
+    def standing_arm(self) -> Pixels:
+        arm = dict(self.parts[f"arm_{self.body}"])
+        if self.top in ("camiseta", "camisa", "blusa"):
+            arm |= printed(self.parts[f"sleeve_{self.body}"], self.pattern)
+        return arm
+
+    def dancing_arm(self, name: str) -> Pixels:
+        arm = self.parts[name]
+        if self.top in ("camiseta", "camisa", "blusa"):
+            limit = 23 if name == "braco_alto" else 22
+            cloth = {spot: SLEEVE.get(key, key) for spot, key in arm.items() if spot[0] <= limit}
+            arm = arm | printed({spot: key for spot, key in cloth.items() if spot[1] < 34}, self.pattern)
+        return self.moved(arm, 1, -1) if self.man else arm
+
+    def upright(self, view: str, arms: tuple[str, str] | None = None) -> Image.Image:
+        """Frente ou costas, com os braços ao longo do corpo ou na posição da dança (esquerda, direita)."""
+        part, drop = self.parts, self.drop
+        legs: Pixels = {}
+        if self.bottom in ("calca", "pantalona"):
+            cloth = part["pants_m"] if self.man else part["pants_f"] | part["cuff_f"]
+            legs = cloth if self.bottom == "calca" else part["pantalona.frente"]
+        else:
+            legs = part[f"skin_legs_{self.body}"]
+        shoes = part["chinelo.m"] if self.shoes == "chinelo" else part[
+            "sandals_f" if self.shoes == "sandalia" else f"shoes_{self.body}"
+        ]
+        # As meias da bermuda dos oito não combinam com chinelo; com tênis, ficam.
+        bare = {spot: key for spot, key in legs.items() if not (self.shoes == "chinelo" and key in "wz")}
+        layers = [(shoes, True), (bare, True)] if self.bottom == "pantalona" else [(bare | shoes, True)]
+        if self.bottom == "bermuda":
+            layers.append((self.moved(part["shorts_m"], 0, self.hem), True))
+        elif self.bottom == "short":
+            layers.append((part["short.frente"], True))
+        elif self.bottom in ("evase", "longa"):
+            layers.append((self.moved(part[f"{self.bottom}.frente"], 0, drop), True))
+
+        top = part["tee_m"] if (self.top, view) == ("camiseta", "frente") else part[f"{self.top}.{self.body}.{view}"]
+        neck = self.moved(part["neck"], 0, -2 if self.man else 0) if view == "frente" else {}
+        if arms:
+            left, right = self.dancing_arm(arms[0]), self.dancing_arm(arms[1])
+        else:
+            left = right = self.standing_arm()
+        mirrored = place("~arm", {"arm": left})
+        layers.append((self.moved(neck | right | mirrored | printed(top, self.pattern), 0, drop), True))
+        layers = [(widen(pixels, self.wide, False), lined) for pixels, lined in layers]
+        if view == "costas":
+            layers.append((self.moved(part["pescoco.costas"], 0, drop - (2 if self.man else 0)), False))
+        behind = self.hair_back(view, drop)
+        return self.paint([*behind, *layers, *self.head(view, drop)])
+
+    def side_leg(self, name: str, far: bool) -> Pixels:
+        leg = self.parts[name]
+        shoe = {spot for spot, key in leg.items() if key in "WwG"}
+        limit = {"bermuda": 45 + self.hem, "short": 43}.get(self.bottom, HEIGHT if self.bottom == "calca" else 0)
+        result: Pixels = {}
+        for (x, y), key in leg.items():
+            if (x, y) in shoe and self.shoes in ("sandalia", "chinelo"):
+                result[(x, y)] = {"W": "S", "w": "x", "G": "x"}[key]
+            elif (x, y) in shoe or y < limit:
+                result[(x, y)] = "5" if limit < HEIGHT and y == limit - 1 else FABRIC[key]
+            elif key == "N" and self.shoes == "sandalia":
+                result[(x, y)] = "z"
+            else:
+                result[(x, y)] = SKIN_LEG[key]
+        return recolor(result, FAR) if far else result
+
+    def profile(self, step: int | None = None) -> Image.Image:
+        """Lado direito: parado ou em um dos quatro quadros da caminhada."""
+        part = self.parts
+        if step is None:
+            legs, far_arm, near_arm, down = [self.side_leg("leg_idle", False)], None, "arm_idle", 0
+        else:
+            far, near, far_arm, near_arm, down = STEPS[step]
+            legs = [self.side_leg(far, True), self.side_leg(near, False)]
+        dy = self.drop + down
+        if self.bottom == "pantalona":
+            legs.append(part["pantalona.lado"])
+
+        def arm(name: str) -> Pixels:
+            return self.moved(self.sleeve(part[name], 31), 0, dy - (1 if self.man else 0))
+
+        layers = [(leg, True) for leg in legs]
+        if self.bottom in ("evase", "longa"):
+            layers.append((self.moved(part[f"{self.bottom}.lado"], 0, dy), True))
+        if far_arm:
+            layers.append((recolor(arm(far_arm), FAR | dict(zip("321", "211"))), True))
+        top = printed(part[f"{self.top}.{self.body}.lado"], self.pattern, 1)
+        layers += [(self.moved(top, 0, dy), True), (arm(near_arm), True)]
+        layers = [(widen(pixels, self.wide, True), lined) for pixels, lined in layers]
+        return self.paint([*self.hair_back("lado", dy), *layers, *self.head("lado", dy)])
+
+    def dance(self, view: str, way: int) -> Image.Image:
+        """Balanço: os pés ficam, o joelho dobra e o corpo vai 2 px para um lado."""
+        lean, other = ("braco_alto" if self.person["danca"] == "alto" else "braco_erguido", "braco_dobrado")
+        still = self.upright(view, (lean, other) if way < 0 else (other, lean))
+        result = Image.new("RGBA", still.size)
+        for y in range(HEIGHT):
+            # O corpo desce 1 px: a linha 46, no joelho, é a que some.
+            source = y if y > 46 else y - 1
+            shift = 0 if y >= 49 else 1 if y >= 44 else 2
+            if source >= 0:
+                result.paste(still.crop((0, source, WIDTH, source + 1)), (shift * way, y))
+        return result
+
+
+def frames(figure: Figure, walks: bool) -> list[Image.Image]:
+    result = []
+    for still in (figure.upright("frente"), figure.upright("costas"), figure.profile()):
+        result += [still, breathe(still, figure.waist)]
+    result += [figure.dance(view, way) for view in ("costas", "frente") for way in (-1, 1)]
+    if walks:
+        result += [figure.profile(step) for step in range(len(STEPS))]
+    return result
+
+
+def main() -> None:
+    parts, base, tones, people = load()
+    sheet = Image.new("RGBA", (WIDTH * COLUMNS, HEIGHT * len(people)))
+    for row, person in enumerate(people):
+        figure = Figure(person, parts, palette_of(person, base, tones))
+        for column, image in enumerate(frames(figure, row < WALKERS)):
+            sheet.paste(image, (column * WIDTH, row * HEIGHT))
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    sheet.save(OUTPUT)
+
+
+if __name__ == "__main__":
+    main()

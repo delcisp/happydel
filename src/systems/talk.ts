@@ -44,16 +44,23 @@ function distance(from: Point, to: Point): number {
   return Math.hypot(to.x - from.x, to.y - from.y);
 }
 
-/** O mais próximo que tem fala, até `TALK_DISTANCE`. */
-export function nearestTalker<T extends Talker>(feet: Point, talkers: readonly T[]): T | null {
-  let nearest: T | null = null;
-  for (const talker of talkers) {
-    const at = distance(feet, talker);
-    if (talker.talk && at <= TALK_DISTANCE && (!nearest || at < distance(feet, nearest))) {
-      nearest = talker;
-    }
-  }
-  return nearest;
+/**
+ * Com quem a Del falaria: alguém com fala, até `TALK_DISTANCE`. Quem está para onde ela olha vem
+ * antes; entre iguais, o mais próximo.
+ */
+export function nearestTalker<T extends Talker>(
+  feet: Point,
+  facing: Direction,
+  talkers: readonly T[],
+): T | null {
+  const near = talkers.filter(
+    (talker) => talker.talk && distance(feet, talker) <= TALK_DISTANCE,
+  );
+  const ahead = near.filter((talker) => directionTo(feet, talker) === facing);
+  const [nearest] = (ahead.length > 0 ? ahead : near).sort(
+    (a, b) => distance(feet, a) - distance(feet, b),
+  );
+  return nearest ?? null;
 }
 
 /**

@@ -3,7 +3,7 @@
 Estado: Etapa 5. Oito NPCs parados no Largo; seis conversam. Luiz Felipe e a vendedora da Caipirinha da Boa ficam no mapa sem conversa, até a Delciane definir as falas.
 
 ## Regras
-- A até 48 px (entre os pés) de um NPC com fala, a tecla E aparece sobre o mais próximo. **E** abre a conversa.
+- A até 56 px (entre os pés) de um NPC com fala, a tecla E aparece sobre quem está para onde a Del olha; se não houver ninguém ali, sobre o mais próximo. **E** abre a conversa.
 - Durante a conversa a Del fica parada, virada para o NPC. E, Enter, Espaço ou Esc fecham.
 - Com escolhas, setas ou A/D trocam a marcada; clique ou toque também escolhe. Hoje só a Caipirinha da Momo tem escolhas, e as duas fecham.
 - Segurar a tecla que fechou não reabre: repetições do teclado são ignoradas.

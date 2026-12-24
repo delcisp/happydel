@@ -21,8 +21,16 @@ export const NPC_SHEET: SpriteSheetAsset = {
   frameHeight: 56,
 };
 
+/** Os figurantes, uma pessoa por linha; as colunas estão em `src/systems/extras.ts`. */
+export const EXTRA_SHEET: SpriteSheetAsset = {
+  key: 'figurantes',
+  path: 'assets/sprites/figurantes/figurantes-sheet.png',
+  frameWidth: 32,
+  frameHeight: 56,
+};
+
 /** Folhas de quadros carregadas pela PreloadScene. */
-export const SPRITE_SHEETS: readonly SpriteSheetAsset[] = [DEL_SHEET, NPC_SHEET];
+export const SPRITE_SHEETS: readonly SpriteSheetAsset[] = [DEL_SHEET, NPC_SHEET, EXTRA_SHEET];
 
 /** Mapa do Largo, exportado pelo Tiled em JSON. */
 export const LARGO_MAP = {
@@ -34,6 +42,7 @@ export const LARGO_MAP = {
     points: 'pontos',
     labels: 'rotulos',
     vistas: 'vistas',
+    extras: 'figurantes',
   },
   startPoint: 'del_inicio',
   /** Cada nome tem `zona_` e `quadro_` na camada `vistas`. */

@@ -26,6 +26,14 @@ const UNREACHABLE_VISTA = {
 /** Longe da Del, para não aparecerem nem barrarem o caminho. */
 const UNREACHABLE_NPC: Point = { x: -1000, y: 0 };
 
+/** Figurante com os nomes das propriedades do mapa. */
+export interface TestExtra extends Point {
+  readonly pessoa: number;
+  readonly pose: string;
+  readonly danca: boolean;
+  readonly ate_x?: number;
+}
+
 const COLUMNS = 60;
 const ROWS = 34;
 
@@ -34,6 +42,7 @@ export async function serveTestMap(
   labels: readonly { name: string; x: number; y: number }[] = [],
   vista: typeof TEST_VISTA = UNREACHABLE_VISTA,
   npcs: Readonly<Record<string, Point>> = {},
+  extras: readonly TestExtra[] = [],
 ): Promise<void> {
   const objectLayer = (name: string, objects: readonly object[]): object => ({
     type: 'objectgroup',
@@ -75,6 +84,17 @@ export async function serveTestMap(
         { id: 5, name: 'zona_monumento', type: '', ...UNREACHABLE_VISTA.zone },
         { id: 6, name: 'quadro_monumento', type: '', ...UNREACHABLE_VISTA.subject },
       ]),
+      objectLayer(
+        'figurantes',
+        extras.map(({ x, y, ...values }) => ({
+          name: '',
+          type: '',
+          point: true,
+          x,
+          y,
+          properties: Object.entries(values).map(([name, value]) => ({ name, value })),
+        })),
+      ),
     ],
   };
   await page.route('**/assets/maps/largo.tmj', (route) => route.fulfill({ json: map }));

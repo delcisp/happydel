@@ -2,6 +2,8 @@ import Phaser from 'phaser';
 
 /** No quadro de todos os personagens, a coluna do eixo dos pés e a linha logo abaixo deles. */
 const FEET_X = 16;
+/** Espelhado, o eixo passa para a coluna 15 do quadro de 32. */
+const MIRRORED_FEET_X = 15;
 export const FEET_Y = 55;
 
 /** Meia largura de cada linha da sombra, de cima para baixo; a do meio é a última dos pés. */
@@ -34,5 +36,10 @@ export class Character extends Phaser.GameObjects.Container {
   /** Multiplica as cores da figura por `color`; a sombra não muda. */
   setLight(color: number): void {
     this.sprite.setTint(color);
+  }
+
+  /** Espelha um desenho voltado para a direita, sem tirar os pés do lugar. */
+  protected faceSide(isLeft: boolean): void {
+    this.sprite.setFlipX(isLeft).setDisplayOrigin(isLeft ? MIRRORED_FEET_X : FEET_X, FEET_Y);
   }
 }

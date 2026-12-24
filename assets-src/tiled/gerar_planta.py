@@ -72,6 +72,12 @@ def salvar(c):
     def ponto(nome, gx, gy):
         return objeto(nome, round((gx - GX0) * T, 2), round((gy - GY0) * T, 2), point=True)
 
+    def figurante(gx, gy, pessoa, pose, danca, ate):
+        props = [("pessoa", "int", pessoa), ("pose", "string", pose), ("danca", "bool", danca)]
+        if ate is not None:
+            props.append(("ate_x", "int", round((ate - GX0) * T)))
+        return ponto("figurante", gx, gy) | dict(properties=[dict(name=n, type=t, value=v) for n, t, v in props])
+
     grupos = {
         "objetos": [objeto(nome, x, y, w, h, properties=[dict(name="base", type="int", value=base)])
                     for nome, x, y, w, h, base in montar_arte.montar()],
@@ -80,6 +86,7 @@ def salvar(c):
         "rotulos": [ponto(k, *p) for k, p in d.ROTULOS.items()],
         "vistas": [objeto(k, (x0 - GX0) * T, (y0 - GY0) * T, (x1 - x0) * T, (y1 - y0) * T)
                    for k, (x0, y0, x1, y1) in d.VISTAS.items()],
+        "figurantes": [figurante(*f) for f in d.FIGURANTES],
     }
     camadas = [dict(id=i, name=nome, type="objectgroup", x=0, y=0, opacity=1, visible=True, draworder="topdown",
                     objects=objs) for i, (nome, objs) in enumerate(grupos.items(), 1)]
