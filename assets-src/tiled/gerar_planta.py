@@ -26,7 +26,7 @@ class Colisao:
 
     def fecha_fora(self):
         """Trava o chão que a Del não alcança: além das grades que fecham as ruas."""
-        gx, gy = d.PONTOS["del_inicio"]
+        gx, gy = (int(v // 1) for v in d.PONTOS["del_inicio"])
         fila = [(gx - GX0, gy - GY0)]
         vistos = np.zeros((H, W), bool)
         while fila:
