@@ -33,16 +33,26 @@ export interface ExtraData extends Point {
   readonly walkTo: Point | null;
   /** Quando é a vez dele de tirar a foto; `null` em quem não está em uma dupla. */
   readonly photoTurn: PhotoTurn | null;
+  /** Sentado em um banco ou cadeira do mapa. */
+  readonly isSeated: boolean;
+  /** Profundidade no desenho: a linha dos pés ou, em quem está sentado, a que o mapa pedir. */
+  readonly depth: number;
 }
 
 // Disposição da folha: uma linha por pessoa; a esquerda é a direita espelhada.
 const SHEET_ROWS = 20;
-const SHEET_COLUMNS = 21;
+const SHEET_COLUMNS = 27;
 const IDLE_COLUMNS: Readonly<Record<ExtraPose, number>> = {
   frente: 0,
   costas: 2,
   direita: 4,
   esquerda: 4,
+};
+const SEATED_COLUMNS: Readonly<Record<ExtraPose, number>> = {
+  frente: 21,
+  costas: 23,
+  direita: 25,
+  esquerda: 25,
 };
 const DANCE_COLUMNS = { costas: 6, frente: 8 } as const;
 /** Caminhada, quadro a quadro. Para baixo e para cima, o quadro parado fica entre um passo e outro. */
@@ -53,7 +63,7 @@ const WALK_COLUMNS: Readonly<Record<StrollDirection, readonly number[]>> = {
   up: [19, 2, 20, 2],
 };
 const PHOTO_COLUMNS = { aiming: 14, flash: 15, posing: 16 } as const;
-/** Quadros do repouso e da dança. */
+/** Quadros do repouso, em pé ou sentado, e da dança. */
 const LOOP_FRAMES = 2;
 
 /** Metade da largura do quadro, a altura dele e as linhas da sombra abaixo dos pés, com folga. */
@@ -100,11 +110,27 @@ function readExtra(object: MapObject, index: number): ExtraData {
     return fail('quem tira foto fica de lado e não dança');
   }
 
-  const feet = { x: Math.round(x), y: Math.round(y) };
   const toX = readProperty(object, 'ate_x');
   const toY = readProperty(object, 'ate_y');
+  const isSeated = readProperty(object, 'sentado') ?? false;
+  if (typeof isSeated !== 'boolean') {
+    return fail('"sentado" deve ser verdadeiro ou falso');
+  }
+  if (isSeated && (dances || photoTurn || toX !== undefined || toY !== undefined)) {
+    return fail('quem está sentado não dança, não anda nem tira foto');
+  }
+  const order = readProperty(object, 'ordem');
+  if (order !== undefined && !isSeated) {
+    return fail('"ordem" só vale para quem está sentado');
+  }
+  if (order !== undefined && !(typeof order === 'number' && Number.isFinite(order))) {
+    return fail('"ordem" deve ser um número');
+  }
+
+  const feet = { x: Math.round(x), y: Math.round(y) };
+  const shared = { ...feet, person, pose, dances, photoTurn, isSeated, depth: order ?? feet.y };
   if (toX === undefined && toY === undefined) {
-    return { ...feet, person, pose, dances, walkTo: null, photoTurn };
+    return { ...shared, walkTo: null };
   }
   if (toX !== undefined && toY !== undefined) {
     return fail('use só "ate_x" ou só "ate_y"');
@@ -119,7 +145,7 @@ function readExtra(object: MapObject, index: number): ExtraData {
     return fail('quem anda não dança nem tira foto');
   }
   const walkTo = { x: isOtherEnd(toX, feet.x) ? toX : feet.x, y: isOtherEnd(toY, feet.y) ? toY : feet.y };
-  return { ...feet, person, pose, dances, walkTo, photoTurn };
+  return { ...shared, walkTo };
 }
 
 function isOtherEnd(value: unknown, start: number): value is number {
@@ -128,14 +154,15 @@ function isOtherEnd(value: unknown, start: number): value is number {
 
 /** Quadro de quem fica no lugar. `index` é a ordem no mapa, que define a defasagem. */
 export function standingFrame(
-  { person, pose, dances }: Pick<ExtraData, 'person' | 'pose' | 'dances'>,
+  { person, pose, dances, isSeated }: Pick<ExtraData, 'person' | 'pose' | 'dances' | 'isSeated'>,
   index: number,
   timeMs: number,
 ): number {
   const danceColumn = dances && (pose === 'frente' || pose === 'costas') ? DANCE_COLUMNS[pose] : null;
   const column =
     danceColumn === null
-      ? IDLE_COLUMNS[pose] + loopFrame(timeMs + index * EXTRA_IDLE_OFFSET_MS, IDLE_FRAME_MS)
+      ? (isSeated ? SEATED_COLUMNS : IDLE_COLUMNS)[pose] +
+        loopFrame(timeMs + index * EXTRA_IDLE_OFFSET_MS, IDLE_FRAME_MS)
       : danceColumn +
         loopFrame(timeMs + (DANCE_OFFSETS_MS[index % DANCE_OFFSETS_MS.length] ?? 0), DANCE_FRAME_MS);
   return person * SHEET_COLUMNS + column;
@@ -155,7 +182,7 @@ export function photoFrame(
   const pairMs = timeMs + y * PHOTO_OFFSET_MS_PER_PX;
   const turnMs = pairMs % PHOTO_TURN_MS;
   if (turnMs < PHOTO_SWAP_MS) {
-    return standingFrame({ person, pose: 'direita', dances: false }, index, timeMs);
+    return standingFrame({ person, pose: 'direita', dances: false, isSeated: false }, index, timeMs);
   }
   const isFirstTurn = Math.floor(pairMs / PHOTO_TURN_MS) % 2 === 0;
   if (isFirstTurn !== (photoTurn === 'primeiro')) {
@@ -257,7 +284,7 @@ export function strollFrame(
   const column = columns[Math.floor(walkedPx / EXTRA_WALK_PX_PER_FRAME) % columns.length];
   return walkedPx > 0 && column !== undefined
     ? person * SHEET_COLUMNS + column
-    : standingFrame({ person, pose: POSE_OF[direction], dances: false }, index, timeMs);
+    : standingFrame({ person, pose: POSE_OF[direction], dances: false, isSeated: false }, index, timeMs);
 }
 
 /** Se a figura com os pés em `feet` aparece no trecho do mapa mostrado pela câmera. */

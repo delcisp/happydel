@@ -7,13 +7,18 @@ from PIL import Image, ImageDraw
 import largo_dados as d
 from base import CONTORNO, T, Peca, Tela, ladrilha, rgba, sorte
 from casario import BARRO, LUZ, escurece
+from monumento import Escultura
 from obras import FLORES, NATA, ROSADO, flor, grama, pilar, tufo
 from praca import PEDRA
-from predios import (AZUL, CREME, OURO, ROSA, VERDE, VIDRO, balaustrada, coluna, cornija, curva, mistura, parede,
+from predios import (AZUL, OURO, VERDE, VIDRO, balaustrada, coluna, cornija, curva, mistura, parede,
                      pilastra, sombra, telhas)
 
+ROSA = ("#9c5964", "#c2807f", "#e3a598", "#f2c2b1", "#fcdccc")  # salmão claro das paredes
+CREME = ("#94797f", "#c6aea6", "#ebdccc", "#faf2e4", "#fffef8")  # colunas, molduras e frontão
 F = 4  # folga em volta, para as cornijas
 TELHA = tuple(mistura(c, "#7a2438", .35) for c in BARRO)
+CLARAO = "#fff0c4"
+BRONZE = ("#1c1a26", "#453d40", "#776a55", "#ad9a70", "#ead9a4")  # estátuas do jardim
 MOSAICO = (AZUL[3], OURO[3], VERDE[3], OURO[2])
 
 
@@ -207,12 +212,20 @@ def tinge(im, c):
     return chapada
 
 
+def clarao(b, x, y, w, alto, forte=165):
+    """Luz do refletor que sobe do pé `y`: três faixas, cada vez mais fracas."""
+    for k, parte in enumerate((.3, .6, 1)):
+        ate, de = round(alto * parte), round(alto * (0, .3, .6)[k])
+        b.im.alpha_composite(Image.new("RGBA", (w, ate - de), rgba(CLARAO, forte * (3 - k) // 3)), (x, y - ate))
+
+
 def na_frente(t, b, x, y, h):
     """Coluna solta, que tapa a luz da galeria atrás dela."""
     coluna(t, x, y, 6, h, CREME)
     b.im.paste((0, 0, 0, 0), (x, y, x + 6, y + h))
     for yy, alto in ((y, 5), (y + h - 4, 4)):
         b.im.paste((0, 0, 0, 0), (x - 2, yy, x + 8, yy + alto))
+    clarao(b, x - 1, y + h, 8, h * 2 // 3)
 
 
 def portico(t, b, cx):
@@ -320,6 +333,12 @@ def portico(t, b, cx):
             if k < 11:
                 t.p(cx + x, y, (CREME[4], CREME[4], CREME[3], CREME[1], CREME[3], CREME[3], CREME[2], CREME[3],
                                 CREME[1], ROSA[0], ROSA[1])[max(0, int(k))])
+                if k < 9:
+                    b.px[cx + x, y] = rgba(CLARAO, 70)
+    for x in range(-meia + 12, meia - 12):  # refletor no pé do frontão
+        alto_luz = round(13 * math.sqrt(1 - (x / meia) ** 2))
+        for y in range(136 - alto_luz, 136):
+            b.px[cx + x, y] = rgba(CLARAO, 95 if y >= 136 - alto_luz // 2 else 50)
     relevo(t, cx, 136)
 
 
@@ -338,9 +357,9 @@ def teatro():
     # refletores: parte da cor da fachada não escurece; a cúpula fica mais viva
     propria = Image.new("RGBA", t.im.size)
     propria.paste(t.im)
-    forca = Image.new("L", t.im.size, 105)
+    forca = Image.new("L", t.im.size, 135)
     forca.paste(165, (0, 0, t.w, 81))
-    ImageDraw.Draw(forca).rectangle((0, 81, t.w, 119), fill=110)
+    ImageDraw.Draw(forca).rectangle((0, 81, t.w, 119), fill=130)
     alfa = np.asarray(t.im.getchannel("A"), np.uint16) * np.asarray(forca) // 255
     propria.putalpha(Image.fromarray(alfa.astype(np.uint8)))
     propria.alpha_composite(b.im)
@@ -352,9 +371,9 @@ def luzes_teatro():
     """Focos dos refletores em metros: térreo, galerias, frontão, tambor da cúpula e alas."""
     pe = d.TEATRO["portico"][3]
     eixo = (d.TEATRO["corpo"][0] + d.TEATRO["corpo"][2]) / 2
-    focos = [(eixo + i * 1.9, pe - .5, 1.6, 3) for i in (-3, -2, -1, 0, 1, 2, 3)]
-    focos += [(eixo + i * 1.9, pe - 5.4, 1.4, 2.4) for i in range(-3, 4)]
-    focos += [(eixo + i * 2.4, pe - 8.4, 2, 1.6) for i in (-2, -1, 0, 1, 2)] + [(eixo, pe - 10.6, 7, 2)]
+    focos = [(eixo + i * 1.9, pe - .5, 1.7, 3.3) for i in (-3, -2, -1, 0, 1, 2, 3)]
+    focos += [(eixo + i * 1.9, pe - 5.2, 1.6, 2.6) for i in range(-3, 4)]
+    focos += [(eixo + i * 2.4, pe - 8.4, 2, 1.6) for i in (-2, -1, 0, 1, 2)] + [(eixo, pe - 10.4, 7.4, 2.4)]
     focos += [(eixo + s * 8.4, y, 2.9, r) for s in (-1, 1) for y, r in ((8.4, 3.4), (3.6, 2.6))]
     return focos
 
@@ -423,8 +442,8 @@ def guarda(t, pts, face=None):
         t.p(xa + x, ya + y, NATA[3] if alto else NATA[0] if baixo else NATA[2])
 
 
-def estatua(t, x, y):
-    """Vaso de flores sobre pedestal rosa, no meio de um canteiro redondo. (x, y) é o pé."""
+def estatua(t, x, y, lado):
+    """Figura de bronze sobre pedestal claro, no meio de um canteiro redondo. (x, y) é o pé."""
     for a, r in ((0, 1), (1, .8)):
         for k in range(18):
             ang = math.tau * (k + a * .5) / 18
@@ -436,16 +455,61 @@ def estatua(t, x, y):
     sombra(t, x - 6, y - 1, 16, 3, 90)
     t.r(x - 7, y - 4, 14, 4, NATA[1])
     t.r(x - 7, y - 4, 14, 1, NATA[3])
-    t.r(x - 5, y - 17, 10, 13, ROSADO[2])
-    t.r(x - 5, y - 17, 2, 13, ROSADO[3])
-    t.r(x + 3, y - 17, 2, 13, ROSADO[1])
+    t.r(x - 5, y - 17, 10, 13, NATA[2])
+    t.r(x - 5, y - 17, 2, 13, NATA[3])
+    t.r(x + 3, y - 17, 2, 13, NATA[1])
+    t.r(x - 2, y - 14, 4, 7, NATA[1])
     t.r(x - 7, y - 20, 14, 3, NATA[2])
     t.r(x - 7, y - 20, 14, 1, NATA[3])
-    for yy, m in ((-21, 3), (-22, 2), (-23, 2), (-24, 4), (-25, 5), (-26, 6), (-27, 6), (-28, 5), (-29, 7)):
-        t.r(x - m, y + yy, 2 * m, 1, PEDRA[2])
-        t.r(x - m, y + yy, m, 1, PEDRA[4])
-        t.p(x + m - 1, y + yy, PEDRA[1])
-    tufo(t, x, y - 33, 7, 5, 731)
+    figura(t, x, y - 20, lado)
+
+
+def figura(t, x, y, lado):
+    """Moça de bronze de pé, com um jarro no ombro e a outra mão na cintura. `lado` a espelha."""
+    corpo, brilho = Tela(32, 48), Tela(32, 48)
+    e = Escultura(corpo, brilho, BRONZE)
+
+    def v(a):
+        return 16 + lado * a
+    e.membro(v(-3), 45, v(3), 45, 2.4)  # rocha
+    e.membro(v(-1), 26, v(-3), 41, 3.6, 4.6, 1)  # saia comprida
+    e.membro(v(2), 26, v(4), 41, 3.2, 3.4, 1)
+    e.membro(v(-1), 16, v(0), 24, 3.6, 2.8)  # tronco
+    e.membro(v(-3), 25, v(4), 27, 1.8, 1.8)  # faixa no quadril
+    e.membro(v(-4), 15, v(-8), 20, 1.6, 1.3)  # mão na cintura
+    e.membro(v(-8), 20, v(-4), 24, 1.3, 1.2)
+    e.membro(v(-1), 9, v(-1), 9, 3.2)  # cabeça
+    e.membro(v(-4), 8, v(-5), 10, 1.6)  # coque
+    e.membro(v(6), 7, v(6), 11, 3, 2.4)  # jarro
+    corpo.r(v(6) - 2, 2, 4, 2, BRONZE[3])
+    corpo.r(v(6) - 3, 1, 6, 1, BRONZE[4])
+    e.membro(v(3), 15, v(8), 16, 1.6, 1.4)  # braço que o segura
+    e.membro(v(8), 16, v(9), 9, 1.4, 1.1)
+    corpo.contorna("#141626")
+    corpo.im.alpha_composite(brilho.im)
+    t.im.alpha_composite(corpo.im, (x - 16, y - 46))
+
+
+def pontuda(t, x, y, semente, alto=26):
+    """Touceira de folhas compridas e pontudas, com até 1,7 m. (x, y) é o pé."""
+    p = Tela(48, 36)
+    n = 13
+    # de fora para o meio: as folhas de fora deitam mais
+    for k in sorted(range(n), key=lambda i: -abs(i - n // 2)):
+        abre = (k - n // 2) / (n // 2)
+        comp = alto * (1 - .28 * abs(abre)) * (.86 + .28 * sorte(semente, k))
+        for i in range(round(comp * 1.6)):
+            u = i / (comp * 1.6)
+            fx = 24 + abre * (3 + 17 * u ** 1.25)
+            fy = 33 - comp * (u - .42 * abs(abre) * u ** 3)
+            larg = 3 if u < .55 else 2 if u < .85 else 1
+            tons = ("#1f5049", "#2f7455", "#5da367") if k % 2 else ("#2f7455", "#4f9a5c", "#9ccd74")
+            p.r(round(fx) - larg // 2, round(fy), larg, 1, tons[0])
+            p.p(round(fx) - larg // 2 + (larg > 2), round(fy), tons[1 if u < .45 else 2])
+    p.r(19, 32, 11, 2, "#1f5049")
+    p.contorna("#173a3a")
+    sombra(t, x - 13, y - 1, 26, 3, 70)
+    t.im.alpha_composite(p.im, (x - 24, y - 34))
 
 
 def dentro(mascara_pts, w, h):
@@ -516,13 +580,9 @@ def frente():
                 flor(t, x + 3, y - 1, FLORES[2 if k % 4 == 1 else 0])
         for k, (a, c) in enumerate(((6.5, 26.5), (13.8, 28.6), (12.6, 35.2), (15, 38.4), (7.8, 22.8), (15, 23))):
             x, y = (round(v) for v in em_px([(a, c)], lado)[0])
-            for g in range(-3, 4):  # planta de folhas em leque
-                for r in range(3, 10):
-                    t.p(x + round(math.sin(g * .45) * r), y - round(math.cos(g * .45) * r * .8),
-                        ("#5da367", "#8cc168")[(g + r) % 2])
-            t.r(x - 3, y, 7, 2, "#234f42")
+            pontuda(t, x, y, 40 + k, 27 if k < 4 else 24)
         x, y = em_px([(10.4, 26)], lado)[0]
-        estatua(t, round(x), round(y))
+        estatua(t, round(x), round(y), lado)
 
     # guarda de fora, com pilares
     for lado in (1, -1):

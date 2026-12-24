@@ -38,7 +38,12 @@ NOITE = np.array(rgba(luz.NOITE)[:3], np.float32)
 CORES = {
     "quente": luz.DEGRAUS,
     "rosa": ((1.0, "#a886c6"), (.76, "#d888bc"), (.5, "#ff96c0")),
+    "branca": luz.BRANCA,
 }
+
+
+POSTES = {"lanterna": praca.poste, "curvo": praca.poste_curvo, "branco": praca.poste_branco}
+BRACO = 1.25  # do pé do poste curvo até a lanterna, em metros
 
 
 def px(gx, gy):
@@ -151,6 +156,11 @@ def bolas():
     return [(x + px_ * i, y + py * i) for (x, y), (px_, py), n, _ in d.BOLAS for i in range(n)]
 
 
+def postes():
+    """(x, y, modelo) de cada poste; sem modelo, é o de lanterna."""
+    return [(x, y, *(modelo or ("lanterna",))) for x, y, *modelo in d.POSTES_OSM + d.POSTES_EXTRAS]
+
+
 def canto(ret):
     """Ponto do pé de uma peça de retângulo."""
     return ret[0], ret[3]
@@ -226,17 +236,20 @@ def contornaveis():
     for nome, faz, lista in (
         ("lixeira", praca.lixeira, d.LIXEIRAS_OSM),
         ("planta", obras.planta, d.PLANTAS), ("bola", obras.bola, bolas()),
-        ("poste", praca.poste, d.POSTES_OSM + d.POSTES_EXTRAS),
     ):
         peca = faz()
         for gx, gy in lista:
             yield nome, peca, gx + .5, gy + 1
+    for gx, gy, modelo in postes():
+        yield "poste", POSTES[modelo](), gx + .5, gy + 1
     for gx, gy, vira in d.BANCOS_OSM:
         yield "banco", praca.banco(vira), gx + .5, gy + 1
     for ret, _ in d.QUIOSQUES:
         yield "quiosque", *do_retangulo(obras.quiosque, ret)
     for x, y in d.MESAS_TAMBAQUI + d.MESAS_BARES:
         yield "mesa_guarda_sol", obras.mesa_guarda_sol(), x, y + 1
+    for i, (x, y) in enumerate(d.MESAS_MADEIRA):
+        yield "mesa_madeira", praca.mesa_madeira(i), x, y + 1
     for ret, *item in cercas():
         if sobe(item[0], ret):
             yield "cerca", *item
@@ -273,13 +286,15 @@ def pocas_de_porta(peca, x, y):
 
 def focos(casas):
     """Poças de luz por cor, em metros: (x, y, raio x, raio y)."""
-    quente = [(x + .5, y + .6, 7, 5.6) for x, y in d.POSTES_OSM + d.POSTES_EXTRAS]
+    quente = [(x + .5 + BRACO * (modelo == "curvo"), y + .6, 7, 5.6) for x, y, modelo in postes() if modelo != "branco"]
+    branca = [(x + .5, y + .6, 7.6, 6) for x, y, modelo in postes() if modelo == "branco"]
     quente += [((x0 + x1) / 2, y1 - 1, 7, 6.4) for x0, _, x1, y1 in d.BARRACAS.values()]
     for casa in casas:
         quente += pocas_de_porta(*casa)
     quente += [((x0 + x1) / 2, y1 + .4, max(2.8, (x1 - x0) / 2 + 1), 2.6) for (x0, _, x1, y1), _ in d.QUIOSQUES]
     quente += [(x + .5, y - .5, 6.5, 4) for x, y in d.REFLETORES_JARDIM]
     quente += [(x + 1, y + .8, 3.2, 2.8) for x, y in d.MESAS_TAMBAQUI + d.MESAS_BARES]
+    quente += [(x + 1, y + .6, 2.6, 2.2) for x, y in d.MESAS_MADEIRA]
     quente += [(-5.5, 9.8, 3.4, 2.4), (11.5, 9.8, 3.4, 2.4)]  # janelas das alas do Teatro
     x0, y0, x1, y1 = d.MONUMENTO
     quente += [((x0 + x1) / 2, y1 + .5, 7, 3.6)]
@@ -287,7 +302,7 @@ def focos(casas):
     largura = x1 - x0
     quente += [(x1 - 2.8, y1 + 8.5, 3.6, 2.9)]
     rosa = [(x1 - 3.6, y1 + 3, 5.4, 4.4), (x0, y1 + 9, 4.2, 3.2), (x0 + largura / 2, y0 + 2.5, 4, 3.4)]
-    return {"quente": quente, "rosa": rosa}
+    return {"quente": quente, "rosa": rosa, "branca": branca}
 
 
 def soma_focos(lista, x0=0, y0=0, larg=LARG, alt=ALT):
@@ -309,12 +324,14 @@ def distancia(soma):
 
 
 def refletores_nas_fachadas(casas):
-    """Luz que sobe pelas fachadas: pega só no prédio, não no chão em volta."""
+    """Luz que sobe pelas fachadas, por cor: pega só no prédio, não no chão em volta."""
     parede = Image.new("L", (LARG, ALT))
     for peca, gx, gy in casas:
         x, y = px(gx, gy)
         parede.paste(255, (x - peca.pe[0], y - peca.pe[1]), peca.im.getchannel("A"))
-    return soma_focos(teatro.luzes_teatro() + lado.luzes_paroquia()) * (np.asarray(parede) > 0)
+    parede = np.asarray(parede) > 0
+    return {"quente": soma_focos(teatro.luzes_teatro() + lado.luzes_paroquia()) * parede,
+            "branca": soma_focos(lado.luzes_altas_paroquia()) * parede}
 
 
 def em_degraus(somas, x0=0, y0=0):
@@ -332,11 +349,13 @@ def em_degraus(somas, x0=0, y0=0):
         dists.append(dist)
         tons.append(tom_da_poca)
     # onde duas cores se encontram vale a mais forte, com uma faixa de mistura no meio
-    perto = np.argmin(dists, 0)
-    saida = np.where(perto[:, :, None] == 0, tons[0], tons[1])
-    mistura = (np.abs(dists[0] - dists[1]) < .12) & (np.maximum(*dists) <= 1)
-    saida[mistura] = (tons[0][mistura] / 2 + tons[1][mistura] / 2).round()
-    return saida
+    dists, tons = np.stack(dists), np.stack(tons)
+    ordem = np.argsort(dists, 0, "stable")[:2]
+    (perto, segunda), (tom_perto, tom_segunda) = (np.take_along_axis(dists, ordem, 0),
+                                                  np.take_along_axis(tons, ordem[..., None], 0))
+    mistura = (segunda - perto < .12) & (segunda <= 1)
+    tom_perto[mistura] = (tom_perto[mistura] / 2 + tom_segunda[mistura] / 2).round()
+    return tom_perto
 
 
 def lisa(somas):
@@ -444,7 +463,8 @@ def montar():
     objetos = list(contornaveis())
     casas = list(edificios())
     somas = {nome: soma_focos(lista) for nome, lista in focos(casas).items()}
-    somas["quente"] += refletores_nas_fachadas(casas)
+    for nome, soma in refletores_nas_fachadas(casas).items():
+        somas[nome] += soma
     # em 256 cores as lajes mudavam de tom; a cor inteira ainda fica leve
     pinta_fundo(objetos, casas, em_degraus(somas)).save(MAPAS / "largo-fundo.png", optimize=True)
     lisa(somas).save(MAPAS / "largo-luz.png", optimize=True)

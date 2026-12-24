@@ -21,7 +21,10 @@ import { Character } from './Character';
  */
 const BODY_STEPS_PER_PX = 16;
 
-/** Figurante: dança, respira, tira foto ou passeia. Nunca conversa. `index` é a ordem dele no mapa. */
+/** De quem está sentado: fora do mapa, onde a Del não chega. Quem a barra é o móvel. */
+const SEATED_BODY: Rect = { x: -1000, y: -1000, width: 0, height: 0 };
+
+/** Figurante: dança, respira, fica sentado, tira foto ou passeia. Nunca conversa. `index` é a ordem dele no mapa. */
 export class Extra extends Character {
   private readonly path: StrollPath | null;
   private stroll: StrollState | null;
@@ -37,6 +40,7 @@ export class Extra extends Character {
     this.movingBody = { ...feetBodyAt(extra) };
     this.path = walkTo && strollPath(extra, walkTo);
     this.stroll = walkTo && startStroll(extra, walkTo);
+    this.setDepth(extra.depth);
     this.animate(0);
     if (!this.stroll) {
       this.faceSide(pose === 'esquerda');
@@ -54,7 +58,7 @@ export class Extra extends Character {
 
   /** O que a Del contorna. É sempre o mesmo objeto e acompanha a posição. */
   get feetBody(): Rect {
-    return this.movingBody;
+    return this.extra.isSeated ? SEATED_BODY : this.movingBody;
   }
 
   /** Anda, se for de andar. Vale também fora da tela. */

@@ -4,7 +4,7 @@ import { openWorld, readFrame } from './helpers';
 import { serveTestMap, TEST_MAP, type TestExtra } from './testMap';
 
 const { start } = TEST_MAP;
-const SHEET_COLUMNS = 21;
+const SHEET_COLUMNS = 27;
 
 async function openWith(page: Page, extras: readonly TestExtra[]): Promise<void> {
   await serveTestMap(page, [], undefined, {}, extras);
@@ -102,6 +102,19 @@ test('o figurante barra a passagem, sem indicador nem conversa', async ({ page }
     prompted: null,
     greeters: [],
   });
+});
+
+test('quem está sentado respira e não barra a passagem', async ({ page }) => {
+  const x = start.x + 30;
+  await openWith(page, [
+    { x, y: start.y, pessoa: 4, pose: 'esquerda', danca: false, sentado: true, ordem: start.y + 10 },
+  ]);
+  for (const column of [25, 26]) {
+    await expect.poll(() => readColumn(page), { intervals: [50] }).toBe(column);
+  }
+  await page.keyboard.down('ArrowRight');
+  await expect.poll(async () => (await readFrame(page)).player.x).toBeGreaterThan(x + 12);
+  await page.keyboard.up('ArrowRight');
 });
 
 test('a Del segue atrás de quem anda sem atravessar nem engasgar', async ({ page }) => {

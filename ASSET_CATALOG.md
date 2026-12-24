@@ -38,7 +38,7 @@ Todos os quadros da Del ficam em uma folha só: `public/assets/sprites/del/del-s
 | Del para a direita | Linha 2 | `del-right.txt`, `del-side.txt` | aprovado |
 | Del de costas | Linha 3 | `del-back.txt` | aprovado |
 | Personagens que conversam, de frente (64 × 448, 2 colunas × 8 linhas) | `public/assets/sprites/npcs/npcs-sheet.png` | `assets-src/sprites/npcs/` (`build.py` gera a folha) | aprovado |
-| Figurantes: 20 pessoas de frente, costas e lado direito, dançando, caminhando e tirando foto (672 × 1120, 21 colunas × 20 linhas; colunas em `build.py`) | `public/assets/sprites/figurantes/figurantes-sheet.png` | `assets-src/sprites/figurantes/` (`build.py` gera a folha) | aprovado |
+| Figurantes: 20 pessoas de frente, costas e lado direito, dançando, caminhando, tirando foto e sentadas (864 × 1120, 27 colunas × 20 linhas; colunas em `build.py`) | `public/assets/sprites/figurantes/figurantes-sheet.png` | `assets-src/sprites/figurantes/` (`build.py` gera a folha) | aprovado; poses sentadas aguardam aprovação |
 | Banda Casa de Abelha: vocalista, baterista, guitarra e baixo (256 × 224, 4 colunas × 4 linhas) | `public/assets/sprites/banda/banda-sheet.png` | `assets-src/sprites/banda/build.py` | aprovado em 24/12/2026 |
 | Fundo da tela inicial (480 × 270) | `public/assets/ui/titulo-fundo.png` | `assets-src/telas/titulo.py` | aprovado em 24/12/2026 |
 
@@ -74,12 +74,12 @@ Desenhado por código em `assets-src/tilesets/arte/` e montado por `assets-src/t
 | `casario.py` | Telha de barro, cores comuns e a frente do Manauara House (sem letreiro) |
 | `costas.py` | Casas e bares da Rua Costa Azevedo vistos por trás: telhado e, em objeto à parte, a beira com platibanda, toldo, degraus e arandelas |
 | `predios.py` | Partes comuns de fachada e telhado, frente do Tambaqui de Boa (sem letreiro) e a pedra da Paróquia |
-| `teatro.py` | Teatro Amazonas de frente, calçada em volta dele, jardins, escadaria dupla e muro redondo com nicho. Referência: foto da frente enviada pela Delciane em 23/12/2026 |
-| `lado.py` | Prédios de frente para o Largo, com a fachada inclinada na borda do lote: Rua 10 de Julho (casarões e Paróquia) e Rua José Clemente (casarões, dois bares, Tambaqui de Boa e Manauara House) |
+| `teatro.py` | Teatro Amazonas de frente, em salmão claro com refletores no pé das colunas (Etapa 7), calçada em volta dele, jardins com duas estátuas de bronze de pose própria e plantas pontudas, escadaria dupla e muro redondo com nicho. Referência: foto da frente enviada pela Delciane em 23/12/2026 |
+| `lado.py` | Prédios de frente para o Largo, com a fachada inclinada na borda do lote: Rua 10 de Julho (casarões e Paróquia) e Rua José Clemente (casarões, dois bares, Tambaqui de Boa e Manauara House). Etapa 7: relógio azul e luz branca no alto da Paróquia |
 | `barracas.py` | As duas barracas e o fio de lâmpadas |
-| `praca.py` | Árvore, banco, lixeira, poste, mesa dos amigos |
-| `monumento.py` | Monumento do Largo pela foto da Delciane: degraus no chão e, em objeto à parte, bacia, pedestal e esculturas de bronze |
+| `praca.py` | Árvore, banco, lixeira, mesa dos amigos, três postes (lanterna, curvo e alto de luz branca) e mesa dobrável de madeira com duas cadeiras vazias (Etapa 7) |
+| `monumento.py` | Monumento do Largo pela foto da Delciane: degraus no chão e, em objeto à parte, bacia, pedestal e esculturas de bronze, com a do alto acesa (Etapa 7) |
 | `obras.py` | Palco, quiosques, muros, grades, folhagem, bolas de pedra, guarda-sóis e refletores |
-| `luz.py` | Cores da noite e das poças de luz |
+| `luz.py` | Cores da noite e das poças de luz, quente e branca |
 
 Para gerar de novo: `python3 assets-src/tiled/gerar_planta.py` (Python 3 com Pillow e numpy). O resultado vai para `public/assets/maps/`; o contrato está em `ARCHITECTURE.md`.

@@ -1,6 +1,7 @@
 """Objetos da praça: árvore, banco, lixeira, poste e mesa."""
 import math
 
+import numpy as np
 from PIL import Image
 
 from base import Peca, Tela, rgba, sorte
@@ -11,6 +12,7 @@ FOLHA = ("#17333f", "#1f5049", "#2f7455", "#4f9a5c", "#8cc168")
 CASCA = ("#38243a", "#5b3b43", "#80574c", "#a87c60")
 FERRO = ("#1c1f38", "#2f3558", "#4c5680", "#7f8bb0")
 VERDE = ("#1d4a44", "#2f7458", "#4d9d6c", "#8fcf8c")
+GLOBO = ("#a9bfe0", "#d8e8fa", "#ffffff")  # luz branca
 PINTADA = ("#2a2440", "#3f3a5c", "#5c5a80", "#6d7299", "#959dbd")  # cadeiras
 PEDRA = ("#54566c", "#84848f", "#a8a5a6", "#c6c0b8", "#ebe2d0")
 
@@ -142,23 +144,45 @@ def lixeira():
     return Peca(t.im, (8, 20), None, (0, -1, 8, 3))
 
 
+def haste(t, m, topo, chao):
+    """Pé e haste de ferro dos postes, com anéis. `topo` e `chao` são linhas da imagem."""
+    for y, meia, alto in ((chao - 4, 5, 4), (chao - 12, 4, 8), (chao - 18, 3, 6)):
+        t.r(m - meia, y, 2 * meia, alto, FERRO[1])
+    t.r(m - 4, chao - 12, 2, 8, FERRO[2])
+    for y, meia in ((chao - 4, 5), (chao - 12, 4)):
+        t.r(m - meia, y, 2 * meia, 1, FERRO[3])
+    t.r(m - 3, chao - 18, 1, 6, FERRO[3])
+    t.r(m - 2, topo, 4, chao - 18 - topo, FERRO[1])
+    t.r(m - 2, topo, 1, chao - 18 - topo, FERRO[3])
+    t.r(m + 1, topo, 1, chao - 18 - topo, FERRO[0])
+    for y in range(chao - 22, topo + 4, -16):
+        t.r(m - 3, y, 6, 2, FERRO[2])
+        t.r(m - 3, y + 2, 6, 1, FERRO[0])
+
+
+def com_halo(t, b, pe, focos, cor, forte=46):
+    """Põe o clarão em volta das lâmpadas e fecha a peça. `focos` são os centros das lâmpadas na imagem."""
+    m = 20  # folga para o clarão não ser cortado
+    forca = np.zeros((t.h + m, t.w + 2 * m), int)
+    y, x = np.mgrid[0:t.h + m, 0:t.w + 2 * m]
+    for cx, cy in focos:
+        r2 = (x - cx - m) ** 2 + (y - cy - m) ** 2
+        forca = np.maximum(forca, np.where(r2 < 260, forte, np.where(r2 < 640, round(forte * .57), 0)))
+    halo = np.zeros((*forca.shape, 4), np.uint8)
+    halo[forca > 0] = rgba(cor)
+    halo[..., 3] = forca
+    brilho = Image.fromarray(halo)
+    brilho.alpha_composite(b.im, (m, m))
+    corpo = Image.new("RGBA", brilho.size)
+    corpo.paste(t.im, (m, m))
+    return Peca(corpo, (pe[0] + m, pe[1] + m), brilho, (0, -2, 10, 4))
+
+
 def poste():
     """Poste de ferro com lanterna, 5 tiles de altura."""
     t, b = Tela(24, 88), Tela(24, 88)
     m = 12
-    t.r(m - 5, 80, 10, 4, FERRO[1])
-    t.r(m - 5, 80, 10, 1, FERRO[3])
-    t.r(m - 4, 72, 8, 8, FERRO[1])
-    t.r(m - 4, 72, 2, 8, FERRO[2])
-    t.r(m - 4, 72, 8, 1, FERRO[3])
-    t.r(m - 3, 66, 6, 6, FERRO[1])
-    t.r(m - 3, 66, 1, 6, FERRO[3])
-    t.r(m - 2, 25, 4, 41, FERRO[1])
-    t.r(m - 2, 25, 1, 41, FERRO[3])
-    t.r(m + 1, 25, 1, 41, FERRO[0])
-    for y in (30, 46, 62):
-        t.r(m - 3, y, 6, 2, FERRO[2])
-        t.r(m - 3, y + 2, 6, 1, FERRO[0])
+    haste(t, m, 25, 84)
     t.r(m - 5, 23, 10, 2, FERRO[2])  # apoio da lanterna
     t.r(m - 4, 25, 8, 1, FERRO[1])
     t.r(m - 6, 8, 12, 2, FERRO[2])
@@ -173,16 +197,61 @@ def poste():
         if 12 <= y <= 19:
             b.r(m - 2, y, 4, 1, LUZ[3])
     t.contorna()
-    halo = Tela(60, 88 + 20)
-    for y in range(-26, 27):
-        for x in range(-26, 27):
-            forca = 46 if x * x + y * y < 260 else 26 if x * x + y * y < 640 else 0
-            if forca:
-                halo.px[30 + x, 36 + y] = rgba(LUZ[1], forca)
-    halo.im.alpha_composite(b.im, (18, 20))
-    corpo = Tela(60, 108)
-    corpo.im.paste(t.im, (18, 20))
-    return Peca(corpo.im, (30, 105), halo.im, (0, -2, 10, 4))
+    return com_halo(t, b, (m, 85), [(m, 16)], LUZ[1])
+
+
+def poste_curvo():
+    """Haste que se curva para a direita, com a lanterna pendurada na ponta."""
+    t, b = Tela(40, 92), Tela(40, 92)
+    m, raio, ponta = 9, 10, 29
+    haste(t, m, 14, 88)
+    for k in range(181):  # volta do braço, com ferro de 3 px
+        a = math.pi * k / 180
+        x, y = m + raio - math.cos(a) * raio, 14 - math.sin(a) * raio
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                t.p(round(x) + dx, round(y) + dy, FERRO[1])
+    for k in range(181):
+        a = math.pi * k / 180
+        t.p(round(m + raio - math.cos(a) * (raio + 1)), round(14 - math.sin(a) * (raio + 1)), FERRO[3])
+    t.r(ponta - 1, 14, 2, 4, FERRO[2])  # argola
+    t.r(ponta - 2, 18, 4, 2, FERRO[3])
+    t.r(ponta - 4, 20, 8, 2, FERRO[2])
+    t.r(ponta - 5, 22, 10, 2, FERRO[1])
+    t.r(ponta - 5, 22, 10, 1, FERRO[3])
+    t.r(ponta - 4, 24, 8, 11, FERRO[0])
+    t.r(ponta - 3, 35, 6, 1, FERRO[2])
+    t.r(ponta - 1, 36, 2, 2, FERRO[1])
+    for y in range(24, 35):
+        f = 1 if y > 31 else 0
+        b.r(ponta - 3 + f, y, 6 - 2 * f, 1, LUZ[1 if y in (24, 34) else 2])
+        if 26 <= y <= 31:
+            b.r(ponta - 2, y, 4, 1, LUZ[3])
+    t.contorna()
+    return com_halo(t, b, (m, 89), [(ponta, 29)], LUZ[1])
+
+
+def poste_branco():
+    """Poste alto e fino, com dois globos de luz branca."""
+    t, b = Tela(40, 112), Tela(40, 112)
+    m = 20
+    haste(t, m, 14, 108)
+    t.r(m - 1, 11, 2, 3, FERRO[3])
+    t.r(m - 12, 19, 24, 2, FERRO[2])  # travessa
+    t.r(m - 12, 19, 24, 1, FERRO[3])
+    for lado in (-1, 1):
+        for k in range(6):  # mão francesa
+            t.r(m + lado * (2 + k) - 1, 27 - k, 2, 2, FERRO[1])
+        x = m + lado * 11
+        t.r(x - 3, 17, 6, 2, FERRO[1])
+        t.r(x - 3, 17, 6, 1, FERRO[3])
+        for y, meia in enumerate((2, 4, 5, 5, 5, 5, 5, 4, 3)):
+            t.r(x - meia, 8 + y, 2 * meia, 1, FERRO[0])
+            b.r(x - meia, 8 + y, 2 * meia, 1, GLOBO[1 if y < 7 else 0])
+            if 1 <= y <= 5:
+                b.r(x - meia + 1, 8 + y, 2 * meia - 3, 1, GLOBO[2])
+    t.contorna()
+    return com_halo(t, b, (m, 109), [(m - 11, 12), (m + 11, 12)], GLOBO[1], 32)
 
 
 def cadeira(t, x, y, vira):
@@ -227,3 +296,45 @@ def mesa_amigos():
     t.r(32, 21, 5, 2, "#e0a050")
     t.contorna()
     return Peca(t.im, (2, 47), None, (32, -8, 33, 12))
+
+
+def cadeira_madeira(t, x, y, vira):
+    """Cadeira dobrável de ripas vista de lado, com pés cruzados; `vira` põe o encosto à direita."""
+    def r(a, b, w, h, c):
+        t.r(x + (14 - a - w if vira else a), y + b, w, h, c)
+    for k in range(10):  # pés em X
+        r(2 + k * 8 // 9, 13 + k, 2, 1, TABUA[1])
+        r(11 - k * 8 // 9, 13 + k, 2, 1, TABUA[2])
+    r(0, -3, 3, 13, TABUA[2])  # encosto
+    r(0, -3, 1, 13, TABUA[4])
+    r(0, -3, 3, 1, TABUA[4])
+    for b in (1, 5):
+        r(0, b, 3, 1, TABUA[0])
+    r(1, 9, 12, 4, TABUA[3])  # assento
+    r(1, 9, 12, 1, TABUA[4])
+    for a in (4, 8):
+        r(a, 10, 1, 2, TABUA[2])
+    r(1, 12, 12, 1, TABUA[1])
+
+
+def mesa_madeira(i=0):
+    """Mesa dobrável de 2 x 1 com uma cadeira de cada lado, sem guarda-sol. Os assentos ficam vazios."""
+    w, h, m = 64, 42, 32
+    t, b = Tela(w, h), Tela(w, h)
+    cadeira_madeira(t, 8, h - 26, False)
+    cadeira_madeira(t, 42, h - 26, True)
+    for k in range(12):  # pés em X
+        t.r(m - 8 + k, h - 15 + k, 2, 1, TABUA[0])
+        t.r(m + 6 - k, h - 15 + k, 2, 1, TABUA[1])
+    t.r(m - 10, h - 25, 20, 9, TABUA[3])  # tampo de ripas
+    t.r(m - 10, h - 25, 20, 1, TABUA[4])
+    for y in (22, 19):
+        t.r(m - 10, h - y, 20, 1, TABUA[2])
+    t.r(m - 10, h - 16, 20, 2, TABUA[1])
+    copo(t, m - (8 if i % 2 else 9), h - 25, "va"[i % 2])
+    copo(t, m + 4, h - 26, "av"[i // 2 % 2])
+    t.r(m - 1, h - 27, 3, 5, "#e8d8b0")  # vela em um copo
+    t.contorna()
+    b.r(m - 1, h - 27, 3, 5, LUZ[1])
+    b.r(m, h - 30, 1, 4, LUZ[3])
+    return Peca(t.im, (16, h - 3), b.im, (16, -4, 26, 8))

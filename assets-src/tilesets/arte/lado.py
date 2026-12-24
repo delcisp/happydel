@@ -18,6 +18,8 @@ from predios import (AZUL, BRANCO, CREME, FOLHAS, PEDRA, agua, balaustrada, cant
 
 A = 14  # px que a fachada reserva para o frontão
 DEGRAU = 7  # px que os degraus avançam na calçada
+RELOGIO = ("#1c3f9a", "#2f6fe0", "#4f95f5", "#a8d4ff", "#ffffff")  # disco azul aceso
+BORDA_ACESA = "#f4f2ea"
 ARDOSIA = ("#343a58", "#48506e", "#5d6885", "#75829c", "#a0abb8")
 
 
@@ -216,8 +218,12 @@ def frente_da_nave():
         t.im.paste((0, 0, 0, 0), (i, 0, i + 1, topo))
         for k, c in enumerate((4, 4, 4, 3, 3, 1, 0)):
             t.p(i, topo + k, PEDRA[c])
+            if k < 4:  # a borda recebe o refletor
+                b.px[i, topo + k] = rgba(BORDA_ACESA, 190 - 40 * k)
     t.r(eixo - 1, 0, 4, 22, PEDRA[4])  # cruz
     t.r(eixo - 6, 6, 14, 4, PEDRA[4])
+    b.r(eixo - 1, 0, 4, 22, PEDRA[4])
+    b.r(eixo - 6, 6, 14, 4, PEDRA[4])
     # rosácea
     cy = y + 4
     for r, c in ((23, PEDRA[0]), (22, PEDRA[4]), (19, PEDRA[1]), (18, PEDRA[0])):
@@ -262,9 +268,12 @@ def face_da_torre(larg, frontal):
     if frontal:
         for r, c in ((13, PEDRA[0]), (12, PEDRA[4]), (10, PEDRA[1])):
             disco(t, cx, SINOS - 74, r, c)
-        disco(b, cx, SINOS - 74, 9, LUZ[3])
-        b.r(cx - 1, SINOS - 81, 2, 8, CONTORNO)
-        b.r(cx, SINOS - 74, 5, 2, CONTORNO)
+        for r, c in ((10, RELOGIO[0]), (9, RELOGIO[1]), (6, RELOGIO[2])):
+            disco(b, cx, SINOS - 74, r, c)
+        for x, y in ((-1, -9), (-1, 7), (-9, -1), (7, -1)):  # quartos de hora
+            b.r(cx + x, SINOS - 74 + y, 2, 2, RELOGIO[3])
+        b.r(cx - 1, SINOS - 80, 2, 7, RELOGIO[4])
+        b.r(cx, SINOS - 74, 5, 2, RELOGIO[4])
         janela_pedra(t, b, cx, SINOS - 40, 18, 28, True)
     t.r(0, SINOS - 6, larg, 6, PEDRA[1])
     return t.im, b.im
@@ -332,10 +341,15 @@ def paroquia_lado():
             lapis.line((u, v), fill=rgba(ARDOSIA[max(tom - 1, 0)]))
     lapis.line(((xa, yb), ponta), fill=rgba(ARDOSIA[4]), width=2)
     lapis.line(((xa, ya), (xa, yb), (xb, yb)), fill=rgba(PEDRA[4]), width=3)
+    aceso = ImageDraw.Draw(brilho)
+    aceso.line(((xa, ya), (xa, yb), (xb, yb)), fill=rgba(BORDA_ACESA, 190), width=2)
+    aceso.line(((xa, yb), ponta), fill=rgba(BORDA_ACESA, 90))
     t = Tela(w, h)
     x, y = ponta
     t.r(x - 1, y - 18, 3, 20, PEDRA[4])
     t.r(x - 5, y - 13, 11, 3, PEDRA[4])
+    ImageDraw.Draw(brilho).rectangle((x - 1, y - 18, x + 1, y), fill=rgba(PEDRA[4]))
+    ImageDraw.Draw(brilho).rectangle((x - 5, y - 13, x + 5, y - 11), fill=rgba(PEDRA[4]))
     for cy, meia in ((eixo, 26), (eixo - 58, 15), (eixo + 58, 15)):
         degraus(t, cy - meia, cy + meia, PEDRA)
     im.alpha_composite(t.im)
@@ -349,3 +363,10 @@ def luzes_paroquia():
     eixo = sum(d.PAROQUIA["porta_rua"][1::2]) / 2
     return [(x0 + 1.5, eixo - 1.5, 3, 6), (x0 + 4.5, eixo - 5, 3.2, 4), (x0 + 1.5, y1 - 4, 3, 3.6),
             (x0 + 5.5, y1 - 8, 2.6, 3), (x0 + 7.5, y1 - 10.5, 2, 2.4)]
+
+
+def luzes_altas_paroquia():
+    """Luz branca do alto: triângulo da frente e base da ponta da torre."""
+    x0, _, _, y1 = d.PAROQUIA["lote"]
+    eixo = sum(d.PAROQUIA["porta_rua"][1::2]) / 2
+    return [(x0 + 6.6, eixo - 7.6, 2, 2.4), (x0 + 5.8, eixo - 2.2, 1.4, 2.6), (x0 + 10.6, y1 - 11.4, 2.4, 2.4)]

@@ -1,5 +1,12 @@
 # Changelog
 
+## Etapa 7: cenário (em revisão)
+- Luz: estátua do monumento acesa, fachada do Teatro mais clara com a luz subindo pelas colunas, torre da igreja iluminada e relógio azul.
+- Postes misturados: sete curvos com lanterna na Rua José Clemente e seis altos de luz branca do lado da igreja.
+- Seis mesas de madeira na calçada, no Tambaqui de Boa, no bar verde e no Manauara House.
+- Jardim do Teatro com estátuas em pedestais e plantas pontudas.
+- 41 pessoas sentadas, nas mesas dos bares e nos bancos da praça. Tudo a pedido da Delciane em 24/12/2026.
+
 ## Etapa 6: abertura (aprovada em 24/12/2026)
 - Cena animada no mapa: o carro chega à Paróquia, as duas falas, a Del desce, o carro vai embora e ela anda até o Largo.
 - Carro prata sem marca, retratos do motorista e da Del e caixa de fala sem escolhas.
