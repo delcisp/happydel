@@ -7,6 +7,7 @@
 - Casas, bares e Paróquia dos lados esquerdo e direito virados para o Largo, e quatro árvores a menos, a pedido da Delciane.
 - Rua Costa Azevedo com casas e três bares, sem área verde, a pedido da Delciane.
 - Correções pedidas pela Delciane em 24/12/2026: Teatro e monumento refeitos pelas fotos dela, e casas e bares da Rua Costa Azevedo de frente para o Largo, vistos por trás.
+- Bancos virados para dentro do Largo, a pedido da Delciane.
 - A câmera se afasta em frente ao Teatro e ao monumento, para mostrá-los inteiros.
 - Noite com poças de luz pintadas nas imagens. A pedido da Delciane, 16 postes a mais e refletores no monumento, no Teatro e na Paróquia. A Del muda de cor conforme a luz do lugar.
 

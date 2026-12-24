@@ -1,5 +1,7 @@
-"""Objetos da praça: árvore, banco, lixeira, poste, mesa e monumento."""
+"""Objetos da praça: árvore, banco, lixeira, poste e mesa."""
 import math
+
+from PIL import Image
 
 from base import Peca, Tela, rgba, sorte
 from barracas import TABUA, copo
@@ -58,21 +60,59 @@ def arvore(semente=0):
     return Peca(t.im, (45, 98), None, (0, -4, 40, 13))
 
 
-def banco():
-    """Ripas de madeira em pés de ferro."""
+def banco(vira):
+    """Ripas de madeira em pés de ferro. `vira` é para onde olha quem senta: baixo, cima, esquerda ou direita."""
+    if vira in ("esquerda", "direita"):
+        return banco_de_lado(vira == "esquerda")
     t = Tela(24, 20)
-    for y, c in ((1, 4), (4, 3), (7, 3)):
-        t.r(1, y, 22, 2, TABUA[c])
-        t.r(1, y + 2, 22, 1, TABUA[0])
-    t.r(1, 10, 22, 3, TABUA[4])
-    t.r(1, 12, 22, 1, TABUA[2])
-    t.r(1, 13, 22, 1, TABUA[0])
-    for x in (2, 19):
-        t.r(x, 1, 1, 9, FERRO[2])
-        t.r(x, 14, 3, 5, FERRO[1])
-        t.r(x, 14, 1, 5, FERRO[2])
+    if vira == "cima":  # assento atrás, encosto de costas para quem vê
+        t.r(1, 1, 22, 2, TABUA[4])
+        t.r(1, 3, 22, 1, TABUA[1])
+        for y in (5, 8, 11):
+            t.r(1, y, 22, 2, TABUA[2])
+            t.r(1, y, 22, 1, TABUA[3])
+            t.r(1, y + 2, 22, 1, TABUA[0])
+        for x in (4, 18):  # ferros que seguram o encosto por trás
+            t.r(x, 4, 2, 15, FERRO[1])
+            t.r(x, 4, 1, 15, FERRO[2])
+    else:
+        for y, c in ((1, 4), (4, 3), (7, 3)):
+            t.r(1, y, 22, 2, TABUA[c])
+            t.r(1, y + 2, 22, 1, TABUA[0])
+        t.r(1, 10, 22, 3, TABUA[4])
+        t.r(1, 12, 22, 1, TABUA[2])
+        t.r(1, 13, 22, 1, TABUA[0])
+        for x in (2, 19):
+            t.r(x, 1, 1, 9, FERRO[2])
+            t.r(x, 14, 3, 5, FERRO[1])
+            t.r(x, 14, 1, 5, FERRO[2])
     t.contorna()
     return Peca(t.im, (12, 18), None, (0, -1, 13, 4))
+
+
+def banco_de_lado(espelha):
+    """Visto de cima e de lado: encosto à esquerda e assento à direita, ou o contrário."""
+    t = Tela(17, 34)
+    for y in (12, 28):  # pés da frente e de trás
+        t.r(3, y, 2, 5, FERRO[1])
+        t.r(13, y, 2, 5, FERRO[1])
+        t.r(13, y, 1, 5, FERRO[2])
+    t.r(5, 8, 10, 20, TABUA[4])  # assento, com as ripas ao comprido
+    for x in (8, 11):
+        t.r(x, 8, 1, 20, TABUA[1])
+    t.r(14, 8, 1, 20, TABUA[3])
+    t.r(5, 8, 1, 20, TABUA[1])  # sombra do encosto
+    t.r(5, 28, 10, 2, TABUA[2])
+    t.r(5, 29, 10, 1, TABUA[0])
+    t.r(1, 1, 2, 20, TABUA[4])  # alto do encosto
+    t.r(3, 1, 2, 20, TABUA[3])
+    t.r(1, 21, 4, 8, TABUA[2])  # ponta do encosto, com as três ripas
+    for y in (23, 26):
+        t.r(1, y, 4, 1, TABUA[0])
+    t.r(4, 20, 1, 11, FERRO[2])
+    t.contorna()
+    im = t.im.transpose(Image.Transpose.FLIP_LEFT_RIGHT) if espelha else t.im
+    return Peca(im, (8, 32), None, (0, -9, 9, 13))
 
 
 def lixeira():

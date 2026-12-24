@@ -224,13 +224,15 @@ def contornaveis():
     for i, (gx, gy, tam) in enumerate(d.ARVORES_OSM):
         yield "arvore", (praca.arvore if tam == 1 else obras.arvore_grande)(i), gx + .5, gy + 1
     for nome, faz, lista in (
-        ("banco", praca.banco, d.BANCOS_OSM), ("lixeira", praca.lixeira, d.LIXEIRAS_OSM),
+        ("lixeira", praca.lixeira, d.LIXEIRAS_OSM),
         ("planta", obras.planta, d.PLANTAS), ("bola", obras.bola, bolas()),
         ("poste", praca.poste, d.POSTES_OSM + d.POSTES_EXTRAS),
     ):
         peca = faz()
         for gx, gy in lista:
             yield nome, peca, gx + .5, gy + 1
+    for gx, gy, vira in d.BANCOS_OSM:
+        yield "banco", praca.banco(vira), gx + .5, gy + 1
     for ret, _ in d.QUIOSQUES:
         yield "quiosque", *do_retangulo(obras.quiosque, ret)
     for x, y in d.MESAS_TAMBAQUI + d.MESAS_BARES:
