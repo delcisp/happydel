@@ -232,7 +232,7 @@ PONTOS = {
     # Quem conversa. A posição em volta da mesa é estimada: três atrás dela e um na ponta.
     "npc_maria_gabriela": (-71.25, 89), "npc_beatriz_lorena": (-69.5, 89),
     "npc_isabele": (-67.75, 89), "npc_wesley": (-66.75, 91.75),
-    "npc_luiz_felipe": (-70, 60), "npc_marcos": (6, 15.5),
+    "npc_luiz_felipe": (-70, 60), "npc_marcos": (6, 14.5),
     "npc_vendedora_boa": (-66, 103.875), "npc_vendedora_momo": (-60, 103.875),
 }
 ROTULOS = {

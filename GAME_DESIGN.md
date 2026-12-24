@@ -55,7 +55,7 @@ Restaurante na fileira do Manauara House, no lugar da casa branca e azul (decis�
 - A Del não come nem compra: ouve o convite e segue (confirmado pela Delciane).
 
 ## Marcos
-Em frente ao Teatro Amazonas. Parecido com o Wesley, com barba e óculos, vestido de guia turístico (óculos do Marcos, e não do Wesley: decisão da Delciane em 23/12/2026). Del não pode aceitar o convite nem entrar no Teatro.
+Em frente ao Teatro Amazonas. Parecido com o Wesley, com óculos e sem barba, vestido de guia turístico (decisões da Delciane em 23 e 24/12/2026: os óculos são dele, e não do Wesley). Del não pode aceitar o convite nem entrar no Teatro.
 - "Ei! vem assistir eu guiando os turistas a conhecer o teatro, prometo falar em Frances"
 
 ## Barracas

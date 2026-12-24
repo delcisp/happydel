@@ -1,4 +1,4 @@
-# Marcos: parecido com o Wesley, com barba e óculos. Roupa de guia turístico: chapéu de aba, colete com
+# Marcos: parecido com o Wesley, com óculos e sem barba. Roupa de guia turístico: chapéu de aba, colete com
 # bolsos, polo verde, calça azul-escura, botas e crachá liso.
 color D 8a5138 pele, sombra funda
 color d cb8f6c pele, sombra
@@ -31,7 +31,7 @@ layer pants_m shoes_m
 layer neck@0,-2 arm_m sleeve_m ~arm_m ~sleeve_m tee_m vest
 detail badge
 layer face_m@0,-2
-detail beard glasses@0,-2
+detail glasses@0,-2
 layer side ~side
 layer hat
 
@@ -72,15 +72,6 @@ hHq.
 HHq.
 Hq..
 q...
-part beard 11 20
-H.........H
-H.........H
-HH.......HH
-HHhHHHHHhHH
-HHHhHHHhHHH
-.HHhmmmhHH.
-.qHHhhhHHq.
-..qHHHHHq..
 part glasses 9 20
 ..ffff...ffff..
 ffWeeWfffWeeWff
