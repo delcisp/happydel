@@ -1,0 +1,4 @@
+# O nome destes arquivos muda quando o conteúdo muda, então podem ficar guardados por um ano.
+# Só .js: as imagens de public/assets mantêm o nome e, com esta regra, ficariam desatualizadas.
+/assets/*.js
+  Cache-Control: public, max-age=31536000, immutable

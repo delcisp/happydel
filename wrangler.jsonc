@@ -1,0 +1,11 @@
+{
+  // Plano de publicação no Cloudflare, para a Etapa 9. Este arquivo sozinho não publica nada.
+  // Passo a passo em docs/deploy.md.
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "happydel",
+  "compatibility_date": "2026-12-23",
+  // Só arquivos estáticos: sem código de servidor.
+  "assets": {
+    "directory": "./dist"
+  }
+}
