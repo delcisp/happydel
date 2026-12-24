@@ -1,8 +1,8 @@
 # Bugs
 
-BUG-01, BUG-02 e BUG-04: verificação da Etapa 2, em 23/12/2026. BUG-03, BUG-05 e BUG-06: Etapa 3, em 24/12/2026. Tudo na versão de produção (`npm run preview`), Chromium 159 sem janela, Linux.
+BUG-01, BUG-02 e BUG-04: verificação da Etapa 2, em 23/12/2026. BUG-03, BUG-05 e BUG-06: Etapa 3, em 24/12/2026. BUG-07 a BUG-09: planta em blocos da Etapa 4, em 24/12/2026. Tudo na versão de produção (`npm run preview`), Chromium 159 sem janela, Linux.
 
-Nenhum bug impede o uso. BUG-01, BUG-03 e BUG-04 foram corrigidos e têm teste automático; falta confirmar o BUG-01 em um monitor real e o BUG-04 em um Mac. O BUG-02 continua aberto e só afeta computador sem WebGL. BUG-05 e BUG-06 foram corrigidos.
+Nenhum bug impede o uso. BUG-01, BUG-03 e BUG-04 foram corrigidos e têm teste automático; falta confirmar o BUG-01 em um monitor real e o BUG-04 em um Mac. O BUG-02 continua aberto e só afeta computador sem WebGL. BUG-05 e BUG-06 foram corrigidos. BUG-07 a BUG-09 foram corrigidos.
 
 ## BUG-01: em tela cheia com escala de 175%, o jogo fica um tamanho menor do que caberia (corrigido)
 - **Gravidade:** baixa (visual).
@@ -57,3 +57,29 @@ Nenhum bug impede o uso. BUG-01, BUG-03 e BUG-04 foram corrigidos e têm teste a
 - **Passos:** abrir o jogo e olhar o canto superior esquerdo do título.
 - **Esperado:** "Etapa 3".
 - **Causa:** texto fixo em `src/ui/titleScreen.ts`, linha 21.
+
+## BUG-07: atrás de objetos altos, a Del aparece pela metade na frente deles (corrigido)
+- **Gravidade:** média (visual). Não trava nem atravessa a colisão.
+- **Passos:** andar até logo atrás (acima, na tela) de uma das duas barracas (-66, 98,9) e (-60, 98,9), do quiosque a leste (28, 57,6), do quiosque menor (-38, 100,4), de um poste (3,5, 53,9) ou de um tronco (14,5, 53,9). Posições em metros da planta.
+- **Esperado:** o objeto cobre a Del, que está atrás dele.
+- **Obtido:** nas barracas, o toldo cobre o tronco e a cabeça, mas pernas e pés aparecem por cima do painel escuro; nos quiosques, os pés aparecem sobre o telhado. No poste, o cano passa na frente do rosto e por trás do corpo. No tronco, as pernas aparecem na frente.
+- **Causa provável:** em `gerar_planta.py`, uma ou mais linhas desses objetos vão para `blocos_baixo` acima da base que tem colisão. A Del pisa nelas e é desenhada por cima; só o que está em `blocos_alto` a cobre.
+- **Correção:** esses objetos saíram das camadas de tiles. Cada um é desenhado pela linha do chão em que se apoia, assim como a Del.
+- **Reteste em 24/12/2026:** certo atrás e na frente de barracas, quiosques, poste, tronco, guarda-sol, monumento, palco e banco, em capturas ampliadas.
+
+## BUG-08: terrenos azuis entre prédios parecem chão, mas são parede (corrigido)
+- **Gravidade:** baixa (visual, só da planta).
+- **Passos:** na Rua Barroso, ir a (-73, -3,5) e apertar para cima; ou ir a (-71,4, 63), abaixo do Tambaqui, e apertar para a esquerda.
+- **Esperado:** algo visível que explique a parada.
+- **Obtido:** ela para diante de um piso azul liso, com a mesma malha das calçadas. Acontece também em (51, 4 a 6), (-47 a -37, 114) e (29 a 35, 114).
+- **Causa provável:** a cor `lote` do fundo tem colisão, mas nenhum muro ou objeto por cima.
+- **Correção:** esses terrenos têm mureta na beirada e telhado atrás.
+
+## BUG-09: placas de nome cobrem a Del, e a da mesa fica longe da mesa (corrigido)
+- **Gravidade:** baixa (as placas são só da planta).
+- **Passos:** parar em (14, 68,7), sobre "Del começa aqui"; ir até a mesa dos amigos.
+- **Esperado:** placa ao lado do lugar, fora de onde a Del anda.
+- **Obtido:** a placa tapa as pernas dela (também em "Público" e "Caipirinha da Morena"); "Mesa dos amigos" está no meio da rua, uns 7 m abaixo da mesa.
+- **Causa:** posições de `ROTULOS` em `largo_dados.py`; as placas são desenhadas por cima de tudo.
+- **Correção:** as placas ficam no chão, embaixo da Del.
+- **Reteste em 24/12/2026:** nenhuma placa cobre mais a Del. A da mesa continua 5,5 m abaixo da mesa, já no asfalto, e "Del começa aqui" fica 5 m à esquerda e 2 m abaixo de onde ela aparece. Cosmético, só da planta.

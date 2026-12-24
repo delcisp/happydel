@@ -1,5 +1,10 @@
 # Changelog
 
+## Etapa 4: mapa (planta em blocos aguardando aprovação)
+- Planta do Largo em blocos simples, com medidas do OpenStreetMap, no lugar da grade de teste.
+- Colisão com prédios, muros e objetos; copas e toldos cobrem a Del quando ela passa atrás.
+- Protótipo de luz noturna em `?debug=luz`.
+
 ## Jurídico e conformidade (24/12/2026)
 - Agente `legal-reviewer`, que revisa cada etapa antes do PR.
 - Primeira revisão do projeto, em `docs/juridico.md`.
@@ -7,7 +12,7 @@
 - Falas provisórias para Beatriz Lorena, Isabele e Wesley. Barracas renomeadas: Caipirinha da Boa e Caipirinha da Momo.
 - Banda do palco renomeada para Casa de Abelha, nome fictício.
 
-## Etapa 3: personagem (aguardando aprovação)
+## Etapa 3: personagem (aprovada em 23/12/2026)
 - Del em quatro direções, com repouso e caminhada, a partir da frente aprovada.
 - Movimento com setas e WASD a 80 px/s, sombra e câmera, no lugar do marcador de teste.
 - Corrigido: movimento mais lento abaixo de 15 quadros por segundo (BUG-03).

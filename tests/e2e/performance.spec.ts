@@ -1,9 +1,9 @@
 import { test } from '@playwright/test';
-import { openTestScreen, recordFrames } from './helpers';
+import { openWorld, recordFrames } from './helpers';
 
 // Só mede e mostra: o tempo depende da máquina, então não reprova.
 test('medição de quadros com a Del andando (informativa)', async ({ page }) => {
-  await openTestScreen(page);
+  await openWorld(page);
   const recording = recordFrames(page, 4000);
   await page.keyboard.down('ArrowRight');
   const frames = await recording;

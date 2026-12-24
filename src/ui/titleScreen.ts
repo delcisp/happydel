@@ -19,7 +19,14 @@ const KEY_BLINK_MS = 700;
 export function createTitleScreen(scene: Phaser.Scene, onStart: () => void): void {
   addWavePaving(scene, PAVING_Y, GAME_WIDTH, GAME_HEIGHT - PAVING_Y);
   addTitleLogo(scene, GAME_WIDTH / 2, LOGO_Y);
-  addPixelText(scene, 8, 8 - PIXEL_TEXT_CAP_TOP, 'Etapa 3 · tela de teste', PALETTE.stoneLight);
+  addPixelText(scene, 8, 8 - PIXEL_TEXT_CAP_TOP, 'Etapa 4 · planta em blocos', PALETTE.stoneLight);
+  addPixelText(
+    scene,
+    8,
+    PAVING_Y - 16 - PIXEL_TEXT_CAP_TOP,
+    'Mapa: © colaboradores do OpenStreetMap',
+    PALETTE.stoneLight,
+  );
   addStartPrompt(scene);
   addPrivacyLink(scene);
 

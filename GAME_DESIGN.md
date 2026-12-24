@@ -34,7 +34,7 @@ Decisão da Delciane em 23/12/2026 (ideia 3), com uma imagem enviada por ela com
 - As escolhas e as respostas precisam da aprovação da Delciane antes de entrar no jogo. Da imagem de referência, só valem os textos registrados em Barracas.
 
 ## Manauara House
-Inspirado no African House. Uma mesa com quatro personagens. Ao se aproximar da mesa, todos dizem "Oi!". Cada um tem sua fala, independente das outras.
+Inspirado no African House. A frente dele é voltada para o Largo, e nessa calçada fica uma mesa com quatro personagens. Ao se aproximar da mesa, todos dizem "Oi!". Cada um tem sua fala, independente das outras.
 
 | Personagem | Aparência | Fala |
 | --- | --- | --- |

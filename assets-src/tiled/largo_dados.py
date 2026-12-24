@@ -1,0 +1,198 @@
+"""Posições da planta do Largo. 1 tile = 1 metro.
+
+Coordenadas (gx, gy) em metros a partir do ponto de origem do levantamento:
+gx cresce para a direita da tela (norte real), gy cresce para baixo (leste real).
+Retângulos são (gx0, gy0, gx1, gy1), com o fim fora do retângulo.
+
+Fontes: "OSM <número>" = objeto do OpenStreetMap (© colaboradores do OpenStreetMap, ODbL);
+nome de foto = arquivo em references/; "decisão" = pedido da Delciane em GAME_DESIGN.md.
+"""
+
+RECORTE = (-88, -30, 66, 122)
+
+# --- Chão, na ordem de pintura -------------------------------------------------
+# (tipo, retângulo, fonte)
+CHAO = [
+    ("calcada", (-72, -30, -68, 98), "OSM postes em gx -69; largo_entorno_rua_fachadas_02"),
+    ("rua", (-68, -30, -58, 122), "OSM Rua José Clemente; largo_entorno_rua_fachadas_01"),
+    ("pedra", (-58, -30, -30, 107), "largo_entorno_rua_fachadas_01; largo_imagem_aerea_01"),
+    ("rua", (-86, -4, -72, 7), "OSM Rua Barroso"),
+    ("calcada", (-68, 43, -66, 98), "OSM postes em gx -66 e -65"),
+    ("calcada", (-88, 98, -68, 102), "OSM Rua Costa Azevedo; area_lateral_fachadas_ref"),
+    ("rua", (-88, 102, 34, 112), "OSM Rua Costa Azevedo"),
+    ("pedra", (-58, 98, -34, 107), "area_lateral_fachadas_ref"),
+    ("calcada", (-59, 112, 34, 114), "largo_praca_vista_arvores_02"),
+    ("calcada", (-88, 112, -67, 116), "OSM 1517249740"),
+    ("rua", (-67, 112, -59, 122), "OSM Rua Marçal"),
+    ("rua", (-38, 44, 35, 51), "OSM 830762686; largo_rua_lateral_casa_luppi"),
+    ("calcada", (-34, 51, 35, 107), "largo_arvores_bancos_area_sombra"),
+    ("calcada", (26, 51, 35, 114), "igreja_sao_sebastiao_rua_aproximacao"),
+    ("calcada", (33, -30, 35, 45), "largo_imagem_aerea_02"),
+    ("rua", (35, -30, 44, 122), "OSM Rua Dez de Julho, eixo em gx 40, e poste em gx 44"),
+    ("calcada", (44, -30, 51, 122), "igreja_sao_sebastiao_fachada_frontal"),
+    ("rua", (44, 44, 66, 53), "OSM Rua Tapajós"),
+    ("calcada", (51, 41, 66, 44), "OSM 1517252470"),
+    ("calcada", (51, 53, 66, 55), "OSM 794449845"),
+    ("terraco", (-29, -30, 33, 44), "OSM 1361474875; largo_imagem_aerea_01"),
+    ("faixa", (35, 50, 44, 54), "OSM travessia em (40, 52)"),
+    ("faixa", (35, 35, 44, 39), "OSM travessia em (40, 37)"),
+]
+# Calçada do lado do Teatro: a borda acompanha a linha de postes do OSM.
+BORDA_CALCADA_TEATRO = [(-31, -30), (-36, -11), (-40, 4), (-38, 44)]
+
+# Praça das ondas: oval ajustado às árvores e aos bancos do OSM que a contornam.
+PRACA = dict(centro=(-4, 79), raio=(31, 28), expoente=4, borda=1.5,
+             fonte="OSM árvores e bancos; largo_imagem_aerea_01")
+PISO_MONUMENTO = dict(centro=(-2.5, 76), raio=9, fonte="largo_monumento_calcamento_frontal_01")
+
+# --- Prédios -------------------------------------------------------------------
+# nome: (retângulo, altura da fachada, cor, moldura, cor do telhado, fonte)
+PREDIOS = {
+    # Rua José Clemente, do Teatro para baixo
+    "casarao_a": ((-88, -30, -72, -27), 0, "#5d6076", "#8b8c98", "#4a4a5c", "OSM 1517246661"),
+    "casarao_b": ((-88, -20, -72, -7), 5, "#7c7a86", "#a5a2a4", "#4c4553", "OSM 1517246660"),
+    "casarao_c": ((-88, 7, -72, 18), 5, "#97745f", "#c0ab98", "#6b3f3f", "OSM 1517246658"),
+    "casarao_d": ((-88, 20, -76, 30), 5, "#6b6f88", "#a5a2a4", "#4c4553", "OSM 1517246656"),
+    "casarao_e": ((-88, 31, -76, 43), 7, "#8f8b90", "#b9b3ae", "#54505f",
+                  "OSM 1517246655; largo_entorno_rua_fachadas_02"),
+    "casarao_f": ((-88, 43, -72, 50), 5, "#6f8a78", "#c9c3b4", "#45584f",
+                  "largo_entorno_rua_fachadas_02 (verde, dois andares); sem lote no OSM"),
+    "tambaqui_de_boa": ((-88, 50, -72, 62), 8, "#d5d3cf", "#2f55a8", "#6d4a44",
+                        "OSM 1517246637; largo_entorno_rua_fachadas_02 (casa branca e azul)"),
+    "casarao_g": ((-88, 64, -72, 72), 5, "#ab8769", "#d3c6b2", "#6b3f3f",
+                  "OSM 1517246636; largo_entorno_rua_fachadas_02 (bege)"),
+    "casarao_h": ((-88, 72, -72, 79), 4, "#5b8f77", "#d3cfc0", "#45584f",
+                  "OSM 1517246635; area_lateral_fachadas_ref (verde)"),
+    "casarao_i": ((-88, 79, -72, 85), 4, "#5f7fae", "#c8b06f", "#40506e",
+                  "OSM 1517246633; area_lateral_fachadas_ref (azul)"),
+    "manauara_house": ((-84, 85, -72, 98), 6, "#bfa678", "#8f4038", "#7a3a36",
+                       "OSM 1517246632; area_lateral_fachadas_ref"),
+    # Rua 10 de Julho
+    "casarao_j": ((51, -30, 66, 4), 6, "#8a8290", "#b3adaf", "#5a4350", "OSM 1517252479"),
+    "casarao_k": ((51, 6, 66, 41), 7, "#6d8db0", "#c9ced4", "#5a4350",
+                  "OSM 1517252470; igreja_sao_sebastiao_rua_aproximacao (azul)"),
+    "casarao_l": ((51, 77, 66, 84), 5, "#83858f", "#a9aab0", "#50525f",
+                  "igreja_sao_sebastiao_fachada_frontal (cinza); sem lote no OSM"),
+    "casarao_m": ((51, 84, 66, 92), 5, "#8b6a68", "#c0b4a6", "#5f3a3c", "OSM 1517252460"),
+    "casarao_n": ((51, 92, 66, 106), 5, "#94716a", "#c0b4a6", "#6b3f3f",
+                  "OSM pontos de comércio em gy 97; sem lote no OSM"),
+    "casarao_o": ((51, 106, 66, 115), 5, "#8c5f62", "#c0b4a6", "#6b3f3f", "OSM 1390129673"),
+    # Rua Costa Azevedo: a frente real dá para a praça, então a tela mostra o telhado
+    "galeria_do_largo": ((-6, 114, 5, 122), 0, "#4f8f72", "#d8d2c0", "#6d3b38",
+                         "OSM 1517249597 e ponto Galeria do Largo; largo_praca_vista_arvores_02"),
+    "casarao_p": ((5, 114, 29, 122), 0, "#a56f7c", "#d8d2c0", "#5b3038", "OSM 1517249596"),
+    "casarao_q": ((-42, 115, -36, 122), 0, "#8f8b90", "#b9b3ae", "#54505f", "OSM 1517249598"),
+    "casarao_r": ((-59, 114, -47, 122), 0, "#9b7f8c", "#c9c3b4", "#54505f", "OSM 1517249600"),
+    "casarao_s": ((-83, 116, -67, 122), 0, "#8c7f70", "#c9c3b4", "#5b4a45", "OSM 1517249740"),
+}
+
+PAROQUIA = dict(lote=(51, 55, 66, 77), fachada=10, porta_rua=(51, 64, 52, 68),
+                fonte="OSM 794449845; igreja_sao_sebastiao_fachada_frontal")
+
+TEATRO = dict(corpo=(-13, -30, 20, 5), portico=(-7, -9, 10, 12), cupula=((2, -21), 8),
+              fonte="OSM 794449274; teatro_amazonas_fachada_praca")
+
+# --- Terraço do Teatro (largo_imagem_aerea_01, teatro_amazonas_escadaria_01/02,
+# largo_praca_vista_ampla_01; eixo em gx 3, dado pelo poste central do OSM) ------
+MUROS = [
+    ((-30, -30, -29, 44), "balaustrada da Rua José Clemente"),
+    ((32, -30, 33, 44), "balaustrada da Rua 10 de Julho"),
+    ((-16, 19, -15, 44), "balaustrada do jardim"),
+    ((21, 19, 22, 44), "balaustrada do jardim"),
+    ((-16, 42, -7, 44), "muro de pedra na frente do jardim"),
+    ((13, 42, 22, 44), "muro de pedra na frente do jardim"),
+    ((-8, 32, -7, 44), "guarda da escada"),
+    ((13, 32, 14, 44), "guarda da escada"),
+    ((-2, 35, 8, 44), "balcão central entre as duas escadas"),
+]
+JARDINS = [(-15, 19, -1, 32), (7, 19, 21, 32), (-15, 32, -8, 42), (14, 32, 21, 42)]
+ESCADAS = [(-7, 36, -2, 44), (8, 36, 13, 44)]
+
+# --- Objetos -------------------------------------------------------------------
+# (gx, gy, tamanho)
+ARVORES_OSM = [
+    (-27, 55, 1), (-40, 16, 1), (-42, 46, 1), (-43, 55, 1),
+    (-19, 54, 1), (-13, 54, 1), (-11, 54, 1), (-8, 53, 1), (-5, 54, 1), (-2, 54, 1),
+    (0, 54, 1), (6, 54, 1), (14, 54, 1), (22, 61, 1), (22, 71, 1), (22, 81, 1),
+    (24, 97, 1), (20, 103, 1), (5, 104, 1), (-8, 104, 1), (-13, 104, 1), (-20, 103, 1),
+    (-30, 103, 1), (-42, 103, 2), (-56, 100, 1), (-69, 22, 1), (-37, 84, 2), (-33, 88, 2),
+]
+# (-30, 100) do OSM fica de fora: está colada na de (-30, 103) e fecharia a passagem.
+POSTES_OSM = [
+    (-35, -11), (-39, 4), (-15, 54), (3, 54), (44, 57), (27, 67), (-4, 104), (-46, 103),
+    (-69, 29), (-69, -8), (-69, 16), (-66, 49), (-66, 66), (-65, 84), (23, 88),
+]
+# Ajustes de 1 m para não sobrar vão estreito: bancos (-38, 104) e (-56, 98), lixeiras
+# (-2, 52) e (22, 83).
+BANCOS_OSM = [
+    (-38, 27), (-36, 47), (-32, 55), (-34, 63), (-23, 54), (22, 68), (23, 73), (22, 78),
+    (24, 85), (10, 54), (23, 93), (22, 100), (15, 103), (10, 104), (-17, 104),
+    (-34, 103), (-38, 103), (-53, 102), (-56, 99), (-57, 95), (-38, 83),
+    (-32, 97), (-34, 89),
+]
+LIXEIRAS_OSM = [(-12, 51), (-9, 51), (-2, 53), (2, 51), (22, 64), (22, 82), (-1, 103),
+                (-24, 103), (-50, 103), (-31, 99), (-34, 90)]
+
+# Plantas baixas entre troncos a menos de 2 m um do outro: sem elas sobraria um vão
+# por onde a Del mal passa. Estimadas (há canteiros nas fotos, não nestes pontos).
+PLANTAS = [(-14, 54), (-12, 54), (-1, 54)]
+# Terrenos com árvores e jardins atrás do alcance da Del
+VERDES = [
+    ((-36, 114, -6, 122), "largo_imagem_aerea_01; largo_praca_vista_arvores_02"),
+    ((-76, 18, -72, 43), "largo_entorno_rua_fachadas_02; largo_casa_luppi_entorno_01"),
+]
+
+# Quiosques verdes fechados, só cenário: (retângulo, fonte)
+QUIOSQUES = [
+    ((-72, 25, -69, 33), "OSM 1517246654; largo_casa_luppi_entorno_01"),
+    ((-72, 10, -69, 14), "largo_casa_luppi_entorno_01 (segundo quiosque, ao fundo)"),
+    ((-41, 94, -36, 98), "largo_arvores_bancos_area_sombra"),
+    ((-40, 101, -37, 103), "largo_arvores_bancos_area_sombra (menor, ao lado)"),
+    ((27, 58, 29, 60), "igreja_sao_sebastiao_rua_aproximacao"),
+]
+# Bolas de pedra: (início, passo, quantidade, fonte)
+BOLAS = [
+    ((-58, -17), (0, 3), 13, "largo_imagem_aerea_01 (linha pontilhada)"),
+    ((34, 57), (0, 3), 17, "igreja_sao_sebastiao_rua_aproximacao"),
+    ((-56, 106), (3, 0), 7, "area_lateral_fachadas_ref"),
+    ((-38, 50), (0, 3), 3, "largo_casa_luppi_entorno_02"),
+]
+# Grades de metal que fecham as ruas (area_lateral_fachadas_ref mostra a grade branca)
+GRADES = [
+    ((-72, -20, -30, -19), "fim da Rua José Clemente"),
+    ((33, -20, 51, -19), "fim da Rua 10 de Julho, lado do Teatro"),
+    ((29, 116, 51, 117), "fim da Rua 10 de Julho, lado da Galeria"),
+    ((-75, -7, -74, 7), "Rua Barroso"),
+    ((-83, 98, -82, 116), "Rua Costa Azevedo"),
+    ((-67, 116, -59, 117), "Rua Marçal"),
+    ((56, 41, 57, 55), "Rua Tapajós"),
+    ((-29, 5, -13, 6), "lateral do Teatro"),
+    ((20, 5, 32, 6), "lateral do Teatro"),
+]
+# Mesas com guarda-sol branco do Tambaqui (tambaqui_de_boa_fachada_ref)
+MESAS_TAMBAQUI = [(-64, 52), (-60, 52), (-64, 56), (-60, 56), (-64, 60), (-60, 60)]
+
+# --- Decisões da Delciane --------------------------------------------------------
+PALCO = (-39, -4, -30, 2)
+AREA_PUBLICO = (-42, 3, -30, 13)
+BARRACAS = {"barraca_boa": (-68, 102, -64, 104), "barraca_momo": (-62, 102, -58, 104)}
+MESA_AMIGOS = (-72, 89, -68, 91)  # calçada da frente, na Rua José Clemente
+MONUMENTO = (-7, 72, 2, 81)  # OSM 1155910709
+
+# Pontos onde ficam personagens e lugares: pés, em metros
+PONTOS = {
+    "del_inicio": (19, 66), "carro_parada": (42.7, 69),
+    "manauara_mesa": (-70, 91.3), "luiz_felipe": (-70, 60),
+    "marcos": (6, 15.5), "barraca_boa": (-66, 103.4), "barraca_momo": (-60, 103.4),
+    "palco": (-34.5, 1.5), "publico": (-35.5, 8), "monumento": (-2.5, 81.5),
+    "teatro_porta": (1.5, 12), "paroquia_porta": (50.5, 66),
+}
+ROTULOS = {
+    "Teatro Amazonas": (2, -12), "Paróquia de São Sebastião": (56, 58),
+    "Manauara House": (-78, 86.5), "Mesa dos amigos": (-66, 92.3), "Tambaqui de Boa": (-79, 52),
+    "Caipirinha da Boa": (-66, 98), "Caipirinha da Momo": (-58, 106),
+    "Palco": (-35, -7), "Público": (-36, 8.5), "Marcos": (6, 17.5),
+    "Monumento": (-2.5, 84), "Galeria do Largo": (0, 118),
+    "Rua José Clemente": (-62, 36), "Rua 10 de Julho": (41, 26), "Rua Costa Azevedo": (-14, 109),
+    "Largo de São Sebastião": (-4, 92), "Carro da chegada": (39, 72), "Del começa aqui": (14, 68),
+}

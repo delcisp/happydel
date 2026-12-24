@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { SPRITE_SHEETS, type SpriteSheetAsset } from '../config/assets';
+import { BLOCKS_TILESET, LARGO_MAP, SPRITE_SHEETS, type SpriteSheetAsset } from '../config/assets';
 import { DEBUG_FORCE_ASSET_ERROR } from '../config/debug';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/display';
 import { PALETTE } from '../config/palette';
@@ -21,14 +21,19 @@ export class PreloadScene extends Phaser.Scene {
     for (const { key, path, frameWidth, frameHeight } of REQUESTED_SHEETS) {
       this.load.spritesheet(key, path, { frameWidth, frameHeight });
     }
+    this.load.image(BLOCKS_TILESET.key, BLOCKS_TILESET.path);
+    this.load.tilemapTiledJSON(LARGO_MAP.key, LARGO_MAP.path);
   }
 
   create(): void {
-    // Confere as texturas em vez de ouvir `loaderror`: esse evento não dispara quando o servidor
-    // responde 200 com algo que não é imagem (o `vite preview` devolve index.html, por exemplo).
-    const failedPaths = REQUESTED_SHEETS.filter(({ key }) => !this.textures.exists(key)).map(
-      ({ path }) => path,
-    );
+    // Confere o que chegou em vez de ouvir `loaderror`: esse evento não dispara quando o servidor
+    // responde 200 com outro conteúdo (o `vite preview` devolve index.html, por exemplo).
+    const failedPaths = [...REQUESTED_SHEETS, BLOCKS_TILESET]
+      .filter(({ key }) => !this.textures.exists(key))
+      .map(({ path }) => path);
+    if (!this.cache.tilemap.exists(LARGO_MAP.key)) {
+      failedPaths.push(LARGO_MAP.path);
+    }
     if (failedPaths.length > 0) {
       this.showLoadError(failedPaths);
       return;
