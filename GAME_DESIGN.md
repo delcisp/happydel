@@ -70,7 +70,19 @@ Em frente ao Teatro Amazonas. Parecido com o Wesley, com óculos e sem barba, ve
 - "Ei! vem assistir eu guiando os turistas a conhecer o teatro, prometo falar em Frances"
 
 ## Barracas
-Só duas: **Caipirinha da Boa** e **Caipirinha da Momo** (nomes trocados pela Delciane em 23/12/2026; antes, Barraca da Venezuelana e Caipirinha da Morena). Ficam lado a lado, na rua, quase em frente ao Manauara House, um pouco mais para trás (decisão da Delciane em 23/12/2026; lado oposto ao Teatro, posição aprovada na planta). Produtos mencionados: caipirinha de 1 litro, copão de milho verde, chopp de vinho. Só conversa: sem compra, consumo, dinheiro ou inventário. Falas da Caipirinha da Boa: pendentes.
+Sete, desde 24/12/2026: as duas Caipirinhas, abaixo, e cinco sem nome próprio, só com o produto: tacacá, churrasquinho, kikão (cachorro-quente), doce de cupuaçu e pipoca.
+
+**Falas de passagem** (aprovadas pela Delciane em 24/12/2026, com a pontuação e os acentos corrigidos a pedido dela): balão rápido de perto e texto discreto de longe, uma por vez, sem parar o jogo. A Del não compra.
+- Tacacá: "Olha o tacacá quentinho!" e "Com pimenta ou sem, mana?"
+- Churrasquinho: "Tá brocada? Tem espeto!" e "Vai com farofa e vatapá?"
+- Kikão: "Tá com fome? Vai de kikão!"
+- Doce de cupuaçu: "Tem doce de cupuaçu, de castanha..."
+- Pipoca: "Doce ou salgada, mana?"
+- Caipirinha da Momo: "Olha a caipirinha de 1 litro!"
+- Caipirinha da Boa: "Tem copão de milho verde!" e "Chopp de vinho geladinho!"
+
+### Caipirinhas
+**Caipirinha da Boa** e **Caipirinha da Momo** (nomes trocados pela Delciane em 23/12/2026; antes, Barraca da Venezuelana e Caipirinha da Morena). Ficam lado a lado, na rua, quase em frente ao Manauara House, um pouco mais para trás (decisão da Delciane em 23/12/2026; lado oposto ao Teatro, posição aprovada na planta). Produtos mencionados: caipirinha de 1 litro, copão de milho verde, chopp de vinho. Só conversa: sem compra, consumo, dinheiro ou inventário. Falas da Caipirinha da Boa: pendentes.
 
 Texto final da **Caipirinha da Momo**, aprovado pela Delciane em 23/12/2026:
 - Vendedora: "Chegou a estrela do Largo! Aqui a caipirinha vem com carinho. Vai ser a caipirinha de 1 litro?"

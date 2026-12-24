@@ -33,7 +33,7 @@ export function findRect(objects: readonly MapObject[], name: string): Rect {
 
 /** Vista do mapa: `zona_nome` afasta a câmera e `quadro_nome` é o que ela mostra inteiro. */
 export function findVista(objects: readonly MapObject[], name: string): Vista {
-  return { zone: findRect(objects, `zona_${name}`), subject: findRect(objects, `quadro_${name}`) };
+  return { name, zone: findRect(objects, `zona_${name}`), subject: findRect(objects, `quadro_${name}`) };
 }
 
 /** Valor de uma propriedade do Tiled; `undefined` se o objeto não a tem. */

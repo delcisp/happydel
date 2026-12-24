@@ -1,6 +1,14 @@
 # Changelog
 
-## Etapa 7: cenário (em revisão)
+## Etapa 7: novidades (em revisão)
+- Câmera mais perto na frente do Teatro, que ainda aparece inteiro.
+- Telescópio no Largo: a tecla E abre a vista da frente do Teatro.
+- Violinista na rua em frente ao Teatro, com três pessoas assistindo. Ainda sem som.
+- Postal da noite: a tecla P salva a cena como imagem no aparelho de quem joga.
+- Cinco barracas novas: tacacá, churrasquinho, kikão, doce de cupuaçu e pipoca. Os donos das sete barracas chamam quem passa.
+- Luzinhas em 14 árvores.
+
+## Etapa 7: cenário (aprovada em 24/12/2026)
 - Luz: estátua do monumento acesa, fachada do Teatro mais clara com a luz subindo pelas colunas, torre da igreja iluminada e relógio azul.
 - Postes misturados: sete curvos com lanterna na Rua José Clemente e seis altos de luz branca do lado da igreja.
 - Seis mesas de madeira na calçada, no Tambaqui de Boa, no bar verde e no Manauara House.

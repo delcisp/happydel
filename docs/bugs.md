@@ -174,3 +174,27 @@ Nenhum bug impede o uso. BUG-01, BUG-03 e BUG-04 foram corrigidos e têm teste a
 - **Obtido:** a copa cobre a cabeça e o tronco cobre as pernas; sobra um pedaço de roupa verde e do encosto. É a pessoa 13, a única das 42 assim.
 - **Causa provável:** a árvore de (-37, 84) tem a base mais ao sul que o banco, então é desenhada por cima. O banco em si já ficava escondido antes.
 - **Correção:** ninguém senta mais nesse banco.
+
+## BUG-23: a Del some inteira atrás das cinco barracas novas (aberto) (corrigido)
+- **Gravidade:** média (visual). Novidades da Etapa 7, em 24/12/2026, como o BUG-24 e o BUG-25.
+- **Passos:** parar encostada atrás do meio de uma barraca: tacacá (1104, 1567), churrasquinho (640, 1887), kikão (544, 1887), cupuaçu (1888, 1935) ou pipoca (1624, 1823), em pixels do mapa.
+- **Esperado:** ver pelo menos a cabeça dela, como atrás da Caipirinha da Boa em (352, 2085).
+- **Obtido:** não aparece nada da Del. Ela não fica presa: sai pelos lados.
+- **Causa provável:** a parede da barraca acaba uns 48 px acima do ponto dela, e o desenho é mais alto que isso mais os 46 px da Del.
+- **Correção:** as barracas novas fecham também os 2 m de trás. A cabeça da Del sempre aparece.
+
+## BUG-24: o postal corta a ponta da cúpula do Teatro (aberto) (corrigido)
+- **Gravidade:** média (visual).
+- **Passos:** em janela de 1366 × 768 ou 1920 × 1080, ir a (1440, 696), em frente ao Teatro, e apertar P.
+- **Esperado:** o Teatro inteiro, como na tela.
+- **Obtido:** a moldura corta o alto da cúpula e o remate verde. Em 1500 × 850 sai inteiro, mas bem menor.
+- **Causa provável:** a vista nova tem 640 px de largura, então `postcardShot` usa zoom 3, e a janela da foto mostra só 304 px de altura do mapa, contra 360 da tela.
+- **Correção:** o postal passou a 2400 × 1350, com 380 px de altura do mapa na frente do Teatro.
+
+## BUG-25: a barraca chama, mas a fala não aparece se ela está no alto da tela (aberto) (corrigido)
+- **Gravidade:** baixa.
+- **Passos:** ficar em (1104, 1705) por 10 s, com a barraca de tacacá cortada pelo alto da tela.
+- **Esperado:** ler a fala, ou a barraca não chamar.
+- **Obtido:** o jogo registra "Olha o tacacá quentinho!", mas nada aparece na tela. A chamada gasta a vez e mais 10 s de silêncio. O mesmo em (1300, 1700) e, com o cupuaçu, em (2085, 2070).
+- **Causa provável:** `isOnScreen` confere os pés do dono; a fala sai 48 px acima, fora da tela.
+- **Correção:** a fala de quem está no alto da tela desce para baixo do aviso de teste.

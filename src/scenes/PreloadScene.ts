@@ -8,6 +8,8 @@ import {
   LARGO_MAP,
   LARGO_PROPS,
   SPRITE_SHEETS,
+  THEATRE_VIEW,
+  THEATRE_VIEW_GLOW,
   TITLE_BACKGROUND,
   WINDOW_CAR,
   WINDOW_DEL,
@@ -34,6 +36,8 @@ const IMAGES = [
   CABIN_LAMPS,
   WINDOW_CAR,
   WINDOW_DEL,
+  THEATRE_VIEW,
+  THEATRE_VIEW_GLOW,
 ] as const;
 
 export class PreloadScene extends Phaser.Scene {

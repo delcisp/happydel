@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test';
+import { STALL_OWNERS } from '../../src/data/calls';
 import { NPCS } from '../../src/data/npcs';
 import { BAND } from '../../src/systems/band';
 import type { Point } from '../../src/systems/collision';
@@ -12,6 +13,8 @@ export const TEST_MAP = {
   /** Mais fina que um passo de quadro lento. */
   wall: { x: 440, y: 150, width: 80, height: 2 },
 };
+
+const PLACES = ['telescopio', 'violinista', ...STALL_OWNERS] as const;
 
 /** A Del chega à zona andando uns 60 px para a direita. */
 export const TEST_VISTA = {
@@ -48,6 +51,8 @@ export async function serveTestMap(
   vista: typeof TEST_VISTA = UNREACHABLE_VISTA,
   npcs: Readonly<Record<string, Point>> = {},
   extras: readonly TestExtra[] = [],
+  places: Partial<Record<(typeof PLACES)[number], Point>> = {},
+  vistaName: 'teatro' | 'monumento' = 'monumento',
 ): Promise<void> {
   const objectLayer = (name: string, objects: readonly object[]): object => ({
     type: 'objectgroup',
@@ -88,13 +93,23 @@ export async function serveTestMap(
           point: true,
           ...UNREACHABLE_NPC,
         })),
+        ...PLACES.map((name, index) => ({
+          id: 40 + index,
+          name,
+          type: '',
+          point: true,
+          ...(places[name] ?? UNREACHABLE_NPC),
+        })),
       ]),
       objectLayer('rotulos', labels),
       objectLayer('vistas', [
-        { id: 3, name: 'zona_teatro', type: '', ...vista.zone },
-        { id: 4, name: 'quadro_teatro', type: '', ...vista.subject },
-        { id: 5, name: 'zona_monumento', type: '', ...UNREACHABLE_VISTA.zone },
-        { id: 6, name: 'quadro_monumento', type: '', ...UNREACHABLE_VISTA.subject },
+        ...['teatro', 'monumento'].flatMap((name, index) => {
+          const { zone, subject } = name === vistaName ? vista : UNREACHABLE_VISTA;
+          return [
+            { id: 3 + index * 2, name: `zona_${name}`, type: '', ...zone },
+            { id: 4 + index * 2, name: `quadro_${name}`, type: '', ...subject },
+          ];
+        }),
       ]),
       objectLayer(
         'figurantes',

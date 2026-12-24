@@ -24,6 +24,10 @@ As ruas acabam em grades brancas de metal, como a da foto `area_lateral_fachadas
 | Tambaqui de Boa | -88 a -72, 50 a 62 | OSM 1517246637; ver Dúvidas |
 | Galeria do Largo | -6 a 5, a partir de 114 | OSM 1517249597 e ponto com o nome |
 | Caipirinha da Boa e Caipirinha da Momo | -68 a -64 e -62 a -58, 102 a 104 | decisão da Delciane; recuadas 3 m em 23/12/2026 |
+| Kikão e churrasquinho | -56 a -52 e -50 a -46, 88 a 90 | barracas aprovadas pela Delciane em 24/12/2026; lugar escolhido pela equipe: feirinha com as Caipirinhas |
+| Tacacá | -21 a -17, 68 a 70 | idem; na praça das ondas, à esquerda do monumento |
+| Pipoca | 12 a 15, 84 a 86 | idem; perto do monumento |
+| Doce de cupuaçu | 28 a 32, 91 a 93 | idem; na calçada da Rua 10 de Julho |
 | Palco e público | -39 a -30, -4 a 2; público até 13 | decisão da Delciane |
 | Marcos | (6, 15) | decisão da Delciane |
 | Carro da chegada | (43, 64 a 69) | decisão da Delciane; `igreja_sao_sebastiao_fachada_frontal` |
@@ -49,6 +53,7 @@ Decisão da Delciane em 23/12/2026: mais luzes. Posições estimadas nas zonas e
 - Bancos virados para dentro do Largo (decisão da Delciane em 23/12/2026).
 - 16 postes extras (`POSTES_EXTRAS`): praça, ruas laterais, Costa Azevedo, terraço do Teatro e mesa dos amigos. Ocupam 1 bloco cada. Dos 31 postes, 7 são curvos e 6 altos de luz branca (`POSTES`, Etapa 7).
 - Seis mesas de madeira (`MESAS_MADEIRA`) na calçada da Rua José Clemente, perto dos bares: pedido da Delciane em 24/12/2026, posições estimadas.
+- Luzinhas em 14 árvores (`ARVORES_COM_LUZINHAS`), aprovadas pela Delciane em 24/12/2026, com uma luz fraca no chão. `LUZINHAS = False` apaga todas ao gerar de novo.
 - Refletores no chão, sem colisão: monumento, Teatro, vasos, jardins baixos e nicho entre as escadas.
 - Poças de luz nas portas e janelas acesas, nos quiosques, nos guarda-sóis do Tambaqui e no palco (rosa e âmbar).
 

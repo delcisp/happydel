@@ -31,6 +31,19 @@ export function installDebugHook(game: Phaser.Game): void {
     get extras() {
       return activeWorld()?.getExtras() ?? null;
     },
+    get violinist() {
+      return activeWorld()?.getViolinist() ?? null;
+    },
+    get call() {
+      const call = activeWorld()?.currentCall;
+      return call ? { line: call.line, isNear: call.isNear } : null;
+    },
+    get telescope() {
+      const telescope = activeWorld()?.telescope;
+      return telescope
+        ? { isPrompted: telescope.isPrompted, isOpen: telescope.isOpen, progress: telescope.progress }
+        : null;
+    },
     get talk() {
       const talk = activeWorld()?.talk;
       if (!talk) {

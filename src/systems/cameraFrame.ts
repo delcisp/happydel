@@ -10,6 +10,7 @@ export interface Size {
 
 /** Lugar que afasta a câmera: os pés da Del na `zone` mostram o `subject` inteiro. */
 export interface Vista {
+  readonly name: string;
   readonly zone: Rect;
   readonly subject: Rect;
 }
@@ -20,6 +21,14 @@ export interface Vista {
  */
 export function vistaZoom(canvasScale: number): number {
   return canvasScale > 1 ? Math.ceil(canvasScale / 2) : 0.5;
+}
+
+/**
+ * O mesmo para uma vista mais próxima: três quartos de `canvasScale`, para mostrar o mesmo trecho
+ * em qualquer janela. Só é inteiro em múltiplos de 4; nas outras, perde um pouco de nitidez.
+ */
+export function closeVistaZoom(canvasScale: number): number {
+  return canvasScale * 0.75;
 }
 
 /** Entra ao pisar na zona e só sai ao passar da folga em volta dela. */
@@ -34,8 +43,13 @@ export function isVistaActive(wasActive: boolean, feet: Point, zone: Rect): bool
 }
 
 /** Andamento da passagem: 0 é a câmera normal e 1, a vista. */
-export function stepVista(progress: number, isActive: boolean, elapsedMs: number): number {
-  const step = Math.min(elapsedMs, MAX_STEP_MS) / VISTA_TRANSITION_MS;
+export function stepVista(
+  progress: number,
+  isActive: boolean,
+  elapsedMs: number,
+  durationMs = VISTA_TRANSITION_MS,
+): number {
+  const step = Math.min(elapsedMs, MAX_STEP_MS) / durationMs;
   return isActive ? Math.min(progress + step, 1) : Math.max(progress - step, 0);
 }
 

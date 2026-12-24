@@ -15,6 +15,7 @@ import {
   type Greeting,
   type TalkAction,
 } from '../systems/talk';
+import type { WorldTelescope } from './worldTelescope';
 
 /** Os NPCs do Largo e a conversa com eles. A caixa e os balões são desenhados pela UIScene. */
 export class WorldTalk {
@@ -29,6 +30,7 @@ export class WorldTalk {
     private readonly del: Del,
     points: readonly NamedPoint[],
     lightMap: LightMap,
+    private readonly telescope: WorldTelescope,
   ) {
     this.npcs = NPCS.map((data, row) => {
       const npc = new Npc(scene, findPoint(points, `npc_${data.id}`), data, row);
@@ -62,6 +64,9 @@ export class WorldTalk {
   }
 
   act(action: TalkAction): void {
+    if (this.telescope.act(action)) {
+      return;
+    }
     const wasTalking = this.current !== null;
     this.current = nextConversation(this.current, action, this.nearest);
     if (this.current && !wasTalking && this.nearest) {
@@ -72,7 +77,10 @@ export class WorldTalk {
   /** Chamar depois do passo da Del. */
   update(elapsedMs: number): void {
     const feet: Point = this.del;
-    this.nearest = nearestTalker(feet, this.del.direction, this.npcs);
+    this.telescope.update(this.npcs, elapsedMs);
+    this.nearest = this.telescope.isNear
+      ? null
+      : nearestTalker(feet, this.del.direction, this.npcs);
     this.greeting = stepGreeting(this.greeting, feet, this.friends, elapsedMs);
     for (const npc of this.npcs) {
       npc.breathe(this.scene.time.now);

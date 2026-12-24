@@ -22,6 +22,8 @@ N é quantos pixels físicos cada pixel do jogo ocupa na janela. Parada, a image
 
 Com a câmera normal o canvas é sempre 480 × 270, ampliado pelo CSS. Ele cresce no primeiro quadro da passagem e encolhe no fim da volta; o tamanho do jogo na tela não muda.
 
+**Teatro, mais perto** (pedido da Delciane em 24/12/2026: "quero mais proximo pois o teatro ele eh enorme"): mostra 640 × 360 px do mapa em qualquer janela. As vistas assim ficam em `CLOSE_VISTAS`. O canvas vai à resolução da janela e o zoom é 0,75 × N: inteiro com N = 4, fracionário nas outras, onde os pixels saem de tamanhos um pouco diferentes. Não há zoom inteiro entre o de perto e o de longe. O monumento e a abertura seguem a tabela.
+
 ## Arquivos
 | Arquivo | O que faz |
 | --- | --- |
@@ -38,3 +40,5 @@ Tempo por quadro com o desenho terminado, medianas de três rodadas de 3 s em 24
 | Antes, andando | 3,2 a 3,6 ms | 3,3 ms | 3,2 a 3,7 ms |
 | Agora, andando | 3,4 a 3,5 ms | 3,2 a 3,6 ms | 3,3 a 3,6 ms |
 | Agora, na vista | 6,0 a 7,0 ms | 11,4 a 11,8 ms | 6,5 a 7,3 ms |
+
+Vista do Teatro desde a Etapa 7, medida no mesmo tipo de máquina: 60 quadros/s com N = 2, 50 com N = 3 e 28 a 30 com N = 4, porque o canvas vai a 1920 × 1080. É o pior caso, sem placa de vídeo; falta medir em computador comum.

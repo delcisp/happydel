@@ -3,6 +3,7 @@ import { VISTA_EXIT_MARGIN, VISTA_TRANSITION_MS } from '../../src/config/camera'
 import { GAME_HEIGHT, GAME_WIDTH } from '../../src/config/display';
 import {
   blendFrames,
+  closeVistaZoom,
   followFrame,
   isVistaActive,
   stepVista,
@@ -31,6 +32,16 @@ const contains = (outer: Rect, inner: Rect): boolean =>
 describe('vistaZoom', () => {
   it('é inteiro a partir de 2x e mostra mais mapa que a câmera normal', () => {
     expect(SCALES.map(vistaZoom)).toEqual([0.5, 1, 2, 2, 3, 3, 4, 4]);
+  });
+});
+
+describe('closeVistaZoom', () => {
+  it('mostra mais que a câmera normal e nunca mais mapa que a outra vista', () => {
+    expect(SCALES.map(closeVistaZoom)).toEqual([0.75, 1.5, 2.25, 3, 3.75, 4.5, 5.25, 6]);
+    for (const scale of SCALES) {
+      expect(closeVistaZoom(scale)).toBeLessThan(scale);
+      expect(closeVistaZoom(scale)).toBeGreaterThanOrEqual(vistaZoom(scale));
+    }
   });
 });
 

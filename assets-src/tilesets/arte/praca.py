@@ -1,4 +1,4 @@
-"""Objetos da praça: árvore, banco, lixeira, poste e mesa."""
+"""Objetos da praça: árvore, banco, lixeira, poste, telescópio e mesa."""
 import math
 
 import numpy as np
@@ -21,8 +21,8 @@ TUFOS = ((44, 17, 17, 11), (25, 22, 15, 11), (64, 24, 15, 11), (46, 29, 18, 11),
          (74, 39, 12, 10), (32, 42, 16, 11), (58, 44, 17, 11), (21, 53, 13, 8), (44, 56, 14, 9), (68, 55, 13, 8))
 
 
-def arvore(semente=0):
-    """Copa de 5 x 4 tiles feita de tufos: cada um claro em cima e escuro embaixo."""
+def arvore(semente=0, acesa=False):
+    """Copa de 5 x 4 tiles feita de tufos: cada um claro em cima e escuro embaixo. `acesa` põe as luzinhas."""
     t = Tela(90, 102)
     # raízes, tronco e galhos
     for y in range(58, 98):
@@ -59,7 +59,43 @@ def arvore(semente=0):
             t.p(x, y + 1, FOLHA[tom])
             t.p(x + (2 if vira else -2), y + 1, FOLHA[max(0, tom - 1)])
     t.contorna("#122637")
-    return Peca(t.im, (45, 98), None, (0, -4, 40, 13))
+    return Peca(t.im, (45, 98), luzinhas(t, semente) if acesa else None, (0, -4, 40, 13))
+
+
+def luzinhas(t, semente):
+    """Fio de lampadinhas em volta do tronco, nos galhos e, aqui e ali, entre as folhas de baixo."""
+    cascas = {rgba(c) for c in CASCA}
+    pontos = [(45 + x + volta % 2, 54 + volta * 6 + round((x + 7) * .32), True)
+              for volta in range(8) for x in range(-7, 8, 3)]
+    for lado in (-1, 1):
+        for i in range(0, 24, 3):
+            zigue = i // 3 % 2
+            pontos.append((45 + lado * (2 + i) + (1 if zigue else -1), 72 - i + zigue, True))
+        for ramo, (x0, y0, dx, dy) in enumerate(((23, 53, 1, -.55), (18, 57, .45, -1), (8, 63, .5, -1.1))):
+            pontos += [(round(45 + lado * (x0 + dx * i)), round(y0 + dy * i), False) for i in range(0, 19, 3)
+                       if sorte(semente, lado, ramo, i, 77) < .6]
+
+    def na_arvore(x, y, casca):
+        if casca:
+            return t.cheio(x, y) and t.px[x, y] in cascas
+        return all(t.cheio(x + a, y + b) for a in (-4, 0, 4) for b in (-3, 0, 3))  # nada solto na beira da copa
+
+    acesos = [p for p in pontos if na_arvore(*p)]
+    b = Tela(t.w, t.h)
+    halo = {}
+    for x, y, casca in acesos:
+        for a in range(-2, 3):
+            for c in range(-2, 3):
+                forca = 62 if a * a + c * c <= 2 else 26
+                if t.cheio(x + a, y + c):
+                    halo[x + a, y + c] = max(halo.get((x + a, y + c), 0), forca if casca else round(forca * .7))
+    for (x, y), forca in halo.items():
+        b.px[x, y] = rgba(LUZ[1], forca)
+    for n, (x, y, casca) in enumerate(acesos):
+        b.p(x, y, LUZ[3] if casca or n % 2 else LUZ[2])
+        if casca and n % 3 == 0:  # algumas lâmpadas um pouco maiores
+            b.p(x, y - 1, LUZ[2])
+    return b.im
 
 
 def banco(vira):
@@ -252,6 +288,78 @@ def poste_branco():
                 b.r(x - meia + 1, 8 + y, 2 * meia - 3, 1, GLOBO[2])
     t.contorna()
     return com_halo(t, b, (m, 109), [(m - 11, 12), (m + 11, 12)], GLOBO[1], 32)
+
+
+def telescopio():
+    """Telescópio de moeda em pedestal, sem marca, apontado para o alto do mapa. A Del o usa por baixo."""
+    t = Tela(26, 60)
+    m, chao = 13, 57
+    latao = ("#5a3a34", "#96683c", "#d2a04e", "#f6dc94")
+    esmalte = ("#4a4d74", "#7f86ad", "#b9c2d8", "#f2f3ee")
+
+    def faixa(y, meia, tons):
+        """Linha de um corpo redondo: luz à esquerda, sombra à direita."""
+        for x in range(-meia, meia):
+            q = (x + .5 + meia) / (2 * meia)
+            t.p(m + x, y, tons[2] if q < .14 else tons[3] if q < .36 else tons[2] if q < .6 else tons[1] if q < .84
+                else tons[0])
+    # sapata e coluna
+    for k, meia in enumerate((8, 9, 9, 8, 6, 5)):
+        faixa(chao - 1 - k, meia, FERRO)
+    for y in range(32, chao - 6):
+        faixa(y, 3, FERRO)
+    faixa(chao - 7, 4, latao)
+    # caixa das moedas
+    t.r(m - 5, 38, 10, 9, esmalte[1])
+    t.r(m - 5, 38, 10, 1, esmalte[3])
+    t.r(m - 5, 38, 1, 9, esmalte[2])
+    t.r(m + 4, 39, 1, 8, esmalte[0])
+    t.r(m - 5, 46, 10, 1, esmalte[0])
+    t.r(m - 2, 40, 4, 2, latao[3])
+    t.r(m - 1, 40, 2, 1, "#1c1420")
+    t.r(m - 2, 43, 4, 2, FERRO[0])
+    # garfo que segura o tubo
+    for lado in (-1, 1):
+        t.r(m + lado * 8 - 1, 16, 2, 16, FERRO[2])
+        t.r(m + lado * 8 - 1, 16, 1, 16, FERRO[3])
+        t.r(m + lado * 8 - 1, 18, 2, 4, latao[2])
+        t.r(m + lado * 8 - 1, 18, 2, 1, latao[3])
+    t.r(m - 9, 31, 18, 2, FERRO[2])
+    t.r(m - 9, 31, 18, 1, FERRO[3])
+    # tubo: a boca larga fica longe, em cima, e o tubo afina até a ocular, perto da Del
+    t.r(m - 5, 1, 10, 1, latao[1])
+    for y in range(2, 28):
+        faixa(y, 7 if y < 8 else 6 if y < 18 else 5, esmalte)
+    for y in (2, 3, 8, 18, 19):
+        faixa(y, 7 if y < 9 else 6, latao)
+    for k, meia in enumerate((5, 5, 4)):  # tampa de trás, vista um pouco de cima
+        faixa(27 + k, meia, FERRO)
+    for y in range(28, 34):
+        faixa(y, 3, latao if y > 31 else FERRO)
+    t.r(m - 1, 32, 2, 1, "#1c1420")
+    t.contorna()
+    return Peca(t.im, (m, chao + 1), None, (0, -2, 11, 4))
+
+
+def estojo():
+    """Estojo de violino aberto no chão, com o forro vinho e algumas moedas. Fica no piso, sem altura."""
+    t = Tela(30, 20)
+    for y0, casco, forro in ((1, "#2a2440", "#641634"), (9, "#3f3a5c", "#8c264a")):
+        for cx, r in ((8, 5), (19, 4)):
+            for y in range(9):
+                for x in range(cx - r - 1, cx + r + 3):
+                    t.p(x, y0 + y, casco)
+        for cx, rx, ry in ((9, 5, 3.4), (16, 3.5, 2.2), (21, 3.5, 2.6)):
+            for y in range(9):
+                for x in range(28):
+                    if ((x + .5 - cx) / rx) ** 2 + ((y + .5 - 4.5) / ry) ** 2 < 1:
+                        t.p(x, y0 + y, forro)
+    t.r(2, 9, 24, 1, PINTADA[4])
+    for x, y in ((8, 13), (11, 15), (17, 13), (21, 14), (14, 13)):
+        t.r(x, y, 2, 1, "#ffe08a")
+        t.r(x, y + 1, 2, 1, "#b0781a")
+    t.contorna()
+    return Peca(t.im, (15, 18))
 
 
 def cadeira(t, x, y, vira):

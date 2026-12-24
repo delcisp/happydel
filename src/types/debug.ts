@@ -51,6 +51,14 @@ export interface DebugTalk {
   readonly greeters: readonly string[];
 }
 
+/** O telescópio: indicador da tecla E e a vista. */
+export interface DebugTelescope {
+  readonly isPrompted: boolean;
+  readonly isOpen: boolean;
+  /** 0 é a vista fechada e 1, a tela toda. */
+  readonly progress: number;
+}
+
 /** Leitura do estado do jogo para testes. Só existe com `?debug` na URL. */
 export interface HappyDelDebug {
   /** Chaves das cenas ativas, na ordem de desenho. */
@@ -67,6 +75,12 @@ export interface HappyDelDebug {
   readonly talk: DebugTalk | null;
   /** Figurantes, na ordem do mapa; `null` fora da WorldScene. */
   readonly extras: readonly DebugExtra[] | null;
+  /** `null` fora da WorldScene. */
+  readonly violinist: DebugExtra | null;
+  /** `null` fora da WorldScene. */
+  readonly telescope: DebugTelescope | null;
+  /** Chamada de barraca na tela agora; `null` se todos estão calados. */
+  readonly call: { readonly line: string; readonly isNear: boolean } | null;
 }
 
 declare global {
