@@ -29,7 +29,7 @@ FIGURE = [
     (298, 43), (284, 50), (274, 64), (270, 84), (268, 108), (263, 126), (267, 136), (270, 142), (266, 156), (267, 170),
     (358, 170), (361, 164), (355, 146), (347, 124), (343, 98), (341, 74), (334, 58), (320, 46), (308, 43),
 ]
-LASH, LID, LIP, LIP_SOFT = (38, 24, 26), (164, 88, 60), (112, 44, 40), (176, 84, 66)
+LASH, LIP, LIP_SOFT = (38, 24, 26), (112, 44, 40), (176, 84, 66)
 
 
 # Vidros, pelo lado de dentro da borracha: porta da frente, porta da Del (e a fresta embaixo do encosto), vidro fixo e traseiro.
@@ -87,6 +87,8 @@ def scenery(width: int, height: int, seed: int, is_near: bool) -> Image.Image:
     glow = Image.new("RGBA", wide.size)
     light = ImageDraw.Draw(glow)
     for turn in range(3):
+        # As mesmas folhas nas três cópias, para a emenda não aparecer.
+        random = Random(seed)
         for kind, x, y, size in shapes:
             x += turn * width
             if kind == "crown":
@@ -193,17 +195,17 @@ def half_mouth(image: Image.Image) -> Image.Image:
 
 
 def closed_eyes(image: Image.Image) -> Image.Image:
-    """Cobre os olhos com a pálpebra e desenha a linha dos cílios."""
+    """Cobre os olhos com a pele em volta, sem passar do contorno do rosto, e desenha a linha dos cílios."""
     result = image.copy()
-    skin = image.getpixel((296, 88))
-    for left, right in ((278, 289), (302, 317)):
-        ImageDraw.Draw(result).rectangle((left, 82, right, 94), skin)
+    skin, side = image.getpixel((296, 88)), image.getpixel((316, 97))
     draw = ImageDraw.Draw(result)
-    for left, right in ((278, 288), (303, 317)):
-        draw.line((left + 2, 90, right - 2, 90), LASH)
-        draw.line((left + 3, 91, right - 3, 91), LASH)
-        draw.line((left + 3, 85, right - 3, 85), LID)
-        draw.point([(left, 88), (left + 1, 89), (right - 1, 89), (right, 88)], LASH)
+    draw.polygon([(279, 80), (289, 80), (290, 86), (289, 93), (279, 93), (278, 86)], skin)
+    draw.polygon([(301, 80), (312, 80), (316, 83), (316, 93), (301, 93)], skin)
+    draw.line((317, 84, 317, 93), side)
+    draw.line((316, 82, 316, 93), blend(skin, side, 0.5))
+    for left, right in ((279, 288), (303, 316)):
+        draw.line((left + 2, 91, right - 2, 91), LASH)
+        draw.point([(left, 89), (left + 1, 90), (right - 1, 90), (right, 89)], LASH)
     return result
 
 

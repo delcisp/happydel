@@ -119,7 +119,8 @@ def far_layer() -> Image.Image:
     halo(scene, 502, 86, 150, "#c0708a", 90)
     paste(scene, outlined(theatre, 0.9), 502 - 93, HORIZON + 9 - foot)
     halo(scene, 490, HORIZON, 90, "#ffb066", 70, 0.4)
-    paste(scene, terrace(238, 14), 392, HORIZON + 3)
+    # Começa junto do Teatro, para não aparecer antes dele.
+    paste(scene, terrace(190, 14), 440, HORIZON + 3)
     return scene
 
 

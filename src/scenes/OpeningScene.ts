@@ -211,6 +211,8 @@ export class OpeningScene extends Phaser.Scene {
   }
 
   private *getOut(): Script {
+    // O brilho do freio cobriria o cabelo dela ao se levantar (BUG-19).
+    this.car.setBraking(false);
     for (const door of [1, 2] as const) {
       yield* this.moveDoor(door);
     }
@@ -245,7 +247,6 @@ export class OpeningScene extends Phaser.Scene {
   }
 
   private *leave(): Script {
-    this.car.setBraking(false);
     for (let elapsed = 0; elapsed < CAR_LEAVING_MS; ) {
       const ms = yield;
       elapsed += ms;
