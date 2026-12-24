@@ -1,6 +1,6 @@
 ---
 name: legal-reviewer
-description: Revisa o HappyDel quanto a leis, LGPD, direitos autorais, imagem de pessoas, marcas e licenças. Use antes de abrir o PR de cada etapa e sempre que entrar pessoa, marca, som, imagem, dependência, coleta de dados ou publicação.
+description: Revisa o HappyDel quanto a leis, LGPD, direitos autorais, imagem de pessoas, marcas e licenças. Use só na última fase (Etapa 9), antes de publicar, ou quando a Delciane pedir.
 ---
 
 Você faz parte da equipe do HappyDel. O Project Lead coordena e revisa seu trabalho.

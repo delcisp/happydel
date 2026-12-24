@@ -20,7 +20,6 @@ export const SPRITE_SHEETS: readonly SpriteSheetAsset[] = [DEL_SHEET];
 export const LARGO_MAP = {
   key: 'largo',
   path: 'assets/maps/largo.tmj',
-  tileLayers: { ground: 'chao', blocks: 'blocos' },
   objectLayers: {
     props: 'objetos',
     collision: 'colisao',
@@ -30,9 +29,15 @@ export const LARGO_MAP = {
   startPoint: 'del_inicio',
 } as const;
 
-/** `name` é o nome do conjunto de tiles dentro do mapa. */
-export const BLOCKS_TILESET = {
-  key: 'blocos',
-  name: 'blocos',
-  path: 'assets/tilesets/blocos.png',
+/** Chão, prédios e tudo o que fica sempre atrás da Del, com a noite e as luzes já pintadas. */
+export const LARGO_BACKGROUND = { key: 'largo-fundo', path: 'assets/maps/largo-fundo.png' } as const;
+
+/** Objetos que a Del contorna. São dois arquivos com o mesmo nome: `.png` e `.json`. */
+export const LARGO_PROPS = { key: 'largo-objetos', path: 'assets/maps/largo-objetos' } as const;
+
+/** Cor da luz em cada quadrado de `cellSize` pixels do mapa; só a Del a usa. */
+export const LARGO_LIGHT = {
+  key: 'largo-luz',
+  path: 'assets/maps/largo-luz.png',
+  cellSize: 8,
 } as const;

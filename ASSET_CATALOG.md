@@ -20,6 +20,13 @@ Del: pele `#c16d47`, cabelo e blusa `#221d22`, jeans `#5b7da0`, bolsa `#f9dec0`,
 Noite: céu `#0f1833`, sombra `#1b2a4e`. Pedra: `#2e3348`, `#c9c3b4`. Teatro: `#c4717a`, `#ecdcb8`. Folhagem `#1f4a3d`.
 Luzes: poste `#ffc766`, branca `#fff1d0`, palco `#d9547e`.
 
+### Tons da amostra do mapa (aguardando aprovação)
+Os objetos são desenhados com a cor que têm sob a luz; a noite é uma camada que multiplica tudo, inclusive a Del.
+- Noite: `#8a9cd2`. Poça de luz, da borda ao centro: `#aea4b0`, `#e0b38e`, `#ffd08c`.
+- Pisos: rua `#787280`, calçada `#a39d99`, granito `#8c9199`, ondas `#beb6a8` e `#77808f`, borda `#b0a698`.
+- Manauara House (cores provisórias): bege `#dab782`, terracota `#b05a4a`, telha `#a65043`.
+- Demais: madeira `#95603f`, ferro `#2f3558`, folhagem `#1f5049` a `#8cc168`, pedra do monumento `#a8a5a6`.
+
 ## Assets do jogo
 Todos os quadros da Del ficam em uma folha só: `public/assets/sprites/del/del-sheet.png`. As fontes ficam em `assets-src/sprites/del/`.
 
@@ -39,3 +46,19 @@ Todos os quadros da Del ficam em uma folha só: `public/assets/sprites/del/del-s
 - 20 cores, transparência só total ou nenhuma, sem sombra (a sombra fica por conta do código).
 
 Para gerar a folha de novo: `python3 assets-src/sprites/del/build.py` (precisa de Python 3 com Pillow). A frente aprovada não pode mudar: `del-front-idle.txt` só é editado com novo pedido da Delciane.
+
+### Mapa do Largo
+Desenhado por código em `assets-src/tilesets/arte/` e montado por `assets-src/tiled/montar_arte.py`. Estilo aprovado em 23/12/2026; o mapa inteiro aguarda aprovação. Desenho feito sem decalque de foto; as cores de algumas fachadas vieram de referências, listadas em `docs/planta.md`.
+
+| Módulo | Conteúdo |
+| --- | --- |
+| `pisos.py` | Rua, calçada, granito, ondas, borda, terraço e faixa de pedestre, em tiles de 16 px |
+| `casario.py` | Telha de barro, cores comuns e a frente do Manauara House (sem letreiro) |
+| `predios.py` | Casarões e bares de frente para o jogador, frente do Tambaqui de Boa (sem letreiro) e Teatro Amazonas |
+| `lado.py` | Prédios de frente para o Largo, com a fachada inclinada na borda do lote: Rua 10 de Julho (casarões e Paróquia) e Rua José Clemente (casarões, dois bares, Tambaqui de Boa e Manauara House) |
+| `barracas.py` | As duas barracas e o fio de lâmpadas |
+| `praca.py` | Árvore, banco, lixeira, poste, mesa dos amigos e monumento (sem estátua no alto) |
+| `obras.py` | Palco, quiosques, muros, grades, jardins, escadas, folhagem, bolas de pedra, guarda-sóis e refletores |
+| `luz.py` | Cores da noite e das poças de luz |
+
+Para gerar de novo: `python3 assets-src/tiled/gerar_planta.py` (Python 3 com Pillow e numpy). O resultado vai para `public/assets/maps/`; o contrato está em `ARCHITECTURE.md`.

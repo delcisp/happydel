@@ -8,28 +8,29 @@ Fontes: "OSM <número>" = objeto do OpenStreetMap (© colaboradores do OpenStree
 nome de foto = arquivo em references/; "decisão" = pedido da Delciane em GAME_DESIGN.md.
 """
 
-RECORTE = (-88, -30, 66, 122)
+RECORTE = (-88, -30, 66, 124)
 
 # --- Chão, na ordem de pintura -------------------------------------------------
 # (tipo, retângulo, fonte)
 CHAO = [
+    ("calcada", (-88, 122, 66, 124), "decisão da Delciane em 23/12/2026: pé das casas da Rua Costa Azevedo"),
     ("calcada", (-72, -30, -68, 98), "OSM postes em gx -69; largo_entorno_rua_fachadas_02"),
-    ("rua", (-68, -30, -58, 122), "OSM Rua José Clemente; largo_entorno_rua_fachadas_01"),
+    ("rua", (-68, -30, -58, 124), "OSM Rua José Clemente; largo_entorno_rua_fachadas_01"),
     ("pedra", (-58, -30, -30, 107), "largo_entorno_rua_fachadas_01; largo_imagem_aerea_01"),
-    ("rua", (-86, -4, -72, 7), "OSM Rua Barroso"),
+    ("rua", (-88, -4, -72, 7), "OSM Rua Barroso"),
     ("calcada", (-68, 43, -66, 98), "OSM postes em gx -66 e -65"),
     ("calcada", (-88, 98, -68, 102), "OSM Rua Costa Azevedo; area_lateral_fachadas_ref"),
     ("rua", (-88, 102, 34, 112), "OSM Rua Costa Azevedo"),
     ("pedra", (-58, 98, -34, 107), "area_lateral_fachadas_ref"),
     ("calcada", (-59, 112, 34, 114), "largo_praca_vista_arvores_02"),
     ("calcada", (-88, 112, -67, 116), "OSM 1517249740"),
-    ("rua", (-67, 112, -59, 122), "OSM Rua Marçal"),
-    ("rua", (-38, 44, 35, 51), "OSM 830762686; largo_rua_lateral_casa_luppi"),
+    ("rua", (-67, 112, -59, 124), "OSM Rua Marçal"),
+    ("rua", (-34, 44, 35, 51), "OSM 830762686; largo_rua_lateral_casa_luppi"),
     ("calcada", (-34, 51, 35, 107), "largo_arvores_bancos_area_sombra"),
     ("calcada", (26, 51, 35, 114), "igreja_sao_sebastiao_rua_aproximacao"),
     ("calcada", (33, -30, 35, 45), "largo_imagem_aerea_02"),
-    ("rua", (35, -30, 44, 122), "OSM Rua Dez de Julho, eixo em gx 40, e poste em gx 44"),
-    ("calcada", (44, -30, 51, 122), "igreja_sao_sebastiao_fachada_frontal"),
+    ("rua", (35, -30, 44, 124), "OSM Rua Dez de Julho, eixo em gx 40, e poste em gx 44"),
+    ("calcada", (44, -30, 51, 124), "igreja_sao_sebastiao_fachada_frontal"),
     ("rua", (44, 44, 66, 53), "OSM Rua Tapajós"),
     ("calcada", (51, 41, 66, 44), "OSM 1517252470"),
     ("calcada", (51, 53, 66, 55), "OSM 794449845"),
@@ -49,27 +50,30 @@ PISO_MONUMENTO = dict(centro=(-2.5, 76), raio=9, fonte="largo_monumento_calcamen
 # nome: (retângulo, altura da fachada, cor, moldura, cor do telhado, fonte)
 PREDIOS = {
     # Rua José Clemente, do Teatro para baixo
-    "casarao_a": ((-88, -30, -72, -27), 0, "#5d6076", "#8b8c98", "#4a4a5c", "OSM 1517246661"),
-    "casarao_b": ((-88, -20, -72, -7), 5, "#7c7a86", "#a5a2a4", "#4c4553", "OSM 1517246660"),
-    "casarao_c": ((-88, 7, -72, 18), 5, "#97745f", "#c0ab98", "#6b3f3f", "OSM 1517246658"),
-    "casarao_d": ((-88, 20, -76, 30), 5, "#6b6f88", "#a5a2a4", "#4c4553", "OSM 1517246656"),
-    "casarao_e": ((-88, 31, -76, 43), 7, "#8f8b90", "#b9b3ae", "#54505f",
-                  "OSM 1517246655; largo_entorno_rua_fachadas_02"),
+    "casarao_a": ((-88, -30, -72, -20), 5, "#5d6076", "#8b8c98", "#4a4a5c", "OSM 1517246661; decisão da Delciane em 23/12/2026: casas viradas para o Largo, sem verde"),
+    "casarao_b": ((-88, -20, -72, -4), 5, "#7c7a86", "#a5a2a4", "#4c4553",
+                  "OSM 1517246660; decisão da Delciane em 23/12/2026: casas viradas para o Largo, sem verde"),
+    "bar_d": ((-88, 7, -72, 20), 5, "#97745f", "#c0ab98", "#6b3f3f",
+              "OSM 1517246658; decisão da Delciane em 23/12/2026: bares virados para o Largo, sem verde"),
+    "casarao_d": ((-88, 20, -72, 31), 5, "#6b6f88", "#a5a2a4", "#4c4553",
+                  "OSM 1517246656; decisão da Delciane em 23/12/2026: casas viradas para o Largo, sem verde"),
+    "casarao_e": ((-88, 31, -72, 43), 7, "#8f8b90", "#b9b3ae", "#54505f",
+                  "OSM 1517246655; largo_entorno_rua_fachadas_02; decisão da Delciane em 23/12/2026: casas viradas para o Largo, sem verde"),
     "casarao_f": ((-88, 43, -72, 50), 5, "#6f8a78", "#c9c3b4", "#45584f",
                   "largo_entorno_rua_fachadas_02 (verde, dois andares); sem lote no OSM"),
     "tambaqui_de_boa": ((-88, 50, -72, 62), 8, "#d5d3cf", "#2f55a8", "#6d4a44",
                         "OSM 1517246637; largo_entorno_rua_fachadas_02 (casa branca e azul)"),
-    "casarao_g": ((-88, 64, -72, 72), 5, "#ab8769", "#d3c6b2", "#6b3f3f",
+    "casarao_g": ((-88, 62, -72, 72), 5, "#ab8769", "#d3c6b2", "#6b3f3f",
                   "OSM 1517246636; largo_entorno_rua_fachadas_02 (bege)"),
-    "casarao_h": ((-88, 72, -72, 79), 4, "#5b8f77", "#d3cfc0", "#45584f",
-                  "OSM 1517246635; area_lateral_fachadas_ref (verde)"),
+    "bar_e": ((-88, 72, -72, 79), 5, "#5b8f77", "#d3cfc0", "#45584f",
+                  "OSM 1517246635; area_lateral_fachadas_ref (verde); decisão da Delciane em 23/12/2026: bares virados para o Largo"),
     "casarao_i": ((-88, 79, -72, 85), 4, "#5f7fae", "#c8b06f", "#40506e",
                   "OSM 1517246633; area_lateral_fachadas_ref (azul)"),
-    "manauara_house": ((-84, 85, -72, 98), 6, "#bfa678", "#8f4038", "#7a3a36",
+    "manauara_house": ((-88, 85, -72, 98), 6, "#bfa678", "#8f4038", "#7a3a36",
                        "OSM 1517246632; area_lateral_fachadas_ref"),
     # Rua 10 de Julho
     "casarao_j": ((51, -30, 66, 4), 6, "#8a8290", "#b3adaf", "#5a4350", "OSM 1517252479"),
-    "casarao_k": ((51, 6, 66, 41), 7, "#6d8db0", "#c9ced4", "#5a4350",
+    "casarao_k": ((51, 4, 66, 41), 7, "#6d8db0", "#c9ced4", "#5a4350",
                   "OSM 1517252470; igreja_sao_sebastiao_rua_aproximacao (azul)"),
     "casarao_l": ((51, 77, 66, 84), 5, "#83858f", "#a9aab0", "#50525f",
                   "igreja_sao_sebastiao_fachada_frontal (cinza); sem lote no OSM"),
@@ -77,13 +81,21 @@ PREDIOS = {
     "casarao_n": ((51, 92, 66, 106), 5, "#94716a", "#c0b4a6", "#6b3f3f",
                   "OSM pontos de comércio em gy 97; sem lote no OSM"),
     "casarao_o": ((51, 106, 66, 115), 5, "#8c5f62", "#c0b4a6", "#6b3f3f", "OSM 1390129673"),
-    # Rua Costa Azevedo: a frente real dá para a praça, então a tela mostra o telhado
-    "galeria_do_largo": ((-6, 114, 5, 122), 0, "#4f8f72", "#d8d2c0", "#6d3b38",
+    # Rua Costa Azevedo: fileira fechada de casas e bares, com a fachada virada para o jogador
+    "casarao_t": ((-88, 116, -83, 122), 5, "#6f8a78", "#c9c3b4", "#5b4a45", "decisão da Delciane em 23/12/2026: casas e bares, sem verde"),
+    "casarao_s": ((-83, 116, -67, 122), 5, "#8c7f70", "#c9c3b4", "#5b4a45", "OSM 1517249740"),
+    "casarao_r": ((-59, 114, -47, 122), 5, "#9b7f8c", "#c9c3b4", "#54505f", "OSM 1517249600"),
+    "casarao_u": ((-47, 114, -42, 122), 5, "#5f7fae", "#c8b06f", "#40506e", "decisão da Delciane em 23/12/2026: casas e bares, sem verde"),
+    "bar_a": ((-42, 114, -33, 122), 5, "#b08a4e", "#d8d2c0", "#6b3f3f", "OSM 1517249598; decisão da Delciane em 23/12/2026: casas e bares, sem verde"),
+    "casarao_v": ((-33, 114, -24, 122), 5, "#8f8b90", "#b9b3ae", "#54505f", "decisão da Delciane em 23/12/2026: casas e bares, sem verde"),
+    "bar_b": ((-24, 114, -15, 122), 5, "#5b8f77", "#d3cfc0", "#6b3f3f", "decisão da Delciane em 23/12/2026: casas e bares, sem verde"),
+    "casarao_w": ((-15, 114, -6, 122), 5, "#97745f", "#c0ab98", "#5b4a45", "decisão da Delciane em 23/12/2026: casas e bares, sem verde"),
+    "galeria_do_largo": ((-6, 114, 5, 122), 5, "#4f8f72", "#d8d2c0", "#6d3b38",
                          "OSM 1517249597 e ponto Galeria do Largo; largo_praca_vista_arvores_02"),
-    "casarao_p": ((5, 114, 29, 122), 0, "#a56f7c", "#d8d2c0", "#5b3038", "OSM 1517249596"),
-    "casarao_q": ((-42, 115, -36, 122), 0, "#8f8b90", "#b9b3ae", "#54505f", "OSM 1517249598"),
-    "casarao_r": ((-59, 114, -47, 122), 0, "#9b7f8c", "#c9c3b4", "#54505f", "OSM 1517249600"),
-    "casarao_s": ((-83, 116, -67, 122), 0, "#8c7f70", "#c9c3b4", "#5b4a45", "OSM 1517249740"),
+    "casarao_p": ((5, 114, 18, 122), 5, "#a56f7c", "#d8d2c0", "#5b3038", "OSM 1517249596"),
+    "bar_c": ((18, 114, 27, 122), 5, "#9a6a78", "#d8d2c0", "#5b3038", "OSM 1517249596; decisão da Delciane em 23/12/2026: casas e bares, sem verde"),
+    "casarao_x": ((27, 114, 35, 122), 5, "#7c7a86", "#a5a2a4", "#4c4553", "decisão da Delciane em 23/12/2026: casas e bares, sem verde"),
+    "casarao_y": ((51, 115, 66, 122), 5, "#6d8db0", "#c9ced4", "#5a4350", "decisão da Delciane em 23/12/2026: casas e bares, sem verde"),
 }
 
 PAROQUIA = dict(lote=(51, 55, 66, 77), fachada=10, porta_rua=(51, 64, 52, 68),
@@ -110,10 +122,11 @@ ESCADAS = [(-7, 36, -2, 44), (8, 36, 13, 44)]
 
 # --- Objetos -------------------------------------------------------------------
 # (gx, gy, tamanho)
+# Saíram (-13, 54), (-8, 53), (-5, 54) e (0, 54): decisão da Delciane em 23/12/2026, menos árvores na parte de cima.
 ARVORES_OSM = [
     (-27, 55, 1), (-40, 16, 1), (-42, 46, 1), (-43, 55, 1),
-    (-19, 54, 1), (-13, 54, 1), (-11, 54, 1), (-8, 53, 1), (-5, 54, 1), (-2, 54, 1),
-    (0, 54, 1), (6, 54, 1), (14, 54, 1), (22, 61, 1), (22, 71, 1), (22, 81, 1),
+    (-19, 54, 1), (-11, 54, 1), (-2, 54, 1),
+    (6, 54, 1), (14, 54, 1), (22, 61, 1), (22, 71, 1), (22, 81, 1),
     (24, 97, 1), (20, 103, 1), (5, 104, 1), (-8, 104, 1), (-13, 104, 1), (-20, 103, 1),
     (-30, 103, 1), (-42, 103, 2), (-56, 100, 1), (-69, 22, 1), (-37, 84, 2), (-33, 88, 2),
 ]
@@ -122,25 +135,30 @@ POSTES_OSM = [
     (-35, -11), (-39, 4), (-15, 54), (3, 54), (44, 57), (27, 67), (-4, 104), (-46, 103),
     (-69, 29), (-69, -8), (-69, 16), (-66, 49), (-66, 66), (-65, 84), (23, 88),
 ]
+# Decisão da Delciane em 23/12/2026: mais luzes. Pontos estimados nas zonas escuras.
+POSTES_EXTRAS = [
+    (-14, 67), (9, 67), (-14, 84), (9, 84),  # praça das ondas, em volta do monumento
+    (-72, 86), (-52, 34), (-50, 72),  # mesa dos amigos e Rua José Clemente
+    (45, 0), (45, 26), (45, 86),  # Rua 10 de Julho
+    (-26, 105), (14, 105),  # Rua Costa Azevedo
+    (-22, 13), (27, 13), (-22, 34), (27, 34),  # terraço do Teatro
+]
 # Ajustes de 1 m para não sobrar vão estreito: bancos (-38, 104) e (-56, 98), lixeiras
 # (-2, 52) e (22, 83).
+# Saíram de trás de copas em 24/12/2026, porque a Del batia neles sem ver (BUG-10). Bancos: (-56, 99),
+# (22, 68), (22, 78), (23, 93) e (22, 100). Lixeiras: (22, 82), (-12, 51), (-9, 51), (-2, 53), (2, 51) e (-31, 99).
 BANCOS_OSM = [
-    (-38, 27), (-36, 47), (-32, 55), (-34, 63), (-23, 54), (22, 68), (23, 73), (22, 78),
-    (24, 85), (10, 54), (23, 93), (22, 100), (15, 103), (10, 104), (-17, 104),
-    (-34, 103), (-38, 103), (-53, 102), (-56, 99), (-57, 95), (-38, 83),
+    (-38, 27), (-36, 47), (-32, 55), (-34, 63), (-23, 54), (19, 64), (23, 73), (20, 83),
+    (24, 85), (10, 54), (21, 90), (24, 100), (15, 103), (10, 104), (-17, 104),
+    (-34, 103), (-38, 103), (-53, 102), (-54, 99), (-57, 95), (-38, 83),
     (-32, 97), (-34, 89),
 ]
-LIXEIRAS_OSM = [(-12, 51), (-9, 51), (-2, 53), (2, 51), (22, 64), (22, 82), (-1, 103),
-                (-24, 103), (-50, 103), (-31, 99), (-34, 90)]
+LIXEIRAS_OSM = [(-12, 57), (-9, 57), (-2, 57), (2, 57), (22, 64), (24, 82), (-1, 103),
+                (-24, 103), (-50, 103), (-36, 97), (-34, 90)]
 
 # Plantas baixas entre troncos a menos de 2 m um do outro: sem elas sobraria um vão
 # por onde a Del mal passa. Estimadas (há canteiros nas fotos, não nestes pontos).
-PLANTAS = [(-14, 54), (-12, 54), (-1, 54)]
-# Terrenos com árvores e jardins atrás do alcance da Del
-VERDES = [
-    ((-36, 114, -6, 122), "largo_imagem_aerea_01; largo_praca_vista_arvores_02"),
-    ((-76, 18, -72, 43), "largo_entorno_rua_fachadas_02; largo_casa_luppi_entorno_01"),
-]
+PLANTAS = [(-12, 54), (-1, 54)]
 
 # Quiosques verdes fechados, só cenário: (retângulo, fonte)
 QUIOSQUES = [
@@ -161,8 +179,8 @@ BOLAS = [
 GRADES = [
     ((-72, -20, -30, -19), "fim da Rua José Clemente"),
     ((33, -20, 51, -19), "fim da Rua 10 de Julho, lado do Teatro"),
-    ((29, 116, 51, 117), "fim da Rua 10 de Julho, lado da Galeria"),
-    ((-75, -7, -74, 7), "Rua Barroso"),
+    ((35, 116, 51, 117), "fim da Rua 10 de Julho, lado da Galeria"),
+    ((-75, -4, -74, 7), "Rua Barroso"),
     ((-83, 98, -82, 116), "Rua Costa Azevedo"),
     ((-67, 116, -59, 117), "Rua Marçal"),
     ((56, 41, 57, 55), "Rua Tapajós"),
@@ -172,12 +190,19 @@ GRADES = [
 # Mesas com guarda-sol branco do Tambaqui (tambaqui_de_boa_fachada_ref)
 MESAS_TAMBAQUI = [(-64, 52), (-60, 52), (-64, 56), (-60, 56), (-64, 60), (-60, 60)]
 
+# Mesas na calçada dos bares da Rua Costa Azevedo (decisão da Delciane em 23/12/2026)
+MESAS_BARES = [(-41, 113), (-36, 113), (-23, 113), (-18, 113), (19, 113), (24, 113)]
+
 # --- Decisões da Delciane --------------------------------------------------------
 PALCO = (-39, -4, -30, 2)
 AREA_PUBLICO = (-42, 3, -30, 13)
 BARRACAS = {"barraca_boa": (-68, 102, -64, 104), "barraca_momo": (-62, 102, -58, 104)}
 MESA_AMIGOS = (-72, 89, -68, 91)  # calçada da frente, na Rua José Clemente
 MONUMENTO = (-7, 72, 2, 81)  # OSM 1155910709
+# Refletores no chão, sem colisão (decisão da Delciane em 23/12/2026: mais luzes)
+REFLETORES = [(-6, 81), (0, 81), (-6, 12), (8, 12)]
+REFLETORES_JARDIM = [(-12, 40), (17, 40), (2, 40)]  # jardins baixos e balcão entre as escadas
+LUZ_MONUMENTO = [(-2.5, 77, 4.5, 3.4), (-2.5, 71.5, 2.6, 3.6)]  # na pedra: pedestal e coluna
 
 # Pontos onde ficam personagens e lugares: pés, em metros
 PONTOS = {

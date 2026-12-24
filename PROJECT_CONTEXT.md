@@ -4,7 +4,7 @@
 - Etapa 1 (planejamento): aprovada em 23/12/2026.
 - Etapa 2 (configuração técnica): aprovada em 23/12/2026.
 - Etapa 3 (personagem): aprovada em 23/12/2026, com o merge do PR 3. Os retratos da Del para os diálogos ficam para a Etapa 5.
-- Etapa 4 (mapa): em andamento. Primeiro a planta em blocos, aguardando aprovação; a arte final só começa depois dela.
+- Etapa 4 (mapa): em andamento. Planta em blocos aprovada em 23/12/2026, com o merge do PR 5. Estilo da arte aprovado por ela no mesmo dia, com o pedido de mais luzes. Mapa inteiro desenhado, aguardando aprovação no PR.
 
 ## Decisões aprovadas na Etapa 1
 | Tema | Decisão |
@@ -15,7 +15,7 @@
 | Hospedagem | Cloudflare, site estático (Etapa 9). Trocado do Render pela Delciane em 23/12/2026 |
 | Escala | Tiles de 16 px, tela de 480 × 270, Del com 46 px de altura (escolha da Delciane em 23/12/2026), quadro de 32 × 56 para todos os personagens, portas com cerca de 4 tiles de altura |
 | Mapa | Teatro no topo, Paróquia à direita, Manauara House à esquerda, Galeria do Largo embaixo |
-| Fachadas laterais | Prédio no lugar real, desenho da fachada virado para o jogador |
+| Fachadas laterais | Fileiras da esquerda e da direita, com a Paróquia, viradas para o Largo (mudança pedida pela Delciane em 23/12/2026). Teatro e Rua Costa Azevedo ficam virados para o jogador |
 | Tambaqui de Boa | Restaurante no lugar da casa branca e azul, com o NPC Luiz Felipe |
 | Palco | Na calçada da Rua José Clemente, ao lado do Teatro Amazonas |
 | Música do palco | "Corta-Jaca", de Chiquinha Gonzaga, em domínio público (escolha da Delciane em 23/12/2026). A gravação também precisa ser livre: versão nova para o jogo ou gravação antiga já liberada |
@@ -34,7 +34,7 @@
 
 ## Pendências da Delciane
 **Jurídico:** pontos e conferência antes de publicar em `docs/juridico.md`.
-**Antes da Etapa 4:** cores do Manauara House; quiosques verdes; letreiros de comércios reais; dúvidas da planta em `docs/planta.md`. Medidas do Largo: resolvidas com o OpenStreetMap.
+**Arte do mapa, a conferir:** cores do Manauara House; remate e placas do monumento; desenho da cúpula do Teatro, do relógio e dos sinos da Paróquia; quiosques verdes; fotos próprias do Largo, para deixar parecido; letreiros de comércios reais; dúvidas da planta em `docs/planta.md`. Medidas do Largo: resolvidas com o OpenStreetMap.
 **Antes da Etapa 5:** roupas dos cinco personagens; fala exata do Luiz Felipe; falas originais de Beatriz Lorena, Isabele e Wesley (hoje provisórias); fala da Caipirinha da Boa; aparência dos vendedores; grafia das falas; jogar no celular ou não.
 **Antes da Etapa 6:** carro (cor, modelo, sentido de chegada); aparência do motorista.
 **Antes da Etapa 7:** sons da praça e das barracas.
