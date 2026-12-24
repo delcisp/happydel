@@ -47,6 +47,15 @@ Todos os quadros da Del ficam em uma folha só: `public/assets/sprites/del/del-s
 
 Para gerar a folha de novo: `python3 assets-src/sprites/del/build.py` (precisa de Python 3 com Pillow). A frente aprovada não pode mudar: `del-front-idle.txt` só é editado com novo pedido da Delciane.
 
+### Abertura (aguardando aprovação)
+| Arquivo em `public/assets/sprites/abertura/` | Conteúdo | Fonte |
+| --- | --- | --- |
+| `carro.png` | Carro prata sem marca: três quadros da porta, faróis e luz de freio, 88 × 104 px cada | `assets-src/sprites/carro/build.py` |
+| `farol.png` | Luz dos faróis no chão | `assets-src/sprites/carro/build.py` |
+| `retratos.png` | Motorista e Del, com a boca fechada e aberta, 60 × 60 px cada | `assets-src/sprites/retratos/build.py` |
+
+O retrato da Del é a expressão "Animada" da ficha aprovada, reduzida à grade de pixels dela (`del-animada.png`). Só a boca fechada foi redesenhada, seguindo a expressão "Neutra". O motorista é inventado, sem foto de referência.
+
 ### Mapa do Largo
 Desenhado por código em `assets-src/tilesets/arte/` e montado por `assets-src/tiled/montar_arte.py`. Estilo aprovado em 23/12/2026; o mapa inteiro aguarda aprovação. Desenho feito sem decalque de foto; as cores de algumas fachadas vieram de referências, listadas em `docs/planta.md`.
 

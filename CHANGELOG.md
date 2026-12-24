@@ -1,5 +1,10 @@
 # Changelog
 
+## Etapa 6: abertura (rascunho, sem PR, aguardando aprovação)
+- Cena animada no mapa: o carro chega à Paróquia, as duas falas, a Del desce, o carro vai embora e ela anda até o Largo.
+- Carro prata sem marca, retratos do motorista e da Del e caixa de fala sem escolhas.
+- Ainda sem som.
+
 ## Etapa 4: mapa (arte aguardando aprovação)
 - Planta do Largo com medidas do OpenStreetMap, aprovada em 23/12/2026.
 - Arte do mapa inteiro: Teatro, Paróquia, Tambaqui de Boa, Manauara House, casarões, praça das ondas, monumento, palco e barracas.

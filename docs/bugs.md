@@ -115,3 +115,11 @@ Nenhum bug impede o uso. BUG-01, BUG-03 e BUG-04 foram corrigidos e têm teste a
 - **Gravidade:** média (visual).
 - **Passos:** na vista do Teatro, descer até y = 784 do mapa.
 - **Correção:** zona da vista 2 m mais curta, para a câmera voltar antes disso.
+
+## BUG-15: o carro treme de leve na tela enquanto freia e a câmera se aproxima (corrigido)
+- **Gravidade:** baixa (visual). Abertura da Etapa 6, em 24/12/2026.
+- **Passos:** abrir em 1920 × 1080, apertar Enter e olhar o carro entre 3,3 e 4 s de cena.
+- **Esperado:** o carro desce na tela sem voltar.
+- **Obtido:** ele volta para cima 23 vezes em cerca de 0,8 s, no máximo 1,3 pixel da tela por vez (1,4 em 1440 × 810 e 0,6 em 960 × 540). Medido pela posição do carro e da câmera a cada quadro.
+- **Causa provável:** `Car.driveTo` arredonda o carro para pixel inteiro do mapa, e a câmera anda em fração de pixel durante a aproximação. No fim da freada o carro fica parado por alguns quadros e a câmera não.
+- **Correção:** o carro só é arredondado quando a câmera está no zoom normal. Medido de novo em 1920 × 1080: nenhum recuo em 333 quadros.

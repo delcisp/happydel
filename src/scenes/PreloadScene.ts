@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import {
+  CAR_BEAM,
   LARGO_BACKGROUND,
   LARGO_LIGHT,
   LARGO_MAP,
@@ -19,7 +20,7 @@ const REQUESTED_SHEETS: readonly SpriteSheetAsset[] = DEBUG_FORCE_ASSET_ERROR
     ]
   : SPRITE_SHEETS;
 
-const IMAGES = [LARGO_BACKGROUND, LARGO_LIGHT] as const;
+const IMAGES = [LARGO_BACKGROUND, LARGO_LIGHT, CAR_BEAM] as const;
 
 export class PreloadScene extends Phaser.Scene {
   constructor() {

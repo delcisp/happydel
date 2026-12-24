@@ -1,0 +1,178 @@
+import { expect, test, type Page } from '@playwright/test';
+import type { DebugCamera, DebugOpening, DebugPlayer } from '../../src/types/debug';
+import { activeScenes, openTitle, readFrame } from './helpers';
+
+interface Sample extends DebugOpening {
+  readonly time: number;
+}
+
+interface Recording {
+  readonly samples: readonly Sample[];
+  /** Primeiro quadro da WorldScene. */
+  readonly world: {
+    readonly time: number;
+    readonly player: DebugPlayer;
+    readonly camera: DebugCamera;
+  };
+}
+
+/** Ponto `del_inicio` do mapa. */
+const START = { x: 1712, y: 1536 };
+/** Pontos `carro_parada` e `paroquia_porta` do mapa. */
+const CAR_STOP = { x: 2091, y: 1584 };
+const CHURCH_DOOR = { x: 2216, y: 1536 };
+/** Altura do desenho do carro acima do chão da frente. */
+const CAR_HEIGHT = 94;
+
+const KEYS = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'w', 'a', 's', 'd'];
+
+/** Grava a cena a cada quadro, do primeiro da abertura ao primeiro do Largo. */
+async function recordOpening(page: Page): Promise<Recording> {
+  return page.evaluate(
+    () =>
+      new Promise<Recording>((resolve) => {
+        const samples: Sample[] = [];
+        const tick = (): void => {
+          const time = performance.now();
+          const { opening, player, camera } = window.__HAPPYDEL__ ?? {};
+          if (opening) {
+            samples.push({ time, ...opening });
+          }
+          if (samples.length > 0 && player && camera) {
+            resolve({ samples, world: { time, player, camera } });
+          } else {
+            requestAnimationFrame(tick);
+          }
+        };
+        requestAnimationFrame(tick);
+      }),
+  );
+}
+
+function indexesWhere(samples: readonly Sample[], test: (sample: Sample) => boolean): number[] {
+  return samples.flatMap((sample, i) => (test(sample) ? [i] : []));
+}
+
+test('a abertura segue o roteiro e entrega a Del no Largo sem salto', async ({ page }) => {
+  const problems: string[] = [];
+  page.on('pageerror', (error) => problems.push(error.message));
+  page.on('console', (message) => {
+    if (message.type() === 'error') {
+      problems.push(message.text());
+    }
+  });
+
+  await openTitle(page, 'debug');
+  const recording = recordOpening(page);
+  let isPlaying = true;
+  const finished = recording.finally(() => {
+    isPlaying = false;
+  });
+  await page.keyboard.press('Enter');
+  await expect.poll(() => activeScenes(page)).toEqual(['OpeningScene', 'OpeningUIScene']);
+  // Teclas durante a cena inteira. As de andar também em combinação com as de confirmar e sair.
+  for (let i = 0; isPlaying && i < 1000; i++) {
+    const key = KEYS[i % KEYS.length] ?? 'w';
+    await page.keyboard.down(key);
+    await page.keyboard.press(['Enter', 'Space', 'Escape', 'e'][i % 4] ?? 'e');
+    await page.waitForTimeout(100);
+    await page.keyboard.up(key);
+  }
+  const { samples, world } = await finished;
+  const first = samples[0];
+  const last = samples.at(-1);
+  if (!first || !last) {
+    throw new Error('A abertura não foi gravada.');
+  }
+
+  await test.step('o carro vem reto, só avança e para em frente à Paróquia', () => {
+    expect(new Set(samples.map(({ car }) => car.x)).size, 'mesmo x a cena toda').toBe(1);
+    const ys = samples.map(({ car }) => car.y);
+    expect(ys, 'nunca recua').toEqual([...ys].sort((a, b) => a - b));
+    expect(ys[0], 'começa fora da tela').toBeLessThan(first.camera.y);
+
+    const stopped = samples.filter(({ car }) => car.y === CAR_STOP.y);
+    const stoppedMs = (stopped.at(-1)?.time ?? 0) - (stopped[0]?.time ?? 0);
+    expect(stoppedMs, 'parado durante as falas e a descida').toBeGreaterThan(6000);
+    // Do lado da rua junto à calçada da igreja, com a porta da igreja ao longo do carro.
+    expect(Math.abs(first.car.x - CAR_STOP.x)).toBeLessThanOrEqual(16);
+    expect(first.car.x).toBeLessThan(CHURCH_DOOR.x);
+    expect(CHURCH_DOOR.y).toBeGreaterThan(CAR_STOP.y - CAR_HEIGHT);
+    expect(CHURCH_DOOR.y).toBeLessThan(CAR_STOP.y);
+  });
+
+  const driver = indexesWhere(samples, ({ line }) => line === 'É aqui?');
+  const answer = indexesWhere(samples, ({ line }) => line === 'Sim, é aqui!');
+
+  await test.step('as duas falas são exatas, na ordem e com o carro parado', () => {
+    const lines = samples.map(({ line }) => line);
+    expect(lines.filter((line, i) => line !== null && line !== lines[i - 1])).toEqual([
+      'É aqui?',
+      'Sim, é aqui!',
+    ]);
+    for (const i of [...driver, ...answer]) {
+      expect(samples[i]?.car.y).toBe(CAR_STOP.y);
+    }
+  });
+
+  await test.step('a Del desce depois das falas, na calçada da igreja', () => {
+    const outside = indexesWhere(samples, ({ del }) => del !== null);
+    const [out = -1] = outside;
+    expect(out).toBeGreaterThan(answer.at(-1) ?? Infinity);
+    expect(outside.length, 'depois que desce, não some mais').toBe(samples.length - out);
+    expect(samples[out]?.del?.x, 'sai do lado da igreja').toBeGreaterThan(first.car.x);
+    const leaving = samples.findIndex(({ car }) => car.y > CAR_STOP.y);
+    expect(leaving, 'o carro só sai depois que ela desce').toBeGreaterThan(out);
+    expect(samples[leaving]?.del?.isWalking).toBe(false);
+  });
+
+  await test.step('o carro sai da câmera antes de a Del cruzar o caminho dele', () => {
+    const isCarSeen = ({ car, camera }: Sample): boolean =>
+      car.y - CAR_HEIGHT < camera.y + camera.height;
+    const crossing = samples.filter(({ del }) => del !== null && del.x < first.car.x + 40);
+    const crossingAfterLeaving = crossing.filter(({ car }) => car.y > CAR_STOP.y);
+    expect(crossingAfterLeaving.length).toBeGreaterThan(0);
+    expect(crossingAfterLeaving.some(isCarSeen)).toBe(false);
+    expect(isCarSeen(last)).toBe(false);
+  });
+
+  await test.step('a Del aparece inteira na câmera até o fim, e a câmera não salta', () => {
+    for (const { del, camera } of samples) {
+      if (del) {
+        expect(del.x - 14).toBeGreaterThanOrEqual(camera.x);
+        expect(del.x + 14).toBeLessThanOrEqual(camera.x + camera.width);
+        expect(del.y - 46).toBeGreaterThanOrEqual(camera.y);
+        expect(del.y).toBeLessThanOrEqual(camera.y + camera.height);
+      }
+    }
+    samples.forEach((sample, i) => {
+      const before = samples[i - 1] ?? sample;
+      // 0,6 px por ms é mais que o dobro da passagem mais rápida; a folga cobre o arredondamento.
+      const limit = 0.6 * (sample.time - before.time) + 20;
+      const moved = Math.hypot(sample.camera.x - before.camera.x, sample.camera.y - before.camera.y);
+      expect(moved).toBeLessThan(limit);
+    });
+  });
+
+  await test.step('termina em del_inicio, e o Largo começa igual', () => {
+    expect(last.del).toMatchObject({ ...START, direction: 'down', isWalking: false });
+    expect(world.player).toMatchObject({ ...START, direction: 'down' });
+    expect(world.camera).toEqual(last.camera);
+    const duration = world.time - first.time;
+    expect(duration, 'as teclas não encurtam a cena').toBeGreaterThan(18_000);
+    expect(duration).toBeLessThan(25_000);
+  });
+
+  await test.step('depois da cena o jogador controla a Del', async () => {
+    await expect.poll(() => activeScenes(page)).toEqual(['WorldScene', 'UIScene']);
+    const before = await readFrame(page);
+    await page.keyboard.down('ArrowDown');
+    await page.waitForTimeout(500);
+    await page.keyboard.up('ArrowDown');
+    const after = await readFrame(page);
+    expect(after.player.y).toBeGreaterThan(before.player.y + 20);
+    expect(after.player.x).toBe(before.player.x);
+  });
+
+  expect(problems).toEqual([]);
+});

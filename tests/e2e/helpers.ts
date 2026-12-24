@@ -11,8 +11,9 @@ export async function activeScenes(page: Page): Promise<string[]> {
   return page.evaluate(() => [...(window.__HAPPYDEL__?.activeScenes ?? [])]);
 }
 
-export async function openTitle(page: Page): Promise<void> {
-  await page.goto('/?debug');
+/** Sem a abertura, o Enter leva direto ao Largo. */
+export async function openTitle(page: Page, debug = 'debug=sem-abertura'): Promise<void> {
+  await page.goto(`/?${debug}`);
   await expect.poll(() => activeScenes(page)).toEqual(['TitleScene']);
 }
 

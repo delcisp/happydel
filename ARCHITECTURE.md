@@ -39,12 +39,13 @@ src/ui/                 telas, fonte de pixels própria e formas (ver docs/siste
 
 ## Fluxo das cenas
 ```
-BootScene → PreloadScene → TitleScene → WorldScene + UIScene
+BootScene → PreloadScene → TitleScene → OpeningScene + OpeningUIScene → WorldScene + UIScene
                  └─ falha de arquivo: mensagem de erro e para aqui
 ```
 - **BootScene:** ajusta o canvas à janela e acompanha o redimensionamento.
 - **PreloadScene:** carrega `SPRITE_SHEETS` e os arquivos do mapa. Se algo falhar, mostra a mensagem em português com o arquivo.
-- **TitleScene:** chama `createTitleScreen(scene, onStart)`; `onStart` abre a WorldScene.
+- **TitleScene:** chama `createTitleScreen(scene, onStart)`; `onStart` abre a OpeningScene.
+- **OpeningScene e OpeningUIScene:** a abertura, em aprovação. Ver `docs/sistemas/abertura.md`.
 - **WorldScene:** o mapa do Largo, a Del e a câmera.
 - **UIScene:** fica por cima da WorldScene, com câmera própria, e chama `createTestHud(scene)`.
 
@@ -105,7 +106,9 @@ createTestHud(scene: Phaser.Scene): void
 Funciona também na versão de produção, só com o parâmetro na URL.
 - `?debug` cria `window.__HAPPYDEL__`, somente leitura: `activeScenes` (nomes das cenas ativas), `player` (pés da Del no mundo, direção e se está andando), `playerLight` (cor da luz na Del) e `camera` (trecho do mundo na tela: canto superior esquerdo e tamanho). Os três últimos são `null` fora da WorldScene.
 - `?debug=asset-error` faz o mesmo e pede um arquivo inexistente, para ver a tela de erro.
-- `?debug=nomes` faz o mesmo e escreve os nomes dos lugares no mapa.
+- `?debug=nomes` faz o mesmo, escreve os nomes dos lugares no mapa e pula a abertura.
+- `?debug=sem-abertura` faz o mesmo e pula só a abertura.
+- `opening`, em `window.__HAPPYDEL__`: carro, Del, fala e câmera; `null` fora da abertura.
 
 ## Luz
 A noite e as poças de luz são pintadas pelo gerador direto em `largo-fundo.png` e `largo-objetos.png`. O jogo não tem camada de luz: por quadro, a luz custa uma consulta de cor para a Del, com qualquer número de postes.

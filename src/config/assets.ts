@@ -13,8 +13,27 @@ export const DEL_SHEET: SpriteSheetAsset = {
   frameHeight: 56,
 };
 
+/** Carro da abertura: três quadros da porta, faróis e luz de freio. */
+export const CAR_SHEET: SpriteSheetAsset = {
+  key: 'carro',
+  path: 'assets/sprites/abertura/carro.png',
+  frameWidth: 88,
+  frameHeight: 104,
+};
+
+/** Luz dos faróis no chão. */
+export const CAR_BEAM = { key: 'farol', path: 'assets/sprites/abertura/farol.png' } as const;
+
+/** Retratos da abertura: uma linha por pessoa, com a boca fechada e aberta. */
+export const PORTRAIT_SHEET: SpriteSheetAsset = {
+  key: 'retratos',
+  path: 'assets/sprites/abertura/retratos.png',
+  frameWidth: 60,
+  frameHeight: 60,
+};
+
 /** Folhas de quadros carregadas pela PreloadScene. */
-export const SPRITE_SHEETS: readonly SpriteSheetAsset[] = [DEL_SHEET];
+export const SPRITE_SHEETS: readonly SpriteSheetAsset[] = [DEL_SHEET, CAR_SHEET, PORTRAIT_SHEET];
 
 /** Mapa do Largo, exportado pelo Tiled em JSON. */
 export const LARGO_MAP = {
@@ -28,6 +47,7 @@ export const LARGO_MAP = {
     vistas: 'vistas',
   },
   startPoint: 'del_inicio',
+  carStopPoint: 'carro_parada',
   /** Cada nome tem `zona_` e `quadro_` na camada `vistas`. */
   vistas: ['teatro', 'monumento'],
 } as const;

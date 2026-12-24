@@ -12,9 +12,11 @@ Referência de estilo escolhida pela Delciane em 23/12/2026. O que aproveitar:
 A tela é de outro projeto, o HappyMandy. Vale só o estilo: nome, personagens, frases e desenho não são copiados. As frases da tela do HappyDel ficam pendentes. A proposta visual passa pela Delciane antes da arte final.
 
 ## Abertura (sem controle do jogador)
-Carro de aplicativo aparece em uma rua, faz a curva e estaciona paralelo à calçada, em frente à Paróquia de São Sebastião.
+Carro de aplicativo vem em linha reta pela Rua 10 de Julho e para paralelo à calçada, em frente à Paróquia de São Sebastião (sem curva: mudança da Delciane em 24/12/2026). A cena é animada no próprio mapa, sem vídeo (decisão de 24/12/2026).
 - Motorista: "É aqui?"
 - Del: "Sim, é aqui!"
+
+O motorista é um figurante fictício, autorizado pela Delciane em 24/12/2026. O visual dele e o carro prata aguardam aprovação.
 
 Del sai, o carro vai embora, ela caminha até o Largo com a câmera atrás. O controle é liberado quando ela chega ao Largo.
 
