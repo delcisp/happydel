@@ -4,6 +4,8 @@ import { GAME_HEIGHT, GAME_PARENT_ID, GAME_WIDTH } from './config/display';
 import { PALETTE } from './config/palette';
 import { BootScene } from './scenes/BootScene';
 import { installDebugHook } from './scenes/debugHook';
+import { OpeningScene } from './scenes/OpeningScene';
+import { OpeningUIScene } from './scenes/OpeningUIScene';
 import { PreloadScene } from './scenes/PreloadScene';
 import { TitleScene } from './scenes/TitleScene';
 import { UIScene } from './scenes/UIScene';
@@ -19,7 +21,7 @@ const game = new Phaser.Game({
   roundPixels: true,
   // O tamanho e o zoom são calculados em BootScene; a centralização é do CSS de index.html.
   scale: { mode: Phaser.Scale.NONE },
-  scene: [BootScene, PreloadScene, TitleScene, WorldScene, UIScene],
+  scene: [BootScene, PreloadScene, TitleScene, OpeningScene, OpeningUIScene, WorldScene, UIScene],
 });
 
 if (DEBUG_ENABLED) {

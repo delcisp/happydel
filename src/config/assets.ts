@@ -29,6 +29,81 @@ export const EXTRA_SHEET: SpriteSheetAsset = {
   frameHeight: 56,
 };
 
+/** Carro da abertura: três quadros da porta, faróis e luz de freio. */
+export const CAR_SHEET: SpriteSheetAsset = {
+  key: 'carro',
+  path: 'assets/sprites/abertura/carro.png',
+  frameWidth: 88,
+  frameHeight: 104,
+};
+
+/** Luz dos faróis no chão. */
+export const CAR_BEAM = { key: 'farol', path: 'assets/sprites/abertura/farol.png' } as const;
+
+/** Del dentro do carro, em tela cheia: parada e respirando. */
+export const CABIN_SHEET: SpriteSheetAsset = {
+  key: 'cabine-del',
+  path: 'assets/sprites/abertura/cabine-del.png',
+  frameWidth: 480,
+  frameHeight: 270,
+};
+
+/** Rosto dela nessa cena. Colunas: boca fechada, entreaberta, aberta e sorriso. Linhas: olhos abertos e fechados. */
+export const CABIN_FACE_SHEET: SpriteSheetAsset = {
+  key: 'cabine-rosto',
+  path: 'assets/sprites/abertura/cabine-rosto.png',
+  frameWidth: 46,
+  frameHeight: 40,
+};
+
+/** Luz de um poste cruzando o rosto dela com o carro andando. */
+export const CABIN_LIGHT_SHEET: SpriteSheetAsset = {
+  key: 'cabine-clarao',
+  path: 'assets/sprites/abertura/cabine-clarao.png',
+  frameWidth: 270,
+  frameHeight: 186,
+};
+
+/** O que corre atrás dos vidros, desfocado: árvores do Largo e, mais perto, postes e copas. */
+export const CABIN_OUTSIDE = { key: 'cabine-fora', path: 'assets/sprites/abertura/cabine-fora.png' } as const;
+export const CABIN_LAMPS = { key: 'cabine-luzes', path: 'assets/sprites/abertura/cabine-luzes.png' } as const;
+
+/** Vista da janela, em quadros empilhados: céu, Teatro ao longe e as camadas de `windowView.json`. */
+export const WINDOW_LAYERS_SHEET: SpriteSheetAsset = {
+  key: 'janela-camadas',
+  path: 'assets/sprites/abertura/janela-camadas.png',
+  frameWidth: 744,
+  frameHeight: 206,
+};
+
+/** O chão da vista, um quadro por linha: cada uma desliza conforme a distância. */
+export const WINDOW_FLOOR_SHEET: SpriteSheetAsset = {
+  key: 'janela-chao',
+  path: 'assets/sprites/abertura/janela-chao.png',
+  frameWidth: 744,
+  frameHeight: 1,
+};
+
+/** Figurantes da vista, um por linha. Colunas 0 a 5: andando; 6 e 7: conversando. */
+export const WINDOW_PEOPLE_SHEET: SpriteSheetAsset = {
+  key: 'janela-pessoas',
+  path: 'assets/sprites/abertura/janela-pessoas.png',
+  frameWidth: 32,
+  frameHeight: 40,
+};
+
+/** Porta do carro e, na frente dela, a Del de costas, olhando para fora. */
+export const WINDOW_CAR = { key: 'janela-carro', path: 'assets/sprites/abertura/janela-carro.png' } as const;
+export const WINDOW_DEL = { key: 'janela-del', path: 'assets/sprites/abertura/janela-del.png' } as const;
+
+/** Retratos da abertura: uma linha por pessoa, com a boca fechada e aberta. */
+export const PORTRAIT_SHEET: SpriteSheetAsset = {
+  key: 'retratos',
+  path: 'assets/sprites/abertura/retratos.png',
+  frameWidth: 60,
+  frameHeight: 60,
+};
+
 /** A banda Casa de Abelha, um músico por linha, na ordem de `BAND`. */
 export const BAND_SHEET: SpriteSheetAsset = {
   key: 'banda',
@@ -40,6 +115,14 @@ export const BAND_SHEET: SpriteSheetAsset = {
 /** Folhas de quadros carregadas pela PreloadScene. */
 export const SPRITE_SHEETS: readonly SpriteSheetAsset[] = [
   DEL_SHEET,
+  CAR_SHEET,
+  CABIN_SHEET,
+  CABIN_FACE_SHEET,
+  CABIN_LIGHT_SHEET,
+  PORTRAIT_SHEET,
+  WINDOW_LAYERS_SHEET,
+  WINDOW_FLOOR_SHEET,
+  WINDOW_PEOPLE_SHEET,
   NPC_SHEET,
   EXTRA_SHEET,
   BAND_SHEET,
@@ -61,6 +144,7 @@ export const LARGO_MAP = {
     extras: 'figurantes',
   },
   startPoint: 'del_inicio',
+  carStopPoint: 'carro_parada',
   /** Cada nome tem `zona_` e `quadro_` na camada `vistas`. */
   vistas: ['teatro', 'monumento'],
 } as const;

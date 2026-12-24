@@ -1,6 +1,7 @@
 import type Phaser from 'phaser';
 import { SCENE_KEYS } from '../config/sceneKeys';
 import type { HappyDelDebug } from '../types/debug';
+import type { OpeningScene } from './OpeningScene';
 import type { WorldScene } from './WorldScene';
 
 export function installDebugHook(game: Phaser.Game): void {
@@ -12,6 +13,11 @@ export function installDebugHook(game: Phaser.Game): void {
   const hook: HappyDelDebug = {
     get activeScenes() {
       return game.scene.getScenes(true).map((scene) => scene.scene.key);
+    },
+    get opening() {
+      return game.scene.isActive(SCENE_KEYS.opening)
+        ? game.scene.getScene<OpeningScene>(SCENE_KEYS.opening).getState()
+        : null;
     },
     get player() {
       return activeWorld()?.getPlayer() ?? null;

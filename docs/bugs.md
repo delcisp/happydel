@@ -121,3 +121,48 @@ Nenhum bug impede o uso. BUG-01, BUG-03 e BUG-04 foram corrigidos e têm teste a
 - **Gravidade:** média.
 - **Passos:** parar embaixo da mesa, na frente de Beatriz Lorena ou de Isabele, e apertar E.
 - **Correção:** a conversa vale para quem está para onde a Del olha, e o alcance passou de 48 para 56 px.
+
+## BUG-16: o carro treme de leve na tela enquanto freia e a câmera se aproxima (corrigido)
+- **Gravidade:** baixa (visual). Abertura da Etapa 6, em 24/12/2026.
+- **Passos:** abrir em 1920 × 1080, apertar Enter e olhar o carro entre 3,3 e 4 s de cena.
+- **Esperado:** o carro desce na tela sem voltar.
+- **Obtido:** ele volta para cima 23 vezes em cerca de 0,8 s, no máximo 1,3 pixel da tela por vez (1,4 em 1440 × 810 e 0,6 em 960 × 540). Medido pela posição do carro e da câmera a cada quadro.
+- **Causa provável:** `Car.driveTo` arredonda o carro para pixel inteiro do mapa, e a câmera anda em fração de pixel durante a aproximação. No fim da freada o carro fica parado por alguns quadros e a câmera não.
+- **Correção:** o carro só é arredondado quando a câmera está no zoom normal. Medido de novo em 1920 × 1080: nenhum recuo em 333 quadros.
+
+## BUG-17: emenda vertical nas árvores atrás do vidro traseiro (corrigido)
+- **Gravidade:** baixa (visual). Abertura da Etapa 6, em 24/12/2026, como o BUG-18 e o BUG-19.
+- **Passos:** abrir em 1920 × 1080, apertar Enter e olhar o vidro à direita da Del entre 3,3 e 3,9 s de cena.
+- **Esperado:** a rua desfocada passa sem corte.
+- **Obtido:** uma linha vertical reta corta copa e luzes e anda para a direita até sair da tela. Aos 3,53 s ela está em x = 447 (de 480).
+- **Causa provável:** as bordas de `cabine-fora.png` não se encaixam quando a imagem se repete: diferença de 16,9 entre a última e a primeira coluna, contra 4,2 de média entre colunas vizinhas. É a maior da imagem.
+- **Correção:** as folhas são sorteadas igual nas três cópias da imagem, e as bordas se encaixam.
+
+## BUG-18: riscos na pálpebra quando a Del pisca de frente (corrigido)
+- **Gravidade:** baixa (visual).
+- **Passos:** olhar o rosto dela aos 14,8 s de cena, na piscada do silêncio, em 1920 × 1080.
+- **Esperado:** olho fechado limpo.
+- **Obtido:** dois ou três riscos horizontais sobre cada olho, mais fortes no da direita, como sobra do olho aberto. Dura 160 ms.
+- **Correção:** a pele cobre o olho inteiro, até a dobra da pálpebra, sem passar do contorno do rosto.
+
+## BUG-19: o clarão da lanterna de freio aparece por cima do cabelo da Del (corrigido)
+- **Gravidade:** baixa (visual).
+- **Passos:** olhar a cabeça dela entre 18,6 e 18,8 s de cena, quando se levanta do banco.
+- **Esperado:** o clarão fica no chão, atrás dela.
+- **Obtido:** meia-lua vermelha sobre o alto da cabeça.
+- **Correção:** o carro apaga o freio antes de a porta abrir.
+
+## BUG-20: a figurante de saia comprida desliza na Rua 10 de Julho (corrigido)
+- **Gravidade:** baixa (visual). Figurantes novos, em 24/12/2026, como o BUG-21.
+- **Passos:** ir a (1870, 1950) do mapa, na calçada da Rua 10 de Julho, e olhar a pessoa 18 (saia laranja) subir ou descer.
+- **Esperado:** dá para ver os passos.
+- **Obtido:** só o corpo balança 1 px; a saia e os pés não mudam. Na folha, as colunas 17 e 18 são iguais pixel a pixel, e as 19 e 20 também.
+- **Causa provável:** `step_forward`, em `assets-src/sprites/figurantes/build.py`, não move nada da saia `longa` para baixo do joelho.
+- **Correção:** outra pessoa anda ali. Quem usa saia `longa` não deve andar para cima ou para baixo.
+
+## BUG-21: a mesma pessoa aparece duas vezes, lado a lado, na praça (corrigido)
+- **Gravidade:** baixa (visual).
+- **Passos:** ir a (1040, 1650) do mapa no começo do jogo.
+- **Esperado:** pessoas diferentes na mesma tela, fora do público do show.
+- **Obtido:** a pessoa 14 está na dupla de foto, em (976, 1616), e também passa andando a 64 px dela, entre (928, 1680) e (1248, 1680).
+- **Correção:** outra pessoa anda ali.

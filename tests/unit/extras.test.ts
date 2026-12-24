@@ -6,6 +6,8 @@ import {
   EXTRA_STOP_DISTANCE,
   EXTRA_WALK_PX_PER_FRAME,
   EXTRA_WALK_SPEED,
+  PHOTO_FLASH,
+  PHOTO_TURN_MS,
 } from '../../src/config/extras';
 import {
   FEET_BODY_HEIGHT,
@@ -16,11 +18,13 @@ import {
 } from '../../src/config/walk';
 import {
   isInView,
+  photoFrame,
   readExtras,
   standingFrame,
   startStroll,
   stepStroll,
   strollFrame,
+  strollPath,
   type StrollState,
 } from '../../src/systems/extras';
 
@@ -39,16 +43,20 @@ describe('readExtras', () => {
       readExtras([
         inMap({ pessoa: 13, pose: 'costas', danca: true }),
         inMap({ pose: 'direita', ate_x: 40 }),
+        inMap({ pessoa: 19, pose: 'costas', ate_y: 90 }),
+        inMap({ pose: 'esquerda', foto: 'segundo' }),
       ]),
     ).toEqual([
-      { x: 100, y: 200, person: 13, pose: 'costas', dances: true, walkToX: null },
-      { x: 100, y: 200, person: 0, pose: 'direita', dances: false, walkToX: 40 },
+      { x: 100, y: 200, person: 13, pose: 'costas', dances: true, walkTo: null, photoTurn: null },
+      { x: 100, y: 200, person: 0, pose: 'direita', dances: false, walkTo: { x: 40, y: 200 }, photoTurn: null },
+      { x: 100, y: 200, person: 19, pose: 'costas', dances: false, walkTo: { x: 100, y: 90 }, photoTurn: null },
+      { x: 100, y: 200, person: 0, pose: 'esquerda', dances: false, walkTo: null, photoTurn: 'segundo' },
     ]);
   });
 
   it.each([
     [{ pessoa: undefined }, '"pessoa"'],
-    [{ pessoa: 14 }, '"pessoa"'],
+    [{ pessoa: 20 }, '"pessoa"'],
     [{ pessoa: 1.5 }, '"pessoa"'],
     [{ pose: 'lado' }, '"pose"'],
     [{ danca: undefined }, '"danca"'],
@@ -56,7 +64,11 @@ describe('readExtras', () => {
     [{ danca: true, pose: 'direita' }, 'de frente ou de costas'],
     [{ ate_x: '300' }, '"ate_x"'],
     [{ ate_x: 100 }, '"ate_x"'],
-    [{ ate_x: 300, pessoa: 4 }, '0 a 3 andam'],
+    [{ ate_y: 200 }, '"ate_y"'],
+    [{ ate_x: 300, ate_y: 300 }, 'só "ate_x" ou só'],
+    [{ foto: 'sim' }, '"foto"'],
+    [{ foto: 'primeiro' }, 'fica de lado'],
+    [{ foto: 'primeiro', pose: 'direita', ate_x: 300 }, 'nem tira foto'],
     [{ ate_x: 300, danca: true }, 'não dança'],
   ])('recusa %o e diz qual figurante é', (values, problem) => {
     const read = (): unknown => readExtras([inMap({}), inMap(values)]);
@@ -76,7 +88,7 @@ describe('standingFrame', () => {
   ] as const)('%s, dançando: %s, alterna os dois quadros', (pose, dances, column) => {
     const frameMs = dances ? DANCE_FRAME_MS : IDLE_FRAME_MS;
     const at = (time: number): number => standingFrame({ person: 2, pose, dances }, 0, time);
-    expect([0, frameMs, frameMs * 2].map(at)).toEqual([28 + column, 29 + column, 28 + column]);
+    expect([0, frameMs, frameMs * 2].map(at)).toEqual([42 + column, 43 + column, 42 + column]);
   });
 
   it('todos dançam no mesmo compasso, com defasagem menor que meio quadro', () => {
@@ -90,8 +102,8 @@ describe('standingFrame', () => {
 });
 
 describe('stepStroll', () => {
-  const PATH = { y: 200, minX: 100, maxX: 300 };
-  const START = startStroll({ x: 100, walkToX: 300 });
+  const PATH = strollPath({ x: 100, y: 200 }, { x: 300, y: 200 });
+  const START = startStroll({ x: 100, y: 200 }, { x: 300, y: 200 });
   const FAR = { x: 1000, y: 1000 };
 
   it('anda mais devagar que a Del, na mesma velocidade em qualquer taxa de quadros', () => {
@@ -108,7 +120,7 @@ describe('stepStroll', () => {
   it('na ponta, para, vira depois da parada e volta até a outra', () => {
     let state: StrollState = { ...START, x: 299 };
     state = stepStroll(state, PATH, FAR, 100);
-    expect(state).toEqual({ x: 300, direction: 'right', walkedPx: 0, pauseMs: EXTRA_PAUSE_MS });
+    expect(state).toEqual({ x: 300, y: 200, direction: 'right', walkedPx: 0, pauseMs: EXTRA_PAUSE_MS });
     for (let time = 0; time < EXTRA_PAUSE_MS - 100; time += 100) {
       state = stepStroll(state, PATH, FAR, 100);
       expect(state).toMatchObject({ x: 300, direction: 'right' });
@@ -139,15 +151,44 @@ describe('stepStroll', () => {
       expect(del.x - x).toBeGreaterThanOrEqual(FEET_BODY_WIDTH);
     }
   });
+
+  it('na vertical, vai, vira na ponta e espera a Del só se ela estiver na coluna dele', () => {
+    const path = strollPath({ x: 50, y: 300 }, { x: 50, y: 100 });
+    const up = startStroll({ x: 50, y: 300 }, { x: 50, y: 100 });
+    expect(up.direction).toBe('up');
+    expect(stepStroll(up, path, FAR, 100)).toMatchObject({ x: 50, y: 300 - EXTRA_WALK_SPEED / 10 });
+    expect(stepStroll({ ...up, y: 101 }, path, FAR, 100)).toMatchObject({ y: 100, pauseMs: EXTRA_PAUSE_MS });
+    expect(stepStroll({ ...up, y: 100, pauseMs: 50 }, path, FAR, 100).direction).toBe('down');
+    const waits = (x: number, y: number): boolean => stepStroll(up, path, { x, y }, 16).y === 300;
+    expect(waits(50, 300 - EXTRA_STOP_DISTANCE)).toBe(true);
+    expect(waits(50 + FEET_BODY_WIDTH, 290)).toBe(true);
+    expect(waits(50 + FEET_BODY_WIDTH * 2, 290)).toBe(false);
+    expect(waits(50, 310)).toBe(false);
+  });
 });
 
 describe('strollFrame', () => {
   it('troca os quatro quadros pela distância e respira de lado quando para', () => {
     const at = (walkedPx: number, time = 0): number =>
-      strollFrame({ x: 0, direction: 'left', walkedPx, pauseMs: 0 }, 1, 0, time);
+      strollFrame({ x: 0, y: 0, direction: 'left', walkedPx, pauseMs: 0 }, 1, 0, time);
     const px = EXTRA_WALK_PX_PER_FRAME;
-    expect([1, px, px * 2, px * 3, px * 4].map((walked) => at(walked))).toEqual([24, 25, 26, 27, 24]);
-    expect([at(0), at(0, IDLE_FRAME_MS)]).toEqual([18, 19]);
+    expect([1, px, px * 2, px * 3, px * 4].map((walked) => at(walked))).toEqual([31, 32, 33, 34, 31]);
+    expect([at(0), at(0, IDLE_FRAME_MS)]).toEqual([25, 26]);
+  });
+});
+
+describe('photoFrame', () => {
+  const columnAt = (turn: 'primeiro' | 'segundo', timeMs: number): number =>
+    photoFrame({ person: 0, y: 0 }, turn, 0, timeMs);
+
+  it('um tira a foto e o outro posa, e na vez seguinte trocam', () => {
+    const middle = PHOTO_FLASH.startMs;
+    expect([columnAt('primeiro', middle - 1), columnAt('segundo', middle - 1)]).toEqual([14, 16]);
+    expect([columnAt('primeiro', middle), columnAt('segundo', middle)]).toEqual([15, 16]);
+    expect(columnAt('primeiro', PHOTO_FLASH.endMs)).toBe(14);
+    const next = PHOTO_TURN_MS + middle;
+    expect([columnAt('primeiro', next), columnAt('segundo', next)]).toEqual([16, 15]);
+    expect(columnAt('primeiro', PHOTO_TURN_MS)).toBeLessThan(6);
   });
 });
 

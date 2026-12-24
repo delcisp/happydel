@@ -98,8 +98,8 @@ test('os nomes dos lugares só aparecem com ?debug=nomes', async ({ page }) => {
   };
   // Um nome só, à direita da Del, para a captura não depender do Largo.
   await serveTestMap(page, [{ name: 'Largo', x: 600, y: 250 }]);
-  const plain = await shootWorld('debug');
-  expect(plain.equals(await shootWorld('debug')), 'a captura se repete').toBe(true);
+  const plain = await shootWorld('debug=sem-abertura');
+  expect(plain.equals(await shootWorld('debug=sem-abertura')), 'a captura se repete').toBe(true);
   expect(plain.equals(await shootWorld('debug=nomes'))).toBe(false);
 });
 
@@ -122,6 +122,19 @@ for (const file of [
   'maps/largo-objetos.png',
   'maps/largo-objetos.json',
   'maps/largo-luz.png',
+  'sprites/abertura/carro.png',
+  'sprites/abertura/farol.png',
+  'sprites/abertura/retratos.png',
+  'sprites/abertura/cabine-del.png',
+  'sprites/abertura/cabine-rosto.png',
+  'sprites/abertura/cabine-clarao.png',
+  'sprites/abertura/cabine-fora.png',
+  'sprites/abertura/cabine-luzes.png',
+  'sprites/abertura/janela-camadas.png',
+  'sprites/abertura/janela-chao.png',
+  'sprites/abertura/janela-carro.png',
+  'sprites/abertura/janela-pessoas.png',
+  'sprites/abertura/janela-del.png',
   'sprites/npcs/npcs-sheet.png',
   'sprites/banda/banda-sheet.png',
 ]) {

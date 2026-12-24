@@ -1,6 +1,16 @@
 # Changelog
 
-## Banda no palco (em revisão)
+## Etapa 6: abertura (aprovada em 24/12/2026)
+- Cena animada no mapa: o carro chega à Paróquia, as duas falas, a Del desce, o carro vai embora e ela anda até o Largo.
+- Carro prata sem marca, retratos do motorista e da Del e caixa de fala sem escolhas.
+- A conversa acontece em uma cena ilustrada, com a imagem escolhida pela Delciane em 24/12/2026; vira 2D quando a Del desce.
+- Depois do "É aqui?", a Del olha pela janela: Teatro, Largo aceso e gente, a pedido da Delciane. Ainda sem som.
+- Refeita em 24/12/2026, a pedido da Delciane: vista da janela de lado, com o Teatro de quina; começo com o carro andando; cortes diretos e dissoluções; caminhada curta; a câmera mostra o Largo antes de liberar o controle.
+- O olhar pela janela começa no Teatro e termina no Largo, e a Del da janela aparece de costas, sem o rosto, a pedido da Delciane em 24/12/2026.
+- `del_inicio` passou para a beira do calçamento em ondas.
+- Mais gente na rua e no Largo, a pedido da Delciane em 24/12/2026: de 34 para 77 figurantes, com sete duplas tirando foto uma da outra, seis visuais novos e gente andando também para cima e para baixo.
+
+## Banda no palco (aprovada em 24/12/2026)
 - Os quatro da Casa de Abelha tocando no palco: vocalista, baterista, guitarra e baixo, no compasso do público. Visual aprovado pela Delciane em 24/12/2026.
 - Palco no começo da calçada da Rua José Clemente, de frente para o Largo, com o público de costas para quem joga, a pedido da Delciane.
 

@@ -225,7 +225,7 @@ LUZ_MONUMENTO = [(-2.5, 77.5, 5, 2.6), (-2.5, 74, 2.6, 2.6)]  # só na peça: ba
 
 # Pontos onde ficam personagens e lugares: pés, em metros
 PONTOS = {
-    "del_inicio": (19, 66), "carro_parada": (42.7, 69),
+    "del_inicio": (25.875, 68.75), "carro_parada": (42.7, 69),
     "manauara_mesa": (-70, 91.3), "luiz_felipe": (-70, 60),
     "marcos": (6, 15.5), "barraca_boa": (-66, 103.4), "barraca_momo": (-60, 103.4),
     "palco": (-52.5, 6.75), "publico": (-52.5, 11.5), "monumento": (-2.5, 81.5),
@@ -239,7 +239,7 @@ PONTOS = {
     "palco_ordem": (-52.5, .0625), "banda_vocalista": (-52.5, 3.875), "banda_baterista": (-52.5, 1.75),
     "banda_guitarra": (-54.25, 3.125), "banda_baixo": (-50.75, 3.125),
 }
-# Figurantes: (gx, gy, pessoa, pose, dança, até gx). Pessoa é a linha da folha; só 0 a 3 andam.
+# Figurantes: (gx, gy, pessoa, pose, dança, até gx, até gy, foto). Pessoa é a linha da folha, de 0 a 19.
 # Lugares escolhidos para dar vida às cenas, sem fonte: não são pessoas reais.
 FIGURANTES = [
     # público do show, de frente para o palco, com um corredor no meio
@@ -263,6 +263,25 @@ FIGURANTES = [
     # andando
     (-24, 108, 0, "direita", False, 16), (-24, 48, 1, "direita", False, 22),
     (-22, 95.5, 2, "direita", False, 12), (-54, 20, 3, "direita", False, -44),
+    # Mais gente na rua e no Largo, a pedido da Delciane em 24/12/2026.
+    # Duplas tirando foto uma da outra: monumento, Teatro, escadaria, praça e Paróquia
+    *(f for x, y, a, b in (
+        (-10.5, 83, 0, 7), (4, 82.5, 6, 1), (-6.5, 16.75, 12, 19), (1.75, 45.5, 16, 17),
+        (-27, 71, 14, 15), (46.5, 61.5, 4, 3), (-52, 80, 18, 9))
+      for f in ((x, y, a, "direita", False, None, None, "primeiro"),
+                (x + 2.5, y, b, "esquerda", False, None, None, "segundo"))),
+    # conversando
+    *(f for x, y, a, b in (
+        (-9, 90.5, 15, 16), (17, 78, 17, 14), (-28, 84, 18, 5), (-50, 50, 8, 17), (47, -2, 19, 10), (-36, 33, 13, 2))
+      for f in ((x, y, a, "direita", False, None), (x + 1.5, y, b, "esquerda", False, None))),
+    # andando para o lado
+    (-30, 75, 10, "direita", False, -10), (-6, 87.5, 19, "direita", False, 11), (7, 64, 16, "esquerda", False, -11),
+    (-56, 109.5, 15, "direita", False, -44), (14, 111.75, 10, "esquerda", False, -12),
+    # andando para cima e para baixo: praça, calçadas da Rua 10 de Julho, Rua José Clemente e lados do Teatro
+    # Quem anda fica fora da tela de `del_inicio`: na passagem da abertura para o jogo, todos voltam ao começo.
+    *((x, y, p, "frente" if ate > y else "costas", False, None, ate) for x, y, p, ate in (
+        (14, 58, 11, 98), (-21, 93, 8, 77), (47.5, 88, 6, 108), (48.5, 34, 17, 8), (31, 104, 2, 81), (31.5, 46, 9, 57),
+        (-62, 20, 7, 44), (-60, 86, 12, 66), (-53, 40, 13, 62), (-46, 92, 0, 60), (-25, 10, 5, 40), (24, 40, 15, 16))),
 ]
 ROTULOS = {
     "Teatro Amazonas": (2, -12), "Paróquia de São Sebastião": (56, 58),
@@ -271,5 +290,5 @@ ROTULOS = {
     "Palco": (-52.5, -6), "Público": (-52.5, 12), "Marcos": (6, 17.5),
     "Monumento": (-2.5, 84), "Galeria do Largo": (0, 118),
     "Rua José Clemente": (-62, 36), "Rua 10 de Julho": (41, 26), "Rua Costa Azevedo": (-14, 109),
-    "Largo de São Sebastião": (-4, 92), "Carro da chegada": (39, 72), "Del começa aqui": (14, 68),
+    "Largo de São Sebastião": (-4, 92), "Carro da chegada": (39, 72), "Del começa aqui": (25.875, 70.5),
 }
