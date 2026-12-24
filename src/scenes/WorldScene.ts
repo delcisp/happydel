@@ -1,54 +1,70 @@
 import Phaser from 'phaser';
-import { GAME_HEIGHT, GAME_WIDTH, TILE_SIZE } from '../config/display';
-import { hexToNumber, PALETTE } from '../config/palette';
+import { BLOCKS_TILESET, LARGO_MAP } from '../config/assets';
+import { DEBUG_LIGHT } from '../config/debug';
 import { SCENE_KEYS } from '../config/sceneKeys';
-import { Del, DEL_HEIGHT } from '../entities/Del';
+import { Del, DEL_HALF_WIDTH, DEL_HEIGHT } from '../entities/Del';
 import { createDirectionInput } from '../systems/directionInput';
-import type { Direction, WalkBounds } from '../systems/walk';
+import { findPoint, readPoints, readRects } from '../systems/mapObjects';
+import type { Direction, WalkArea } from '../systems/walk';
 import type { DebugPlayer, DebugPoint } from '../types/debug';
+import { addMapLabels } from '../ui/mapLabels';
+import { addLightPrototype } from './lightPrototype';
+import { addMapProps } from './mapProps';
 
-// Área de teste com grade; o mapa da Etapa 4 a substitui.
-const TEST_AREA_WIDTH = GAME_WIDTH * 2;
-const TEST_AREA_HEIGHT = GAME_HEIGHT * 2;
-
-/** Limites para os pés, com folga para a figura e a sombra não saírem da área. */
-const TEST_BOUNDS: WalkBounds = {
-  minX: 14,
-  maxX: TEST_AREA_WIDTH - 14,
-  minY: DEL_HEIGHT + 2,
-  maxY: TEST_AREA_HEIGHT - 2,
-};
+/** Linhas da sombra abaixo dos pés. */
+const SHADOW_BELOW_FEET = 2;
 
 export class WorldScene extends Phaser.Scene {
   private del!: Del;
   private readDirection!: () => Direction | null;
+  private walkArea!: WalkArea;
 
   constructor() {
     super(SCENE_KEYS.world);
   }
 
   create(): void {
-    this.add
-      .grid(
-        0,
-        0,
-        TEST_AREA_WIDTH,
-        TEST_AREA_HEIGHT,
-        TILE_SIZE,
-        TILE_SIZE,
-        hexToNumber(PALETTE.nightSky),
-        1,
-        hexToNumber(PALETTE.nightShadow),
-        1,
-      )
-      .setOrigin(0);
+    const { key, tileLayers, objectLayers, startPoint } = LARGO_MAP;
+    const map = this.make.tilemap({ key });
+    const tileset = map.addTilesetImage(BLOCKS_TILESET.name, BLOCKS_TILESET.key);
+    if (!tileset) {
+      throw new Error(`O mapa não usa o conjunto de tiles "${BLOCKS_TILESET.name}".`);
+    }
+    const objectsOf = (name: string): Phaser.Types.Tilemaps.TiledObject[] => {
+      const layer = map.getObjectLayer(name);
+      if (!layer) {
+        throw new Error(`O mapa não tem a camada "${name}".`);
+      }
+      return layer.objects;
+    };
+    const { widthInPixels: width, heightInPixels: height } = map;
 
-    this.del = new Del(this, TEST_AREA_WIDTH / 2, TEST_AREA_HEIGHT / 2);
+    this.walkArea = {
+      // Folga para a figura e a sombra não saírem do mapa.
+      minX: DEL_HALF_WIDTH,
+      maxX: width - DEL_HALF_WIDTH,
+      minY: DEL_HEIGHT + SHADOW_BELOW_FEET,
+      maxY: height - SHADOW_BELOW_FEET,
+      obstacles: readRects(objectsOf(objectLayers.collision)),
+    };
+    const start = findPoint(readPoints(objectsOf(objectLayers.points)), startPoint);
+
+    // Tudo com profundidade 0 segue a ordem de criação. A Del e os objetos vêm depois, cada um com
+    // a linha do chão em que se apoia, então quem está mais embaixo na tela cobre quem está atrás.
+    map.createLayer(tileLayers.ground, tileset);
+    map.createLayer(tileLayers.blocks, tileset);
+    addMapLabels(this, readPoints(objectsOf(objectLayers.labels)));
+    addMapProps(this, tileset, objectsOf(objectLayers.props));
+    this.del = new Del(this, start.x, start.y);
+    if (DEBUG_LIGHT) {
+      addLightPrototype(this, width, height);
+    }
+
     this.readDirection = createDirectionInput(this);
 
     // Centraliza o corpo, não os pés.
     this.cameras.main
-      .setBounds(0, 0, TEST_AREA_WIDTH, TEST_AREA_HEIGHT)
+      .setBounds(0, 0, width, height)
       .startFollow(this.del, true, 1, 1, 0, DEL_HEIGHT / 2);
 
     this.scene.launch(SCENE_KEYS.ui);
@@ -56,7 +72,7 @@ export class WorldScene extends Phaser.Scene {
 
   override update(): void {
     // O `delta` que o Phaser entrega é suavizado e encolhe abaixo de ~15 quadros/s (BUG-03).
-    this.del.step(this.readDirection(), this.game.loop.rawDelta, TEST_BOUNDS);
+    this.del.step(this.readDirection(), this.game.loop.rawDelta, this.walkArea);
   }
 
   getPlayer(): DebugPlayer {

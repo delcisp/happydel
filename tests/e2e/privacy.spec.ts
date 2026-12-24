@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { activeScenes, openTestScreen, openTitle } from './helpers';
+import { activeScenes, openWorld, openTitle } from './helpers';
 
 /** Centro da palavra "Privacidade" na tela de 480 × 270. */
 const LINK_POSITION = { x: 430, y: 12 };
@@ -33,7 +33,7 @@ test('tecla P abre o aviso em outra aba', async ({ page }) => {
 });
 
 test('depois do Enter, a tecla P e o clique no canto não abrem nada', async ({ page, context }) => {
-  await openTestScreen(page);
+  await openWorld(page);
   await page.keyboard.press('p');
   await clickLinkCorner(page);
   await page.waitForTimeout(1000);

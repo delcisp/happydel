@@ -1,0 +1,55 @@
+# Planta do Largo
+
+Planta em blocos da Etapa 4, sem arte final. 1 bloco (16 px) = 1 metro. Medidas: **© colaboradores do OpenStreetMap (ODbL)**. O crédito aparece na tela de título. O link <https://www.openstreetmap.org/copyright> está em `public/privacidade.html`.
+
+Os dados derivados do OpenStreetMap neste repositório (`largo_dados.py` e `largo.tmj`) seguem a licença [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). O arquivo original baixado não entra no repositório.
+
+## Orientação e recorte
+Topo da tela = oeste real (Teatro) · direita = norte (Rua 10 de Julho) · esquerda = sul (Rua José Clemente) · embaixo = leste (Rua Costa Azevedo).
+
+Recorte em metros: gx de -88 a 66, gy de -30 a 122, ou 154 × 152 blocos. Para achar um ponto no arquivo: `x = (gx + 88) × 16`, `y = (gy + 30) × 16`. São 4 m a mais embaixo do que o previsto, para a câmera não mostrar vazio na Rua Costa Azevedo. O fundo do Teatro passa do topo.
+
+As ruas acabam em grades brancas de metal, como a da foto `area_lateral_fachadas_ref`.
+
+## Lugares
+| Lugar | Posição (gx, gy) | Fonte |
+| --- | --- | --- |
+| Teatro Amazonas | corpo -13 a 20, até 5; pórtico até 12 | OSM 794449274 |
+| Terraço, jardim, duas escadas e rampas | -30 a 33, até 44 | OSM 1361474875 (pista); fotos aéreas e da escadaria (resto) |
+| Monumento | -7 a 2, 72 a 81 | OSM 1155910709 |
+| Praça das ondas | oval com centro em (-4, 79) | árvores e bancos do OSM; `largo_imagem_aerea_01` |
+| Paróquia de São Sebastião | 51 em diante, 55 a 77 | OSM 794449845 |
+| Manauara House | -84 a -72, 85 a 98 | OSM 1517246632; `area_lateral_fachadas_ref` |
+| Mesa dos amigos | -77 a -73, 98 a 100 | decisão da Delciane |
+| Tambaqui de Boa | -88 a -72, 50 a 62 | OSM 1517246637; ver Dúvidas |
+| Galeria do Largo | -6 a 5, a partir de 114 | OSM 1517249597 e ponto com o nome |
+| Caipirinha da Boa e Caipirinha da Momo | -68 a -64 e -62 a -58, 99 a 101 | decisão da Delciane |
+| Palco e público | -39 a -30, -4 a 2; público até 13 | decisão da Delciane |
+| Marcos | (6, 15) | decisão da Delciane |
+| Carro da chegada | (43, 64 a 69) | decisão da Delciane; `igreja_sao_sebastiao_fachada_frontal` |
+| Começo da Del | (19, 66) | na praça, em frente à Paróquia |
+
+Os outros prédios são casarões sem nome. A fonte de cada objeto está em `assets-src/tiled/largo_dados.py`.
+
+## Estimado a olho, a confirmar
+O OpenStreetMap não traz estes itens. Foram estimados olhando as referências, na maioria capturas do Google, sem decalque. São provisórios: fotos próprias ou medidas da Delciane devem substituí-los antes da arte final.
+- Largura de ruas e calçadas (o OSM só dá o eixo), balaustradas, jardim e escadas.
+- Quiosques verdes, bolas de pedra e grades. Só um quiosque tem medida no OSM.
+- Alturas das fachadas e cúpula, posta mais à frente para aparecer no recorte.
+- Três casarões sem lote no OSM: (-88, 43), (51, 77) e (51, 92).
+- Três plantas baixas entre árvores muito juntas na borda da praça, para não sobrar vão estreito.
+
+Ajustes em dados do OSM: dois bancos e duas lixeiras andaram 1 m, e uma árvore dupla em (-30, 100) saiu.
+
+## Dúvidas
+- **Quiosque de açaí:** o OSM marca um em (-41, 38). Não foi desenhado, porque nenhuma foto o confirma.
+1. **Tambaqui de Boa:** a casa branca e azul é a quinta a partir da esquina nas fotos, o que leva ao lote de 50 a 62. O lote tem 12 m, mais largo do que a casa parece. O ponto do restaurante real no OSM cai no mesmo lote, mas nas fotos ele fica duas casas adiante.
+2. **Mesa dos amigos:** o Manauara House é de esquina e tem calçada em duas ruas. A mesa ficou na de baixo, com a fachada desenhada logo atrás.
+3. **Galeria do Largo:** a frente real dá para a praça, então a Del vê o telhado e a beirada, não a fachada.
+4. **Paróquia:** a porta real dá para a Rua 10 de Julho. O degrau da porta está ali; a fachada desenhada fica virada para baixo.
+5. **Árvores:** as fotos aéreas mostram mais copas embaixo e à esquerda da praça do que o OSM marca.
+6. **Sentido do carro** na Rua 10 de Julho: pendente.
+
+## Refazer e conferir
+`python3 assets-src/tiled/gerar_planta.py` recria `largo.tmj` e `blocos.png` (Python 3 com Pillow).
+`python3 assets-src/tiled/verificar_planta.py [imagem.png]` confere alcance, passagens e tempos a pé, e salva a imagem se receber um caminho.

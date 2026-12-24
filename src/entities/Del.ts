@@ -4,12 +4,15 @@ import {
   sheetFrame,
   stepWalk,
   type Direction,
-  type WalkBounds,
+  type WalkArea,
   type WalkState,
 } from '../systems/walk';
 
 /** Altura da figura, dos pés ao topo do cabelo. */
 export const DEL_HEIGHT = 46;
+
+/** Meia largura da figura, da ponta do cabelo ao eixo dos pés. */
+export const DEL_HALF_WIDTH = 14;
 
 /** No quadro, a coluna do eixo dos pés e a linha logo abaixo deles. */
 const FEET_X = 16;
@@ -39,6 +42,7 @@ export class Del extends Phaser.GameObjects.Container {
 
     this.add([shadow, this.sprite]);
     scene.add.existing(this);
+    this.setDepth(y);
   }
 
   get direction(): Direction {
@@ -49,10 +53,10 @@ export class Del extends Phaser.GameObjects.Container {
     return this.walk.isWalking;
   }
 
-  step(pressed: Direction | null, elapsedMs: number, bounds: WalkBounds): void {
-    this.walk = stepWalk(this.walk, pressed, elapsedMs, bounds);
+  step(pressed: Direction | null, elapsedMs: number, area: WalkArea): void {
+    this.walk = stepWalk(this.walk, pressed, elapsedMs, area);
     // A fração fica em `walk`; desenhar em pixel inteiro evita tremor em relação à câmera.
-    this.setPosition(Math.round(this.walk.x), Math.round(this.walk.y));
+    this.setPosition(Math.round(this.walk.x), Math.round(this.walk.y)).setDepth(this.walk.y);
     this.sprite.setFrame(sheetFrame(this.walk));
   }
 }

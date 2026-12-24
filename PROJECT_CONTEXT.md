@@ -3,7 +3,8 @@
 ## Estado
 - Etapa 1 (planejamento): aprovada em 23/12/2026.
 - Etapa 2 (configuração técnica): aprovada em 23/12/2026.
-- Etapa 3 (personagem): frente parada aprovada em 23/12/2026. Demais direções, caminhada e movimento prontos, aguardando aprovação no PR. Os retratos da Del para os diálogos ficam para a Etapa 5.
+- Etapa 3 (personagem): aprovada em 23/12/2026, com o merge do PR 3. Os retratos da Del para os diálogos ficam para a Etapa 5.
+- Etapa 4 (mapa): em andamento. Primeiro a planta em blocos, aguardando aprovação; a arte final só começa depois dela.
 
 ## Decisões aprovadas na Etapa 1
 | Tema | Decisão |
@@ -33,7 +34,7 @@
 
 ## Pendências da Delciane
 **Jurídico:** pontos e conferência antes de publicar em `docs/juridico.md`.
-**Antes da Etapa 4:** cores do Manauara House; mesa na calçada ou dentro; quiosques verdes; letreiros de comércios reais; medidas do Largo (OpenStreetMap ainda sem acesso).
+**Antes da Etapa 4:** cores do Manauara House; mesa na calçada ou dentro; quiosques verdes; letreiros de comércios reais; dúvidas da planta em `docs/planta.md`. Medidas do Largo: resolvidas com o OpenStreetMap.
 **Antes da Etapa 5:** roupas dos cinco personagens; fala exata do Luiz Felipe; falas originais de Beatriz Lorena, Isabele e Wesley (hoje provisórias); fala da Caipirinha da Boa; aparência dos vendedores; grafia das falas; jogar no celular ou não.
 **Antes da Etapa 6:** carro (cor, modelo, sentido de chegada); aparência do motorista.
 **Antes da Etapa 7:** sons da praça e das barracas.

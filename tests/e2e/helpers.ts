@@ -16,7 +16,7 @@ export async function openTitle(page: Page): Promise<void> {
   await expect.poll(() => activeScenes(page)).toEqual(['TitleScene']);
 }
 
-export async function openTestScreen(page: Page): Promise<void> {
+export async function openWorld(page: Page): Promise<void> {
   await openTitle(page);
   await page.keyboard.press('Enter');
   await expect.poll(() => activeScenes(page)).toEqual(['WorldScene', 'UIScene']);

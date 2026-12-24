@@ -13,3 +13,7 @@ export const IDLE_FRAME_MS = 800;
 
 /** Teto de tempo por quadro: depois de um travamento a Del anda no máximo 20 px de uma vez. */
 export const MAX_STEP_MS = 250;
+
+/** Corpo que esbarra nos obstáculos, em pixels: só a área dos pés, para passar rente às fachadas. */
+export const FEET_BODY_WIDTH = 12;
+export const FEET_BODY_HEIGHT = 8;

@@ -8,7 +8,7 @@ import {
   type WalkState,
 } from '../../src/systems/walk';
 
-const BOUNDS = { minX: 0, maxX: 1000, minY: 0, maxY: 1000 };
+const BOUNDS = { minX: 0, maxX: 1000, minY: 0, maxY: 1000, obstacles: [] };
 const START: WalkState = {
   x: 500,
   y: 500,
@@ -74,6 +74,20 @@ describe('stepWalk', () => {
       direction: 'right',
       isWalking: false,
     });
+  });
+
+  it('encosta no obstáculo e fica em repouso, virada para ele', () => {
+    const area = { ...BOUNDS, obstacles: [{ x: 510, y: 490, width: 16, height: 16 }] };
+    let state = START;
+    for (let i = 0; i < 20; i++) {
+      state = stepWalk(state, 'right', 17, area);
+    }
+    expect(state).toMatchObject({ x: 504, y: 500, direction: 'right', isWalking: false });
+  });
+
+  it('no quadro mais lento não atravessa uma parede de 1 px', () => {
+    const area = { ...BOUNDS, obstacles: [{ x: 400, y: 505, width: 200, height: 1 }] };
+    expect(stepWalk(START, 'down', MAX_STEP_MS, area)).toMatchObject({ x: 500, y: 505 });
   });
 });
 

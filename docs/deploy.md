@@ -19,6 +19,7 @@ Segundo o Cloudflare, os acessos a arquivos estáticos são gratuitos e sem limi
 - [ ] Web Analytics e Bot Fight Mode desligados no Cloudflare: o aviso de privacidade diz que não há coleta nem cookies
 - [ ] Projeto em um repositório no GitHub
 - [ ] Conta no Cloudflare, da Delciane
+- [ ] Aviso de licença do Phaser (MIT) junto do jogo. O crédito do OpenStreetMap com link já está em `public/privacidade.html`
 - [ ] `npm ci`, `npm test`, `npm run test:e2e` e `npm run build` sem erro
 
 ## Passo a passo da Etapa 9

@@ -4,58 +4,45 @@ import { PALETTE } from '../config/palette';
 import { SCENE_KEYS } from '../config/sceneKeys';
 import { DEL_HEIGHT } from '../entities/Del';
 import type { WorldScene } from '../scenes/WorldScene';
-import { addPixelText, PIXEL_TEXT_CAP_HEIGHT, PIXEL_TEXT_CAP_TOP } from './pixelFont';
+import { addPixelText, PIXEL_TEXT_CAP_TOP } from './pixelFont';
 import { createKeyCap, fillPlate, KEY_CAP_HEIGHT } from './shapes';
 
-const SCREEN_MARGIN = 8;
-const PADDING = 8;
-const TAG_HEIGHT = PIXEL_TEXT_CAP_HEIGHT + 6;
-/** Quanto a placa do título sobe acima da moldura, como nas fichas da Del. */
-const TAG_OVERLAP = 7;
-const KEY_GAP = 2;
+const SCREEN_MARGIN = 4;
+const PADDING_X = 6;
+const PADDING_Y = 3;
+const KEY_GAP = 1;
 const WORD_GAP = 5;
 const ARROW_KEYS = ['←', '↑', '↓', '→'];
 const LETTER_KEYS = ['W', 'A', 'S', 'D'];
 
-/** Desenha em `scene` as instruções da tela de teste. */
+/** Desenha em `scene` uma faixa com o nome da etapa e as teclas. */
 export function createTestHud(scene: Phaser.Scene): void {
   const frame = scene.add.graphics();
   const panel = scene.add.container(SCREEN_MARGIN, SCREEN_MARGIN, frame);
 
-  const rowY = TAG_HEIGHT + 4;
-  let x = PADDING;
+  let x = PADDING_X;
   const addWord = (word: string): void => {
-    const text = addPixelText(scene, x, rowY + 2 - PIXEL_TEXT_CAP_TOP, word, PALETTE.whiteLight);
+    const y = PADDING_Y + 2 - PIXEL_TEXT_CAP_TOP;
+    const text = addPixelText(scene, x, y, word, PALETTE.whiteLight);
     panel.add(text);
     x += Math.round(text.width) + WORD_GAP;
   };
   const addKeys = (labels: readonly string[]): void => {
     for (const label of labels) {
-      const key = createKeyCap(scene, x, rowY, label);
+      const key = createKeyCap(scene, x, PADDING_Y, label);
       panel.add(key.container);
       x += key.width + KEY_GAP;
     }
     x += WORD_GAP - KEY_GAP;
   };
-  addWord('Setas');
+  addWord('Planta em blocos');
   addKeys(ARROW_KEYS);
   addWord('ou');
   addKeys(LETTER_KEYS);
 
-  const width = x - WORD_GAP + PADDING;
-  const height = rowY + KEY_CAP_HEIGHT + PADDING - 2;
-  const title = addPixelText(
-    scene,
-    PADDING + 6,
-    3 - PIXEL_TEXT_CAP_TOP,
-    'Tela de teste',
-    PALETTE.whiteLight,
-  );
-  panel.add(title);
-
-  fillPlate(frame, 0, TAG_OVERLAP, width, height - TAG_OVERLAP, PALETTE.theatrePink);
-  fillPlate(frame, 1, TAG_OVERLAP + 1, width - 2, height - TAG_OVERLAP - 2, PALETTE.nightSky);
-  fillPlate(frame, PADDING, 0, Math.round(title.width) + 12, TAG_HEIGHT, PALETTE.uiWine);
+  const width = x - WORD_GAP + PADDING_X;
+  const height = KEY_CAP_HEIGHT + PADDING_Y * 2;
+  fillPlate(frame, 0, 0, width, height, PALETTE.uiWine);
 
   keepPlayerVisible(scene, panel, width, height);
 }

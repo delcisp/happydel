@@ -1,17 +1,18 @@
 # Movimento da Del
 
-Estado: Etapa 3. A Del anda numa área de teste com grade, sem mapa nem colisão.
+Estado: Etapa 4. A Del anda na planta em blocos do Largo, com colisão.
 
 ## Regras
 - Setas ou WASD, quatro direções, sem diagonal. Vale a última tecla apertada; ao soltá-la, volta a valer a anterior, se ainda estiver apertada.
 - Ao soltar tudo, ela para na hora e fica em repouso, virada para a última direção.
-- Contra a borda da área ela vira, mas fica em repouso em vez de marchar parada.
+- Contra um obstáculo ou a borda do mapa ela vira, mas fica em repouso em vez de marchar parada.
 
 ## Arquivos
 | Arquivo | O que faz |
 | --- | --- |
-| `src/config/walk.ts` | Velocidade, pixels por quadro, ritmo do repouso, teto de tempo |
+| `src/config/walk.ts` | Velocidade, pixels por quadro, ritmo do repouso, teto de tempo, corpo dos pés |
 | `src/systems/walk.ts` | Regras sem Phaser: direção, passo, quadro da folha |
+| `src/systems/collision.ts` | `sweepFeet`: até onde os pés chegam, sem Phaser |
 | `src/systems/directionInput.ts` | Lê o teclado |
 | `src/entities/Del.ts` | Sprite, sombra e posição |
 
@@ -24,5 +25,10 @@ A posição é a dos pés: no quadro de 32 × 56, coluna 16 e a linha logo abaix
 ## Ajustar o ritmo
 80 px/s, com troca de quadro a cada 8 px (10 quadros por segundo, 5 passos por segundo). Como o quadro depende da distância, mudar só `WALK_SPEED` não faz o pé patinar mais. `WALK_PX_PER_FRAME` maior dá passo mais calmo e pé mais solto do chão; menor, o contrário.
 
-## Para a Etapa 4
-Num quadro muito lento a Del pode avançar 20 px de uma vez, mais que um tile de 16 px. A colisão precisa conferir o caminho, não só o ponto de chegada.
+## Colisão
+- O corpo que esbarra tem 12 × 8 px, centrado nos pés e acima deles. O resto da figura passa na frente das fachadas.
+- `sweepFeet` confere o caminho inteiro, não só a chegada. Num quadro muito lento a Del avança 20 px de uma vez e mesmo assim para em uma parede de 1 px.
+- Ela para exatamente encostada: os retângulos do mapa devem ter medidas inteiras.
+- Se nascer dentro de um obstáculo, consegue sair dele, mas isso é erro do mapa.
+- Vãos de 2 tiles (32 px) deixam 20 px de folga, por isso não há ajuda de quina.
+- A folga na borda do mapa mantém a figura inteira na tela: 14 px dos lados, 48 em cima e 2 embaixo.

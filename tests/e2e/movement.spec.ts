@@ -1,9 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
-import { openTestScreen, readFrame, recordFrames } from './helpers';
+import { openWorld, readFrame, recordFrames } from './helpers';
+import { serveTestMap, TEST_MAP } from './testMap';
 
-// Área de teste de 960 x 540 e tela de 480 x 270; os limites valem para os pés da Del.
-const PLAYER_LIMITS = { minX: 14, maxX: 946, minY: 48, maxY: 538 };
-const CAMERA_LIMITS = { minX: 0, maxX: 480, minY: 0, maxY: 270 };
+// Mapa de teste de 960 x 544 e tela de 480 x 270; os limites valem para os pés da Del.
+const PLAYER_LIMITS = { minX: 14, maxX: 946, minY: 48, maxY: 542 };
+const CAMERA_LIMITS = { minX: 0, maxX: 480, minY: 0, maxY: 274 };
 
 const KEYS = [
   { key: 'ArrowLeft', x: -1, y: 0, direction: 'left' },
@@ -17,7 +18,8 @@ const KEYS = [
 ];
 
 test.beforeEach(async ({ page }) => {
-  await openTestScreen(page);
+  await serveTestMap(page);
+  await openWorld(page);
 });
 
 async function expectStill(page: Page): Promise<void> {
@@ -150,15 +152,20 @@ test('soltar Command para a Del mesmo sem aviso de que a letra foi solta', async
   await expectStill(page);
 });
 
-test('com poucos quadros por segundo a Del anda na mesma velocidade (BUG-03)', async ({ page }) => {
-  await page.evaluate(() => {
+/** Ocupa o processador por `busyMs` a cada quadro, até o fim do teste. */
+async function slowDown(page: Page, busyMs: number): Promise<void> {
+  await page.evaluate((duration) => {
     const busyFrame = (): void => {
-      const end = performance.now() + 120;
+      const end = performance.now() + duration;
       while (performance.now() < end);
       requestAnimationFrame(busyFrame);
     };
     requestAnimationFrame(busyFrame);
-  });
+  }, busyMs);
+}
+
+test('com poucos quadros por segundo a Del anda na mesma velocidade (BUG-03)', async ({ page }) => {
+  await slowDown(page, 120);
   await page.keyboard.down('ArrowRight');
   await expect.poll(async () => (await readFrame(page)).player.isWalking).toBe(true);
   const frames = await recordFrames(page, 3000);
@@ -188,3 +195,27 @@ test('um travamento longo não faz a Del saltar', async ({ page }) => {
   // 250 ms a 80 px/s dão 20 px, mais 1 do arredondamento.
   expect(Math.max(...jumps)).toBeLessThanOrEqual(21);
 });
+
+for (const { name, busyMs } of [
+  { name: 'em velocidade normal', busyMs: 0 },
+  // Passos de uns 20 px: conferir só a chegada deixaria a Del pular a parede.
+  { name: 'em quadro muito lento', busyMs: 260 },
+]) {
+  test(`a parede fina para a Del ${name}`, async ({ page }) => {
+    if (busyMs > 0) {
+      await slowDown(page, busyMs);
+    }
+    // Encostada: a base da parede no topo do corpo de 8 px.
+    const stopY = TEST_MAP.wall.y + TEST_MAP.wall.height + 8;
+    const recording = recordFrames(page, 4000);
+    await page.keyboard.down('ArrowUp');
+    const frames = await recording;
+
+    expect(Math.min(...frames.map(({ player }) => player.y))).toBe(stopY);
+    const last = frames.slice(-3).map(({ player }) => player);
+    for (const player of last) {
+      expect(player).toEqual({ x: TEST_MAP.start.x, y: stopY, direction: 'up', isWalking: false });
+    }
+    await page.keyboard.up('ArrowUp');
+  });
+}

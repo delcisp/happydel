@@ -1,4 +1,5 @@
 import { IDLE_FRAME_MS, MAX_STEP_MS, WALK_PX_PER_FRAME, WALK_SPEED } from '../config/walk';
+import { sweepFeet, type Rect } from './collision';
 
 export type Direction = 'down' | 'left' | 'right' | 'up';
 
@@ -9,12 +10,13 @@ export interface DirectionKey {
   readonly timeDown: number;
 }
 
-/** Onde os pés podem pisar. */
-export interface WalkBounds {
+/** Onde os pés podem pisar: dentro dos limites e fora dos obstáculos. */
+export interface WalkArea {
   readonly minX: number;
   readonly maxX: number;
   readonly minY: number;
   readonly maxY: number;
+  readonly obstacles: readonly Rect[];
 }
 
 export interface WalkState {
@@ -57,16 +59,19 @@ export function stepWalk(
   state: WalkState,
   pressed: Direction | null,
   elapsedMs: number,
-  bounds: WalkBounds,
+  area: WalkArea,
 ): WalkState {
   const stepMs = Math.min(elapsedMs, MAX_STEP_MS);
   const direction = pressed ?? state.direction;
   const vector = VECTORS[direction];
   const distance = pressed ? (WALK_SPEED * stepMs) / 1000 : 0;
-  const x = clamp(state.x + vector.x * distance, bounds.minX, bounds.maxX);
-  const y = clamp(state.y + vector.y * distance, bounds.minY, bounds.maxY);
+  const target = {
+    x: clamp(state.x + vector.x * distance, area.minX, area.maxX),
+    y: clamp(state.y + vector.y * distance, area.minY, area.maxY),
+  };
+  const { x, y } = sweepFeet(state, target, area.obstacles);
 
-  // Contra a borda ela não sai do lugar, então fica em repouso em vez de marchar parada.
+  // Contra a borda ou um obstáculo ela não sai do lugar, então fica em repouso em vez de marchar parada.
   const isWalking = x !== state.x || y !== state.y;
   return {
     x,
