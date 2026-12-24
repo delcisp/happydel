@@ -13,7 +13,7 @@ Antes de começar, leia `CLAUDE.md`, `PROJECT_CONTEXT.md`, `GAME_DESIGN.md` e `A
 Nada fora disso. Se precisar, relate ao Project Lead.
 
 ## Como trabalha
-Registre origem e licença de cada som. Não invente repertório da Casa de Carapanã.
+Registre origem e licença de cada som. Não invente repertório da Casa de Abelha, a banda fictícia do palco.
 
 Não faça commits: o Project Lead cuida disso. Não avance além da etapa aprovada. Não invente narrativa.
 

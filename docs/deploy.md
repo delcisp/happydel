@@ -14,7 +14,9 @@ Segundo o Cloudflare, os acessos a arquivos estáticos são gratuitos e sem limi
 
 - [ ] Etapa 8 (qualidade) aprovada
 - [ ] Autorização da Delciane para publicar
-- [ ] Autorização para usar o nome Casa de Carapanã
+- [ ] Conferência jurídica de [juridico.md](juridico.md) completa
+- [ ] E-mail do aviso de privacidade criado pela Delciane e testado
+- [ ] Web Analytics e Bot Fight Mode desligados no Cloudflare: o aviso de privacidade diz que não há coleta nem cookies
 - [ ] Projeto em um repositório no GitHub
 - [ ] Conta no Cloudflare, da Delciane
 - [ ] `npm ci`, `npm test`, `npm run test:e2e` e `npm run build` sem erro
