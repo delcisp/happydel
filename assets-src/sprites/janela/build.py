@@ -4,7 +4,7 @@ Uso, na raiz do projeto: python3 assets-src/sprites/janela/build.py
 Medidas, camadas e figurantes estão em src/data/windowView.json, que o jogo também lê.
 janela-camadas.png: quadros de 744x206, um embaixo do outro: céu; Teatro e copas ao longe; e uma por distância
   de "layers" (árvores e postes do fundo, monumento, poste, poste, árvore, poste e bolas de pedra).
-janela-chao.png: 744x82, o chão no começo do olhar. O jogo move cada linha conforme a distância.
+janela-chao.png: 744x82, o chão no fim do olhar. O jogo move cada linha conforme a distância.
 janela-pessoas.png: quadros de 32x40, uma linha por figurante de "people", já no tamanho da distância dele.
   Colunas 0 a 5: andando; 6 e 7: conversando.
 janela-carro.png: 480x270, a porta. janela-del.png: 2 quadros de 210x270, a Del de olhos abertos e fechados.
@@ -38,7 +38,7 @@ LAMPS = [(47, -22), (47, -2), (47, 24), (47, 47), (32, 9.6), (24, -1.6), (17.4, 
 
 
 def x_of(distance: float, along: float) -> float:
-    """Coluna no começo do olhar."""
+    """Coluna no fim do olhar."""
     return VIEW["ahead"] + along * size_at(distance)
 
 
@@ -119,7 +119,6 @@ def far_layer() -> Image.Image:
     halo(scene, 502, 86, 150, "#c0708a", 90)
     paste(scene, outlined(theatre, 0.9), 502 - 93, HORIZON + 9 - foot)
     halo(scene, 490, HORIZON, 90, "#ffb066", 70, 0.4)
-    # Começa junto do Teatro, para não aparecer antes dele.
     paste(scene, terrace(190, 14), 440, HORIZON + 3)
     return scene
 

@@ -131,14 +131,3 @@ def person(look: tuple, column: int, height: float) -> Image.Image:
     if cut == "longo":
         strand(image, [(cx - 6 * unit, ground - (y + 4) * unit), (cx - 9 * unit, ground - (y - 12) * unit), (cx - 8 * unit, ground - (y - 26) * unit)], 3 * unit, mix(hair, "#8a7484", 0.4))
     return outlined(image, 0.75 if height > 24 else 0.5)
-
-
-if __name__ == "__main__":
-    from traco import finish
-
-    sheet = Image.new("RGBA", (COLUMNS * 40, 10 * 50), "#4a5280")
-    for row, look in enumerate(LOOKS):
-        for column in range(COLUMNS):
-            small = finish(person(look, column, 40))
-            sheet.alpha_composite(small, (column * 40 + 6, row * 50 + 3))
-    sheet.crop((0, 0, 320, 250)).resize((1600, 1250), 0).save("/tmp/w/p.png")

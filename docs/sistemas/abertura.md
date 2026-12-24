@@ -8,7 +8,7 @@ Estado: rascunho da Etapa 6, aguardando aprovação da Delciane. Dura cerca de 2
 | 0 a 3 s | A tela clareia no mapa. O carro vem reto pela Rua 10 de Julho. |
 | 3 a 6,5 s | Dissolve para dentro do carro, ainda andando: a rua passa nos vidros, três luzes cruzam o rosto da Del, e ele para com um balanço. |
 | 6,5 a 8,5 s | Motorista: "É aqui?" |
-| 8,5 a 14,5 s | Corte direto para a janela. Pessoas e monumento primeiro; o olhar desliza para a direita e para no Teatro por 1,5 s. |
+| 8,5 a 14,5 s | Corte direto para a janela. O Teatro primeiro; o olhar desliza para a esquerda e para no Largo, com o monumento e as pessoas, por 1,5 s (ordem pedida pela Delciane em 24/12/2026, porque ela chega pelo lado do Teatro). |
 | 14,5 a 17,5 s | Corte direto para ela: pisca, sorri e responde "Sim, é aqui!" |
 | 17,5 a 22 s | Dissolve para o mapa. Ela desce na calçada da igreja e o carro vai embora. |
 | 22 a 29 s | Ela atravessa, passa pela frente do poste e pisa no calçamento em ondas (`del_inicio`). A câmera se afasta, mostra o monumento e a praça acesa, volta para ela e a WorldScene assume. |
@@ -37,6 +37,7 @@ Nenhum, por enquanto. A Delciane ouviu em 24/12/2026 um som de fundo sintetizado
 - A vista da janela é de lado: a frente do carro fica à esquerda da imagem. As distâncias são as do mapa. Só o Teatro foi trazido mais para perto do centro, para caber na janela.
 - Cada camada desliza conforme a distância até a rua. O chão desliza linha por linha.
 - Antes da vista, os vidros do carro mostram só árvores e luzes desfocadas: o Teatro é surpresa.
+- A Del da janela (`del_perfil.py`) usa as cores e as proporções da Del da cabine. `python3 assets-src/sprites/janela/del_perfil.py saida.png` salva as duas lado a lado, para comparar.
 - Na dissolução, a cena ilustrada é composta como uma imagem só (`setFiltersForceComposite`).
 - `play()` é um gerador: cada `yield` espera o próximo quadro e recebe os milissegundos dele. A ordem do código é a ordem da cena.
 - O último enquadramento usa o mesmo `followFrame` da WorldScene, e a Del termina virada para baixo, como ela começa lá. Se `del_inicio` ou a direção inicial mudar, conferir a passagem.

@@ -37,9 +37,9 @@ export const RIDE_LIGHTS = [
   { startMs: 2050, durationMs: 800 },
 ] as const;
 
-/** Quanto ela olha a praça: pessoas e monumento, o olhar desliza e para no Teatro pelo resto do tempo. */
+/** Quanto ela olha pela janela: o Teatro, o olhar desliza e para no Largo pelo resto do tempo. */
 export const WINDOW_LOOK_MS = 6000;
-export const WINDOW_PAN = { startMs: 700, durationMs: 3800 } as const;
+export const WINDOW_PAN = { startMs: 900, durationMs: 3600 } as const;
 /** Silêncio antes da resposta: pisca e depois sorri. */
 export const SILENCE_MS = 1000;
 export const SILENCE_BLINK = { startMs: 260, endMs: 420 } as const;

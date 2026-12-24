@@ -132,8 +132,8 @@ function panFor(size: number): number {
   return view.turnPan + view.slide * size;
 }
 
-/** Andamento do olhar, com partida e chegada suaves. */
+/** Onde está o olhar: começa em 1, no Teatro, e termina em 0, no Largo com o monumento. */
 function panShare(elapsedMs: number): number {
   const share = Math.min(Math.max((elapsedMs - WINDOW_PAN.startMs) / WINDOW_PAN.durationMs, 0), 1);
-  return share * share * (3 - 2 * share);
+  return 1 - share * share * (3 - 2 * share);
 }

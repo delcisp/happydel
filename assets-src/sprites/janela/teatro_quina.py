@@ -291,13 +291,3 @@ def corner_view() -> tuple:
             edge = [project(x1, d1, 0), project(x1, d1, TOP + 6)]
             draw.line([((a + origin[0]) * BIG, (b + origin[1]) * BIG) for a, b in edge], INK, BIG * 3 // 4)
     return scene, origin
-
-
-if __name__ == "__main__":
-    from traco import finish, outlined
-
-    image, _ = corner_view()
-    small = finish(outlined(image))
-    back = Image.new("RGBA", small.size, "#1b2a5e")
-    back.alpha_composite(small)
-    back.resize((small.width * 6, small.height * 6), 0).save("/tmp/w/q.png")
