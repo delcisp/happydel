@@ -8,6 +8,7 @@ CREME = ("#5c4f64", "#8d7c80", "#b7a49a", "#d6c5ae", "#f3e6c8")  # degraus e bac
 ROSADA = ("#5a4058", "#8f6a6c", "#bd9484", "#d8b49c", "#f4dabb")  # pedestal
 MARMORE = ("#16382f", "#23594a", "#3a806a", "#66ab8b", "#b4dcb8")
 BRONZE = ("#10131f", "#22303f", "#38505c", "#5e8288", "#a8cfca")
+BRONZE_ACESO = ("#1f2a38", "#46605f", "#7a9a8c", "#b4cbaf", "#f2f3d4")  # estátua do alto, no foco do refletor
 AGUA = ("#1a2f4c", "#27486a", "#3c6a8c", "#8fc4d4")
 FRIO, QUENTE = "#9cc4e8", "#e8965a"  # brilhos do bronze: noite em cima, refletor embaixo
 
@@ -75,14 +76,14 @@ def degraus():
 class Escultura:
     """Bronze feito de volumes redondos: a luz sai da curvatura de cada um."""
 
-    def __init__(self, t, b):
-        self.t, self.b = t, b
+    def __init__(self, t, b, tons=BRONZE):
+        self.t, self.b, self.tons = t, b, tons
 
     def ponto(self, x, y, nx, ny, extra=0, beira=False):
         nz = math.sqrt(max(0, 1 - nx * nx - ny * ny))
         luz = -.52 * nx - .62 * ny + .58 * nz + extra
         tom = 0 if beira or luz < -.12 else 1 if luz < .3 else 2 if luz < .66 else 3 if luz < .93 else 4
-        self.t.p(x, y, BRONZE[tom])
+        self.t.p(x, y, self.tons[tom])
         if not (0 <= x < self.b.w and 0 <= y < self.b.h):
             return
         self.b.px[x, y] = (0, 0, 0, 0)
@@ -286,6 +287,6 @@ def monumento():
     e.membro(CX - 5, 94, CX + 5, 94, 2.6)
     for lado in (-1, 1):
         proa(e, lado)
-    grupo_do_alto(e)
+    grupo_do_alto(Escultura(t, b, BRONZE_ACESO))
     t.contorna("#1b1830")
     return Peca(t.im, (0, 176), b.im)

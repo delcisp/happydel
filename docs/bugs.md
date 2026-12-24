@@ -166,3 +166,11 @@ Nenhum bug impede o uso. BUG-01, BUG-03 e BUG-04 foram corrigidos e têm teste a
 - **Esperado:** pessoas diferentes na mesma tela, fora do público do show.
 - **Obtido:** a pessoa 14 está na dupla de foto, em (976, 1616), e também passa andando a 64 px dela, entre (928, 1680) e (1248, 1680).
 - **Correção:** outra pessoa anda ali.
+
+## BUG-22: a pessoa sentada no banco (-38, 83) fica escondida atrás da árvore (corrigido)
+- **Gravidade:** baixa (visual). Gente sentada da Etapa 7, em 24/12/2026.
+- **Passos:** ir a (810, 1792) do mapa, no lado esquerdo da praça, e olhar o banco logo abaixo, em (810, 1824).
+- **Esperado:** dá para ver quem está sentado.
+- **Obtido:** a copa cobre a cabeça e o tronco cobre as pernas; sobra um pedaço de roupa verde e do encosto. É a pessoa 13, a única das 42 assim.
+- **Causa provável:** a árvore de (-37, 84) tem a base mais ao sul que o banco, então é desenhada por cima. O banco em si já ficava escondido antes.
+- **Correção:** ninguém senta mais nesse banco.

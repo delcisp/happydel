@@ -1,5 +1,7 @@
 # Plano da Etapa 7: o que muda no cenário
 
+Estado: itens 1, 3, 4, 5, 7 e 8 e gente sentada feitos em 24/12/2026, em revisão. No fim, as mesas do Tambaqui ficaram em (-70,50) e (-70,56), e a segunda ficou vazia, porque está colada no Luiz Felipe. Sentam 41 pessoas, uma por banco.
+
 As fotos serviram só para observar luz, cores e posições. Nenhuma foi recortada, medida ou copiada.
 Posições em metros do mapa (gx, gy). **(est.)** = estimativa minha, sem medida.
 "Conferido" = testado com a colisão do gerador, em memória, sem gravar nada no jogo.

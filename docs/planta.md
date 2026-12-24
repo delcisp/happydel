@@ -47,7 +47,8 @@ Decisão da Delciane em 23/12/2026: mais luzes. Posições estimadas nas zonas e
 - Quatro árvores a menos na parte de cima da praça (decisão da Delciane em 23/12/2026).
 - Rua Costa Azevedo: fileira fechada de casas e três bares, sem área verde (decisão da Delciane em 23/12/2026). A largura e a cor de cada casa são inventadas onde o OpenStreetMap não tem lote.
 - Bancos virados para dentro do Largo (decisão da Delciane em 23/12/2026).
-- 16 postes extras (`POSTES_EXTRAS`): praça, ruas laterais, Costa Azevedo, terraço do Teatro e mesa dos amigos. Ocupam 1 bloco cada.
+- 16 postes extras (`POSTES_EXTRAS`): praça, ruas laterais, Costa Azevedo, terraço do Teatro e mesa dos amigos. Ocupam 1 bloco cada. Dos 31 postes, 7 são curvos e 6 altos de luz branca (`POSTES`, Etapa 7).
+- Seis mesas de madeira (`MESAS_MADEIRA`) na calçada da Rua José Clemente, perto dos bares: pedido da Delciane em 24/12/2026, posições estimadas.
 - Refletores no chão, sem colisão: monumento, Teatro, vasos, jardins baixos e nicho entre as escadas.
 - Poças de luz nas portas e janelas acesas, nos quiosques, nos guarda-sóis do Tambaqui e no palco (rosa e âmbar).
 

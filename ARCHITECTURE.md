@@ -78,7 +78,7 @@ Camadas de `largo.tmj`:
 | `pontos` | pontos | `del_inicio`: onde ela nasce. `npc_` e o id de `src/data/npcs.ts`: os pés de cada NPC. Se faltar algum, o jogo para com erro |
 | `rotulos` | pontos | O nome do ponto é escrito no mapa, centrado nele, só com `?debug=nomes` |
 | `vistas` | retângulos | `zona_nome`: onde os pés da Del afastam a câmera. `quadro_nome`: o que precisa caber na tela, no máximo 720 × 405 px com a Del. Nomes: `teatro` e `monumento` |
-| `figurantes` | pontos | Os pés de cada figurante, com `pessoa`, `pose`, `danca` e, em quem anda, `ate_x`. Valores em `docs/sistemas/figurantes.md`; um inválido para o jogo com erro |
+| `figurantes` | pontos | Os pés de cada figurante, com `pessoa`, `pose`, `danca` e, em quem anda, `ate_x` ou `ate_y`; em quem senta, `sentado` e `ordem`. Valores em `docs/sistemas/figurantes.md`; um inválido para o jogo com erro |
 
 O jogo lê os arquivos ao abrir: mudar o mapa não pede mudança no código. A ordem de desenho é fundo, nomes e, por fim, a Del e os objetos pela linha do chão de cada um. Se faltar uma camada ou um desenho, o jogo para com erro; `tests/unit/largo.test.ts` confere isso antes.
 

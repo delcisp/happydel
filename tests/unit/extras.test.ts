@@ -47,10 +47,26 @@ describe('readExtras', () => {
         inMap({ pose: 'esquerda', foto: 'segundo' }),
       ]),
     ).toEqual([
-      { x: 100, y: 200, person: 13, pose: 'costas', dances: true, walkTo: null, photoTurn: null },
-      { x: 100, y: 200, person: 0, pose: 'direita', dances: false, walkTo: { x: 40, y: 200 }, photoTurn: null },
-      { x: 100, y: 200, person: 19, pose: 'costas', dances: false, walkTo: { x: 100, y: 90 }, photoTurn: null },
-      { x: 100, y: 200, person: 0, pose: 'esquerda', dances: false, walkTo: null, photoTurn: 'segundo' },
+      { x: 100, y: 200, person: 13, pose: 'costas', dances: true, walkTo: null, photoTurn: null, isSeated: false, depth: 200 },
+      { x: 100, y: 200, person: 0, pose: 'direita', dances: false, walkTo: { x: 40, y: 200 }, photoTurn: null, isSeated: false, depth: 200 },
+      { x: 100, y: 200, person: 19, pose: 'costas', dances: false, walkTo: { x: 100, y: 90 }, photoTurn: null, isSeated: false, depth: 200 },
+      { x: 100, y: 200, person: 0, pose: 'esquerda', dances: false, walkTo: null, photoTurn: 'segundo', isSeated: false, depth: 200 },
+    ]);
+  });
+
+  it('lê quem está sentado, com a ordem do mapa ou a linha dos pés', () => {
+    const read = readExtras([
+      ...['frente', 'costas', 'esquerda', 'direita'].map((pose) => inMap({ pose, sentado: true })),
+      inMap({ sentado: true, ordem: 212 }),
+      inMap({ sentado: false }),
+    ]);
+    expect(read.map(({ isSeated, depth }) => [isSeated, depth])).toEqual([
+      [true, 200],
+      [true, 200],
+      [true, 200],
+      [true, 200],
+      [true, 212],
+      [false, 200],
     ]);
   });
 
@@ -70,6 +86,13 @@ describe('readExtras', () => {
     [{ foto: 'primeiro' }, 'fica de lado'],
     [{ foto: 'primeiro', pose: 'direita', ate_x: 300 }, 'nem tira foto'],
     [{ ate_x: 300, danca: true }, 'não dança'],
+    [{ sentado: 'sim' }, '"sentado"'],
+    [{ sentado: true, danca: true }, 'quem está sentado'],
+    [{ sentado: true, ate_x: 300 }, 'quem está sentado'],
+    [{ sentado: true, ate_y: 300 }, 'quem está sentado'],
+    [{ sentado: true, pose: 'direita', foto: 'primeiro' }, 'quem está sentado'],
+    [{ sentado: true, ordem: '212' }, '"ordem" deve ser um número'],
+    [{ ordem: 212 }, '"ordem" só vale'],
   ])('recusa %o e diz qual figurante é', (values, problem) => {
     const read = (): unknown => readExtras([inMap({}), inMap(values)]);
     expect(read).toThrow('Figurante 2 do mapa, em (100, 200)');
@@ -87,15 +110,26 @@ describe('standingFrame', () => {
     ['frente', true, 8],
   ] as const)('%s, dançando: %s, alterna os dois quadros', (pose, dances, column) => {
     const frameMs = dances ? DANCE_FRAME_MS : IDLE_FRAME_MS;
-    const at = (time: number): number => standingFrame({ person: 2, pose, dances }, 0, time);
-    expect([0, frameMs, frameMs * 2].map(at)).toEqual([42 + column, 43 + column, 42 + column]);
+    const at = (time: number): number => standingFrame({ person: 2, pose, dances, isSeated: false }, 0, time);
+    expect([0, frameMs, frameMs * 2].map(at)).toEqual([54 + column, 55 + column, 54 + column]);
+  });
+
+  it.each([
+    ['frente', 21],
+    ['costas', 23],
+    ['direita', 25],
+    ['esquerda', 25],
+  ] as const)('sentado de %s, respira no ritmo de quem está em pé', (pose, column) => {
+    const at = (time: number): number =>
+      standingFrame({ person: 2, pose, dances: false, isSeated: true }, 0, time);
+    expect([0, IDLE_FRAME_MS, IDLE_FRAME_MS * 2].map(at)).toEqual([54 + column, 55 + column, 54 + column]);
   });
 
   it('todos dançam no mesmo compasso, com defasagem menor que meio quadro', () => {
     expect(new Set(DANCE_OFFSETS_MS).size).toBeGreaterThan(2);
     expect(Math.max(...DANCE_OFFSETS_MS)).toBeLessThan(DANCE_FRAME_MS / 2);
     const columns = Array.from({ length: 36 }, (_, index) =>
-      standingFrame({ person: 0, pose: 'frente', dances: true }, index, DANCE_FRAME_MS / 2),
+      standingFrame({ person: 0, pose: 'frente', dances: true, isSeated: false }, index, DANCE_FRAME_MS / 2),
     );
     expect(new Set(columns).size).toBe(1);
   });
@@ -172,8 +206,8 @@ describe('strollFrame', () => {
     const at = (walkedPx: number, time = 0): number =>
       strollFrame({ x: 0, y: 0, direction: 'left', walkedPx, pauseMs: 0 }, 1, 0, time);
     const px = EXTRA_WALK_PX_PER_FRAME;
-    expect([1, px, px * 2, px * 3, px * 4].map((walked) => at(walked))).toEqual([31, 32, 33, 34, 31]);
-    expect([at(0), at(0, IDLE_FRAME_MS)]).toEqual([25, 26]);
+    expect([1, px, px * 2, px * 3, px * 4].map((walked) => at(walked))).toEqual([37, 38, 39, 40, 37]);
+    expect([at(0), at(0, IDLE_FRAME_MS)]).toEqual([31, 32]);
   });
 });
 

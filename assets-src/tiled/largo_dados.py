@@ -142,15 +142,18 @@ ARVORES_OSM = [
     (-30, 103, 1), (-42, 103, 2), (-56, 100, 1), (-69, 22, 1), (-37, 84, 2), (-33, 88, 2),
 ]
 # (-30, 100) do OSM fica de fora: está colada na de (-30, 103) e fecharia a passagem.
+# Sem modelo, o poste é o de lanterna. "curvo": lanterna pendurada, com o braço para a rua; "branco": alto, de luz
+# branca. Modelos da Etapa 7 (docs/etapa-7.md); os lugares não mudaram.
 POSTES_OSM = [
-    (-35, -11), (-39, 4), (-15, 54), (3, 54), (44, 57), (27, 67), (-4, 104), (-46, 103),
-    (-69, 29), (-69, -8), (-69, 16), (-66, 49), (-66, 66), (-65, 84), (23, 88),
+    (-35, -11), (-39, 4), (-15, 54), (3, 54), (44, 57, "branco"), (27, 67, "branco"), (-4, 104), (-46, 103),
+    (-69, 29, "curvo"), (-69, -8, "curvo"), (-69, 16, "curvo"), (-66, 49, "curvo"), (-66, 66, "curvo"),
+    (-65, 84, "curvo"), (23, 88, "branco"),
 ]
 # Decisão da Delciane em 23/12/2026: mais luzes. Pontos estimados nas zonas escuras.
 POSTES_EXTRAS = [
     (-14, 67), (9, 67), (-14, 84), (9, 84),  # praça das ondas, em volta do monumento
-    (-72, 86), (-52, 34), (-50, 72),  # mesa dos amigos e Rua José Clemente
-    (45, 0), (45, 26), (45, 86),  # Rua 10 de Julho
+    (-72, 86, "curvo"), (-52, 34), (-50, 72),  # mesa dos amigos e Rua José Clemente
+    (45, 0, "branco"), (45, 26, "branco"), (45, 86, "branco"),  # Rua 10 de Julho
     (-26, 105), (14, 105),  # Rua Costa Azevedo
     (-22, 13), (27, 13), (-22, 34), (27, 34),  # terraço do Teatro
 ]
@@ -208,6 +211,11 @@ MESAS_TAMBAQUI = [(-64, 52), (-60, 52), (-64, 56), (-60, 56), (-64, 60), (-60, 6
 # Mesas na calçada dos bares da Rua Costa Azevedo (decisão da Delciane em 23/12/2026)
 MESAS_BARES = [(-41, 112), (-36, 112), (-23, 112), (-18, 112), (19, 112), (24, 112)]
 
+# Mesas de madeira na calçada da Rua José Clemente, perto dos bares: pedido da Delciane em 24/12/2026.
+# Posições estimadas: Tambaqui de Boa, bar verde e Manauara House. As do Tambaqui ficam longe o bastante de
+# Luiz Felipe e da dupla que conversa para ninguém tapar as cadeiras.
+MESAS_MADEIRA = [(-70, 50), (-70, 56), (-70, 73), (-70, 76), (-70, 94), (-70, 97)]
+
 # --- Decisões da Delciane --------------------------------------------------------
 # Decisão da Delciane em 24/12/2026: no começo da calçada, com a banda de frente e o público de costas para o Largo
 PALCO = (-57, 0, -48, 6)
@@ -221,7 +229,8 @@ FRENTE_BACIA = 78.25
 # Refletores no chão, sem colisão (decisão da Delciane em 23/12/2026: mais luzes)
 REFLETORES = [(-6, 80), (0, 80), (-6, 10), (11, 10)]
 REFLETORES_JARDIM = [(-8, 27), (13, 27), (-10.5, 38), (15.5, 38), (2.5, 42)]  # vasos, jardins baixos e nicho
-LUZ_MONUMENTO = [(-2.5, 77.5, 5, 2.6), (-2.5, 74, 2.6, 2.6)]  # só na peça: bacia, pedestal e corpo com colunas
+# só na peça: bacia, pedestal, corpo com colunas e estátua do alto
+LUZ_MONUMENTO = [(-2.5, 77.5, 5, 2.6), (-2.5, 74, 2.6, 2.6), (-2.5, 69.8, 2.8, 3)]
 
 # Pontos onde ficam personagens e lugares: pés, em metros
 PONTOS = {
@@ -292,3 +301,19 @@ ROTULOS = {
     "Rua José Clemente": (-62, 36), "Rua 10 de Julho": (41, 26), "Rua Costa Azevedo": (-14, 109),
     "Largo de São Sebastião": (-4, 92), "Carro da chegada": (39, 72), "Del começa aqui": (25.875, 70.5),
 }
+# Gente sentada, a pedido da Delciane em 24/12/2026. Lugares escolhidos, sem fonte: não são pessoas reais.
+# Nas mesas: (canto da mesa, pessoa na cadeira da esquerda, pessoa na da direita). `None` é cadeira vazia.
+SENTADOS_MESAS = [
+    ((-64, 52), 1, 2), ((-60, 52), 3, None), ((-64, 56), 4, 5),
+    ((-60, 56), 9, 11), ((-60, 60), 7, 14), ((-64, 60), None, 15),
+    ((-41, 112), 6, 8), ((-36, 112), 10, 12), ((-18, 112), 16, 17),
+    ((-23, 112), None, 18), ((19, 112), 13, 19), ((24, 112), 1, None),
+    ((-70, 50), 0, 12), ((-70, 73), 0, 2), ((-70, 76), 3, None),
+    ((-70, 94), 4, 5), ((-70, 97), None, 6),
+]
+# Nos bancos da praça, um por banco: (posição em BANCOS_OSM, pessoa)
+SENTADOS_BANCOS = [
+    ((-38, 27), 11), ((-36, 47), 7), ((-32, 55), 9), ((10, 54), 8), ((-34, 63), 18),
+    ((-32, 97), 14), ((19, 64), 15), ((23, 73), 19),
+    ((20, 83), 16), ((24, 101), 17), ((-38, 103), 1), ((-17, 104), 3), ((10, 104), 5),
+]

@@ -35,6 +35,8 @@ export interface TestExtra extends Point {
   readonly ate_x?: number;
   readonly ate_y?: number;
   readonly foto?: string;
+  readonly sentado?: boolean;
+  readonly ordem?: number;
 }
 
 const COLUMNS = 60;

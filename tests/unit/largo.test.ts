@@ -41,7 +41,9 @@ const npcs = NPCS.map((data) => {
   return { ...data, x: Math.round(x), y: Math.round(y) };
 });
 const extras = readExtras(objectsOf('figurantes'));
-const standing = extras.filter(({ walkTo }) => walkTo === null);
+const standing = extras.filter(({ walkTo, isSeated }) => walkTo === null && !isSeated);
+/** Não barram ninguém: o móvel em que se sentam já está na colisão. */
+const seated = extras.filter(({ isSeated }) => isSeated);
 /** Quem anda, com a faixa inteira por onde os pés passam. */
 const strollers = extras.flatMap(({ x, y, walkTo }) =>
   walkTo === null
@@ -59,6 +61,13 @@ const walls = readRects(objectsOf('colisao'));
 const obstacles = [...walls, ...[...npcs, ...standing].map(feetBodyAt), ...strollers];
 const overlaps = (a: Rect, b: Rect): boolean =>
   a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+/** Distância entre dois retângulos; 0 se encostam ou se sobrepõem. */
+const gapBetween = (a: Rect, b: Rect): number =>
+  Math.hypot(
+    Math.max(a.x - b.x - b.width, b.x - a.x - a.width, 0),
+    Math.max(a.y - b.y - b.height, b.y - a.y - a.height, 0),
+  );
+const SEAT_REACH = 12;
 const STEP = 4;
 const TILE = 16;
 const columns = (map.width * TILE) / STEP + 1;
@@ -152,6 +161,18 @@ describe('mapa do Largo', () => {
       (body, index) =>
         others.some((other) => overlaps(body, other)) ||
         people.some((other, at) => at !== index && overlaps(body, other)),
+    );
+    expect(bad).toEqual([]);
+  });
+
+  it('quem está sentado fica junto de um móvel e não sobrepõe ninguém', () => {
+    const seats = seated.map(feetBodyAt);
+    const others = [...[...standing, ...npcs].map(feetBodyAt), ...strollers];
+    const bad = seats.filter(
+      (body, index) =>
+        !walls.some((wall) => gapBetween(body, wall) <= SEAT_REACH) ||
+        others.some((other) => overlaps(body, other)) ||
+        seats.some((other, at) => at !== index && overlaps(body, other)),
     );
     expect(bad).toEqual([]);
   });

@@ -7,6 +7,7 @@ Folha: quadros de 32x56, uma pessoa por linha. Colunas:
   10-13 caminhada para a direita (contato, passagem, contato, passagem)
   14-15 tirando foto para a direita: celular erguido e flash; 16 posando para a foto, com o braço para cima
   17-18 passos para baixo e 19-20 passos para cima; entre um passo e outro vai o quadro parado
+  21-22 sentado de frente, 23-24 de costas, 25-26 para a direita: parado e respiração
 
 As pessoas ficam em pessoas.txt e os desenhos em partes.txt. A leitura, o contorno e a respiração
 são os de npcs/build.py; as partes comuns vêm de npcs/comum.txt e as pernas e braços de perfil,
@@ -23,7 +24,7 @@ from build import AXIS, HEIGHT, WIDTH, Pixels, breathe, outline, place, read  # 
 
 SOURCE_DIR = SPRITES / "figurantes"
 OUTPUT = SPRITES.parents[1] / "public/assets/sprites/figurantes/figurantes-sheet.png"
-COLUMNS = 21
+COLUMNS = 27
 Colors = dict[str, tuple[int, ...]]
 Person = dict[str, str]
 
@@ -42,6 +43,8 @@ AIMING_ARM = {  # braço esticado na altura do rosto e braço erguido em "V", os
 }
 SLEEVE_END = 19  # até que coluna a manga cobre esses braços
 PHONE, PHONE_SCREEN, FLASH = (24, 22, 32, 255), (150, 206, 255, 255), (255, 255, 255, 255)
+KNEE = 47  # sentado: última linha do colo; abaixo dela a perna é a de pé
+SEATED_SHOE = 3  # sentado de lado: quanto a perna vai para a frente
 STEPS = [  # pernas longe e perto, braços longe e perto, descida do corpo
     ("leg_back", "leg_front", "arm_front", "arm_back", 1),
     ("leg_swing", "leg_support", None, "arm_idle", 0),
@@ -213,10 +216,9 @@ class Figure:
             arm = arm | printed({spot: key for spot, key in cloth.items() if spot[1] < 34}, self.pattern)
         return self.moved(arm, 1, -1) if self.man else arm
 
-    def upright(self, view: str, arms: tuple[str, str] | None = None) -> Image.Image:
-        """Frente ou costas, com os braços ao longo do corpo ou na posição da dança (esquerda, direita)."""
-        part, drop = self.parts, self.drop
-        legs: Pixels = {}
+    def lower_legs(self) -> tuple[Pixels, Pixels]:
+        """Pernas e calçado de frente, separados."""
+        part = self.parts
         if self.bottom in ("calca", "pantalona"):
             cloth = part["pants_m"] if self.man else part["pants_f"] | part["cuff_f"]
             legs = cloth if self.bottom == "calca" else part["pantalona.frente"]
@@ -227,6 +229,20 @@ class Figure:
         ]
         # As meias da bermuda dos oito não combinam com chinelo; com tênis, ficam.
         bare = {spot: key for spot, key in legs.items() if not (self.shoes == "chinelo" and key in "wz")}
+        return bare, shoes
+
+    def torso(self, view: str, left: Pixels, right: Pixels, dy: int) -> Pixels:
+        """Tronco, pescoço e os dois braços; o esquerdo é o desenho do direito, espelhado."""
+        part = self.parts
+        top = part["tee_m"] if (self.top, view) == ("camiseta", "frente") else part[f"{self.top}.{self.body}.{view}"]
+        neck = self.moved(part["neck"], 0, -2 if self.man else 0) if view == "frente" else {}
+        mirrored = place("~arm", {"arm": left})
+        return self.moved(neck | right | mirrored | printed(top, self.pattern), 0, dy)
+
+    def upright(self, view: str, arms: tuple[str, str] | None = None) -> Image.Image:
+        """Frente ou costas, com os braços ao longo do corpo ou na posição da dança (esquerda, direita)."""
+        part, drop = self.parts, self.drop
+        bare, shoes = self.lower_legs()
         layers = [(shoes, True), (bare, True)] if self.bottom == "pantalona" else [(bare | shoes, True)]
         if self.bottom == "bermuda":
             layers.append((self.moved(part["shorts_m"], 0, self.hem), True))
@@ -235,19 +251,73 @@ class Figure:
         elif self.bottom in ("evase", "longa"):
             layers.append((self.moved(part[f"{self.bottom}.frente"], 0, drop), True))
 
-        top = part["tee_m"] if (self.top, view) == ("camiseta", "frente") else part[f"{self.top}.{self.body}.{view}"]
-        neck = self.moved(part["neck"], 0, -2 if self.man else 0) if view == "frente" else {}
         if arms:
             left, right = self.dancing_arm(arms[0]), self.dancing_arm(arms[1])
         else:
             left = right = self.standing_arm()
-        mirrored = place("~arm", {"arm": left})
-        layers.append((self.moved(neck | right | mirrored | printed(top, self.pattern), 0, drop), True))
+        layers.append((self.torso(view, left, right, drop), True))
         layers = [(widen(pixels, self.wide, False), lined) for pixels, lined in layers]
         if view == "costas":
             layers.append((self.moved(part["pescoco.costas"], 0, drop - (2 if self.man else 0)), False))
         behind = self.hair_back(view, drop)
         return self.paint([*behind, *layers, *self.head(view, drop)])
+
+    def bare_below(self, lap: Pixels, side: bool) -> Pixels:
+        """Colo do short e da bermuda: passada a barra, o tecido vira pele."""
+        limit = {"short": 18 if side else 42, "bermuda": 21 if side else 44}.get(self.bottom)
+        if limit is None:
+            return lap
+        skin = dict(zip("5678", "dSss"))
+        result = {spot: skin[key] if key in skin and spot[not side] > limit else key for spot, key in lap.items()}
+        return result | {spot: "5" for spot, key in lap.items() if spot[not side] == limit and key != "K"}
+
+    def seated(self, view: str) -> Image.Image:
+        """Sentado: os pés ficam na linha dos de pé, e o corpo desce até o colo."""
+        dy = (4 if self.man else 5) + self.drop // 2  # todos no mesmo assento: sobra metade da diferença de altura
+        part, skirt = self.parts, self.bottom in ("evase", "longa")
+        if view == "lado":
+            layers = self.seated_side(dy, skirt)
+        else:
+            bare, shoes = self.lower_legs()
+            shins = {spot: key for spot, key in bare.items() if spot[1] > KNEE}
+            layers = [(shoes, True), (shins, True)] if self.bottom == "pantalona" else [(shins | shoes, True)]
+            if view == "frente":
+                name = f"{self.bottom}.f" if skirt else f"colo.{self.body}"
+                lap = self.bare_below(part[f"{name}.frente"], False)
+                arm = self.sleeve(part[f"braco_sentado.{self.body}"], 29 if self.man else 30)
+                hands = {spot: key for spot, key in arm.items() if spot[1] > (35 if self.man else 36)}
+            else:  # as pernas ficam do outro lado do assento
+                layers = [(recolor(pixels, FAR | dict(zip("yz", "xy"))), lined) for pixels, lined in layers]
+                if self.bottom == "longa":
+                    hem = {spot: key for spot, key in part["longa.f.frente"].items() if spot[1] > KNEE}
+                    layers.append((recolor(hem, FAR), True))
+                lap, hands = part["quadril.costas"], {}
+                arm = {spot: key for spot, key in self.standing_arm().items() if spot[1] < 39}
+            body = [(lap, True), (self.torso(view, arm, arm, dy), True)]
+            # A blusa dos homens é comprida: de frente, o colo passa por cima dela, e as mãos, por cima do colo.
+            layers += reversed(body) if self.man and view == "frente" else body
+            layers.append((self.moved(hands | place("~arm", {"arm": hands}), 0, dy), True))
+        layers = [(widen(pixels, self.wide, view == "lado"), lined) for pixels, lined in layers]
+        if view == "costas":
+            layers.append((self.moved(part["pescoco.costas"], 0, dy - (2 if self.man else 0)), False))
+        return self.paint([*self.hair_back(view, dy), *layers, *self.head(view, dy)])
+
+    def seated_side(self, dy: int, skirt: bool) -> list[tuple[Pixels, bool]]:
+        part = self.parts
+        # Só a perna de perto; a de longe é a mesma, recuada e na sombra.
+        leg = {spot: key for spot, key in self.side_leg("leg_idle", False).items() if spot[0] > 13 and spot[1] > KNEE}
+        near = self.moved(leg, SEATED_SHOE)
+        layers = [(near, True)]
+        if self.bottom != "longa":  # a saia comprida esconde a perna de longe
+            layers.insert(0, (recolor(self.moved(near, -3), FAR), True))
+        if self.bottom == "pantalona":
+            layers.append((part["barra_larga.lado"], True))
+        name = f"{self.bottom}.f" if skirt else "colo"
+        layers.append((self.bare_below(part[f"{name}.lado"], True), True))
+        top = printed(part[f"{self.top}.{self.body}.lado"], self.pattern, 1)
+        layers.append((self.moved(top, 0, dy), True))
+        layers.append((self.moved(self.sleeve(part["braco_sentado.lado"], 31), 0, dy - (1 if self.man else 0)), True))
+        return layers
 
     def side_leg(self, name: str, far: bool) -> Pixels:
         leg = self.parts[name]
@@ -352,6 +422,9 @@ def frames(figure: Figure) -> list[Image.Image]:
     result += [figure.profile(step) for step in range(len(STEPS))]
     result += [figure.photo(False), figure.photo(True), figure.profile(raised="pose")]
     result += [figure.step_forward(view, side) for view in ("frente", "costas") for side in (-1, 1)]
+    for view in ("frente", "costas", "lado"):
+        still = figure.seated(view)
+        result += [still, breathe(still, (41 if figure.man else 40) + figure.drop // 2)]
     return result
 
 
