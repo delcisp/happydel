@@ -13,6 +13,16 @@ export interface Point {
   readonly y: number;
 }
 
+/** O que esbarra de quem está com os pés em `x`, `y`: centrado em `x` e acima de `y`. */
+export function feetBodyAt({ x, y }: Point): Rect {
+  return {
+    x: x - FEET_BODY_WIDTH / 2,
+    y: y - FEET_BODY_HEIGHT,
+    width: FEET_BODY_WIDTH,
+    height: FEET_BODY_HEIGHT,
+  };
+}
+
 /**
  * Até onde os pés chegam andando de `from` a `to` em um só eixo.
  *

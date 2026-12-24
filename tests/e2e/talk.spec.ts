@@ -1,0 +1,153 @@
+import { expect, test, type Page } from '@playwright/test';
+import type { Point } from '../../src/systems/collision';
+import type { DebugTalk } from '../../src/types/debug';
+import { openWorld, readFrame } from './helpers';
+import { serveTestMap, TEST_MAP, TEST_VISTA } from './testMap';
+
+const { start } = TEST_MAP;
+/** À direita da Del, já ao alcance. */
+const BESIDE: Point = { x: start.x + 40, y: start.y };
+
+async function openWith(page: Page, npcs: Readonly<Record<string, Point>>): Promise<void> {
+  await serveTestMap(page, [], undefined, npcs);
+  await openWorld(page);
+}
+
+async function readTalk(page: Page): Promise<DebugTalk> {
+  const talk = await page.evaluate(() => window.__HAPPYDEL__?.talk);
+  if (!talk) {
+    throw new Error('A WorldScene não está ativa.');
+  }
+  return talk;
+}
+
+async function expectConversation(page: Page, expected: DebugTalk['conversation']): Promise<void> {
+  await expect.poll(async () => (await readTalk(page)).conversation).toEqual(expected);
+}
+
+test('E abre a conversa, a Del vira para o NPC e fica parada até fechar', async ({ page }) => {
+  await openWith(page, { marcos: BESIDE });
+  await expect.poll(async () => (await readTalk(page)).prompted).toBe('marcos');
+  for (const key of ['Enter', 'Space']) {
+    await page.keyboard.press(key);
+  }
+  await expectConversation(page, null);
+
+  await page.keyboard.press('e');
+  await expectConversation(page, { id: 'marcos', selected: 0 });
+  expect((await readTalk(page)).prompted, 'sem indicador durante a conversa').toBeNull();
+
+  await page.keyboard.down('ArrowLeft');
+  await page.waitForTimeout(400);
+  expect((await readFrame(page)).player).toEqual({ ...start, direction: 'right', isWalking: false });
+  await page.keyboard.up('ArrowLeft');
+
+  await page.keyboard.press('Escape');
+  await expectConversation(page, null);
+  await page.keyboard.down('ArrowLeft');
+  await expect.poll(async () => (await readFrame(page)).player.x).toBeLessThan(start.x - 20);
+  await page.keyboard.up('ArrowLeft');
+});
+
+test('a tecla que fecha não reabre, nem segurada', async ({ page }) => {
+  await openWith(page, { marcos: BESIDE });
+  await page.keyboard.press('e');
+  await expectConversation(page, { id: 'marcos', selected: 0 });
+
+  await page.keyboard.down('e');
+  await expectConversation(page, null);
+  for (let repeat = 0; repeat < 5; repeat++) {
+    // Sem soltar antes, o Playwright manda a repetição do teclado.
+    await page.keyboard.down('e');
+    await page.waitForTimeout(50);
+    expect((await readTalk(page)).conversation).toBeNull();
+  }
+  await page.keyboard.up('e');
+
+  await page.keyboard.press('e');
+  await expectConversation(page, { id: 'marcos', selected: 0 });
+});
+
+test('as duas escolhas da Caipirinha da Momo fecham a conversa', async ({ page }) => {
+  await openWith(page, { vendedora_momo: BESIDE });
+  const id = 'vendedora_momo';
+
+  await page.keyboard.press('e');
+  await expectConversation(page, { id, selected: 0 });
+  await page.keyboard.press('Enter');
+  await expectConversation(page, null);
+
+  await page.keyboard.press('e');
+  await page.keyboard.press('ArrowRight');
+  await expectConversation(page, { id, selected: 1 });
+  await page.keyboard.press('a');
+  await expectConversation(page, { id, selected: 0 });
+  await page.keyboard.press('d');
+  await expectConversation(page, { id, selected: 1 });
+  await page.keyboard.press('Space');
+  await expectConversation(page, null);
+});
+
+test('clicar em uma escolha fecha; clicar fora dela, não', async ({ page }) => {
+  await openWith(page, { vendedora_momo: BESIDE });
+  const box = await page.locator('canvas').boundingBox();
+  if (!box) {
+    throw new Error('canvas sem tamanho');
+  }
+  const click = (x: number, y: number): Promise<void> =>
+    page.mouse.click(box.x + (x * box.width) / 480, box.y + (y * box.height) / 270);
+
+  for (const x of [130, 330]) {
+    await page.keyboard.press('e');
+    await expectConversation(page, { id: 'vendedora_momo', selected: 0 });
+    await click(240, 100);
+    await page.waitForTimeout(100);
+    expect((await readTalk(page)).conversation).not.toBeNull();
+    await click(x, 246);
+    await expectConversation(page, null);
+  }
+});
+
+test('NPC sem fala não tem indicador, não abre conversa e barra o caminho', async ({ page }) => {
+  await openWith(page, { luiz_felipe: BESIDE });
+  await page.keyboard.press('e');
+  await page.waitForTimeout(200);
+  expect(await readTalk(page)).toMatchObject({ conversation: null, prompted: null });
+
+  await page.keyboard.down('ArrowRight');
+  await expect.poll(async () => (await readFrame(page)).player.isWalking).toBe(true);
+  await expect.poll(async () => (await readFrame(page)).player.isWalking).toBe(false);
+  await page.keyboard.up('ArrowRight');
+  // Dois corpos de 12 px encostados.
+  expect((await readFrame(page)).player.x).toBe(BESIDE.x - 12);
+});
+
+test('os amigos dizem "Oi!" juntos, sem travar a Del, e param sozinhos', async ({ page }) => {
+  const friends = ['maria_gabriela', 'beatriz_lorena', 'isabele', 'wesley'];
+  await openWith(
+    page,
+    Object.fromEntries(friends.map((id, i) => [id, { x: start.x + 140 + i * 24, y: start.y - 40 }])),
+  );
+  expect((await readTalk(page)).greeters).toEqual([]);
+
+  await page.keyboard.down('ArrowRight');
+  await expect.poll(async () => (await readTalk(page)).greeters).toEqual(friends);
+  expect((await readFrame(page)).player.isWalking).toBe(true);
+  await page.keyboard.up('ArrowRight');
+  await expect.poll(async () => (await readTalk(page)).greeters).toEqual([]);
+  await page.waitForTimeout(500);
+  expect((await readTalk(page)).greeters, 'não repete enquanto ela fica').toEqual([]);
+});
+
+test('na vista, a câmera se aproxima para a conversa e se afasta depois', async ({ page }) => {
+  const zone = { ...TEST_VISTA.zone, x: 400 };
+  await serveTestMap(page, [], { ...TEST_VISTA, zone }, { marcos: BESIDE });
+  await openWorld(page);
+  const cameraWidth = async (): Promise<number> => (await readFrame(page)).camera.width;
+  expect(await cameraWidth()).toBeGreaterThan(480);
+
+  await page.keyboard.press('e');
+  await expect.poll(cameraWidth).toBe(480);
+  await page.keyboard.press('e');
+  await expect.poll(cameraWidth).toBeGreaterThan(700);
+});

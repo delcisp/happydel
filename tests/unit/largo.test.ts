@@ -2,8 +2,12 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { LARGO_LIGHT, LARGO_MAP } from '../../src/config/assets';
 import { FEET_BODY_HEIGHT, FEET_BODY_WIDTH } from '../../src/config/walk';
+import { NPCS } from '../../src/data/npcs';
 import { isVistaActive } from '../../src/systems/cameraFrame';
+import { feetBodyAt, type Rect } from '../../src/systems/collision';
+import { readExtras } from '../../src/systems/extras';
 import { findPoint, findVista, readBase, readPoints, readRects } from '../../src/systems/mapObjects';
+import { nearestTalker } from '../../src/systems/talk';
 
 interface MapLayer {
   readonly name: string;
@@ -31,8 +35,24 @@ const map = JSON.parse(
 const objectsOf = (layer: string): NonNullable<MapLayer['objects']> =>
   map.layers.find(({ name }) => name === layer)?.objects ?? [];
 
-const obstacles = readRects(objectsOf('colisao'));
 const points = readPoints(objectsOf('pontos'));
+const npcs = NPCS.map((data) => {
+  const { x, y } = findPoint(points, `npc_${data.id}`);
+  return { ...data, x: Math.round(x), y: Math.round(y) };
+});
+const extras = readExtras(objectsOf('figurantes'));
+const standing = extras.filter(({ walkToX }) => walkToX === null);
+/** Quem anda, com a faixa inteira por onde os pés passam. */
+const strollers = extras.flatMap(({ x, y, walkToX }) =>
+  walkToX === null
+    ? []
+    : [{ ...feetBodyAt({ x: Math.min(x, walkToX), y }), width: Math.abs(walkToX - x) + FEET_BODY_WIDTH }],
+);
+const walls = readRects(objectsOf('colisao'));
+// As faixas inteiras contam como parede: onde quer que cada um esteja, a Del tem por onde passar.
+const obstacles = [...walls, ...[...npcs, ...standing].map(feetBodyAt), ...strollers];
+const overlaps = (a: Rect, b: Rect): boolean =>
+  a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
 const STEP = 4;
 const TILE = 16;
 const columns = (map.width * TILE) / STEP + 1;
@@ -89,6 +109,10 @@ describe('mapa do Largo', () => {
     expect(isNear).toBe(true);
   });
 
+  it.each(npcs.filter(({ talk }) => talk).map(({ id }) => id))('a Del consegue conversar com %s', (id) => {
+    expect(reachable.some((feet) => nearestTalker(feet, 'up', npcs)?.id === id)).toBe(true);
+  });
+
   it('a Del não entra no Teatro', () => {
     const door = findPoint(points, 'teatro_porta');
     const inside = reachable.filter(({ x, y }) => Math.abs(x - door.x) < 6 * TILE && y <= door.y);
@@ -112,6 +136,18 @@ describe('mapa do Largo', () => {
     expect(subject.width).toBeLessThanOrEqual(720);
     expect(subject.height).toBeLessThanOrEqual(336);
     expect(reachable.some((feet) => isVistaActive(false, feet, zone))).toBe(true);
+  });
+
+  it('nenhum figurante pisa em obstáculo, em um NPC ou em outro figurante', () => {
+    expect(extras.length).toBeGreaterThan(0);
+    const people = [...standing.map(feetBodyAt), ...strollers];
+    const others = [...walls, ...npcs.map(feetBodyAt), feetBodyAt(findPoint(points, 'del_inicio'))];
+    const bad = people.filter(
+      (body, index) =>
+        others.some((other) => overlaps(body, other)) ||
+        people.some((other, at) => at !== index && overlaps(body, other)),
+    );
+    expect(bad).toEqual([]);
   });
 
   it('existem só duas barracas', () => {
@@ -170,6 +206,7 @@ describe('imagens do Largo', () => {
       'pontos',
       'rotulos',
       'vistas',
+      'figurantes',
     ]);
   });
 

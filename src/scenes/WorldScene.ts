@@ -18,18 +18,23 @@ import { createDirectionInput } from '../systems/directionInput';
 import { lightAt, type LightMap } from '../systems/light';
 import { findPoint, findVista, readPoints, readRects } from '../systems/mapObjects';
 import type { Direction, WalkArea } from '../systems/walk';
-import type { DebugCamera, DebugPlayer } from '../types/debug';
+import type { DebugCamera, DebugExtra, DebugPlayer } from '../types/debug';
 import { addMapLabels } from '../ui/mapLabels';
 import { setCanvasDetail } from './canvasSize';
 import { readLightMap } from './lightMap';
 import { addMapProps } from './mapProps';
 import { canvasScale } from './screenCamera';
+import { WorldExtras } from './worldExtras';
+import { WorldTalk } from './worldTalk';
 
 /** Linhas da sombra abaixo dos pés. */
 const SHADOW_BELOW_FEET = 2;
 
 export class WorldScene extends Phaser.Scene {
   private del!: Del;
+  /** NPCs e conversas; a UIScene lê daqui o que desenhar. */
+  talk!: WorldTalk;
+  private crowd!: WorldExtras;
   private readDirection!: () => Direction | null;
   private walkArea!: WalkArea;
   private lightMap!: LightMap;
@@ -58,15 +63,8 @@ export class WorldScene extends Phaser.Scene {
     };
     const { widthInPixels: width, heightInPixels: height } = map;
 
-    this.walkArea = {
-      // Folga para a figura e a sombra não saírem do mapa.
-      minX: DEL_HALF_WIDTH,
-      maxX: width - DEL_HALF_WIDTH,
-      minY: DEL_HEIGHT + SHADOW_BELOW_FEET,
-      maxY: height - SHADOW_BELOW_FEET,
-      obstacles: readRects(objectsOf(objectLayers.collision)),
-    };
-    const start = findPoint(readPoints(objectsOf(objectLayers.points)), startPoint);
+    const points = readPoints(objectsOf(objectLayers.points));
+    const start = findPoint(points, startPoint);
 
     // O fundo fica embaixo de tudo. A Del e os objetos têm como profundidade a linha do chão em que
     // se apoiam, então quem está mais embaixo na tela cobre quem está atrás.
@@ -78,6 +76,19 @@ export class WorldScene extends Phaser.Scene {
     this.del = new Del(this, start.x, start.y);
     this.lightMap = readLightMap(this);
     this.lightDel();
+    this.talk = new WorldTalk(this, this.del, points, this.lightMap);
+    this.crowd = new WorldExtras(this, objectsOf(objectLayers.extras), this.lightMap);
+    this.walkArea = {
+      // Folga para a figura e a sombra não saírem do mapa.
+      minX: DEL_HALF_WIDTH,
+      maxX: width - DEL_HALF_WIDTH,
+      minY: DEL_HEIGHT + SHADOW_BELOW_FEET,
+      maxY: height - SHADOW_BELOW_FEET,
+      obstacles: [
+        ...readRects(objectsOf(objectLayers.collision)),
+        ...[...this.talk.npcs, ...this.crowd.extras].map(({ feetBody }) => feetBody),
+      ],
+    };
 
     this.readDirection = createDirectionInput(this);
 
@@ -96,11 +107,15 @@ export class WorldScene extends Phaser.Scene {
   override update(): void {
     // O `delta` que o Phaser entrega é suavizado e encolhe abaixo de ~15 quadros/s (BUG-03).
     const { rawDelta } = this.game.loop;
-    this.del.step(this.readDirection(), rawDelta, this.walkArea);
+    const isTalking = this.talk.conversation !== null;
+    this.del.step(isTalking ? null : this.readDirection(), rawDelta, this.walkArea);
     this.lightDel();
+    this.talk.update(rawDelta);
     this.checkVista();
-    this.vistaProgress = stepVista(this.vistaProgress, this.isInVista, rawDelta);
+    // Na vista a Del fica no pé da tela, onde a caixa de conversa a cobriria: a câmera se aproxima.
+    this.vistaProgress = stepVista(this.vistaProgress, this.isInVista && !isTalking, rawDelta);
     this.placeCamera();
+    this.crowd.update(rawDelta, this.del, this.cameraFrame);
   }
 
   private checkVista(): void {
@@ -148,6 +163,16 @@ export class WorldScene extends Phaser.Scene {
 
   getPlayerLight(): number {
     return this.del.light;
+  }
+
+  getExtras(): DebugExtra[] {
+    return this.crowd.extras.map(({ x, y, frameIndex: frame, visible: isVisible, light }) => ({
+      x,
+      y,
+      frame,
+      isVisible,
+      light,
+    }));
   }
 
   getCameraPosition(): DebugCamera {

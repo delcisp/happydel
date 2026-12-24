@@ -1,0 +1,99 @@
+# Vendedora da Caipirinha da Momo: trança comprida de lado. Camiseta rosa, avental verde-limão e saia azul.
+color D 54291b pele, sombra funda
+color d 874728 pele, sombra
+color S ad6440 pele, base
+color s cb8055 pele, luz
+color m b03a4c boca
+color q 140f16 cabelo, sombra
+color H 292029 cabelo, base
+color h 473a46 cabelo, claro
+color g 76636f cabelo, brilho
+color 1 8a1f56 camiseta, dobra
+color 2 c23a78 camiseta, sombra
+color 3 ee6a9c camiseta, base
+color 4 ffa6c4 camiseta, luz
+color a 5b8a25 avental, sombra
+color b 9ccb3c avental, base
+color c cdeb74 avental, luz
+color 5 1b2a5c saia, dobra
+color 6 2c4488 saia, sombra
+color 7 4766b4 saia, base
+color Y f0b85e brinco
+color x 8a1f56 sandália
+color y ee6a9c sandália, luz
+color z 4a2a20 sola
+layer skin_legs_f sandals_f
+layer skirt
+layer apron_skirt
+layer neck arm_f sleeve_f ~arm_f ~sleeve_f top
+layer face_f
+layer hair
+layer braid
+layer flower
+
+part top 11 29
+.33DDDDD32.
+33c3DDD3b22
+33c33333b22
+.KccbbbbaK.
+.KcbbbbbaK.
+.KcbbbbbaK.
+.KaaaaaaaK.
+part skirt 10 36
+..777777766..
+..777777766..
+.77777777666.
+.77677777665.
+.77677777665.
+.77677777665.
+7776777776665
+7767777776665
+7767777776655
+5555555555555
+part apron_skirt 12 36
+.cbbbbba.
+.cbbbbba.
+ccbbbbbba
+cbaaaaaba
+cbbbbbbba
+cbbbbbbba
+.aaaaaaa.
+part hair 7 9
+......HHHHHHH......
+....HHhhhHHHHHH....
+...HhhggghHhhhHH...
+..HhhggghHhggghHH..
+..HhggghHhhgggghH..
+..HhgghHhhhhgghhH..
+..HhhhHHhhhhhhhhHH.
+..HhhHq.qqHHhhhhHH.
+..HhHq.....qHHhhHH.
+..HHq........qHHHH.
+..Hq...........HHH.
+..H............HHH.
+...............HHH.
+...............HHH.
+...............HHH.
+...............HHH.
+...............HHH.
+..............HHHq.
+part braid 20 25
+..hhh.
+.hghHH
+.qhHHq
+..hhHq
+.hghHH
+.qhHHq
+..hhHq
+.hghHH
+.qhHHq
+..hhHq
+.hghHH
+..hHq.
+..333.
+..hHq.
+...H..
+part flower 8 13
+.4.
+4Y4
+.4.

@@ -115,3 +115,8 @@ Nenhum bug impede o uso. BUG-01, BUG-03 e BUG-04 foram corrigidos e têm teste a
 - **Gravidade:** média (visual).
 - **Passos:** na vista do Teatro, descer até y = 784 do mapa.
 - **Correção:** zona da vista 2 m mais curta, para a câmera voltar antes disso.
+
+## BUG-15: de frente para a mesa dos amigos, a tecla E escolhia o Wesley (corrigido)
+- **Gravidade:** média.
+- **Passos:** parar embaixo da mesa, na frente de Beatriz Lorena ou de Isabele, e apertar E.
+- **Correção:** a conversa vale para quem está para onde a Del olha, e o alcance passou de 48 para 56 px.

@@ -1,0 +1,69 @@
+# Vendedora da Caipirinha da Boa: coque alto com faixa. Camiseta turquesa, avental laranja e calça jeans.
+color D 7a3f28 pele, sombra funda
+color d b06a45 pele, sombra
+color S d8905f pele, base
+color s efb07c pele, luz
+color m b5403f boca
+color q 1d1012 cabelo, sombra
+color H 381f1d cabelo, base
+color h 57332b cabelo, claro
+color g 86543f cabelo, brilho
+color 1 0f5a66 camiseta, dobra
+color 2 1c8792 camiseta, sombra
+color 3 3cb8bc camiseta, base
+color 4 86e2dc camiseta, luz
+color a b04a1c avental, sombra
+color b ee7d31 avental, base
+color c ffac5e avental, luz
+color 5 1f304a jeans, dobra
+color 6 33507a jeans, sombra
+color 7 47699a jeans, base
+color 8 6d92bd jeans, luz
+color Y f0b85e brinco
+color y c4bcc6 tênis, sombra
+color z fdf2eb tênis, base
+layer bun
+layer pants_f cuff_f shoes_f
+layer apron_skirt
+layer neck arm_f sleeve_f ~arm_f ~sleeve_f top
+layer face_f
+layer hair
+
+part top 11 29
+.33DDDDD32.
+33c3DDD3b22
+33c33333b22
+.KccbbbbaK.
+.KcbbbbbaK.
+.KcbbbbbaK.
+.KaaaaaaaK.
+part apron_skirt 12 36
+ccbbbbbba
+cbbbbbbba
+cbaaaaaba
+cbbbbbbba
+cbbbbbbba
+cbbbbbbba
+cbbbbbbaa
+.aaaaaaa.
+part bun 12 3
+..hhhhH..
+.hghhhHH.
+hghHhhHHH
+hghhHhHHq
+hhhHHHHHq
+HHHHHHHqq
+.qqqqqqq.
+part hair 9 9
+.....hhhhH.....
+...hhgghhhHH...
+..hgghhHhhhHH..
+.cccbbbbbbbbaa.
+.cccbbbbbbbbaa.
+.hgghHHHHhhhHH.
+.hghHq...qHhHH.
+.hhHq.....qHHH.
+.hHq.......qHH.
+.hq.........qH.
+.H...........H.
+.H...........H.

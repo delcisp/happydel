@@ -1,6 +1,12 @@
 # Changelog
 
-## Etapa 4: mapa (arte aguardando aprovação)
+## Etapa 5: personagens e conversas (em andamento)
+- Oito personagens que conversam, com o visual aprovado pela Delciane em 24/12/2026.
+- Conversas com a tecla E, caixa com retrato e as duas respostas da Del na Caipirinha da Momo. "Oi!" automático na mesa dos amigos.
+- Barracas divididas em fundo e balcão, para as vendedoras ficarem dentro delas.
+- Público dançando em frente ao palco, clientes, gente conversando e quatro pedestres andando: 14 desenhos de figurantes, sem nome e sem conversa.
+
+## Etapa 4: mapa (aprovada em 24/12/2026)
 - Planta do Largo com medidas do OpenStreetMap, aprovada em 23/12/2026.
 - Arte do mapa inteiro: Teatro, Paróquia, Tambaqui de Boa, Manauara House, casarões, praça das ondas, monumento, palco e barracas.
 - Colisão com prédios, muros e objetos; copas e toldos cobrem a Del quando ela passa atrás.

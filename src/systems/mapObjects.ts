@@ -2,7 +2,7 @@ import type { Vista } from './cameraFrame';
 import type { Point, Rect } from './collision';
 
 /** O que usamos de um objeto do Tiled; o formato permite que as medidas faltem. */
-interface MapObject {
+export interface MapObject {
   readonly name: string;
   readonly x?: number;
   readonly y?: number;
@@ -36,12 +36,17 @@ export function findVista(objects: readonly MapObject[], name: string): Vista {
   return { zone: findRect(objects, `zona_${name}`), subject: findRect(objects, `quadro_${name}`) };
 }
 
-/** Linha do chão em que o objeto se apoia, na propriedade `base` do Tiled. */
-export function readBase({ properties }: MapObject): number {
+/** Valor de uma propriedade do Tiled; `undefined` se o objeto não a tem. */
+export function readProperty({ properties }: MapObject, property: string): unknown {
   const list: readonly { name?: unknown; value?: unknown }[] = Array.isArray(properties)
     ? properties
     : [];
-  const base = list.find(({ name }) => name === 'base')?.value;
+  return list.find(({ name }) => name === property)?.value;
+}
+
+/** Linha do chão em que o objeto se apoia, na propriedade `base` do Tiled. */
+export function readBase(object: MapObject): number {
+  const base = readProperty(object, 'base');
   if (typeof base !== 'number') {
     throw new Error('Um objeto do mapa está sem a propriedade "base".');
   }
