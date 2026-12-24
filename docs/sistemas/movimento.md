@@ -16,7 +16,8 @@ Estado: Etapa 4. A Del anda no mapa do Largo, com colisão, e recebe a luz do lu
 | `src/systems/directionInput.ts` | Lê o teclado |
 | `src/systems/light.ts` | `lightAt`: cor da luz em um ponto do mapa, sem Phaser |
 | `src/scenes/lightMap.ts` | Lê os pixels de `largo-luz.png` uma vez, ao abrir o Largo |
-| `src/entities/Del.ts` | Sprite, sombra, posição e cor da luz |
+| `src/entities/Character.ts` | Sprite, sombra e cor da luz, comuns à Del e aos NPCs |
+| `src/entities/Del.ts` | Movimento e direção da Del |
 
 ## Posição e desenho
 A posição é a dos pés: no quadro de 32 × 56, coluna 16 e a linha logo abaixo dos tênis (y=55). A fração do movimento fica guardada à parte e o desenho cai sempre em pixel inteiro. A câmera centraliza o meio do corpo, 23 px acima dos pés; em frente ao Teatro ela se afasta (ver `camera.md`). A sombra é desenhada por código, em linhas de pixels.
@@ -36,7 +37,7 @@ A posição é a dos pés: no quadro de 32 × 56, coluna 16 e a linha logo abaix
 - A folga na borda do mapa mantém a figura inteira na tela: 14 px dos lados, 48 em cima e 2 embaixo.
 
 ## Luz na Del
-- O mapa já vem com a noite e as luzes pintadas. A Del é a única peça que muda de cor: a cada quadro ela é multiplicada pela cor de `largo-luz.png` no ponto dos pés.
+- O mapa já vem com a noite e as luzes pintadas. A cada quadro a Del é multiplicada pela cor de `largo-luz.png` no ponto dos pés.
 - Cada ponto dessa imagem vale 8 × 8 px do mapa. `lightAt` mistura os quatro vizinhos, para a cor mudar aos poucos e não piscar.
 - 255 nos três canais deixa a Del com as cores da ficha aprovada. A sombra dela não muda.
 - Sem WebGL a Del fica com as cores originais, sem noite: o modo Canvas do Phaser ignora `setTint` (mesma causa do BUG-02).

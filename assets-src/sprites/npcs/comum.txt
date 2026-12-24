@@ -1,0 +1,198 @@
+# Partes usadas por mais de um personagem. Teclas iguais em todos:
+# D d S s pele (escura a clara) · q H h g cabelo · 1 2 3 4 roupa de cima · 5 6 7 8 roupa de baixo
+# x y z calçado · m boca · i q olhos · W w branco dos olhos · Y detalhe
+color K 0b090d contorno
+color W fdf2eb branco dos olhos
+color w c4bcc6 branco dos olhos, sombra
+color i 3a2420 íris
+color e 17141b pupila
+
+part face_f 10 12
+....sssss....
+..sssssssss..
+.sssssssssss.
+.sssssssssss.
+.sssssssssss.
+.sssssssssss.
+.SsssssssssS.
+.SdDDsssDDdS.
+.SsssssssssS.
+KKKKsssssKKKK
+KwKKsssssKKwK
+KWiesssssiiWK
+dSssssSssssSd
+.SsssssssssS.
+..SssmmmssS..
+...dSsssSd...
+
+part face_m 9 12
+.....sssss.....
+...sssssssss...
+..sssssssssss..
+..sssssssssss..
+..sssssssssss..
+..sssssssssss..
+..SsssssssssS..
+..DDDDsssDDDD..
+..SsssssssssS..
+SdSKKKsssKKKSdS
+SdSWiesssieWSdS
+.SSwiesssiewSS.
+..SssssSssssS..
+..SssssdSsssS..
+..SsssmmmsssS..
+...SsssssssS...
+....dSSSSSd....
+
+part neck 14 28
+DDDDD
+DDDDD
+
+part arm_f 20 30
+sS..
+sSd.
+.sSd
+.sSd
+.sSd
+.SsS
+.SsS
+..ssS
+..ssS
+..dsS
+..Sd.
+
+part arm_m 21 29
+sS..
+sSd.
+.sSd
+.sSd
+.sSd
+.sSd
+.sSd
+.sSd
+.SsS
+.ssS
+.ssS
+.dsS
+.Sd.
+
+part sleeve_f 20 30
+33..
+332.
+.332
+.322
+.211
+
+part sleeve_m 21 29
+32..
+332.
+.332
+.332
+.322
+.322
+.211
+
+part pants_f 12 37
+666656666
+867767876
+688767886
+888767887
+8887K7887
+8887K7887
+8887K7887
+8877K7877
+8887K7887
+7886K7886
+7667K7666
+part cuff_f 11 48
+78887K78887
+55555K55555
+
+part skin_legs_f 12 43
+SssdKSssd
+SssdKSssd
+SssdKSssd
+SssdKSssd
+.SsdKSsd.
+.SsdKSsd.
+.SsdKSsd.
+
+part shoes_f 10 50
+.yzzzyKyzzzy.
+zzzzzyKzzzzzy
+zzzzzyKzzzzzy
+yyyyyyKyyyyyy
+
+part sandals_f 10 50
+..SsdKSssd...
+.SsssdKSsssd.
+xxyssxKxyssxx
+zzzzzzKzzzzzz
+
+part pants_m 11 38
+66666566666
+78877677876
+78877677876
+78877K78876
+78877K78876
+78876K78876
+78776K78766
+78877K78876
+78877K78876
+77876K77876
+67766K67766
+55555K55555
+
+part shorts_m 11 38
+66666566666
+78877677876
+78877677876
+78877K78876
+78876K78876
+77876K77876
+66666K66666
+
+part skin_legs_m 11 45
+.SssdKSssd.
+.SssdKSssd.
+.SssdKSssd.
+.SssdKSssd.
+.wzzzKzzzw.
+
+part shoes_m 9 50
+.yzzzzyKyzzzzy.
+zzzzzzyKzzzzzzy
+zzzzzzyKzzzzzzy
+yyyyyyyKyyyyyyy
+
+part tee_m 11 28
+.33DDDDD22.
+3343DDD3222
+33433333222
+K443333322K
+K443333322K
+K433333322K
+K433333222K
+K433333222K
+K333333222K
+K333332222K
+K222222221K
+
+# cachos: bola e mecha em espiral
+part curl_l 0 0
+.hggh.
+hgHHhH
+ghqqhH
+hhHgHq
+HHhHqq
+.qqqq.
+part lock 0 0
+.ghH.
+ghHq.
+hHq..
+hHhq.
+.ghHq
+..hHq
+.ghHq
+ghHq.
+hHq..

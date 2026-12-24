@@ -1,0 +1,86 @@
+# Beatriz Lorena: baixa, pele negra, cabelo preto liso na altura do ombro. Blusa amarela e short jeans.
+color D 3b1c14 pele, sombra funda
+color d 5f3020 pele, sombra
+color S 80452e pele, base
+color s 9c5b3c pele, luz
+color m 9c3b3d boca
+color q 100f14 cabelo, sombra
+color H 1d1b22 cabelo, base
+color h 35323d cabelo, claro
+color g 5a5666 cabelo, brilho
+color 1 a8641a blusa, dobra
+color 2 d99427 blusa, sombra
+color 3 f6c443 blusa, base
+color 4 ffe48a blusa, luz
+color 5 1f304a jeans, dobra
+color 6 33507a jeans, sombra
+color 7 47699a jeans, base
+color 8 6d92bd jeans, luz
+color x a83a55 tênis, dobra
+color y d9b9b4 tênis, sombra
+color z fdf2eb tênis, base
+waist 38
+layer hair_back@0,4
+layer skin_legs_f shoes_f
+layer shorts
+layer neck@0,4 arm neck@0,4 ~arm blouse
+layer face_f@0,4 cheeks
+layer hair@0,4
+
+part arm 20 34
+33..
+332.
+.332
+.221
+.sSd
+.ssS
+.ssS
+.dsS
+.Sd.
+part blouse 11 33
+..3DDDDD3..
+3333DDD3222
+33433333222
+.K4333322K.
+.K4333322K.
+.K3333222K.
+.K2222221K.
+part shorts 12 40
+888767887
+8887K7887
+8877K7877
+6666K6666
+part cheeks 10 29
+.S.........S.
+part hair_back 7 20
+.qqqqqqqqqqqqqqqqq.
+.qqqqqqqqqqqqqqqqq.
+.qqqqqqqqqqqqqqqqq.
+.qqqqqqqqqqqqqqqqq.
+.qqqqqqqqqqqqqqqqq.
+.qqqqqqqqqqqqqqqqq.
+.qqqqqqqqqqqqqqqqq.
+.qqqqqqqqqqqqqqqqq.
+.qqqqqqqqqqqqqqqqq.
+part hair 7 9
+......HHHHHHH......
+....HHhhHHHHHHH....
+...HhhhhHqHhhhHH...
+..HhhhhHqHhhhhhHH..
+.HhhgghHqHhhggghHH.
+.HhggggqHhhggggghH.
+.HhgghHqHHhhggghhH.
+HHhhHq..qHHhhhhhHHH
+HhhHq.....qHHhhhhHH
+HhHq........qHHhhHH
+HhH............HhHH
+HhH.............HhH
+HhH.............HhH
+HhH.............HhH
+HhH.............HhH
+HhH.............HhH
+HhHq...........qHhH
+HhHq...........qHhH
+HhHqq.........qqHhH
+HHHqq.........qqHHH
+.qHHq.........qHHq.

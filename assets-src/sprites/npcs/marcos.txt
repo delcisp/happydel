@@ -1,0 +1,59 @@
+# Marcos: parecido com o Wesley, com barba. Camisa polo vinho, calça cinza e crachá liso.
+color D 8a5138 pele, sombra funda
+color d cb8f6c pele, sombra
+color S ebb690 pele, base
+color s fbd5b0 pele, luz
+color m b0604e boca
+color q 1f1614 cabelo, sombra
+color H 3a2922 cabelo, base
+color h 664a3a cabelo, claro
+color g a57c5b cabelo, brilho
+color 1 4a1029 polo, dobra
+color 2 7c1f3f polo, sombra
+color 3 a93555 polo, base
+color 4 d2607a polo, luz
+color 5 2b2f42 calça, dobra
+color 6 454b62 calça, sombra
+color 7 646c86 calça, base
+color 8 8a93ab calça, luz
+color x fdf6ee crachá
+color Y f0b85e cordão
+color y 4a2c1e sapato, sombra
+color z 7d4f33 sapato, base
+waist 37
+layer pants_m shoes_m
+layer neck@0,-2 arm_m sleeve_m ~arm_m ~sleeve_m tee_m collar
+layer face_m@0,-2
+detail beard
+layer side ~side cap curl_l@8,10 curl_l@19,10 curl_l@13,11 curl_l@10,7 curl_l@16,7
+
+part cap 10 10
+.HHHHHHHHHHH.
+HHHHHHHHHHHHH
+HHHHHHHHHHHHH
+HHHHHHHHHHHHH
+part side 9 14
+gHHq
+hHq.
+HHq.
+Hq..
+q...
+part beard 11 20
+H.........H
+H.........H
+HH.......HH
+HHhHHHHHhHH
+HHHhHHHhHHH
+.HHhmmmhHH.
+.qHHhhhHHq.
+..qHHHHHq..
+part collar 13 28
+4DDDDD3
+Y4DDD3Y
+.Y333Y.
+.Y333Y.
+..Y3Y..
+..KKK..
+..xxx..
+..xxx..
+..KKK..

@@ -1,4 +1,4 @@
-"""As duas barracas e o fio de lâmpadas entre elas. Sem vendedor, texto, preço ou marca."""
+"""As duas barracas e o fio de lâmpadas entre elas. Sem texto, preço ou marca."""
 from base import Peca, Tela
 from casario import LUZ
 
@@ -47,15 +47,16 @@ def lampada(b, x, y):
 
 
 def barraca(cores, balcao):
-    """64 x 80 px, mais 4 px de margem. O meio do balcão fica livre para a vendedora."""
+    """(fundo, frente), com 64 x 80 px, mais 4 px de margem. A vendedora fica entre as duas peças, no meio do balcão."""
     m = 4
     t, b = Tela(64 + 2 * m, 80 + 2 * m), Tela(64 + 2 * m, 80 + 2 * m)
-    # fundo da barraca
     t.r(m + 2, m + 26, 60, 28, TABUA[1])
     for x in range(m + 2, m + 62, 6):
         t.r(x, m + 26, 1, 28, TABUA[0])
     t.r(m + 2, m + 26, 60, 7, TABUA[0])
     t.r(m + 5, m + 50, 54, 2, TABUA[0])
+    fundo = Peca(t.im, (m, m + 64))
+    t = Tela(t.w, t.h)
     # postes
     for x in (m + 1, m + 59):
         t.r(x, m + 24, 4, 32, TABUA[2])
@@ -107,7 +108,7 @@ def barraca(cores, balcao):
         x = m + 4 + i * 9
         t.r(x - 3, m + 30 + i % 2, 9, 1, "#2b2038")
         lampada(b, x, m + 31 + i % 2)
-    return Peca(t.im, (m, m + 80), b.im, (32, -4, 38, 9))
+    return fundo, Peca(t.im, (m, m + 80), b.im, (32, -4, 38, 9))
 
 
 def barraca_boa():

@@ -1,0 +1,60 @@
+# Wesley: óculos, cabelo curto e enroladinho, sem barba. Camisa azul aberta, camiseta branca e bermuda.
+color D 8a5138 pele, sombra funda
+color d cb8f6c pele, sombra
+color i 5a3a2a íris
+color S ebb690 pele, base
+color s fbd5b0 pele, luz
+color m b0604e boca
+color q 1f1614 cabelo, sombra
+color H 3a2922 cabelo, base
+color h 664a3a cabelo, claro
+color g a57c5b cabelo, brilho
+color f 4a2430 armação
+color 1 1f4f7c camisa, dobra
+color 2 3180b0 camisa, sombra
+color 3 55b2d8 camisa, base
+color 4 9adcf0 camisa, luz
+color u d6cdd2 camiseta, sombra
+color v fdf6ee camiseta
+color 5 6b5236 bermuda, dobra
+color 6 94744c bermuda, sombra
+color 7 bf9c6a bermuda, base
+color 8 dfc394 bermuda, luz
+color y c4bcc6 tênis, sombra
+color z fdf2eb tênis, base
+waist 37
+layer skin_legs_m shoes_m
+layer shorts_m
+layer neck@0,-2 arm_m sleeve_m ~arm_m ~sleeve_m tee_m shirt
+layer face_m@0,-2
+detail glasses@0,-2
+layer side ~side cap curl_l@8,10 curl_l@19,10 curl_l@13,11 curl_l@10,7 curl_l@16,7
+
+part cap 10 10
+.HHHHHHHHHHH.
+HHHHHHHHHHHHH
+HHHHHHHHHHHHH
+HHHHHHHHHHHHH
+part side 9 14
+gHHq
+hHq.
+HHq.
+Hq..
+q...
+part shirt 11 28
+.44DDDDD32.
+3443vvv3222
+3443vvv3222
+K443vvu322K
+K433vvu322K
+K433vvu322K
+K433vvu322K
+K433vvu322K
+K333vvu222K
+K333uuu222K
+K22KKKKK21K
+part glasses 9 20
+..ffff...ffff..
+ffWeeWfffWeeWff
+.fWiiWf.fWiiWf.
+..ffff...ffff..

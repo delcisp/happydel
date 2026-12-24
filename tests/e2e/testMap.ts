@@ -1,4 +1,6 @@
 import type { Page } from '@playwright/test';
+import { NPCS } from '../../src/data/npcs';
+import type { Point } from '../../src/systems/collision';
 
 /**
  * Mapa pequeno e fixo, no mesmo formato do Largo, para as regras de movimento não dependerem de
@@ -21,6 +23,9 @@ const UNREACHABLE_VISTA = {
   subject: { x: 0, y: 0, width: 16, height: 16 },
 };
 
+/** Longe da Del, para não aparecerem nem barrarem o caminho. */
+const UNREACHABLE_NPC: Point = { x: -1000, y: 0 };
+
 const COLUMNS = 60;
 const ROWS = 34;
 
@@ -28,6 +33,7 @@ export async function serveTestMap(
   page: Page,
   labels: readonly { name: string; x: number; y: number }[] = [],
   vista: typeof TEST_VISTA = UNREACHABLE_VISTA,
+  npcs: Readonly<Record<string, Point>> = {},
 ): Promise<void> {
   const objectLayer = (name: string, objects: readonly object[]): object => ({
     type: 'objectgroup',
@@ -52,7 +58,16 @@ export async function serveTestMap(
     layers: [
       objectLayer('objetos', []),
       objectLayer('colisao', [{ id: 1, name: '', type: '', ...TEST_MAP.wall }]),
-      objectLayer('pontos', [{ id: 2, name: 'del_inicio', type: '', point: true, ...TEST_MAP.start }]),
+      objectLayer('pontos', [
+        { id: 2, name: 'del_inicio', type: '', point: true, ...TEST_MAP.start },
+        ...NPCS.map(({ id }, index) => ({
+          id: 10 + index,
+          name: `npc_${id}`,
+          type: '',
+          point: true,
+          ...(npcs[id] ?? UNREACHABLE_NPC),
+        })),
+      ]),
       objectLayer('rotulos', labels),
       objectLayer('vistas', [
         { id: 3, name: 'zona_teatro', type: '', ...vista.zone },

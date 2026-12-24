@@ -2,8 +2,10 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { LARGO_LIGHT, LARGO_MAP } from '../../src/config/assets';
 import { FEET_BODY_HEIGHT, FEET_BODY_WIDTH } from '../../src/config/walk';
+import { NPCS } from '../../src/data/npcs';
 import { isVistaActive } from '../../src/systems/cameraFrame';
 import { findPoint, findVista, readBase, readPoints, readRects } from '../../src/systems/mapObjects';
+import { nearestTalker } from '../../src/systems/talk';
 
 interface MapLayer {
   readonly name: string;
@@ -31,8 +33,20 @@ const map = JSON.parse(
 const objectsOf = (layer: string): NonNullable<MapLayer['objects']> =>
   map.layers.find(({ name }) => name === layer)?.objects ?? [];
 
-const obstacles = readRects(objectsOf('colisao'));
 const points = readPoints(objectsOf('pontos'));
+const npcs = NPCS.map((data) => {
+  const { x, y } = findPoint(points, `npc_${data.id}`);
+  return { ...data, x: Math.round(x), y: Math.round(y) };
+});
+const obstacles = [
+  ...readRects(objectsOf('colisao')),
+  ...npcs.map(({ x, y }) => ({
+    x: x - FEET_BODY_WIDTH / 2,
+    y: y - FEET_BODY_HEIGHT,
+    width: FEET_BODY_WIDTH,
+    height: FEET_BODY_HEIGHT,
+  })),
+];
 const STEP = 4;
 const TILE = 16;
 const columns = (map.width * TILE) / STEP + 1;
@@ -87,6 +101,10 @@ describe('mapa do Largo', () => {
     const { x, y } = findPoint(points, name);
     const isNear = reachable.some((at) => Math.hypot(at.x - x, at.y - y) <= 1.5 * TILE);
     expect(isNear).toBe(true);
+  });
+
+  it.each(npcs.filter(({ talk }) => talk).map(({ id }) => id))('a Del consegue conversar com %s', (id) => {
+    expect(reachable.some((feet) => nearestTalker(feet, npcs)?.id === id)).toBe(true);
   });
 
   it('a Del não entra no Teatro', () => {

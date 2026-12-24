@@ -17,6 +17,16 @@ export interface DebugCamera extends DebugPoint {
   readonly height: number;
 }
 
+/** Conversas: ids dos NPCs, como em `src/data/npcs.ts`. */
+export interface DebugTalk {
+  /** Com quem a Del conversa e a escolha marcada. */
+  readonly conversation: { readonly id: string; readonly selected: number } | null;
+  /** Quem está com o indicador da tecla E. */
+  readonly prompted: string | null;
+  /** Quem está dizendo "Oi!". */
+  readonly greeters: readonly string[];
+}
+
 /** Leitura do estado do jogo para testes. Só existe com `?debug` na URL. */
 export interface HappyDelDebug {
   /** Chaves das cenas ativas, na ordem de desenho. */
@@ -27,6 +37,8 @@ export interface HappyDelDebug {
   readonly playerLight: number | null;
   /** `null` fora da WorldScene. */
   readonly camera: DebugCamera | null;
+  /** `null` fora da WorldScene. */
+  readonly talk: DebugTalk | null;
 }
 
 declare global {

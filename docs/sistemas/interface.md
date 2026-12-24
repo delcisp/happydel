@@ -18,6 +18,8 @@ Estado: Etapa 4. A tela de título e o painel da etapa são técnicos, não arte
 | `titleScreen.ts` | Tela de título |
 | `privacyLink.ts` | "Privacidade" na tela de título: abre `public/privacidade.html` em outra aba, por clique ou tecla P |
 | `testHud.ts` | Painel com a etapa e as teclas |
+| `talkOverlay.ts` | Indicador da tecla E, balões "Oi!" e abertura da caixa (ver `conversas.md`) |
+| `dialogueBox.ts` | Caixa de conversa |
 | `mapLabels.ts` | Nomes dos lugares no mapa, só com `?debug=nomes` |
 
 Não há imagens: tudo é desenhado por código. `public/assets/ui` continua sem uso.
@@ -36,4 +38,4 @@ addPixelText(scene, x, y, 'É aqui?', PALETTE.whiteLight).setMaxWidth(400);
 ## Painel da etapa
 A `UIScene` tem câmera própria (`useScreenCamera`): a interface é sempre desenhada em 480 × 270 e não muda quando a câmera do mapa se afasta.
 
-O painel é uma faixa no alto à esquerda. Quando a Del chega perto dele, nos cantos do mundo, o painel passa para baixo, e vice-versa. Assim nunca cobre a Del. Por isso `testHud.ts` lê a posição na `WorldScene`; é provisório, para as entregas de teste.
+O painel é uma faixa no alto à esquerda. Quando a Del chega perto dele, nos cantos do mundo, o painel passa para baixo, e vice-versa. Assim nunca cobre a Del. Ele some durante as conversas. Por isso `testHud.ts` lê a posição na `WorldScene`; é provisório, para as entregas de teste.

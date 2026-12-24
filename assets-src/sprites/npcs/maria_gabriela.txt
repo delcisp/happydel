@@ -1,0 +1,67 @@
+# Maria Gabriela: cabelo longo, ruivo e enrolado. Vestido verde de alças e sandálias.
+color D 8f4a35 pele, sombra funda
+color d c98263 pele, sombra
+color S e8ab87 pele, base
+color s f8c9a4 pele, luz
+color m b8483f boca
+color i 4a6b3a íris
+color q 6b1d12 cabelo, sombra
+color H a8381a cabelo, base
+color h d65f27 cabelo, claro
+color g f59a4c cabelo, brilho
+color 1 0f4a3c vestido, dobra
+color 2 1b7358 vestido, sombra
+color 3 2fa077 vestido, base
+color 4 6bd0a0 vestido, luz
+color Y f0b85e dourado
+color x b98a4a sandália
+color y f0b85e sandália, luz
+color z 6b4526 sola
+waist 35
+layer hair_back
+layer skin_legs_f sandals_f
+layer skirt
+layer neck arm_f ~arm_f dress
+layer face_f
+layer lock@4,33 lock@24,33 lock@5,28 lock@23,28 lock@3,24 lock@25,24 lock@5,19 lock@23,19 lock@3,16 lock@25,16 cap lock@5,12 lock@23,12
+
+part dress 11 30
+ss3sssss3ss
+ss33sss33ss
+.K3433322K.
+.K3433322K.
+.K2333221K.
+.KYYYYYYYK.
+part skirt 10 36
+..433332222..
+..433332222..
+.44333232221.
+.43332332221.
+.43332332221.
+.43323332321.
+4433233323221
+4333233323221
+4332333323211
+2222222222111
+
+part cap 7 9
+......hhhhHHH......
+....hhgghhHhhHH....
+...hhggghhqhghhHH..
+..hhggghhHqhgghhHH.
+..hggghhHq.qhgghhH.
+.hhgghhHq...qhghhhH
+.hghhHHq.....qhghhH
+.hhhHHq.......qhhhH
+.hhHHq.........HhHH
+.hHHq...........HHH
+.hHH............qHH
+.HHq............qHq
+part hair_back 9 24
+qqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqq
+.qqqqqqqqqqqqq.

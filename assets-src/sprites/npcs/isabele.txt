@@ -1,0 +1,54 @@
+# Isabele: pele branca, cabelo castanho enrolado e cheio. Blusa lilás e calça branca.
+color D 9a5d50 pele, sombra funda
+color d dc9f8b pele, sombra
+color S f7cdb6 pele, base
+color s ffe4d1 pele, luz
+color m c2505a boca
+color q 3a2118 cabelo, sombra
+color H 5f3825 cabelo, base
+color h 8f5a3a cabelo, claro
+color g c99463 cabelo, brilho
+color 1 4d3480 blusa, dobra
+color 2 7652b0 blusa, sombra
+color 3 a07fd8 blusa, base
+color 4 cdb4f2 blusa, luz
+color 5 8c7f92 calça, dobra
+color 6 b8abb8 calça, sombra
+color 7 dcd2d6 calça, base
+color 8 fbf5ee calça, luz
+color Y f0b85e fivela
+color x b0503c sandália
+color y f08a5a sandália, luz
+color z 6b3526 sola
+layer hair_back
+layer pants_f cuff_f sandals_f
+layer neck arm_f sleeve_f ~arm_f ~sleeve_f top
+layer face_f
+layer curl_l@6,28 curl_l@21,28 curl_l@3,25 curl_l@24,25 curl_l@4,20 curl_l@23,20 curl_l@3,16 curl_l@24,16 cap curl_l@7,12 curl_l@20,12 curl_l@11,11 curl_l@16,11 curl_l@5,12 curl_l@22,12 curl_l@8,8 curl_l@19,8 curl_l@13,7
+
+part cap 7 9
+......HHHHHHH......
+....HHhhhhhhhHH....
+...HhhhhhhhhhhhH...
+..HhhhhhhhhhhhhhH..
+..HhhhhhhhhhhhhhH..
+.HhhhhhhhhhhhhhhhH.
+.HhhHHHHHHHHHHHhhH.
+.HhHqqqq...qqqqHhH.
+.HHq...........qHH.
+.Hq.............qH.
+part hair_back 9 22
+qqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqq
+part top 11 29
+.33sDDDs32.
+3343sss3222
+33433333222
+.K4333322K.
+.K4333322K.
+.K3333222K.
+.K3333222K.
+.K2222221K.

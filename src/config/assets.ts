@@ -13,8 +13,16 @@ export const DEL_SHEET: SpriteSheetAsset = {
   frameHeight: 56,
 };
 
+/** Os oito NPCs, um por linha, na ordem de `NPCS`; as duas colunas são o repouso. */
+export const NPC_SHEET: SpriteSheetAsset = {
+  key: 'npcs',
+  path: 'assets/sprites/npcs/npcs-sheet.png',
+  frameWidth: 32,
+  frameHeight: 56,
+};
+
 /** Folhas de quadros carregadas pela PreloadScene. */
-export const SPRITE_SHEETS: readonly SpriteSheetAsset[] = [DEL_SHEET];
+export const SPRITE_SHEETS: readonly SpriteSheetAsset[] = [DEL_SHEET, NPC_SHEET];
 
 /** Mapa do Largo, exportado pelo Tiled em JSON. */
 export const LARGO_MAP = {
@@ -38,7 +46,7 @@ export const LARGO_BACKGROUND = { key: 'largo-fundo', path: 'assets/maps/largo-f
 /** Objetos que a Del contorna. São dois arquivos com o mesmo nome: `.png` e `.json`. */
 export const LARGO_PROPS = { key: 'largo-objetos', path: 'assets/maps/largo-objetos' } as const;
 
-/** Cor da luz em cada quadrado de `cellSize` pixels do mapa; só a Del a usa. */
+/** Cor da luz em cada quadrado de `cellSize` pixels do mapa; só os personagens a usam. */
 export const LARGO_LIGHT = {
   key: 'largo-luz',
   path: 'assets/maps/largo-luz.png',

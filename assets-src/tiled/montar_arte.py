@@ -243,9 +243,11 @@ def contornaveis():
     for nome, ((x0, y0, x1, _), _, cor, moldura, *_) in d.PREDIOS.items():
         if na_costa_azevedo(x0, y0):
             yield "beira", costas.beira(nome, x1 - x0, cor, moldura), x0, y0
+    for nome, faz in (("barraca_boa", barracas.barraca_boa), ("barraca_momo", barracas.barraca_momo)):
+        (x0, y1), (fundo, frente) = canto(d.BARRACAS[nome]), faz()
+        yield f"{nome}_fundo", fundo, x0, y1 - 1  # a vendedora fica entre o fundo e o balcão
+        yield nome, frente, x0, y1
     x0, y1 = canto(d.BARRACAS["barraca_boa"])
-    yield "barraca_boa", barracas.barraca_boa(), x0, y1
-    yield "barraca_momo", barracas.barraca_momo(), *canto(d.BARRACAS["barraca_momo"])
     yield "fio", barracas.fio(), x0 + 4, y1
     yield "palco", obras.palco(), *canto(d.PALCO)
     yield "mesa_amigos", praca.mesa_amigos(), *canto(d.MESA_AMIGOS)

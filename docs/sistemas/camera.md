@@ -1,11 +1,12 @@
 # Câmera
 
-Estado: Etapa 4. A câmera segue a Del e se afasta em frente ao Teatro Amazonas e ao monumento, para mostrá-los inteiros.
+Estado: Etapa 5. A câmera segue a Del e se afasta em frente ao Teatro Amazonas e ao monumento, para mostrá-los inteiros.
 
 ## Regras
 - **Normal:** mostra 480 × 270 px do mapa, com a Del no centro.
 - **Vista:** quando os pés da Del entram em `zona`, a câmera se afasta em 0,8 s e centraliza `quadro`. Volta quando ela passa 32 px da borda da zona; essa folga evita ir e vir.
 - Se `quadro` e a Del não couberem juntos, a Del tem prioridade: a câmera desce com ela e o alto do quadro sai da tela.
+- Durante uma conversa a câmera volta ao normal, para a caixa não cobrir a Del; depois se afasta de novo.
 - Nunca mostra fora do mapa. Colisão, velocidade e controles não mudam.
 - Cada vista tem `zona_nome` e `quadro_nome` na camada `vistas` do mapa e o nome em `LARGO_MAP.vistas`. As zonas ficam longe uma da outra: a câmera volta ao normal antes de chegar à próxima.
 

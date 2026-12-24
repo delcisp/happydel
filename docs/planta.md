@@ -59,7 +59,7 @@ A noite e as poças já saem pintadas. `largo-luz.png` diz a cor que a Del receb
 2. **Rua Costa Azevedo:** de frente para a praça, como na real (decisão da Delciane em 24/12/2026). A câmera vê as casas por trás; telhados, claraboias e caixas d'água são inventados.
 3. **Paróquia:** a porta dá para a Rua 10 de Julho, virada para o Largo, como na real.
 4. **Árvores:** as fotos aéreas mostram mais copas embaixo e à esquerda da praça do que o OSM marca.
-5. **Sentido do carro** na Rua 10 de Julho: pendente.
+5. **Sentido do carro** na Rua 10 de Julho: de cima para baixo no mapa. A rua é mão única de oeste para leste no OpenStreetMap.
 
 ## Refazer e conferir
 Precisa de Python 3 com Pillow e numpy.
