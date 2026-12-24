@@ -17,7 +17,7 @@ CHAO = [
     ("calcada", (-72, -30, -68, 98), "OSM postes em gx -69; largo_entorno_rua_fachadas_02"),
     ("rua", (-68, -30, -58, 124), "OSM Rua José Clemente; largo_entorno_rua_fachadas_01"),
     ("pedra", (-58, -30, -30, 107), "largo_entorno_rua_fachadas_01; largo_imagem_aerea_01"),
-    ("rua", (-86, -4, -72, 7), "OSM Rua Barroso"),
+    ("rua", (-88, -4, -72, 7), "OSM Rua Barroso"),
     ("calcada", (-68, 43, -66, 98), "OSM postes em gx -66 e -65"),
     ("calcada", (-88, 98, -68, 102), "OSM Rua Costa Azevedo; area_lateral_fachadas_ref"),
     ("rua", (-88, 102, 34, 112), "OSM Rua Costa Azevedo"),
@@ -50,27 +50,30 @@ PISO_MONUMENTO = dict(centro=(-2.5, 76), raio=9, fonte="largo_monumento_calcamen
 # nome: (retângulo, altura da fachada, cor, moldura, cor do telhado, fonte)
 PREDIOS = {
     # Rua José Clemente, do Teatro para baixo
-    "casarao_a": ((-88, -30, -72, -27), 0, "#5d6076", "#8b8c98", "#4a4a5c", "OSM 1517246661"),
-    "casarao_b": ((-88, -20, -72, -7), 5, "#7c7a86", "#a5a2a4", "#4c4553", "OSM 1517246660"),
-    "casarao_c": ((-88, 7, -72, 18), 5, "#97745f", "#c0ab98", "#6b3f3f", "OSM 1517246658"),
-    "casarao_d": ((-88, 20, -76, 30), 5, "#6b6f88", "#a5a2a4", "#4c4553", "OSM 1517246656"),
-    "casarao_e": ((-88, 31, -76, 43), 7, "#8f8b90", "#b9b3ae", "#54505f",
-                  "OSM 1517246655; largo_entorno_rua_fachadas_02"),
+    "casarao_a": ((-88, -30, -72, -20), 5, "#5d6076", "#8b8c98", "#4a4a5c", "OSM 1517246661; decisão da Delciane em 23/12/2026: casas viradas para o Largo, sem verde"),
+    "casarao_b": ((-88, -20, -72, -4), 5, "#7c7a86", "#a5a2a4", "#4c4553",
+                  "OSM 1517246660; decisão da Delciane em 23/12/2026: casas viradas para o Largo, sem verde"),
+    "bar_d": ((-88, 7, -72, 20), 5, "#97745f", "#c0ab98", "#6b3f3f",
+              "OSM 1517246658; decisão da Delciane em 23/12/2026: bares virados para o Largo, sem verde"),
+    "casarao_d": ((-88, 20, -72, 31), 5, "#6b6f88", "#a5a2a4", "#4c4553",
+                  "OSM 1517246656; decisão da Delciane em 23/12/2026: casas viradas para o Largo, sem verde"),
+    "casarao_e": ((-88, 31, -72, 43), 7, "#8f8b90", "#b9b3ae", "#54505f",
+                  "OSM 1517246655; largo_entorno_rua_fachadas_02; decisão da Delciane em 23/12/2026: casas viradas para o Largo, sem verde"),
     "casarao_f": ((-88, 43, -72, 50), 5, "#6f8a78", "#c9c3b4", "#45584f",
                   "largo_entorno_rua_fachadas_02 (verde, dois andares); sem lote no OSM"),
     "tambaqui_de_boa": ((-88, 50, -72, 62), 8, "#d5d3cf", "#2f55a8", "#6d4a44",
                         "OSM 1517246637; largo_entorno_rua_fachadas_02 (casa branca e azul)"),
-    "casarao_g": ((-88, 64, -72, 72), 5, "#ab8769", "#d3c6b2", "#6b3f3f",
+    "casarao_g": ((-88, 62, -72, 72), 5, "#ab8769", "#d3c6b2", "#6b3f3f",
                   "OSM 1517246636; largo_entorno_rua_fachadas_02 (bege)"),
-    "casarao_h": ((-88, 72, -72, 79), 4, "#5b8f77", "#d3cfc0", "#45584f",
-                  "OSM 1517246635; area_lateral_fachadas_ref (verde)"),
+    "bar_e": ((-88, 72, -72, 79), 5, "#5b8f77", "#d3cfc0", "#45584f",
+                  "OSM 1517246635; area_lateral_fachadas_ref (verde); decisão da Delciane em 23/12/2026: bares virados para o Largo"),
     "casarao_i": ((-88, 79, -72, 85), 4, "#5f7fae", "#c8b06f", "#40506e",
                   "OSM 1517246633; area_lateral_fachadas_ref (azul)"),
-    "manauara_house": ((-84, 85, -72, 98), 6, "#bfa678", "#8f4038", "#7a3a36",
+    "manauara_house": ((-88, 85, -72, 98), 6, "#bfa678", "#8f4038", "#7a3a36",
                        "OSM 1517246632; area_lateral_fachadas_ref"),
     # Rua 10 de Julho
     "casarao_j": ((51, -30, 66, 4), 6, "#8a8290", "#b3adaf", "#5a4350", "OSM 1517252479"),
-    "casarao_k": ((51, 6, 66, 41), 7, "#6d8db0", "#c9ced4", "#5a4350",
+    "casarao_k": ((51, 4, 66, 41), 7, "#6d8db0", "#c9ced4", "#5a4350",
                   "OSM 1517252470; igreja_sao_sebastiao_rua_aproximacao (azul)"),
     "casarao_l": ((51, 77, 66, 84), 5, "#83858f", "#a9aab0", "#50525f",
                   "igreja_sao_sebastiao_fachada_frontal (cinza); sem lote no OSM"),
@@ -156,10 +159,6 @@ LIXEIRAS_OSM = [(-12, 57), (-9, 57), (-2, 57), (2, 57), (22, 64), (24, 82), (-1,
 # Plantas baixas entre troncos a menos de 2 m um do outro: sem elas sobraria um vão
 # por onde a Del mal passa. Estimadas (há canteiros nas fotos, não nestes pontos).
 PLANTAS = [(-12, 54), (-1, 54)]
-# Terrenos com árvores e jardins atrás do alcance da Del
-VERDES = [
-    ((-76, 18, -72, 43), "largo_entorno_rua_fachadas_02; largo_casa_luppi_entorno_01"),
-]
 
 # Quiosques verdes fechados, só cenário: (retângulo, fonte)
 QUIOSQUES = [
@@ -181,7 +180,7 @@ GRADES = [
     ((-72, -20, -30, -19), "fim da Rua José Clemente"),
     ((33, -20, 51, -19), "fim da Rua 10 de Julho, lado do Teatro"),
     ((35, 116, 51, 117), "fim da Rua 10 de Julho, lado da Galeria"),
-    ((-75, -7, -74, 7), "Rua Barroso"),
+    ((-75, -4, -74, 7), "Rua Barroso"),
     ((-83, 98, -82, 116), "Rua Costa Azevedo"),
     ((-67, 116, -59, 117), "Rua Marçal"),
     ((56, 41, 57, 55), "Rua Tapajós"),

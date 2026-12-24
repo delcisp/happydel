@@ -43,6 +43,8 @@ Ajustes em dados do OSM: alguns bancos e lixeiras andaram de 1 a 5 m para não f
 
 ## Luz
 Decisão da Delciane em 23/12/2026: mais luzes. Posições estimadas nas zonas escuras, sem foto que as confirme:
+- Ruas José Clemente e 10 de Julho: casas, bares e Paróquia com a fachada virada para o Largo, e não para o jogador, em fileiras sem área verde (decisão da Delciane em 23/12/2026). Alguns lotes cresceram até encostar no vizinho.
+- Quatro árvores a menos na parte de cima da praça (decisão da Delciane em 23/12/2026).
 - Rua Costa Azevedo: fileira fechada de casas e três bares, sem área verde (decisão da Delciane em 23/12/2026). A largura e a cor de cada casa são inventadas onde o OpenStreetMap não tem lote.
 - 16 postes extras (`POSTES_EXTRAS`): praça, ruas laterais, Costa Azevedo, terraço do Teatro e mesa dos amigos. Ocupam 1 bloco cada.
 - Refletores no chão, sem colisão: monumento, Teatro, jardins baixos e balcão entre as escadas.
@@ -53,8 +55,8 @@ A noite e as poças já saem pintadas. `largo-luz.png` diz a cor que a Del receb
 ## Dúvidas
 - **Quiosque de açaí:** o OSM marca um em (-41, 38). Não foi desenhado, porque nenhuma foto o confirma.
 1. **Tambaqui de Boa:** a casa branca e azul é a quinta a partir da esquina nas fotos, o que leva ao lote de 50 a 62. O lote tem 12 m, mais largo do que a casa parece. O ponto do restaurante real no OSM cai no mesmo lote, mas nas fotos ele fica duas casas adiante.
-2. **Galeria do Largo e vizinhas:** a frente real dá para a praça. No jogo a fachada fica virada para o jogador, como nas outras ruas, e as mesas dos bares ficam na calçada do lado da praça.
-3. **Paróquia:** a porta real dá para a Rua 10 de Julho. O degrau da porta está ali; a fachada desenhada fica virada para baixo.
+2. **Rua Costa Azevedo:** a frente real dá para a praça. No jogo a fachada fica virada para o jogador, para as casas e bares aparecerem; as mesas ficam na calçada do lado da praça.
+3. **Paróquia:** a porta dá para a Rua 10 de Julho, virada para o Largo, como na real.
 4. **Árvores:** as fotos aéreas mostram mais copas embaixo e à esquerda da praça do que o OSM marca.
 5. **Sentido do carro** na Rua 10 de Julho: pendente.
 

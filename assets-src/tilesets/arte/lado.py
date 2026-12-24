@@ -1,18 +1,20 @@
-"""Rua 10 de Julho: prédios de frente para o Largo, com a fachada na borda esquerda do lote.
+"""Prédios de frente para o Largo: Rua 10 de Julho e, espelhados, Rua José Clemente.
 
-A fachada é desenhada de frente e depois inclinada: cada metro de altura anda um metro para a
-direita e um para cima. As portas ficam na calçada da esquerda e o telhado começa onde a parede acaba.
+A fachada é desenhada de frente e depois inclinada: cada metro de altura anda um metro para dentro
+do lote e um para cima. As portas ficam na calçada e o telhado começa onde a parede acaba.
 """
 import math
 
 import numpy as np
 from PIL import Image, ImageDraw
 
+import casario
 import largo_dados as d
 from base import CONTORNO, T, Peca, Tela, ladrilha, rgba
-from casario import LUZ, escurece
-from predios import (FOLHAS, PEDRA, agua, balaustrada, cantaria, cornija, cumeeira, fachada, janela_pedra,
-                     mistura, parede, pilastra, rampa, rampa_telha, sombra, telhas, vao)
+from casario import BARRO, LUZ, escurece
+from predios import (AZUL, BRANCO, CREME, FOLHAS, PEDRA, agua, balaustrada, cantaria, cornija, cumeeira, fachada,
+                     frente_bar, frente_tambaqui, janela_pedra, mistura, parede, pilastra, rampa, rampa_telha,
+                     sombra, telhas, vao)
 
 A = 14  # px que a fachada reserva para o frontão
 DEGRAU = 7  # px que os degraus avançam na calçada
@@ -50,47 +52,129 @@ def degraus(t, y0, y1, tons):
         t.r(x, y1 + folga - 1, larg, 1, tons[1])
 
 
-def casarao_lado(nome, largura, profundidade, altura, cor, moldura, cor_telhado, ponta=False):
-    """Casarão de frente para a esquerda. `ponta` abre janelas na parede sul, onde não há vizinho."""
-    n0 = ord(nome[-1])
-    w, h = largura * T, profundidade * T
-    c, mold = rampa(cor), rampa(moldura)
-    dois = altura >= 7
-    H = 80 if dois else 64 + n0 % 2 * 6
-    F = H + (10 if dois else A)  # com o frontão
-    im, brilho = (Image.new("RGBA", (w + DEGRAU, h + F)) for _ in range(2))
-    pe = Tela(w + DEGRAU, h + F)
-    focos = []
-    corpos = max(1, round(h / 180))
+def casa(w, h, H, F, cores, corpos, ponta, direita=False, patio=0, soleira=None, pedra=None, toldo=False):
+    """Junta corpos vizinhos em um prédio de frente para a esquerda ou, espelhado, para a direita.
 
-    parede_sul(im, brilho, h + F, w, H, c, mold, FOLHAS[n0 % 5], ponta)
-    for k in range(corpos):
-        n = n0 + k
-        y0, y1 = h * k // corpos, h * (k + 1) // corpos
-        comp, tons = y1 - y0, rampa_telha(cor_telhado, n)
-        fundo = w - H
-        teto = agua(comp, fundo, tons, (0, 46, 0, 60)[n % 4], round(fundo * .42)).rotate(-90, expand=True)
-        im.paste(teto, (DEGRAU + H, F + y0 - H))
-        t = Tela(w + DEGRAU, h + F)
+    H é a altura da parede em px e F, com o frontão. `cores` são parede, moldura e folhas; cada corpo é
+    (y0, y1, telhado, fachada, luz). `ponta` abre janelas na parede sul, onde não há vizinho.
+    `patio` recua o prédio, para ele não passar por cima da rua de trás. `soleira` é a cor que marca
+    as portas na última linha da fachada e `pedra`, os tons dos degraus.
+    """
+    c, mold, folhas = cores
+    im, brilho = (Image.new("RGBA", (w + DEGRAU, h - patio + F)) for _ in range(2))
+    base = h - patio + F
+    pe = Tela(w + DEGRAU, base)
+    focos = []
+    if patio:
+        t = Tela(w + DEGRAU, base)
+        adro(t, DEGRAU, patio)
+        im.alpha_composite(t.im)
+    parede_sul(im, brilho, base, w, H, c, mold, folhas, ponta)
+    fundo = w - H
+    for y0, y1, teto, corpo, luz in corpos:
+        comp = y1 - y0
+        im.paste(teto.rotate(-90, expand=True), (DEGRAU + H, F + y0 - H))
+        t = Tela(w + DEGRAU, base)
         for y, tom in ((F + y0 - H, c[3]), (F + y1 - H - 4, c[2])):  # platibanda entre um telhado e outro
             t.r(DEGRAU + H, y, fundo, 4, tom)
             t.r(DEGRAU + H, y + 3, fundo, 1, c[0])
         sombra(t, DEGRAU + H, F + y0 - H + 4, 5, comp - 8, 90)
         im.alpha_composite(t.im)
-
-        corpo, luz = fachada(comp, 112 if dois else H, n, c, mold, FOLHAS[n % 5], tons, True)
         for x in (0, comp - 1):
-            ImageDraw.Draw(corpo).line((x, A, x, corpo.height), fill=rgba("#2f2035"))
-        base = np.asarray(corpo)[-1]
-        for a, b in trechos((base == rgba(mold[4])).all(1)):
-            degraus(pe, F + y0 + a, F + y0 + b, mold)
+            ImageDraw.Draw(corpo).line((x, corpo.height - H if F == H else A, x, corpo.height), fill=rgba("#2f2035"))
+        chao = np.asarray(corpo)[-1]
+        for a, b in trechos((chao == rgba(soleira or mold[4])).all(1)):
+            degraus(pe, F + y0 + a, F + y0 + b, pedra or mold)
         acesas = np.asarray(luz)[A:, :, 3].any(0)
-        focos += [(-1, (y0 + (a + b) / 2 - h) / T, 2.3, 1.9) for a, b in trechos(acesas, 8)]
-        onde = (DEGRAU, y0)
-        im.alpha_composite(inclina(corpo, F), onde)
-        brilho.alpha_composite(inclina(luz, F), onde)
+        focos += [(-1, (F + y0 + (a + b) / 2 - base) / T, 2.3, 1.9) for a, b in trechos(acesas, 8)]
+        im.alpha_composite(inclina(corpo, F), (DEGRAU, y0))
+        brilho.alpha_composite(inclina(luz, F), (DEGRAU, y0))
+    if toldo:
+        poe_toldo(im, brilho, F, h - patio, folhas)
     im.alpha_composite(pe.im)
-    return Peca(im, (DEGRAU, h + F), brilho, focos=focos)
+    if direita:
+        im, brilho = (v.transpose(Image.Transpose.FLIP_LEFT_RIGHT) for v in (im, brilho))
+        focos = [(w / T - x, *resto) for x, *resto in focos]
+    return Peca(im, (0 if direita else DEGRAU, base), brilho, focos=focos)
+
+
+def poe_toldo(im, brilho, y0, comp, folhas):
+    """Toldo listrado que desce da parede para a calçada, com aba solta na ponta e sombra embaixo."""
+    alto, avanco, queda, aba = 70, 16, 10, 5
+    t, s = Tela(*im.size), Tela(*im.size)
+    for k in range(2, comp - 2):
+        faixa = (k - 2) // 8
+        tom = folhas if faixa % 2 else CREME
+        for z in range(44, 60):
+            s.p(DEGRAU + z, y0 + k - z, "#2a1a45")
+        for o in range(avanco + 1):
+            # duas alturas por passo, para a inclinação não deixar furos
+            for z in (alto - queda * o // avanco, alto - queda * o // avanco - 1):
+                t.p(DEGRAU + z - o, y0 + k - z, tom[4] if o < 2 else tom[3])
+        ponta = alto - queda
+        for q in range(aba - ((k - 2) % 8 in (0, 7))):
+            t.p(DEGRAU + ponta - avanco - q, y0 + k - ponta + q, tom[4] if q == 0 else tom[1])
+    s.im.putalpha(s.im.getchannel("A").point(lambda v: 95 if v else 0))
+    im.alpha_composite(s.im)
+    brilho.paste((0, 0, 0, 0), (0, 0), t.im)
+    im.alpha_composite(t.im)
+
+
+def casarao_lado(nome, largura, profundidade, altura, cor, moldura, cor_telhado, ponta=False, direita=False):
+    n0 = ord(nome[-1])
+    w, h = largura * T, profundidade * T
+    c, mold = rampa(cor), rampa(moldura)
+    dois = altura >= 7
+    H = 80 if dois else 64 + n0 % 2 * 6
+    quantos = max(1, round(h / 180))
+    corpos = []
+    for k in range(quantos):
+        n = n0 + k
+        y0, y1 = h * k // quantos, h * (k + 1) // quantos
+        tons = rampa_telha(cor_telhado, n)
+        teto = agua(y1 - y0, w - H, tons, (0, 46, 0, 60)[n % 4], round((w - H) * .42))
+        corpos.append((y0, y1, teto, *fachada(y1 - y0, 112 if dois else H, n, c, mold, FOLHAS[n % 5], tons, True)))
+    return casa(w, h, H, H + (10 if dois else A), (c, mold, FOLHAS[n0 % 5]), corpos, ponta, direita)
+
+
+def bar_lado(nome, largura, profundidade, _, cor, moldura, cor_telhado, ponta=False, patio=0):
+    """Bar de frente para a direita, com vãos abertos e toldo. O pátio murado, ao norte, é opcional."""
+    n, H = ord(nome[-1]), 80
+    w, h = largura * T, profundidade * T
+    c, mold, folhas = rampa(cor), rampa(moldura), FOLHAS[n % 5]
+    comp = h - patio
+    teto = agua(comp, w - H, rampa_telha(cor_telhado, n), 46 if n % 2 else 0, round((w - H) * .42))
+    corpo = (0, comp, teto, *frente_bar(comp, H, n, c, mold, folhas))
+    return casa(w, h, H, H, (c, mold, folhas), [corpo], ponta, True, patio, BRANCO[4], toldo=True)
+
+
+def tambaqui_lado(largura, profundidade):
+    """Casa branca e azul de dois andares, com varanda, de frente para a direita. O letreiro é pendência."""
+    w, h, H = largura * T, profundidade * T, 128
+    corpo = (0, h, agua(h, w - H, BARRO, 40, 52), *frente_tambaqui(h, H))
+    return casa(w, h, H, H, (BRANCO, AZUL, AZUL), [corpo], False, True, 0, BRANCO[4], BRANCO)
+
+
+def manauara_lado(largura, profundidade):
+    """Casarão térreo de esquina, de frente para a direita. O letreiro é pendência e não aparece."""
+    w, h, H = largura * T, profundidade * T, 96
+    corpo = (0, h, agua(h, w - H, BARRO, 56, 66), *casario.fachada(h, H, 4))
+    mold = casario.TERRACOTA + ("#e09a78",)
+    peca = casa(w, h, H, H, (casario.BEGE, mold, casario.MADEIRA + ("#a87058",)), [corpo], True, True, 0,
+                casario.BEGE[1], casario.BEGE)
+    peca.focos.append(((w - H - 74) / T, .4, 3.4, 2.4))  # janela acesa da parede sul
+    return peca
+
+
+def adro(t, x0, lado):
+    """Canto de pedra com mureta, na sobra em triângulo ao norte de uma fachada inclinada."""
+    for y in range(lado):
+        for x in range(x0, x0 + lado - y):
+            t.p(x, y, mistura(PEDRA[1], PEDRA[2], .1 if x % 16 == 7 or y % 16 == 0 else .45))
+    balaustrada(t, x0, 0, lado, PEDRA, 12)
+    t.r(x0, 0, 7, lado, PEDRA[3])
+    t.r(x0, 0, 2, lado, PEDRA[4])
+    t.r(x0 + 6, 0, 1, lado, PEDRA[0])
 
 
 def parede_sul(im, brilho, base, w, H, c, mold, folhas, janelas):
@@ -201,13 +285,7 @@ def paroquia_lado():
 
     # adro fechado ao lado da nave, com mureta
     t = Tela(w, h)
-    for y in range(n0):
-        for x in range(E, E + n0 - y):
-            t.p(x, y, mistura(PEDRA[1], PEDRA[2], .1 if x % 16 == 7 or y % 16 == 0 else .45))
-    balaustrada(t, E, 0, n0, PEDRA, 12)
-    t.r(E, 0, 7, n0, PEDRA[3])
-    t.r(E, 0, 2, n0, PEDRA[4])
-    t.r(E + 6, 0, 1, n0, PEDRA[0])
+    adro(t, E, n0)
     im.alpha_composite(t.im)
 
     # telhado comprido

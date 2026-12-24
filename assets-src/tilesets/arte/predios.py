@@ -1,4 +1,4 @@
-"""Prédios do Largo: casarões, Tambaqui de Boa, Teatro Amazonas e a pedra da Paróquia."""
+"""Prédios do Largo: casarões, bares, frente do Tambaqui de Boa, Teatro Amazonas e a pedra da Paróquia."""
 import colorsys
 import math
 from functools import lru_cache
@@ -384,20 +384,10 @@ def casarao(nome, largura, profundidade, altura, cor, moldura, cor_telhado):
     im, brilho = Image.new("RGBA", (w, h)), Image.new("RGBA", (w, h))
     im.paste(telhado(w, h - a, tons, n, max(1, round((h - a) / 170))), (0, 0))
     t = Tela(w, h)
-    if n % 4 != 1 or not altura:  # platibanda dos lados, vista de cima
+    if n % 4 != 1:  # platibanda dos lados, vista de cima
         for x0, claro in ((0, c[3]), (w - 5, c[2])):
             t.r(x0, 0, 5, h - a, claro)
             t.r(x0 + (4 if x0 == 0 else 0), 0, 1, h - a, c[1])
-    if not altura:  # a frente dá para cima: capa da platibanda e a face de trás dela
-        t.r(0, 0, w, 6, mold[3])
-        t.r(0, 0, w, 2, mold[4])
-        t.r(0, 6, w, 9, c[2])
-        t.r(0, 6, w, 1, mold[1])
-        for x in range(0, w, 32):
-            t.r(x, 0, 6, 15, mold[3])
-            t.r(x + 5, 1, 1, 14, mold[1])
-        t.r(0, 14, w, 1, c[1])
-        t.r(0, 15, w, 3, tons[0])
     if h - a > 96 and n % 3 == 0:  # claraboia
         x, y = w // 2 - 14 + n % 5 * 9, round((h - a) * .82) - 14
         t.r(x, y, 28, 18, tons[0])
@@ -406,10 +396,9 @@ def casarao(nome, largura, profundidade, altura, cor, moldura, cor_telhado):
         vidro(t, luz, x + 3, y + 2, 22, 12, n % 2 == 0, 4)
         brilho.alpha_composite(luz.im)
     im.alpha_composite(t.im)
-    if altura:
-        corpo, luz = fachada(w, a, n, c, mold, FOLHAS[n % 5], tons)
-        im.alpha_composite(corpo, (0, h - a - 14))
-        brilho.alpha_composite(luz, (0, h - a - 14))
+    corpo, luz = fachada(w, a, n, c, mold, FOLHAS[n % 5], tons)
+    im.alpha_composite(corpo, (0, h - a - 14))
+    brilho.alpha_composite(luz, (0, h - a - 14))
     linhas = ImageDraw.Draw(im)
     for x in (0, w - 1):
         linhas.line((x, 0, x, h), fill=rgba("#2f2035"))
@@ -440,6 +429,17 @@ def salao(t, b, x, y, folhas):
     t.r(x - 3, y + 49, 40, 2, BRANCO[4])
 
 
+def frente_bar(w, a, n, c, mold, folhas):
+    """Fachada de bar com vãos abertos, ainda sem o toldo."""
+    t, b = Tela(w, a), Tela(w, a)
+    parede(t, 0, 0, w, a, c, n)
+    cornija(t, 0, 0, w, mold, True)
+    vaos = w // 46
+    for i in range(vaos):
+        salao(t, b, round((i + .5) * w / vaos) - 17, a - 51, folhas)
+    return t.im, b.im
+
+
 def bar(nome, largura, profundidade, altura, cor, moldura, cor_telhado):
     """Casa térrea com vãos abertos e toldo listrado. Sem letreiro."""
     n = ord(nome[-1])
@@ -447,32 +447,25 @@ def bar(nome, largura, profundidade, altura, cor, moldura, cor_telhado):
     c, mold, folhas = rampa(cor), rampa(moldura), FOLHAS[n % 5]
     im, brilho = Image.new("RGBA", (w, h)), Image.new("RGBA", (w, h))
     im.paste(telhado(w, h - a, rampa_telha(cor_telhado, n), n), (0, 0))
-    t, b = Tela(w, a), Tela(w, a)
-    parede(t, 0, 0, w, a, c, n)
-    cornija(t, 0, 0, w, mold, True)
-    vaos = w // 46
-    for i in range(vaos):
-        salao(t, b, round((i + .5) * w / vaos) - 17, 29, folhas)
+    corpo, luz = frente_bar(w, a, n, c, mold, folhas)
+    t = Tela(w, a)
     for x in range(2, w - 2):  # toldo
         tom = folhas if (x - 2) // 8 % 2 else CREME
         t.r(x, 11, 1, 9, tom[3])
         t.r(x, 20, 1, 4 if (x - 2) % 8 in (0, 7) else 5, tom[2])
         t.p(x, 11, tom[4])
     sombra(t, 2, 25, w - 4, 4, 80)
-    im.paste(t.im, (0, h - a))
-    brilho.paste(b.im, (0, h - a))
+    corpo.alpha_composite(t.im)
+    im.paste(corpo, (0, h - a))
+    brilho.paste(luz, (0, h - a))
     linhas = ImageDraw.Draw(im)
     for x in (0, w - 1):
         linhas.line((x, 0, x, h), fill=rgba("#2f2035"))
     return Peca(im, (0, h), brilho, faixa=(w, 6 - h, 7, h - 6))
 
 
-def tambaqui():
-    """Casa branca e azul com varanda corrida no andar de cima. O letreiro é pendência."""
-    x0, gy0, x1, gy1 = d.PREDIOS["tambaqui_de_boa"][0]
-    w, h, a = (x1 - x0) * T, (gy1 - gy0) * T, 128
-    im, brilho = Image.new("RGBA", (w, h)), Image.new("RGBA", (w, h))
-    im.paste(agua(w, h - a + 8, BARRO, 40, 26), (0, 0))
+def frente_tambaqui(w, a):
+    """Fachada branca e azul com varanda corrida no andar de cima."""
     t, b = Tela(w, a), Tela(w, a)
     parede(t, 0, 0, w, a, BRANCO, 3)
     for x in range(0, w, 8):  # beiral
@@ -491,6 +484,7 @@ def tambaqui():
         t.r(x + 3, 9, 2, 52, BRANCO[1])
         t.r(x - 2, 11, 9, 2, AZUL[2])
     t.r(0, 45, w, 2, AZUL[3])
+    t.r(0, 47, w, 11, BRANCO[2])
     for x in range(2, w, 6):  # guarda-corpo azul
         t.r(x, 47, 2, 12, AZUL[2])
         t.p(x + 2, 52, AZUL[3])
@@ -513,12 +507,7 @@ def tambaqui():
         for y in range(119, 126):
             if t.px[x, y] in (rgba(BRANCO[1]), rgba(BRANCO[2]), rgba(BRANCO[3])) or t.px[x, y][2] > 180 and t.px[x, y][0] > 150:
                 t.p(x, y, AZUL[3] if y == 119 else AZUL[2])
-    im.paste(t.im, (0, h - a))
-    brilho.paste(b.im, (0, h - a))
-    linhas = ImageDraw.Draw(im)
-    for x in (0, w - 1):
-        linhas.line((x, 0, x, h), fill=rgba("#2f2035"))
-    return Peca(im, (0, h), brilho, faixa=(w, 6 - h, 7, h - 6))
+    return t.im, b.im
 
 
 # --- Teatro Amazonas -------------------------------------------------------------------

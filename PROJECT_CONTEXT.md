@@ -15,7 +15,7 @@
 | Hospedagem | Cloudflare, site estático (Etapa 9). Trocado do Render pela Delciane em 23/12/2026 |
 | Escala | Tiles de 16 px, tela de 480 × 270, Del com 46 px de altura (escolha da Delciane em 23/12/2026), quadro de 32 × 56 para todos os personagens, portas com cerca de 4 tiles de altura |
 | Mapa | Teatro no topo, Paróquia à direita, Manauara House à esquerda, Galeria do Largo embaixo |
-| Fachadas laterais | Prédio no lugar real, desenho da fachada virado para o jogador |
+| Fachadas laterais | Fileiras da esquerda e da direita, com a Paróquia, viradas para o Largo (mudança pedida pela Delciane em 23/12/2026). Teatro e Rua Costa Azevedo ficam virados para o jogador |
 | Tambaqui de Boa | Restaurante no lugar da casa branca e azul, com o NPC Luiz Felipe |
 | Palco | Na calçada da Rua José Clemente, ao lado do Teatro Amazonas |
 | Música do palco | "Corta-Jaca", de Chiquinha Gonzaga, em domínio público (escolha da Delciane em 23/12/2026). A gravação também precisa ser livre: versão nova para o jogo ou gravação antiga já liberada |

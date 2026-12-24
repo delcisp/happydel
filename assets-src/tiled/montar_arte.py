@@ -15,7 +15,6 @@ RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ / "assets-src/tilesets/arte"))
 
 import barracas  # noqa: E402
-import casario  # noqa: E402
 import lado  # noqa: E402
 import luz  # noqa: E402
 import obras  # noqa: E402
@@ -138,7 +137,7 @@ def chao():
     cena = Image.fromarray(im).convert("RGBA")
     # terreno sem acesso, só onde não há prédio
     vazio = perto(lote, 0, 0)[::T, ::T].copy()
-    for (x0, y0, x1, y1), *_ in list(d.PREDIOS.values()) + d.VERDES + [(d.PAROQUIA["lote"],)]:
+    for (x0, y0, x1, y1), *_ in list(d.PREDIOS.values()) + [(d.PAROQUIA["lote"],)]:
         vazio[y0 - GY0:y1 - GY0, x0 - GX0:x1 - GX0] = False
     for x, y, larg, alt in retangulos(vazio):
         cena.paste(obras.lote(larg, alt).im, (x * T, y * T))
@@ -191,13 +190,17 @@ def rasteiras():
 def edificios():
     for nome, (ret, altura, cor, moldura, telhado, _) in d.PREDIOS.items():
         x0, y0, x1, y1 = ret
+        esquerda = x0 == GX0 and y0 < 100  # Rua José Clemente
+        ponta = not any(o[0] == x0 and 0 <= o[1] - y1 <= 2 for o, *_ in d.PREDIOS.values())
         if nome == "manauara_house":
-            peca = casario.manauara_house()
+            peca = lado.manauara_lado(x1 - x0, y1 - y0)
         elif nome == "tambaqui_de_boa":
-            peca = predios.tambaqui()
-        elif x0 == d.PAROQUIA["lote"][0]:  # Rua 10 de Julho: de frente para o Largo
-            encostado = any(o[0] == x0 and 0 <= o[1] - y1 <= 2 for o, *_ in d.PREDIOS.values())
-            peca = lado.casarao_lado(nome, x1 - x0, y1 - y0, altura, cor, moldura, telhado, not encostado)
+            peca = lado.tambaqui_lado(x1 - x0, y1 - y0)
+        elif esquerda and nome.startswith("bar_"):
+            patio = 5 * T if y0 == 7 else 0  # o prédio não passa por cima da Rua Barroso
+            peca = lado.bar_lado(nome, x1 - x0, y1 - y0, altura, cor, moldura, telhado, ponta, patio)
+        elif esquerda or x0 == d.PAROQUIA["lote"][0]:  # de frente para o Largo
+            peca = lado.casarao_lado(nome, x1 - x0, y1 - y0, altura, cor, moldura, telhado, ponta, esquerda)
         elif nome.startswith("bar_"):
             peca = predios.bar(nome, x1 - x0, y1 - y0, altura, cor, moldura, telhado)
         else:
@@ -209,8 +212,6 @@ def edificios():
 
 def em_pe():
     """Fundo com altura, que a Del nunca passa por trás."""
-    for ret, _ in d.VERDES:
-        yield do_retangulo(obras.folhagem, ret)
     yield from edificios()
     for ret, *item in cercas():
         if not sobe(item[0], ret):

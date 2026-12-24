@@ -4,6 +4,7 @@
 - Planta do Largo com medidas do OpenStreetMap, aprovada em 23/12/2026.
 - Arte do mapa inteiro: Teatro, Paróquia, Tambaqui de Boa, Manauara House, casarões, praça das ondas, monumento, palco e barracas.
 - Colisão com prédios, muros e objetos; copas e toldos cobrem a Del quando ela passa atrás.
+- Casas, bares e Paróquia dos lados esquerdo e direito virados para o Largo, e quatro árvores a menos, a pedido da Delciane.
 - Rua Costa Azevedo com casas e três bares, sem área verde, a pedido da Delciane.
 - Noite com poças de luz pintadas nas imagens. A pedido da Delciane, 16 postes a mais e refletores no monumento, no Teatro e na Paróquia. A Del muda de cor conforme a luz do lugar.
 

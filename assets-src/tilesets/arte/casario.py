@@ -1,7 +1,7 @@
-"""Casarões: telhado de barro, platibanda e fachada com portas altas."""
+"""Telha de barro, cores comuns e a frente do Manauara House, com portas altas."""
 from PIL import Image
 
-from base import T, Peca, Tela, ladrilha, rgba, sorte
+from base import T, Tela, sorte
 
 BARRO = ("#5a2838", "#823b3d", "#a65043", "#c0664c", "#d98a62")
 TERRACOTA = ("#6b2f3a", "#8e4240", "#b05a4a", "#cc7a5c")
@@ -33,30 +33,6 @@ def telha(i, j):
 
 def escurece(im, f):
     return Image.merge("RGBA", [b.point(lambda v: round(v * f)) if k < 3 else b for k, b in enumerate(im.split())])
-
-
-def telhado(w, h, recuo=40, cume=36):
-    """Quatro águas: a da frente clara, as dos lados giradas e mais escuras, e a cumeeira."""
-    tiles = {(i, j): telha(i, j) for i in range(4) for j in range(4)}
-    frente = ladrilha(tiles, w, h, lambda i, j: (i % 4, j % 4))
-    lado = escurece(ladrilha(tiles, h, w, lambda i, j: (i % 4, j % 4)).rotate(90, expand=True), .8)
-    fundo = escurece(frente.transpose(Image.Transpose.FLIP_TOP_BOTTOM), .72)
-    im = frente.copy()
-    t = Tela(w, h)
-    for y in range(h):
-        dx = recuo * (h - y) // (h - cume) if y >= cume else recuo * y // cume
-        for x in range(w):
-            borda = min(x, w - 1 - x)
-            if borda < dx:
-                im.putpixel((x, y), (lado if x > w // 2 else lado.transpose(Image.Transpose.FLIP_LEFT_RIGHT)).getpixel((x, y)))
-            elif y < cume:
-                im.putpixel((x, y), fundo.getpixel((x, y)))
-            if abs(borda - dx) <= 2 or (borda > dx and abs(y - cume) <= 2):
-                d = borda - dx if borda <= dx + 2 else y - cume
-                c = (BARRO[0], BARRO[3], BARRO[4], BARRO[3], BARRO[1])[d + 2]
-                t.p(x, y, BARRO[1] if (y if borda <= dx + 2 else x) % 7 == 0 else c)
-    im.alpha_composite(t.im)
-    return im
 
 
 def porta(alto=64):
@@ -96,6 +72,8 @@ def porta(alto=64):
 
 
 def fachada(w, h, portas):
+    """Fachada do Manauara House: platibanda e `portas` portas iguais, uma por módulo."""
+    m = w // portas
     t, b = Tela(w, h, BEGE[2]), Tela(w, h)
     for i in range(w * h // 260):  # reboco com manchas pequenas
         x, y = int(sorte(i, 1) * w), 24 + int(sorte(i, 2) * (h - 26))
@@ -105,13 +83,13 @@ def fachada(w, h, portas):
     t.r(0, 0, w, 2, BEGE[4])
     t.r(0, 2, w, 2, BEGE[3])
     t.r(0, 4, w, 1, BEGE[0])
-    for x in range(0, w, 48):
-        t.r(x + 8, 7, 32, 8, TERRACOTA[2])
-        t.r(x + 8, 7, 32, 1, TERRACOTA[1])
+    for x in range(0, w, m):
+        t.r(x + 8, 7, m - 16, 8, TERRACOTA[2])
+        t.r(x + 8, 7, m - 16, 1, TERRACOTA[1])
         t.r(x + 8, 7, 1, 8, TERRACOTA[1])
-        t.r(x + 8, 14, 32, 1, TERRACOTA[3])
+        t.r(x + 8, 14, m - 16, 1, TERRACOTA[3])
         t.r(x, 5, 1, 12, BEGE[1])
-        t.r(x + 47, 5, 1, 12, BEGE[1])
+        t.r(x + m - 1, 5, 1, 12, BEGE[1])
     t.r(0, 17, w, 3, TERRACOTA[2])
     t.r(0, 17, w, 1, TERRACOTA[3])
     for x in range(1, w, 6):  # dentículos
@@ -128,28 +106,8 @@ def fachada(w, h, portas):
             t.r(x, y, 6, 7, BEGE[4] if (y // 8) % 2 else BEGE[3])
             t.r(x, y + 7, 6, 1, BEGE[1])
     folha, luz = porta()
-    for cx in portas:
+    for cx in range(m // 2, w, m):
         t.r(cx + 16, h - 60, 2, 51, BEGE[1])  # sombra da cercadura
         t.im.alpha_composite(folha, (cx - 16, h - 64))
         b.im.alpha_composite(luz, (cx - 16, h - 64))
     return t.im, b.im
-
-
-def manauara_house(w=192, h=208, frente=96):
-    """Casarão térreo de esquina. O letreiro é pendência da Delciane e não aparece."""
-    im = Image.new("RGBA", (w, h))
-    im.paste(telhado(w, h - frente), (0, 0))
-    corpo, luz = fachada(w, frente, (24, 72, 120, 168))
-    im.paste(corpo, (0, h - frente))
-    t = Tela(w, h)
-    for x0, claro in ((0, BEGE[3]), (w - 5, BEGE[2])):  # platibanda dos lados, vista de cima
-        t.r(x0, 0, 5, h - frente, claro)
-        t.r(x0 + (4 if x0 == 0 else 0), 0, 1, h - frente, BEGE[1])
-    t.r(5, h - frente - 3, w - 10, 3, BARRO[0])
-    t.r(0, 0, 1, h, "#2f2035")
-    t.r(w - 1, 0, 1, h, "#2f2035")
-    t.r(0, h - frente, w, 1, "#fff0cc")
-    im.alpha_composite(t.im)
-    brilho = Image.new("RGBA", (w, h))
-    brilho.paste(luz, (0, h - frente))
-    return Peca(im, (0, h), brilho, faixa=(w, 6 - h, 7, h - 6))
