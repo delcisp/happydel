@@ -63,6 +63,7 @@ BootScene → PreloadScene → TitleScene → OpeningScene + OpeningUIScene → 
 - **TitleScene:** chama `createTitleScreen(scene, onStart)`; `onStart` abre a OpeningScene.
 - **OpeningScene e OpeningUIScene:** a abertura, aprovada em 24/12/2026. Ver `docs/sistemas/abertura.md`.
 - **WorldScene:** o mapa do Largo, a Del, os NPCs, os figurantes e a câmera.
+- **SoundScene:** toca os sons do Largo por cima de todas as cenas e ouve a tecla M. Ver `docs/sistemas/audio.md`.
 - **UIScene:** fica por cima da WorldScene, com câmera própria, e desenha o aviso de teste, as chamadas, as conversas e a vista do telescópio. Também ouve a tecla P do postal.
 
 ## Contrato do mapa
@@ -127,6 +128,7 @@ createPostcardKey(scene: Phaser.Scene): void
 | Paleta em `#rrggbb` com `hexToNumber` | Textos do Phaser pedem CSS e formas pedem número. |
 | `@types/node` instalado | Os arquivos de configuração e de teste rodam em Node e passam pela mesma checagem de tipos. |
 | Som do próprio Phaser, sem Howler; sem banco de dados | Aprovado na Etapa 1. |
+| Os sons ficam em uma cena própria, sempre ativa | A música não recomeça quando a abertura dá lugar ao jogo, e os arquivos carregam sem segurar o começo. |
 
 ## Depuração
 Funciona também na versão de produção, só com o parâmetro na URL.
@@ -135,6 +137,7 @@ Funciona também na versão de produção, só com o parâmetro na URL.
 - `?debug=nomes` faz o mesmo, escreve os nomes dos lugares no mapa e pula a abertura.
 - `?debug=sem-abertura` faz o mesmo e pula só a abertura.
 - `call`, em `window.__HAPPYDEL__`: chamada de barraca na tela agora.
+- `sound`, em `window.__HAPPYDEL__`: som desligado ou não, e volume e filtro de cada som. A SoundScene não aparece em `activeScenes`.
 - `opening`, em `window.__HAPPYDEL__`: carro, Del, fala e câmera; `null` fora da abertura.
 
 ## Luz
@@ -152,11 +155,3 @@ Medido em 24/12/2026 com a Del andando no Largo, quatro rodadas de 3 s alternada
 | Planta em blocos, sem luz | 60 | 3,8 a 4,1 ms | 4,4 a 4,6 ms |
 | Planta em blocos, protótipo de luz | 60 | 4,8 a 5,2 ms | 5,2 a 5,8 ms |
 | Mapa com arte e luz pintada | 60 | 2,1 a 2,4 ms | 2,4 a 3,1 ms |
-
-## Planejado
-Ainda não existe código para nada disto.
-
-| Etapa | O que entra |
-| --- | --- |
-| 6 | Cinemática de abertura |
-| 7 | Som e o que se mexer na luz |

@@ -41,7 +41,7 @@ Feita por um agente, não por advogado: não é parecer jurídico. Este arquivo 
 - O jogo gerado, aberto sem `?debug`, só pediu arquivos do próprio site e não gravou nada no navegador (sem cookies nem armazenamento).
 - As fotos de referência não estão no GitHub, nem no histórico.
 - Os commits usam e-mail de "não responda".
-- A fonte de letras foi desenhada para o jogo, conforme o código. Não há som ainda.
+- A fonte de letras foi desenhada para o jogo, conforme o código.
 - As licenças das dependências permitem o uso. Só Phaser e eventemitter3 (MIT) vão dentro do jogo.
 - Teatro, igreja, monumento e calçamento podem ser desenhados: são obras em lugar público ([Lei 9.610][lda], art. 48). A arte do mapa os mostra só por fora.
 - As imagens do mapa não têm pessoas reais, dados pessoais nem metadados. Pela [ODbL][odbl] (4.3 e 4.5), imagem feita a partir dos dados pede o crédito, que já existe, mas não precisa seguir a ODbL. O `largo.tmj` segue.

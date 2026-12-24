@@ -24,6 +24,7 @@ import { createDirectionInput } from '../systems/directionInput';
 import { lightAt, type LightMap } from '../systems/light';
 import { findPoint, findVista, readPoints, readRects } from '../systems/mapObjects';
 import { postcardShot, type PostcardShot } from '../systems/postcard';
+import type { Listener } from '../systems/soundMix';
 import type { Direction, WalkArea } from '../systems/walk';
 import type { DebugCamera, DebugExtra, DebugPlayer } from '../types/debug';
 import { addMapLabels } from '../ui/mapLabels';
@@ -204,6 +205,11 @@ export class WorldScene extends Phaser.Scene {
   /** O mapa já vem iluminado; a Del recebe a cor da luz do ponto em que pisa. */
   private lightDel(): void {
     this.del.setLight(lightAt(this.lightMap, this.del.x, this.del.y));
+  }
+
+  /** De onde se ouvem os sons do Largo. */
+  get listener(): Listener {
+    return { x: this.del.x, y: this.del.y, place: 'largo' };
   }
 
   getPlayer(): DebugPlayer {
