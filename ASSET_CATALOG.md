@@ -54,6 +54,9 @@ Para gerar a folha de novo: `python3 assets-src/sprites/del/build.py` (precisa d
 | `farol.png` | Luz dos faróis no chão | `assets-src/sprites/carro/build.py` |
 | `cabine-del.png` | Del no banco de trás, em tela cheia: parada e respirando, 480 × 270 px cada | `assets-src/sprites/cabine/build.py` |
 | `cabine-rosto.png` | Rosto dela nessa cena: três bocas, olhos abertos e fechados, 46 × 40 px cada | `assets-src/sprites/cabine/build.py` |
+| `janela-fundo.png`, `janela-perto.png`, `janela-carro.png` | Vista da janela do carro, em três camadas; usa o Teatro, o monumento, as árvores e os postes do mapa | `assets-src/sprites/janela/build.py` |
+| `janela-pessoas.png` | Dez figurantes sem nome, em dois tamanhos: andando e conversando | `assets-src/sprites/janela/build.py` |
+| `../../audio/largo-ao-longe.mp3` | Som de fundo, todo sintetizado, sem gravação de terceiros | `assets-src/audio/build.py` |
 | `retratos.png` | Motorista, com a boca fechada e aberta, 60 × 60 px cada | `assets-src/sprites/retratos/build.py` |
 
 A cena da cabine é a imagem que a Delciane gerou no Gemini e escolheu em 24/12/2026, reduzida a 480 × 270 (`cabine-del.png`). O jogo só redesenha a boca e as pálpebras. Imagem gerada por IA: conferir os termos do Gemini na Etapa 9. O motorista é inventado, sem foto de referência.

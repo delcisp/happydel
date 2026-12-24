@@ -1,4 +1,5 @@
 import type { Direction } from '../systems/walk';
+import type { OpeningViewName } from '../ui/openingView';
 
 export interface DebugPoint {
   readonly x: number;
@@ -25,8 +26,10 @@ export interface DebugOpening {
   readonly del: DebugPlayer | null;
   /** Fala na tela. */
   readonly line: string | null;
-  /** Se a tela mostra a cena de dentro do carro. */
-  readonly isInCabin: boolean;
+  /** Cena ilustrada na tela; `null` no mapa. */
+  readonly view: OpeningViewName | null;
+  /** Volume do som de fundo, de 0 a 1. */
+  readonly murmurVolume: number;
   readonly camera: DebugCamera;
 }
 

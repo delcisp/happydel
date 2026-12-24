@@ -116,15 +116,34 @@ test('a abertura segue o roteiro e entrega a Del no Largo sem salto', async ({ p
   });
 
   await test.step('a conversa é dentro do carro, e o resto da cena, no mapa', () => {
-    for (const { line, isInCabin, del } of samples) {
+    for (const { line, view, del } of samples) {
       if (line !== null) {
-        expect(isInCabin).toBe(true);
+        expect(view).toBe('cabin');
       }
       if (del !== null) {
-        expect(isInCabin).toBe(false);
+        expect(view).toBeNull();
       }
     }
-    expect(first.isInCabin).toBe(false);
+    const views = samples.map(({ view }) => view);
+    expect(views.filter((view, i) => i === 0 || view !== views[i - 1])).toEqual([
+      null,
+      'cabin',
+      'window',
+      'cabin',
+      null,
+    ]);
+  });
+
+  await test.step('ela olha pela janela entre as duas falas, com o som mais alto', () => {
+    const window = indexesWhere(samples, ({ view }) => view === 'window');
+    expect(window[0]).toBeGreaterThan(driver.at(-1) ?? Infinity);
+    expect(window.at(-1)).toBeLessThan(answer[0] ?? -1);
+    const loudest = (indexes: readonly number[]): number =>
+      Math.max(...indexes.map((i) => samples[i]?.murmurVolume ?? 0));
+    expect(first.murmurVolume).toBe(0);
+    expect(loudest(driver)).toBeGreaterThan(0);
+    expect(loudest(window)).toBeGreaterThan(loudest(driver));
+    expect(last.murmurVolume, 'some antes de liberar o controle').toBeLessThan(0.05);
   });
 
   await test.step('a Del desce depois das falas, na calçada da igreja', () => {
@@ -172,7 +191,7 @@ test('a abertura segue o roteiro e entrega a Del no Largo sem salto', async ({ p
     expect(world.camera).toEqual(last.camera);
     const duration = world.time - first.time;
     expect(duration, 'as teclas não encurtam a cena').toBeGreaterThan(18_000);
-    expect(duration).toBeLessThan(25_000);
+    expect(duration).toBeLessThan(33_000);
   });
 
   await test.step('depois da cena o jogador controla a Del', async () => {

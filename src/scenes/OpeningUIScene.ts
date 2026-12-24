@@ -5,20 +5,26 @@ import { hexToNumber, PALETTE } from '../config/palette';
 import { SCENE_KEYS } from '../config/sceneKeys';
 import { DEL_LINE, type OpeningLine } from '../data/opening';
 import { Cabin } from '../ui/cabin';
+import type { OpeningView, OpeningViewName } from '../ui/openingView';
 import { SpeechBox } from '../ui/speechBox';
+import { WindowView } from '../ui/windowView';
 import { useScreenCamera } from './screenCamera';
 
-/** Ordem de desenho: a cena do carro fica em 0 e as falas, por cima das faixas. */
+/** Ordem de desenho: a cena ilustrada fica em 0 e as falas, por cima das faixas. */
 const SHADE_DEPTH = 1;
 const BARS_DEPTH = 2;
 
-/** Faixas de cinema, cena dentro do carro e falas da abertura, por cima da OpeningScene. */
+const VIEWS = { cabin: Cabin, window: WindowView } as const;
+
+/** Faixas de cinema, cenas ilustradas e falas da abertura, por cima da OpeningScene. */
 export class OpeningUIScene extends Phaser.Scene {
   private bars!: readonly Phaser.GameObjects.Rectangle[];
   private speech: SpeechBox | null = null;
   private line: OpeningLine | null = null;
   private shade!: Phaser.GameObjects.Rectangle;
-  private cabin: Cabin | null = null;
+  private view: OpeningView | null = null;
+  /** Cena ilustrada na tela; `null` no mapa. */
+  viewName: OpeningViewName | null = null;
 
   constructor() {
     super(SCENE_KEYS.openingUi);
@@ -28,7 +34,8 @@ export class OpeningUIScene extends Phaser.Scene {
     useScreenCamera(this);
     this.speech = null;
     this.line = null;
-    this.cabin = null;
+    this.view = null;
+    this.viewName = null;
     this.shade = this.add
       .rectangle(0, 0, GAME_WIDTH, GAME_HEIGHT, hexToNumber(PALETTE.nightSky))
       .setOrigin(0)
@@ -43,7 +50,7 @@ export class OpeningUIScene extends Phaser.Scene {
   override update(): void {
     const { rawDelta } = this.game.loop;
     this.speech?.step(rawDelta);
-    this.cabin?.step(rawDelta, this.line === DEL_LINE && this.speech?.isTalking === true);
+    this.view?.step(rawDelta, this.line === DEL_LINE && this.speech?.isTalking === true);
   }
 
   say(line: OpeningLine): void {
@@ -57,14 +64,11 @@ export class OpeningUIScene extends Phaser.Scene {
     this.tweens.add({ targets: this.shade, alpha, duration: CABIN_FADE_MS });
   }
 
-  /** Troca o mapa pela cena de dentro do carro, ou volta. Fazer com a tela escura. */
-  showCabin(isVisible: boolean): void {
-    this.cabin?.destroy();
-    this.cabin = isVisible ? new Cabin(this) : null;
-  }
-
-  get isInCabin(): boolean {
-    return this.cabin !== null;
+  /** Troca a cena ilustrada, ou volta ao mapa com `null`. Fazer com a tela escura. */
+  showView(name: OpeningViewName | null): void {
+    this.view?.destroy();
+    this.view = name && new VIEWS[name](this);
+    this.viewName = name;
   }
 
   hush(): void {

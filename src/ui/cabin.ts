@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { CABIN_FACE_SHEET, CABIN_SHEET } from '../config/assets';
 import { MOUTH_FRAME_MS } from '../config/opening';
 import { hexToNumber, PALETTE } from '../config/palette';
+import type { OpeningView } from './openingView';
 
 /** Canto do rosto na imagem, como em `assets-src/sprites/cabine/build.py`. */
 const FACE_X = 275;
@@ -24,7 +25,7 @@ const LAMP_FLICKER_MS = 160;
 const LAMP_ALPHAS = [0.1, 0.13, 0.11, 0.14, 0.12, 0.06, 0.13] as const;
 
 /** A Del no banco de trás, em tela cheia: respira, pisca e fala. */
-export class Cabin {
+export class Cabin implements OpeningView {
   private readonly container: Phaser.GameObjects.Container;
   private readonly picture: Phaser.GameObjects.Image;
   private readonly face: Phaser.GameObjects.Image;
@@ -45,10 +46,10 @@ export class Cabin {
     this.step(0, false);
   }
 
-  step(elapsedMs: number, isTalking: boolean): void {
+  step(elapsedMs: number, isDelTalking: boolean): void {
     this.elapsedMs += elapsedMs;
     const breath = Math.floor(this.elapsedMs / BREATH_MS) % 2;
-    const mouth = isTalking ? (cycle(TALK_COLUMNS, this.elapsedMs / MOUTH_FRAME_MS) ?? 0) : 0;
+    const mouth = isDelTalking ? (cycle(TALK_COLUMNS, this.elapsedMs / MOUTH_FRAME_MS) ?? 0) : 0;
     const isBlinking = this.elapsedMs % BLINK_EVERY_MS > BLINK_EVERY_MS - BLINK_MS;
     this.picture.setFrame(breath);
     this.face.setY(FACE_Y + breath).setFrame(mouth + (isBlinking ? FACE_COLUMNS : 0));

@@ -40,6 +40,22 @@ export const CABIN_FACE_SHEET: SpriteSheetAsset = {
   frameHeight: 40,
 };
 
+/** Vista da janela do carro, de trás para a frente: praça, árvores e postes, e a porta com a Del. */
+export const WINDOW_FAR = { key: 'janela-fundo', path: 'assets/sprites/abertura/janela-fundo.png' } as const;
+export const WINDOW_NEAR = { key: 'janela-perto', path: 'assets/sprites/abertura/janela-perto.png' } as const;
+export const WINDOW_CAR = { key: 'janela-carro', path: 'assets/sprites/abertura/janela-carro.png' } as const;
+
+/** Figurantes da vista. Colunas 0 a 3: andando; 4 e 5: conversando. */
+export const WINDOW_PEOPLE_SHEET: SpriteSheetAsset = {
+  key: 'janela-pessoas',
+  path: 'assets/sprites/abertura/janela-pessoas.png',
+  frameWidth: 28,
+  frameHeight: 44,
+};
+
+/** Conversas, risadas e música ao longe. Sem este arquivo o jogo segue mudo. */
+export const LARGO_MURMUR = { key: 'largo-ao-longe', path: 'assets/audio/largo-ao-longe.mp3' } as const;
+
 /** Retratos da abertura: uma linha por pessoa, com a boca fechada e aberta. */
 export const PORTRAIT_SHEET: SpriteSheetAsset = {
   key: 'retratos',
@@ -55,6 +71,7 @@ export const SPRITE_SHEETS: readonly SpriteSheetAsset[] = [
   CABIN_SHEET,
   CABIN_FACE_SHEET,
   PORTRAIT_SHEET,
+  WINDOW_PEOPLE_SHEET,
 ];
 
 /** Mapa do Largo, exportado pelo Tiled em JSON. */
