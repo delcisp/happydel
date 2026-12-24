@@ -76,6 +76,24 @@ describe('sons do Largo', () => {
     expect(violin).toBeGreaterThan(soundLevel(soundOf('som-palco'), stage, listener).volume * 2.5);
   });
 
+  it('no Teatro inteiro o violino fica ao fundo, abaixo do que se ouve perto dele e acima do show', () => {
+    const violinist = findPoint(points, 'violinista');
+    const violin = (x: number, y: number): number =>
+      soundLevel(soundOf('som-violino'), violinist, at(x, y)).volume;
+    const marcos = findPoint(points, 'npc_marcos');
+    const beside = violin(violinist.x, violinist.y + 48);
+    for (const { x, y } of [marcos, { x: 1100, y: 750 }, { x: 1850, y: 800 }, { x: 1040, y: 1150 }]) {
+      expect(violin(x, y)).toBeCloseTo(0.25);
+      expect(violin(x, y)).toBeLessThan(beside / 2);
+      expect(violin(x, y)).toBeGreaterThan(soundLevel(soundOf('som-palco'), stage, at(x, y)).volume);
+    }
+    expect(violin(stage.x, stage.y + 100), 'não chega ao palco').toBe(0);
+  });
+
+  it('o show não perde volume em frente ao palco', () => {
+    expect(soundLevel(soundOf('som-palco'), stage, at(stage.x + 80, stage.y + 130)).volume).toBeCloseTo(0.8);
+  });
+
   it('dentro do carro tudo chega mais baixo e abafado que pela janela', () => {
     for (const key of ['som-praca', 'som-palco']) {
       const sound = soundOf(key);

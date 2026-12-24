@@ -4,6 +4,9 @@ import type { SoundData } from '../systems/soundMix';
 /** Os arquivos têm uma sobra antes e depois da volta: ver `assets-src/sons/preparar.py`. */
 export const LOOP_START = 0.2;
 
+/** O terreno do Teatro, dentro das grades, e a rua em frente, onde fica o violinista. */
+const THEATRE_GROUNDS = { rect: { x: 944, y: 176, width: 992, height: 1104 }, fade: 240 } as const;
+
 /** Sons do Largo, todos em repetição. Origem e licença de cada um em `docs/sistemas/audio.md`. */
 export const SOUNDS: readonly SoundData[] = [
   {
@@ -21,14 +24,18 @@ export const SOUNDS: readonly SoundData[] = [
     point: 'palco',
     near: { distance: 160, volume: 0.8, cutoff: OPEN_CUTOFF },
     far: { distance: 1600, volume: 0.16, cutoff: 500 },
+    // No Teatro quem se ouve é o violino.
+    hushed: { ...THEATRE_GROUNDS, volume: 0.45 },
   },
   {
+    // Ao fundo em todo o Teatro e mais forte perto do violinista (Delciane, 24/12/2026).
     key: 'som-violino',
     path: 'assets/audio/violino.mp3',
     loopSeconds: 59,
     point: 'violinista',
     near: { distance: 60, volume: 0.6, cutoff: OPEN_CUTOFF },
     far: { distance: 480, volume: 0, cutoff: 1500 },
+    background: { ...THEATRE_GROUNDS, volume: 0.25, cutoff: 4000 },
   },
   {
     key: 'som-churrasqueira',

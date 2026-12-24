@@ -73,7 +73,9 @@ def main(origem):
     rua = nivelar(ler(origem / 'rua-br.mp3', 60, 64, 'highpass=f=120'), -24)
     gravar('praca.mp3', fechar_volta(rua, 60, 3), '80k')
 
-    brasa = nivelar(ler(origem / 'grelha.mp3', 30, 22, 'highpass=f=150'), -24)
+    # O limitador segura as batidas da pinça, que não deixariam o chiado da brasa subir.
+    pinca = 'highpass=f=150,volume=14dB,alimiter=limit=0.35:attack=2:release=60:level=0'
+    brasa = nivelar(ler(origem / 'grelha.mp3', 30, 22, pinca), -24)
     gravar('churrasqueira.mp3', fechar_volta(brasa, 20, 1.5), '64k', canais=1)
 
 

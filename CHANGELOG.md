@@ -2,7 +2,8 @@
 
 ## Etapa 7: sons (em revisão)
 - "Corta-Jaca" em gravação de 1912 no palco: baixo e abafado de longe, inteiro de perto. Sem voz por enquanto.
-- Rua ao fundo, bem baixa, na praça toda; violino em frente ao Teatro e churrasqueira na barraca, só de perto.
+- Rua ao fundo, bem baixa, na praça toda; churrasqueira na barraca, só de perto.
+- Violino (Minueto de Boccherini) ao fundo em todo o Teatro e mais forte perto do violinista.
 - Na abertura, os mesmos sons: abafados no carro e mais abertos na janela.
 - A tecla M desliga e liga o som, com aviso no canto e uma linha nova no painel de controles.
 - Créditos dos sons na página de privacidade.

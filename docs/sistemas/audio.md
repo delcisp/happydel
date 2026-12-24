@@ -1,6 +1,6 @@
 # Sons do Largo
 
-Estado: em revisão na Etapa 7. A Delciane escolheu em 24/12/2026 a gravação antiga do Corta-Jaca, a rua para o fundo da praça (o som mais baixo de todos) e a churrasqueira bem baixa. O violino em uso é uma sugestão, até ela escolher. O Corta-Jaca fica instrumental por enquanto, por decisão dela em 24/12/2026: a voz entra depois.
+Estado: em revisão na Etapa 7. A Delciane escolheu em 24/12/2026 a gravação antiga do Corta-Jaca, a rua para o fundo da praça (o som mais baixo de todos) e a churrasqueira bem baixa. No violino ela escolheu o Minueto de Boccherini. O Corta-Jaca fica instrumental por enquanto, por decisão dela em 24/12/2026: a voz entra depois.
 
 ## O que se ouve
 | Onde | O quê |
@@ -9,7 +9,7 @@ Estado: em revisão na Etapa 7. A Delciane escolheu em 24/12/2026 a gravação a
 | Na rua, na abertura | A praça e o show ao longe |
 | Dentro do carro | Os mesmos sons, baixos e abafados pelos vidros |
 | A Del olha pela janela | Os mesmos sons, mais abertos e um pouco mais altos |
-| No Largo | A praça por igual, bem baixinha; o palco, conforme a distância; o violino e a churrasqueira, só de perto |
+| No Largo | A praça por igual, bem baixinha; o palco, conforme a distância; o violino, ao fundo em todo o Teatro e mais forte perto do violinista; a churrasqueira, só de perto |
 
 A tecla **M** desliga e liga tudo, em qualquer tela. Um alto-falante aparece no canto enquanto o som está desligado. A escolha não é guardada: o jogo não grava nada no aparelho.
 
@@ -27,6 +27,7 @@ O navegador só libera som depois do primeiro clique ou tecla. Quando a janela p
 
 ## Regras
 - O volume cresce com o quadrado da proximidade, e o filtro abre em proporção. Assim o show muda pouco de longe e bastante na chegada.
+- Um som pode ter uma área em que se ouve ao fundo (`background`) e outra em que cede lugar (`hushed`). O violino usa a primeira no terreno do Teatro, e o palco usa a segunda ali, para as duas músicas não brigarem.
 - Cada MP3 tem 0,2 s de sobra da própria volta em cada ponta, porque o formato acrescenta silêncio. O jogo toca só o miolo.
 - Os sons carregam em segundo plano, e cada um entra quando chega. Se um arquivo faltar, o jogo segue sem ele.
 - O filtro fica entre o volume do som e a saída do Phaser (`volumeNode`). Não usar o som espacial do Phaser nesses sons: ele refaz essa ligação.
