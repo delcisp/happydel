@@ -198,3 +198,27 @@ Nenhum bug impede o uso. BUG-01, BUG-03 e BUG-04 foram corrigidos e têm teste a
 - **Obtido:** o jogo registra "Olha o tacacá quentinho!", mas nada aparece na tela. A chamada gasta a vez e mais 10 s de silêncio. O mesmo em (1300, 1700) e, com o cupuaçu, em (2085, 2070).
 - **Causa provável:** `isOnScreen` confere os pés do dono; a fala sai 48 px acima, fora da tela.
 - **Correção:** a fala de quem está no alto da tela desce para baixo do aviso de teste.
+
+## BUG-26: no alto da tela, a chamada do kikão parece sair da churrasqueira (corrigido)
+- **Gravidade:** baixa. Barracas nas laterais, em 24/12/2026, como o BUG-27 e o BUG-28.
+- **Passos:** ficar em (478, 1746), na frente do churrasquinho, e esperar a segunda chamada.
+- **Esperado:** a fala perto de quem fala, ou a barraca não chamar.
+- **Obtido:** "Tá com fome? Vai de kikão!" aparece encostada no teto do churrasquinho, com o kikão quase todo fora da tela, sem o vendedor.
+- **Causa provável:** a correção do BUG-25 desce a fala até 40 px do alto da tela, abaixo dos pés de quem fala, e agora há outra barraca logo embaixo. Entre tacacá e pipoca, em (1874, 1874), a fala também fica solta, mas longe da pipoca.
+- **Correção:** só chama quem está com a cabeça dentro da tela.
+
+## BUG-27: um figurante some na passagem da abertura para o jogo (corrigido)
+- **Gravidade:** baixa (visual). Já acontece na `main`; não veio das barracas.
+- **Passos:** ver a abertura até o fim e olhar o alto da tela, à esquerda, quando o controle é liberado.
+- **Esperado:** ninguém salta.
+- **Obtido:** o homem de camisa vinho (pessoa 11) está perto de (1632, 1514) no último quadro da abertura e some no primeiro do jogo. Igual em 960 × 540 e 1920 × 1080.
+- **Causa provável:** o caminho dele, de (1632, 1408) a (1632, 1760), só começa fora da tela. No fim da abertura ele já entrou nela, e a WorldScene o devolve ao começo.
+- **Correção:** ele agora anda mais embaixo, de (1632, 1792) a (1632, 2032), fora da tela do começo.
+
+## BUG-28: na abertura, a barraca de tacacá aparece sem quem vende (corrigido)
+- **Gravidade:** baixa (visual). A causa já existe na `main`, onde tacacá e pipoca aparecem vazias na vista do monumento.
+- **Passos:** no fim da abertura, olhar a barraca de tacacá quando a câmera começa a se afastar e quando volta.
+- **Esperado:** a vendedora atrás do balcão, como no jogo.
+- **Obtido:** os clientes olham para uma barraca vazia. Na passagem para o jogo, o alto do cabelo dela surge no pé da tela.
+- **Causa provável:** a `OpeningScene` cria os figurantes, mas não os donos das barracas.
+- **Correção:** a abertura também cria os donos das barracas (`stallOwners.ts`).

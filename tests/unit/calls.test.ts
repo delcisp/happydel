@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { CALL_GAP_MS, CALL_MS, CALL_NEAR_DISTANCE } from '../../src/config/calls';
+import { CALL_GAP_MS, CALL_HEAD_HEIGHT, CALL_MS, CALL_NEAR_DISTANCE } from '../../src/config/calls';
 import { VENDOR_CALLS } from '../../src/data/calls';
 import { NO_CALLS, stepCalls, type Caller, type CallState } from '../../src/systems/calls';
 
@@ -65,6 +65,11 @@ describe('chamadas das barracas', () => {
     const { state } = listen([near], CALL_GAP_MS);
     const away = { ...view, x: 300 };
     expect(stepCalls(state, feet, away, [near], false, STEP_MS).current).toBeNull();
+  });
+
+  it('no alto da tela, só chama quem está com a cabeça à mostra', () => {
+    expect(listen([{ ...near, y: CALL_HEAD_HEIGHT - 1 }], ROUND_MS * 2).heard).toEqual([]);
+    expect(listen([{ ...near, y: CALL_HEAD_HEIGHT }], ROUND_MS).heard).toHaveLength(1);
   });
 
   it('durante uma conversa ou a vista, cala e só volta depois do silêncio', () => {

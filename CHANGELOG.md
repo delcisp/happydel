@@ -1,6 +1,10 @@
 # Changelog
 
-## Etapa 7: novidades (em revisão)
+## Etapa 7: barracas nas laterais (em revisão)
+- As sete barracas saíram de dentro do Largo: quatro na Rua José Clemente e três na beira da Rua 10 de Julho, com a frente virada para ele.
+- Barracas e quem vende desenhados de lado, com as mesmas cores e produtos. Saiu o fio de lâmpadas entre as barracas.
+
+## Etapa 7: novidades (aprovada em 24/12/2026)
 - Câmera mais perto na frente do Teatro, que ainda aparece inteiro.
 - Telescópio no Largo: a tecla E abre a vista da frente do Teatro.
 - Violinista na rua em frente ao Teatro, com três pessoas assistindo. Ainda sem som.

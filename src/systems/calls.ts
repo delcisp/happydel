@@ -1,4 +1,4 @@
-import { CALL_GAP_MS, CALL_MS, CALL_NEAR_DISTANCE, CALL_VIEW_MARGIN } from '../config/calls';
+import { CALL_GAP_MS, CALL_HEAD_HEIGHT, CALL_MS, CALL_NEAR_DISTANCE, CALL_VIEW_MARGIN } from '../config/calls';
 import type { Point, Rect } from './collision';
 import { distance } from './talk';
 
@@ -27,11 +27,12 @@ export interface CallState {
 
 export const NO_CALLS: CallState = { current: null, waitMs: CALL_GAP_MS, lastCaller: null, counts: [] };
 
+/** No alto da tela, a cabeça precisa aparecer: sem ela, a fala parece sair de outra barraca. */
 function isOnScreen({ x, y }: Point, view: Rect): boolean {
   return (
     x >= view.x + CALL_VIEW_MARGIN &&
     x <= view.x + view.width - CALL_VIEW_MARGIN &&
-    y >= view.y + CALL_VIEW_MARGIN &&
+    y >= view.y + CALL_HEAD_HEIGHT &&
     y <= view.y + view.height
   );
 }

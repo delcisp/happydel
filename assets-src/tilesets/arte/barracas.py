@@ -1,4 +1,7 @@
-"""As duas barracas e o fio de lâmpadas entre elas. Sem texto, preço ou marca."""
+"""As duas barracas de caipirinha de frente, só para a tela inicial (telas/titulo.py). Sem texto, preço ou marca.
+
+As cores e os produtos também servem às barracas do mapa, em barracas_lado.py.
+"""
 from base import Peca, Tela
 from casario import LUZ
 
@@ -119,16 +122,3 @@ def barraca_boa():
 def barraca_momo():
     return barraca(ROSA, (("copo", 6, "r"), ("copo", 13, "v"),
                           ("garrafa", 43, "r"), ("garrafa", 48, "c"), ("garrafa", 53, "r")))
-
-
-def fio(vao=32):
-    """Fio de lâmpadas que liga os toldos, por cima do caminho."""
-    w = vao + 8
-    t, b = Tela(w, 20), Tela(w, 20)
-    alturas = [round(2 + 9 * (1 - ((2 * x / (w - 1)) - 1) ** 2)) for x in range(w)]
-    for x, y in enumerate(alturas):
-        t.p(x, y, "#2b2038")
-    for x in range(6, w - 4, 9):
-        t.r(x, alturas[x], 2, 2, "#2b2038")
-        lampada(b, x, alturas[x] + 2)
-    return Peca(t.im, (4, 78), b.im)

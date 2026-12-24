@@ -14,9 +14,8 @@ import largo_dados as d
 RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ / "assets-src/tilesets/arte"))
 
-import barracas  # noqa: E402
+import barracas_lado  # noqa: E402
 import costas  # noqa: E402
-import feira  # noqa: E402
 import lado  # noqa: E402
 import luz  # noqa: E402
 import monumento  # noqa: E402
@@ -265,14 +264,10 @@ def contornaveis():
     for nome, ((x0, y0, x1, _), _, cor, moldura, *_) in d.PREDIOS.items():
         if na_costa_azevedo(x0, y0):
             yield "beira", costas.beira(nome, x1 - x0, cor, moldura), x0, y0
-    for nome, faz in {"barraca_boa": barracas.barraca_boa, "barraca_momo": barracas.barraca_momo, **feira.FEIRA}.items():
+    for nome, faz in barracas_lado.BARRACAS_LADO.items():
         (x0, y1), (fundo, frente) = canto(d.BARRACAS[nome]), faz()
-        if fundo:
-            yield f"{nome}_fundo", fundo, x0, y1 - 1  # quem vende fica entre o fundo e o balcão
+        yield f"{nome}_fundo", fundo, x0, y1 - 1  # quem vende fica entre o fundo e o balcão
         yield nome, frente, x0, y1
-    for nome in ("barraca_boa", "barraca_kikao"):
-        x0, y1 = canto(d.BARRACAS[nome])
-        yield "fio", barracas.fio(), x0 + 4, y1
     yield "palco", obras.palco(), *canto(d.PALCO)
     yield "mesa_amigos", praca.mesa_amigos(), *canto(d.MESA_AMIGOS)
     yield "monumento", monumento.monumento(), d.MONUMENTO[0], d.FRENTE_BACIA
@@ -299,7 +294,8 @@ def focos(casas):
     """Poças de luz por cor, em metros: (x, y, raio x, raio y)."""
     quente = [(x + .5 + BRACO * (modelo == "curvo"), y + .6, 7, 5.6) for x, y, modelo in postes() if modelo != "branco"]
     branca = [(x + .5, y + .6, 7.6, 6) for x, y, modelo in postes() if modelo == "branco"]
-    quente += [((x0 + x1) / 2, y1 - 1, 7, 6.4) for x0, _, x1, y1 in d.BARRACAS.values()]
+    # do lado do balcão: à direita nas da Rua José Clemente e à esquerda nas da Rua 10 de Julho
+    quente += [(x1 + 1 if x0 < 0 else x0 - 1, y1 - 1, 6, 5) for x0, _, x1, y1 in d.BARRACAS.values()]
     for casa in casas:
         quente += pocas_de_porta(*casa)
     quente += [((x0 + x1) / 2, y1 + .4, max(2.8, (x1 - x0) / 2 + 1), 2.6) for (x0, _, x1, y1), _ in d.QUIOSQUES]
@@ -452,7 +448,7 @@ def pinta_objetos(objetos, somas):
         im = acende(peca.im, peca.brilho, em_degraus(aqui, x, y))
         cx0, cy0, cx1, cy1 = im.getbbox()
         contagem[nome] = contagem.get(nome, 0) + 1
-        ordem = base + 1 if nome == "fio" else base  # o fio passa por cima dos toldos
+        ordem = base
         if nome == "palco":  # ninguém pisa nele: só quem está ao norte fica atrás; dos lados, a Del aparece inteira
             ordem = px(0, d.PALCO[1])[1] + 1
         yield f"{nome}_{contagem[nome]:02}", im.crop((cx0, cy0, cx1, cy1)), x + cx0, y + cy0, ordem

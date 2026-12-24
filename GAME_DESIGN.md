@@ -72,6 +72,8 @@ Em frente ao Teatro Amazonas. Parecido com o Wesley, com óculos e sem barba, ve
 ## Barracas
 Sete, desde 24/12/2026: as duas Caipirinhas, abaixo, e cinco sem nome próprio, só com o produto: tacacá, churrasquinho, kikão (cachorro-quente), doce de cupuaçu e pipoca.
 
+**Lugar** (decisão da Delciane em 24/12/2026): nenhuma barraca fica dentro do Largo. Todas ficam nas laterais, com a frente virada para ele: kikão, churrasquinho e as duas Caipirinhas na Rua José Clemente; tacacá, pipoca e doce de cupuaçu na beira da Rua 10 de Julho.
+
 **Falas de passagem** (aprovadas pela Delciane em 24/12/2026, com a pontuação e os acentos corrigidos a pedido dela): balão rápido de perto e texto discreto de longe, uma por vez, sem parar o jogo. A Del não compra.
 - Tacacá: "Olha o tacacá quentinho!" e "Com pimenta ou sem, mana?"
 - Churrasquinho: "Tá brocada? Tem espeto!" e "Vai com farofa e vatapá?"

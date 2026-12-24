@@ -230,12 +230,12 @@ MESAS_MADEIRA = [(-70, 50), (-70, 56), (-70, 73), (-70, 76), (-70, 94), (-70, 97
 # Decisão da Delciane em 24/12/2026: no começo da calçada, com a banda de frente e o público de costas para o Largo
 PALCO = (-57, 0, -48, 6)
 AREA_PUBLICO = (-57, 7, -45, 17)
+# Nas laterais, com a frente virada para o Largo, nenhuma dentro dele: decisão da Delciane em 24/12/2026.
+# Lugares escolhidos pela equipe: quatro na Rua José Clemente e três na beira da calçada da Rua 10 de Julho.
 BARRACAS = {
-    "barraca_boa": (-68, 102, -64, 104), "barraca_momo": (-62, 102, -58, 104),
-    # Produtos aprovados pela Delciane em 24/12/2026; lugares escolhidos pela equipe. Kikão e churrasquinho fazem
-    # a feirinha com as duas Caipirinhas; as outras ficam espalhadas na praça e na calçada da Rua 10 de Julho.
-    "barraca_kikao": (-56, 88, -52, 90), "barraca_churrasquinho": (-50, 88, -46, 90),
-    "barraca_tacaca": (-21, 68, -17, 70), "barraca_pipoca": (12, 84, 15, 86), "barraca_cupuacu": (28, 91, 32, 93),
+    "barraca_kikao": (-63, 68, -60, 71), "barraca_churrasquinho": (-63, 76, -60, 79),
+    "barraca_boa": (-63, 94, -60, 97), "barraca_momo": (-63, 102, -60, 105),
+    "barraca_tacaca": (31, 76, 34, 79), "barraca_pipoca": (31, 86, 34, 89), "barraca_cupuacu": (31, 96, 34, 99),
 }
 MESA_AMIGOS = (-72, 89, -68, 91)  # calçada da frente, na Rua José Clemente
 MONUMENTO = (-7, 72, 2, 81)  # OSM 1155910709
@@ -255,19 +255,20 @@ LUZ_MONUMENTO = [(-2.5, 77.5, 5, 2.6), (-2.5, 74, 2.6, 2.6), (-2.5, 69.8, 2.8, 3
 PONTOS = {
     "del_inicio": (25.875, 68.75), "carro_parada": (42.7, 69),
     "manauara_mesa": (-70, 91.3), "luiz_felipe": (-70, 60),
-    "marcos": (6, 15.5), "barraca_boa": (-66, 103.4), "barraca_momo": (-60, 103.4),
+    "marcos": (6, 15.5),
     "palco": (-52.5, 6.75), "publico": (-52.5, 11.5), "monumento": (-2.5, 81.5),
     "teatro_porta": (3, 12), "paroquia_porta": (50.5, 66),
     # Quem conversa. A posição em volta da mesa é estimada: três atrás dela e um na ponta.
     "npc_maria_gabriela": (-71.25, 89), "npc_beatriz_lorena": (-69.5, 89),
     "npc_isabele": (-67.75, 89), "npc_wesley": (-66.75, 91.75),
     "npc_luiz_felipe": (-70, 60), "npc_marcos": (6, 14.5),
-    "npc_vendedora_boa": (-66, 103.875), "npc_vendedora_momo": (-60, 103.875),
-    # As cinco barracas de comida: a frente do balcão e os pés de quem vende, atrás dele
-    "barraca_tacaca": (-19, 71), "barraca_churrasquinho": (-48, 91), "barraca_kikao": (-54, 91),
-    "barraca_cupuacu": (30, 94), "barraca_pipoca": (13.5, 87),
-    "dono_tacaca": (-19, 69.5), "dono_churrasquinho": (-48, 89.5), "dono_kikao": (-54, 89.5),
-    "dono_cupuacu": (30, 92.5), "dono_pipoca": (13.9375, 85.5),
+    # As barracas: a frente do balcão, onde a Del para, e os pés de quem vende, 10 px acima do pé da barraca
+    "barraca_kikao": (-59.25, 70.375), "barraca_churrasquinho": (-59.25, 78.375),
+    "barraca_boa": (-59.25, 96.375), "barraca_momo": (-59.25, 104.375),
+    "barraca_tacaca": (30.25, 78.375), "barraca_pipoca": (30.25, 88.375), "barraca_cupuacu": (30.25, 98.375),
+    "dono_kikao": (-61.875, 70.375), "dono_churrasquinho": (-61.875, 78.375),
+    "npc_vendedora_boa": (-61.875, 96.375), "npc_vendedora_momo": (-61.875, 104.375),
+    "dono_tacaca": (32.875, 78.375), "dono_pipoca": (32.875, 88.375), "dono_cupuacu": (32.875, 98.375),
     # A banda, em cima do palco; "palco_ordem" é a linha que decide quem fica atrás dele
     "palco_ordem": (-52.5, .0625), "banda_vocalista": (-52.5, 3.875), "banda_baterista": (-52.5, 1.75),
     "banda_guitarra": (-54.25, 3.125), "banda_baixo": (-50.75, 3.125),
@@ -286,12 +287,11 @@ FIGURANTES = [
     (-46.5, 11, 13, "costas", False, None), (-46.25, 14.5, 6, "costas", False, None),
     (-55.5, 16.25, 8, "costas", False, None), (-53.75, 16.75, 12, "costas", False, None),
     (-50, 16.75, 10, "costas", False, None),
-    # clientes das barracas; o meio do balcão fica livre
-    (-67.5, 105.25, 11, "costas", False, None), (-58.25, 105.25, 7, "costas", False, None),
-    *((gx, gy, p, "costas", False, None) for gx, gy, p in (
-        (-55.5, 91.25, 17), (-49.5, 91.25, 14), (-46.25, 91.25, 3), (-20.5, 71.25, 16), (-17.25, 71.25, 19),
-        (28.5, 94.25, 4), (31.5, 94.25, 9))),
-    (11, 86.25, 10, "direita", False, None), (16.25, 86.25, 5, "esquerda", False, None),
+    # clientes das barracas, no lado de cima do balcão ou um passo atrás; a frente de quem vende fica livre
+    *((gx, gy, p, "esquerda", False, None) for gx, gy, p in (
+        (-59, 68.5, 17), (-59, 76.5, 14), (-57.5, 77.5, 3), (-59, 94.5, 11), (-59, 102.5, 7))),
+    *((gx, gy, p, "direita", False, None) for gx, gy, p in (
+        (30, 76.5, 16), (28.5, 77.5, 19), (30, 86.5, 10), (28.5, 87.5, 5), (30, 96.5, 4), (28.5, 97.5, 9))),
     # conversando na praça, nas ruas e no Tambaqui
     (-17, 62, 5, "direita", False, None), (-15.5, 62, 8, "esquerda", False, None),
     (5, 91, 12, "direita", False, None), (6.5, 91, 4, "esquerda", False, None),
@@ -322,14 +322,15 @@ FIGURANTES = [
     # andando para cima e para baixo: praça, calçadas da Rua 10 de Julho, Rua José Clemente e lados do Teatro
     # Quem anda fica fora da tela de `del_inicio`: na passagem da abertura para o jogo, todos voltam ao começo.
     *((x, y, p, "frente" if ate > y else "costas", False, None, ate) for x, y, p, ate in (
-        (14, 58, 11, 80), (-21, 93, 8, 77), (47.5, 88, 6, 108), (48.5, 34, 17, 8), (31, 111, 2, 99), (31.5, 46, 9, 57),
-        (-62, 20, 7, 44), (-60, 86, 12, 66), (-53, 40, 13, 62), (-46, 82, 0, 60), (-25, 10, 5, 40), (24, 40, 15, 16))),
+        (14, 82, 11, 97), (-21, 93, 8, 77), (47.5, 88, 6, 108), (48.5, 34, 17, 8), (31, 111, 2, 103), (31.5, 46, 9, 57),
+        (-62, 20, 7, 44), (-55.5, 86, 12, 66), (-53, 40, 13, 62), (-46, 82, 0, 60), (-25, 10, 5, 40), (24, 40, 15, 16))),
 ]
 ROTULOS = {
     "Teatro Amazonas": (2, -12), "Paróquia de São Sebastião": (56, 58),
     "Manauara House": (-78, 86.5), "Mesa dos amigos": (-66, 92.3), "Tambaqui de Boa": (-79, 52),
-    "Caipirinha da Boa": (-66, 98), "Caipirinha da Momo": (-58, 106),
-    "Tacacá": (-19, 73), "Churrasquinho": (-48, 93), "Kikão": (-54, 93), "Doce de cupuaçu": (30, 96), "Pipoca": (13.5, 89),
+    "Caipirinha da Boa": (-61.5, 98.3), "Caipirinha da Momo": (-61.5, 106.3),
+    "Kikão": (-61.5, 72.3), "Churrasquinho": (-61.5, 80.3), "Tacacá": (32.5, 80.3), "Pipoca": (32.5, 90.3),
+    "Doce de cupuaçu": (32.5, 100.3),
     "Palco": (-52.5, -6), "Público": (-52.5, 12), "Marcos": (6, 17.5),
     "Monumento": (-2.5, 84), "Galeria do Largo": (0, 118),
     "Rua José Clemente": (-62, 36), "Rua 10 de Julho": (41, 26), "Rua Costa Azevedo": (-14, 109),

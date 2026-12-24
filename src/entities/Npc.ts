@@ -17,10 +17,15 @@ export class Npc extends Character {
   readonly restFrame: number;
   /** Primeira linha do quadro com desenho: o alto do cabelo. */
   readonly headRow: number;
+  /** Quadro em repouso no mapa. */
+  private readonly mapFrame: number;
 
-  constructor(scene: Phaser.Scene, { x, y }: Point, { id, talk, greets }: NpcData, row: number) {
+  constructor(scene: Phaser.Scene, { x, y }: Point, data: NpcData, row: number) {
+    const { id, talk, greets, mapRow = row } = data;
     const restFrame = row * IDLE_FRAMES;
-    super(scene, Math.round(x), Math.round(y), NPC_SHEET.key, restFrame);
+    const mapFrame = mapRow * IDLE_FRAMES;
+    super(scene, Math.round(x), Math.round(y), NPC_SHEET.key, mapFrame);
+    this.mapFrame = mapFrame;
     this.id = id;
     this.talk = talk;
     this.greets = greets;
@@ -39,7 +44,7 @@ export class Npc extends Character {
 
   breathe(timeMs: number): void {
     const shifted = timeMs + (this.restFrame / IDLE_FRAMES) * NPC_IDLE_OFFSET_MS;
-    this.sprite.setFrame(this.restFrame + (Math.floor(shifted / IDLE_FRAME_MS) % IDLE_FRAMES));
+    this.sprite.setFrame(this.mapFrame + (Math.floor(shifted / IDLE_FRAME_MS) % IDLE_FRAMES));
   }
 }
 

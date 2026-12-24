@@ -47,9 +47,8 @@ def colisao():
     fechados = d.JARDINS + [d.TEATRO["corpo"], d.PAROQUIA["lote"], d.PALCO, d.MESA_AMIGOS, *d.MONUMENTO_BLOCOS]
     fechados += [(tx0, d.TEATRO["corpo"][3], tx1, ty1 + 1)]  # pórtico e a grade na frente da porta
     fechados += [ret for ret, *_ in d.MUROS + d.GRADES + d.QUIOSQUES + list(d.PREDIOS.values())]
-    # as novas são mais altas: sem 2 m fechados atrás, a Del sumiria inteira
-    fechados += [(x0, y0 - (0 if k in ("barraca_boa", "barraca_momo") else 2), x1, y1)
-                 for k, (x0, y0, x1, y1) in d.BARRACAS.items()]
+    # sem 2 m fechados atrás, o teto esconderia a Del inteira
+    fechados += [(x0, y0 - 2, x1, y1) for x0, y0, x1, y1 in d.BARRACAS.values()]
     # embaixo dos toldos a Del sumiria, entre as mesas e a parede
     fechados += [(x0, y0 - 1, x1, y0) for k, ((x0, y0, x1, _), *_) in d.PREDIOS.items()
                  if k.startswith("bar_") and montar_arte.na_costa_azevedo(x0, y0)]

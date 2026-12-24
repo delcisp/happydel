@@ -6,7 +6,7 @@ export const CALL_MS = 2600;
 /** Silêncio entre duas chamadas no mapa inteiro, e depois de uma conversa ou da vista. */
 export const CALL_GAP_MS = 10000;
 
-/** Quanto o dono da barraca precisa estar para dentro da tela para chamar, em pixels do mapa. */
+/** Quanto o dono da barraca precisa estar para dentro da tela, dos lados, para chamar, em pixels do mapa. */
 export const CALL_VIEW_MARGIN = 16;
 
 /** Do ponto dos pés ao alto da cabeça de quem chama, em pixels. */

@@ -29,7 +29,7 @@
 | Ideias da pesquisa de jogos | Aprovadas: 1 a 5 (23/12/2026). A 5, luz em duas camadas, só se não pesar |
 | Cenário da Etapa 7 | Luz do monumento, do Teatro e da igreja, postes misturados, mesas perto dos bares, jardim do Teatro e mais gente andando e sentada (24/12/2026). Plano em `docs/etapa-7.md` |
 | Novidades da Etapa 7 | Telescópio no Largo apontado para o Teatro: E abre uma vista bonita da frente dele. Violinista na rua em frente ao Teatro, com dois ou três assistindo. Postal da noite (ideia 11). Donos das barracas chamam para comprar, em balão rápido ou texto discreto (ideia 12). Cinco barracas novas, sem nome próprio: tacacá, churrasquinho, kikão, doce de cupuaçu e pipoca, com falas aprovadas (24/12/2026). Luzinhas nas árvores: aprovadas pelo "o resto aqui aprovado" dela, e fáceis de tirar (`LUZINHAS`) |
-| Barracas | Caipirinha da Boa e Caipirinha da Momo (nomes de 23/12/2026). As duas lado a lado na Rua José Clemente, quase em frente ao Manauara House, um pouco mais para trás |
+| Barracas | Caipirinha da Boa e Caipirinha da Momo (nomes de 23/12/2026). As duas lado a lado na Rua José Clemente, quase em frente ao Manauara House, um pouco mais para trás. Desde 24/12/2026, nenhuma das sete fica dentro do Largo: todas nas laterais, com a frente virada para ele |
 | GitHub | Repositório público `happydel` (escolha da Delciane); fotos e referências nunca são enviadas, um PR por entrega; a Delciane revisa e faz o merge |
 | Autorizações | A Delciane confirmou em 23/12/2026 que as pessoas retratadas autorizaram. Foto de pessoa nunca vai para o repositório |
 | Nomes dos lugares | Restaurantes e bares com nomes fictícios, só parecidos com os originais. O Teatro Amazonas, lugar público, mantém o nome (23/12/2026) |

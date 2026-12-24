@@ -212,6 +212,21 @@ describe('mapa do Largo', () => {
   });
 });
 
+describe('barracas nas laterais do Largo', () => {
+  /** Beiras do Largo: a guia da Rua José Clemente e a fila de bolas de pedra da Rua 10 de Julho. */
+  const LEFT_EDGE = (-58 + 88) * TILE;
+  const RIGHT_EDGE = (30 + 88) * TILE;
+  const stalls = points.filter(({ name }) => name.startsWith('barraca'));
+
+  it.each(stalls)('$name fica na beira, com quem vende do lado de fora', ({ name, x }) => {
+    const isLeft = x < LEFT_EDGE;
+    expect(isLeft || x > RIGHT_EDGE).toBe(true);
+    const product = name.replace('barraca_', '');
+    const seller = points.find(({ name: other }) => [`dono_${product}`, `npc_vendedora_${product}`].includes(other));
+    expect(seller && (isLeft ? seller.x < x : seller.x > x)).toBe(true);
+  });
+});
+
 describe('imagens do Largo', () => {
   const { frames } = JSON.parse(readMapFile('largo-objetos.json').toString('utf8')) as {
     readonly frames: Readonly<
