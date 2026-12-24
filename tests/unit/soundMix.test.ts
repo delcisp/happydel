@@ -82,10 +82,12 @@ describe('sons do Largo', () => {
       soundLevel(soundOf('som-violino'), violinist, at(x, y)).volume;
     const marcos = findPoint(points, 'npc_marcos');
     const beside = violin(violinist.x, violinist.y + 48);
-    for (const { x, y } of [marcos, { x: 1100, y: 750 }, { x: 1850, y: 800 }, { x: 1040, y: 1150 }]) {
+    for (const { x, y } of [marcos, { x: 960, y: 750 }, { x: 1850, y: 800 }, { x: 1040, y: 1150 }]) {
       expect(violin(x, y)).toBeCloseTo(0.25);
       expect(violin(x, y)).toBeLessThan(beside / 2);
-      expect(violin(x, y)).toBeGreaterThan(soundLevel(soundOf('som-palco'), stage, at(x, y)).volume);
+      // O dobro, porque o arquivo do show soa cerca de 6 dB mais forte que o do violino.
+      const show = soundLevel(soundOf('som-palco'), stage, at(x, y)).volume;
+      expect(violin(x, y)).toBeGreaterThan(show * 2);
     }
     expect(violin(stage.x, stage.y + 100), 'não chega ao palco').toBe(0);
   });
