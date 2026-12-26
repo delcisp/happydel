@@ -140,7 +140,7 @@ Funciona também na versão de produção, só com o parâmetro na URL.
 - `?debug=nomes` faz o mesmo, escreve os nomes dos lugares no mapa e pula a abertura.
 - `?debug=sem-abertura` faz o mesmo e pula só a abertura.
 - `call`, em `window.__HAPPYDEL__`: chamada de barraca na tela agora.
-- `sound`, em `window.__HAPPYDEL__`: som desligado ou não, e volume e filtro de cada som. A SoundScene não aparece em `activeScenes`.
+- `sound`, em `window.__HAPPYDEL__`: som desligado ou não; volume, filtro e lado (`pan`) de cada som; e `played`, quantas vezes cada som de uma vez só já tocou. A SoundScene não aparece em `activeScenes`.
 - `opening`, em `window.__HAPPYDEL__`: carro, Del, fala e câmera; `null` fora da abertura.
 
 ## Luz

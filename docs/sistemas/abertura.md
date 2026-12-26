@@ -31,7 +31,7 @@ O Teatro não cabe na câmera do fim: da beira da praça até ele são mais de 9
 | `src/ui/openingView.ts` | O que toda cena ilustrada tem |
 
 ## Som
-O mesmo do Largo, abafado dentro do carro e mais aberto quando ela olha pela janela: ver `audio.md`. A Delciane ouviu em 24/12/2026 um som de fundo sintetizado e não gostou. Por isso, só gravações de verdade com licença livre, e não vozes sintetizadas.
+O mesmo do Largo, abafado dentro do carro e mais aberto quando ela olha pela janela, mais o motor, a porta e a partida do carro: ver `audio.md`. A Delciane ouviu em 24/12/2026 um som de fundo sintetizado e não gostou. Por isso, só gravações de verdade com licença livre, e não vozes sintetizadas.
 
 ## Regras
 - A vista da janela é de lado: a frente do carro fica à esquerda da imagem. As distâncias são as do mapa. Só o Teatro foi trazido mais para perto do centro, para caber na janela.
