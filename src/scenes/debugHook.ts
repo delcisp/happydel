@@ -2,6 +2,7 @@ import type Phaser from 'phaser';
 import { SCENE_KEYS } from '../config/sceneKeys';
 import type { HappyDelDebug } from '../types/debug';
 import type { OpeningScene } from './OpeningScene';
+import type { SoundScene } from './SoundScene';
 import type { WorldScene } from './WorldScene';
 
 export function installDebugHook(game: Phaser.Game): void {
@@ -12,7 +13,10 @@ export function installDebugHook(game: Phaser.Game): void {
 
   const hook: HappyDelDebug = {
     get activeScenes() {
-      return game.scene.getScenes(true).map((scene) => scene.scene.key);
+      return game.scene
+        .getScenes(true)
+        .map((scene) => scene.scene.key)
+        .filter((key) => key !== SCENE_KEYS.sound);
     },
     get opening() {
       return game.scene.isActive(SCENE_KEYS.opening)
@@ -37,6 +41,11 @@ export function installDebugHook(game: Phaser.Game): void {
     get call() {
       const call = activeWorld()?.currentCall;
       return call ? { line: call.line, isNear: call.isNear } : null;
+    },
+    get sound() {
+      return game.scene.isActive(SCENE_KEYS.sound)
+        ? game.scene.getScene<SoundScene>(SCENE_KEYS.sound).getState()
+        : null;
     },
     get telescope() {
       const telescope = activeWorld()?.telescope;

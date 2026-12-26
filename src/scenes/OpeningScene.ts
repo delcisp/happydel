@@ -39,6 +39,7 @@ import { arrivalDistance, departureDistance } from '../systems/carRide';
 import type { Point, Rect } from '../systems/collision';
 import { lightAt, type LightMap } from '../systems/light';
 import { findPoint, findVista, readPoints } from '../systems/mapObjects';
+import type { Listener } from '../systems/soundMix';
 import type { Direction } from '../systems/walk';
 import type { DebugOpening } from '../types/debug';
 import { setCanvasDetail } from './canvasSize';
@@ -136,6 +137,13 @@ export class OpeningScene extends Phaser.Scene {
     this.placeCamera(elapsedMs);
     this.crowd.update(elapsedMs, this.del, this.frame);
     this.stallOwners.forEach((owner) => owner.breathe(this.time.now));
+  }
+
+  /** De onde se ouvem os sons: o carro até a Del descer, e depois ela. */
+  get listener(): Listener {
+    const { x, y } = this.del.visible ? this.del : this.car;
+    const { viewName } = this.ui;
+    return { x, y, place: viewName === null ? 'largo' : viewName === 'window' ? 'janela' : 'carro' };
   }
 
   getState(): DebugOpening {

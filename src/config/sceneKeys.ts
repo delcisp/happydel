@@ -6,4 +6,5 @@ export const SCENE_KEYS = {
   openingUi: 'OpeningUIScene',
   world: 'WorldScene',
   ui: 'UIScene',
+  sound: 'SoundScene',
 } as const;

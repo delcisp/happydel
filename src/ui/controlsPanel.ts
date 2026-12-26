@@ -5,7 +5,7 @@ import { addPixelText, PIXEL_TEXT_CAP_TOP } from './pixelFont';
 import { createKeyCap, fillPlate } from './shapes';
 
 const WIDTH = 246;
-const HEIGHT = 124;
+const HEIGHT = 142;
 const X = (GAME_WIDTH - WIDTH) / 2;
 const Y = 79;
 const PADDING_X = 14;
@@ -20,6 +20,7 @@ const ROWS: readonly (readonly [string, readonly string[]])[] = [
   ['Escolher resposta', ['←', '→', 'e', 'E']],
   ['Sair da conversa', ['Esc']],
   ['Salvar postal', ['P']],
+  ['Tirar o som', ['M']],
 ];
 
 export interface ControlsPanel {
