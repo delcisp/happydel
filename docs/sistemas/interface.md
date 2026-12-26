@@ -16,6 +16,7 @@ Estado: Etapa 5. A tela inicial foi aprovada pela Delciane em 24/12/2026. O pain
 | `titleLogo.ts` | Letreiro "HappyDel" |
 | `titleScreen.ts` | Tela inicial: fundo, Del de frente, textos, Jogar (Enter ou clique) e Controles |
 | `controlsPanel.ts` | Painel de controles da tela inicial: C abre e fecha; Enter, Esc e clique fecham |
+| `soundIcon.ts` | Alto-falante do canto (ver `audio.md`) |
 | `privacyLink.ts` | "Privacidade" na tela de título: abre `public/privacidade.html` em outra aba, por clique ou tecla P |
 | `testHud.ts` | Painel com a etapa e as teclas |
 | `talkOverlay.ts` | Indicador da tecla E, balões "Oi!" e abertura da caixa (ver `conversas.md`) |

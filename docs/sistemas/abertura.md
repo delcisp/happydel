@@ -1,6 +1,6 @@
 # Abertura
 
-Estado: Etapa 6, aprovada pela Delciane em 24/12/2026, ainda sem som. Dura cerca de 29 s e não aceita comandos. Não há opção de pular, por decisão dela.
+Estado: Etapa 6, aprovada pela Delciane em 24/12/2026. Dura cerca de 29 s e não aceita comandos. Não há opção de pular, por decisão dela.
 
 ## Roteiro
 | Tempo | O que acontece |
@@ -31,7 +31,7 @@ O Teatro não cabe na câmera do fim: da beira da praça até ele são mais de 9
 | `src/ui/openingView.ts` | O que toda cena ilustrada tem |
 
 ## Som
-Nenhum, por enquanto. A Delciane ouviu em 24/12/2026 um som de fundo sintetizado e não gostou. Para a Etapa 7, usar gravações de verdade com licença livre, e não vozes sintetizadas.
+O mesmo do Largo, abafado dentro do carro e mais aberto quando ela olha pela janela: ver `audio.md`. A Delciane ouviu em 24/12/2026 um som de fundo sintetizado e não gostou. Por isso, só gravações de verdade com licença livre, e não vozes sintetizadas.
 
 ## Regras
 - A vista da janela é de lado: a frente do carro fica à esquerda da imagem. As distâncias são as do mapa. Só o Teatro foi trazido mais para perto do centro, para caber na janela.

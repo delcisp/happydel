@@ -4,7 +4,7 @@ Jogo 2D em pixel art, visto de cima, que se passa à noite no Largo de São Seba
 
 ## Em que ponto está
 
-**Etapa 4 de 9: mapa.** O que abre hoje é o **Largo à noite, com a arte do cenário**, e a Del andando por ele. Os outros personagens, as conversas e o som entram nas próximas etapas.
+**Etapa 7 de 9: ambientação.** O que abre hoje é a tela inicial, a abertura e o **Largo à noite**, com a Del andando, os personagens, as conversas e os sons. Faltam a revisão de qualidade e a publicação.
 
 ## O que instalar antes
 
@@ -82,7 +82,7 @@ Para parar, volte ao terminal e aperte `Ctrl + C`.
 | Pasta ou arquivo | O que tem |
 | --- | --- |
 | `src` | Código do jogo |
-| `public` | Imagens e sons que vão junto com o jogo (vazia por enquanto) |
+| `public` | Imagens e sons que vão junto com o jogo |
 | `assets-src` | Arquivos originais da arte, antes de irem para o jogo (vazia por enquanto) |
 | `references` | Referências visuais. As fotos ficam fora do GitHub; veja `ASSET_CATALOG.md` |
 | `tests` | Testes automáticos |

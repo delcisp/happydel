@@ -7,6 +7,7 @@ import { installDebugHook } from './scenes/debugHook';
 import { OpeningScene } from './scenes/OpeningScene';
 import { OpeningUIScene } from './scenes/OpeningUIScene';
 import { PreloadScene } from './scenes/PreloadScene';
+import { SoundScene } from './scenes/SoundScene';
 import { TitleScene } from './scenes/TitleScene';
 import { UIScene } from './scenes/UIScene';
 import { WorldScene } from './scenes/WorldScene';
@@ -21,7 +22,16 @@ const game = new Phaser.Game({
   roundPixels: true,
   // O tamanho e o zoom são calculados em BootScene; a centralização é do CSS de index.html.
   scale: { mode: Phaser.Scale.NONE },
-  scene: [BootScene, PreloadScene, TitleScene, OpeningScene, OpeningUIScene, WorldScene, UIScene],
+  scene: [
+    BootScene,
+    PreloadScene,
+    TitleScene,
+    OpeningScene,
+    OpeningUIScene,
+    WorldScene,
+    UIScene,
+    SoundScene,
+  ],
 });
 
 if (DEBUG_ENABLED) {
