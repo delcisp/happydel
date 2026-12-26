@@ -1,8 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { LARGO_MAP } from '../../src/config/assets';
-import { OPEN_CUTOFF } from '../../src/config/sound';
-import { SOUNDS } from '../../src/data/audio';
+import { OPEN_CUTOFF, PAN_MAX } from '../../src/config/sound';
+import { CAR_SOUNDS, FOOTSTEPS, SOUNDS } from '../../src/data/audio';
 import { findPoint, readPoints, type MapObject } from '../../src/systems/mapObjects';
 import { easeLevel, soundLevel, type Listener, type SoundData } from '../../src/systems/soundMix';
 
@@ -35,8 +35,10 @@ describe('sons do Largo', () => {
   });
 
   it('todo arquivo existe e todo ponto está no mapa', () => {
+    for (const path of [...SOUNDS.map((sound) => sound.path), ...Object.values(CAR_SOUNDS), FOOTSTEPS.path]) {
+      expect(existsSync(fileOf(path)), path).toBe(true);
+    }
     for (const sound of SOUNDS) {
-      expect(existsSync(fileOf(sound.path)), sound.path).toBe(true);
       if ('point' in sound) {
         expect(() => findPoint(points, sound.point)).not.toThrow();
       }
@@ -47,11 +49,11 @@ describe('sons do Largo', () => {
     const far = soundLevel(soundOf('som-palco'), stage, at(start.x, start.y));
     expect(far.volume).toBeGreaterThan(0.05);
     expect(far.volume).toBeLessThan(0.2);
-    expect(far.cutoff).toBeLessThan(800);
+    expect(far.cutoff).toBeLessThan(1200);
   });
 
   it('chegando ao palco, a música só cresce e se abre, até ficar inteira', () => {
-    const levels = [1600, 1200, 800, 400, 160].map((distance) =>
+    const levels = [2000, 1600, 1200, 800, 400, 160].map((distance) =>
       soundLevel(soundOf('som-palco'), stage, at(stage.x, stage.y + distance)),
     );
     levels.slice(1).forEach((level, index) => {
@@ -107,13 +109,27 @@ describe('sons do Largo', () => {
     }
   });
 
+  it('palco, violino e churrasqueira vêm do lado em que estão', () => {
+    for (const key of ['som-palco', 'som-violino', 'som-churrasqueira']) {
+      const panAt = (x: number, place?: Listener['place']): number =>
+        soundLevel(soundOf(key), stage, at(stage.x + x, stage.y, place)).pan;
+      expect(panAt(0)).toBe(0);
+      expect(panAt(450), 'fonte à esquerda').toBeCloseTo(-PAN_MAX / 2);
+      expect(panAt(-450), 'fonte à direita').toBeCloseTo(PAN_MAX / 2);
+      expect(panAt(-5000), 'nunca passa do máximo').toBeCloseTo(PAN_MAX);
+      expect(panAt(450, 'carro')).toBe(0);
+      expect(panAt(450, 'janela')).toBe(0);
+    }
+    expect(soundLevel(soundOf('som-praca'), null, at(0, 0)).pan).toBe(0);
+  });
+
   it('um som do mapa sem ponto é erro', () => {
     expect(() => soundLevel(soundOf('som-palco'), null, at(0, 0))).toThrow();
   });
 
   it('a passagem não dá salto e não depende da taxa de quadros', () => {
-    const from = { volume: 0, cutoff: 500 };
-    const to = { volume: 1, cutoff: 8000 };
+    const from = { volume: 0, cutoff: 500, pan: 0 };
+    const to = { volume: 1, cutoff: 8000, pan: -0.6 };
     let steps = from;
     for (let index = 0; index < 10; index++) {
       steps = easeLevel(steps, to, 16);
@@ -121,6 +137,7 @@ describe('sons do Largo', () => {
     const once = easeLevel(from, to, 160);
     expect(steps.volume).toBeCloseTo(once.volume);
     expect(steps.cutoff).toBeCloseTo(once.cutoff);
+    expect(steps.pan).toBeCloseTo(once.pan);
     expect(easeLevel(from, to, 16).volume).toBeLessThan(0.1);
   });
 });

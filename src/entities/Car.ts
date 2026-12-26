@@ -1,5 +1,10 @@
 import Phaser from 'phaser';
 import { CAR_BEAM, CAR_SHEET } from '../config/assets';
+import { CAR_ARRIVAL_MS } from '../config/opening';
+import { SCENE_KEYS } from '../config/sceneKeys';
+import { CAR_INSIDE_LEAD_MS } from '../config/sound';
+import type { CarSoundKey } from '../data/audio';
+import type { SoundScene } from '../scenes/SoundScene';
 
 /** No quadro, a coluna do eixo do carro e a linha do chão na frente dele. */
 const AXIS_X = 36;
@@ -16,16 +21,21 @@ const IDLE_BOB_MS = 420;
 /** A lataria clara devolve mais luz que o chão: só parte da noite entra na cor dela. */
 const NIGHT_SHARE = 0.65;
 
+/** Com o motor ligado há este tempo, a cena está para passar para dentro. */
+const INSIDE_SOUND_MS = CAR_ARRIVAL_MS - CAR_INSIDE_LEAD_MS;
+
 /** 0 fechada, 1 entreaberta e 2 aberta. */
 export type DoorFrame = 0 | 1 | 2;
 
-/** O carro da abertura. A posição é a do chão, no meio da frente. */
+/** O carro da abertura, com os sons dele. A posição é a do chão, no meio da frente. */
 export class Car extends Phaser.GameObjects.Container {
   private readonly metal: Phaser.GameObjects.Image;
   private readonly tail: Phaser.GameObjects.Image;
   private readonly upper: Phaser.GameObjects.Container;
   private readonly beam: Phaser.GameObjects.Image;
   private engineMs = 0;
+  private isMoving = false;
+  private door: DoorFrame = 0;
 
   constructor(scene: Phaser.Scene, x: number, y: number) {
     super(scene, x, y);
@@ -51,6 +61,12 @@ export class Car extends Phaser.GameObjects.Container {
 
   setDoor(frame: DoorFrame): void {
     this.metal.setFrame(frame);
+    if (this.door === 0 && frame !== 0) {
+      this.playSound('carro-porta-abre');
+    } else if (this.door !== 0 && frame === 0) {
+      this.playSound('carro-porta-fecha');
+    }
+    this.door = frame;
   }
 
   setBraking(isBraking: boolean): void {
@@ -58,9 +74,21 @@ export class Car extends Phaser.GameObjects.Container {
   }
 
   runEngine(elapsedMs: number, isMoving: boolean): void {
+    const before = this.engineMs;
     this.engineMs += elapsedMs;
+    if (isMoving && !this.isMoving) {
+      this.playSound(before === 0 ? 'carro-chega' : 'carro-sai');
+    }
+    if (before < INSIDE_SOUND_MS && this.engineMs >= INSIDE_SOUND_MS) {
+      this.playSound('carro-dentro');
+    }
+    this.isMoving = isMoving;
     const bob = Math.floor(this.engineMs / (isMoving ? MOVING_BOB_MS : IDLE_BOB_MS)) % 2;
     this.upper.setY(-bob);
+  }
+
+  private playSound(key: CarSoundKey): void {
+    this.scene.scene.get<SoundScene>(SCENE_KEYS.sound).playCar(key);
   }
 
   /** Multiplica a lataria pela luz do lugar; faróis e lanternas têm luz própria. */

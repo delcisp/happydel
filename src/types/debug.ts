@@ -1,4 +1,4 @@
-import type { SoundLevel } from '../config/sound';
+import type { HeardLevel } from '../systems/soundMix';
 import type { Direction } from '../systems/walk';
 import type { OpeningViewName } from '../ui/openingView';
 
@@ -64,10 +64,12 @@ export interface DebugTelescope {
 export interface DebugSound {
   readonly isMuted: boolean;
   /** Um por arquivo que carregou, na ordem de chegada. */
-  readonly channels: readonly (SoundLevel & {
+  readonly channels: readonly (HeardLevel & {
     readonly key: string;
     readonly isPlaying: boolean;
   })[];
+  /** Os sons de uma vez só: quantas vezes cada um já tocou. */
+  readonly played: Readonly<Record<string, number>>;
 }
 
 /** Leitura do estado do jogo para testes. Só existe com `?debug` na URL. */

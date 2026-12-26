@@ -1,6 +1,12 @@
 # Changelog
 
-## Etapa 7: sons (em revisão)
+## Etapa 7: sons com direção, carro e passos (em revisão)
+- Palco, violino e churrasqueira vêm do lado em que estão, e o show cresce ao longo do caminho até o palco.
+- O carro da abertura tem som: motor na rua e por dentro, porta e partida.
+- Passos da Del. A gravação é provisória, até a Delciane escolher.
+- Correções: a tecla M não corta mais o som de uma vez, um limitador segura os picos junto ao palco e o violinista para o arco na pausa da música.
+
+## Etapa 7: sons (aprovada em 26/12/2026)
 - "Corta-Jaca" em gravação de 1912 no palco: baixo e abafado de longe, inteiro de perto. Sem voz por enquanto.
 - Rua ao fundo, bem baixa, na praça toda; churrasqueira na barraca, só de perto.
 - Violino (Minueto de Boccherini) ao fundo em todo o Teatro e mais forte perto do violinista.

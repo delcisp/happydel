@@ -1,6 +1,6 @@
 # Sons do Largo
 
-Estado: em revisão na Etapa 7. A Delciane escolheu em 24/12/2026 a gravação antiga do Corta-Jaca, a rua para o fundo da praça (o som mais baixo de todos) e a churrasqueira bem baixa. No violino ela escolheu o Minueto de Boccherini. O Corta-Jaca fica instrumental por enquanto, por decisão dela em 24/12/2026: a voz entra depois.
+Estado: sons do Largo aprovados em 26/12/2026, com o merge do PR 15. Direção, carro e passos em revisão. A Delciane escolheu em 24/12/2026 a gravação antiga do Corta-Jaca, a rua para o fundo da praça (o som mais baixo de todos) e a churrasqueira bem baixa. No violino ela escolheu o Minueto de Boccherini. O Corta-Jaca fica instrumental por enquanto, por decisão dela em 24/12/2026: a voz entra depois.
 
 ## O que se ouve
 | Onde | O quê |
@@ -25,12 +25,33 @@ O navegador só libera som depois do primeiro clique ou tecla. Quando a janela p
 | `src/ui/soundIcon.ts` | O alto-falante do canto |
 | `assets-src/sons/preparar.py` | Corta, nivela e fecha a volta de cada gravação |
 
+### Sons que tocam uma vez
+Em mono, sem sobra nas pontas. Os do carro tocam com volume 1, o da amostra aprovada pela Delciane em 26/12/2026.
+
+| Arquivo | Duração | O que é |
+| --- | --- | --- |
+| `carro-chega.mp3` | 3,90 s | O carro vem pela rua |
+| `carro-dentro.mp3` | 4,40 s | Por dentro, freando até parar |
+| `carro-porta-abre.mp3` | 1,15 s | A porta abre |
+| `carro-porta-fecha.mp3` | 0,67 s | A porta fecha |
+| `carro-sai.mp3` | 5,00 s | O carro vai embora |
+| `passos.mp3` | 3,30 s | Oito passos: 0,1 s de silêncio e uma fatia de 0,4 s para cada um. O ataque vem uns 10 ms depois do começo da fatia. Volume 0,64 para ficar em -37 LUFS |
+
+O `preparar.py` espera os originais com os nomes `carro-rua.mp3` (628547), `carro-dentro.mp3` (327715) e `passos.mp3` (170506). `preparar.py <pasta> carro passos` prepara só estes.
+
 ## Regras
 - O volume cresce com o quadrado da proximidade, e o filtro abre em proporção. Assim o show muda pouco de longe e bastante na chegada.
 - Um som pode ter uma área em que se ouve ao fundo (`background`) e outra em que cede lugar (`hushed`). O violino usa a primeira no terreno do Teatro, e o palco usa a segunda ali, para as duas músicas não brigarem.
 - Cada MP3 tem 0,2 s de sobra da própria volta em cada ponta, porque o formato acrescenta silêncio. O jogo toca só o miolo.
 - Os sons carregam em segundo plano, e cada um entra quando chega. Se um arquivo faltar, o jogo segue sem ele.
-- O filtro fica entre o volume do som e a saída do Phaser (`volumeNode`). Não usar o som espacial do Phaser nesses sons: ele refaz essa ligação.
+- O filtro fica entre o volume do som (`volumeNode`) e o lado de onde ele vem (`pannerNode`). Não usar o som espacial do Phaser nesses sons: ele refaz essa ligação.
+
+- Palco, violino e churrasqueira vêm do lado em que estão: a 900 px para o lado, o desvio é o máximo (0,6). A praça não tem direção, e nada tem direção dentro do carro e na janela.
+- O carro dispara os próprios sons (`src/entities/Car.ts`): motor na chegada, interior 0,1 s antes da passagem, porta ao abrir e ao fechar, e partida.
+- Passos: um som a cada dois passos desenhados (32 px), pela distância andada, para não soar corrido. Nunca o mesmo som duas vezes seguidas; o volume varia de -2 a +1 dB. Regras em `src/systems/footsteps.ts`.
+- Sem foco, os sons de uma vez só param e não disparam. Os que ainda não carregaram só não tocam.
+- A tecla M leva uns 30 ms para calar ou soltar o som, para não estalar.
+- Na pausa do Minueto (55,5 a 59 s da volta) o violinista para o arco.
 
 ## Origem e licença
 | Arquivo | Origem | Licença |
@@ -39,5 +60,8 @@ O navegador só libera som depois do primeiro clique ou tecla. Quando a janela p
 | `violino.mp3` | Minueto de Luigi Boccherini (1743–1805), tocado por Howard Geisel, gravação de [FreqMan, Freesound 25481](https://freesound.org/people/FreqMan/sounds/25481/), cortada e nivelada | Composição em domínio público; gravação em [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): **precisa de crédito** |
 | `praca.mp3` | [brenofurtado, Freesound 234228](https://freesound.org/people/brenofurtado/sounds/234228/), rua do Rio de Janeiro | CC0 |
 | `churrasqueira.mp3` | [YleArkisto, Freesound 272360](https://freesound.org/people/YleArkisto/sounds/272360/), cortada e nivelada | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): **precisa de crédito** |
+| `carro-chega.mp3`, `carro-porta-fecha.mp3`, `carro-sai.mp3` | [MixMessiah, Freesound 628547](https://freesound.org/people/MixMessiah/sounds/628547/), carro por fora, cortada | CC0, conferida na página em 26/12/2026 |
+| `carro-dentro.mp3`, `carro-porta-abre.mp3` | [buddhafish, Freesound 327715](https://freesound.org/people/buddhafish/sounds/327715/), carro por dentro, cortada | CC0, conferida na página em 26/12/2026 |
+| `passos.mp3` | [SpliceSound, Freesound 170506](https://freesound.org/people/SpliceSound/sounds/170506/), tênis em piso frio, oito passos escolhidos e nivelados. Provisório até a Delciane escolher | CC0, conferida na página em 26/12/2026 |
 
 Os originais do Freesound são as prévias em MP3 do site.

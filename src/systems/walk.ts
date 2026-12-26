@@ -44,6 +44,9 @@ const SHEET_COLUMNS = 6;
 const IDLE_FRAMES = 2;
 const WALK_FRAMES = 4;
 
+/** Pixels de um ciclo da caminhada, que são dois passos. O pé apoia no primeiro quadro de cada um. */
+export const WALK_CYCLE_PX = WALK_PX_PER_FRAME * WALK_FRAMES;
+
 /** Uma direção por vez: vale a última tecla apertada, então nunca há diagonal. */
 export function latestDirection(keys: readonly DirectionKey[]): Direction | null {
   let latest: DirectionKey | null = null;
