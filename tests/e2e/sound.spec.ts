@@ -1,6 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
 import type { DebugSound } from '../../src/types/debug';
 import { activeScenes, openTitle, openWorld } from './helpers';
+import { serveTestMap, TEST_MAP } from './testMap';
+
+const { start } = TEST_MAP;
+const BESIDE = { x: start.x + 40, y: start.y };
+const DANCER = { x: start.x + 60, y: start.y, pessoa: 7, pose: 'costas', danca: true } as const;
 
 const readSound = (page: Page): Promise<DebugSound | null> =>
   page.evaluate(() => window.__HAPPYDEL__?.sound ?? null);
@@ -45,9 +50,9 @@ test('os passos soam com a Del andando e param com ela; o palco vem do lado cert
   expect(await steps()).toBe(walked);
 });
 
-test('na pausa do Minueto, o violinista para o arco', async ({ page }) => {
-  // Adianta o relógio do som, que é de onde o jogo tira a posição da música.
-  await page.addInitScript(() => {
+/** Deixa adiantar o relógio do som, que é de onde o jogo tira a posição da música. */
+const allowSkip = (page: Page): Promise<unknown> =>
+  page.addInitScript(() => {
     const clock = Object.getOwnPropertyDescriptor(BaseAudioContext.prototype, 'currentTime')?.get;
     Object.defineProperty(BaseAudioContext.prototype, 'currentTime', {
       get(this: BaseAudioContext) {
@@ -55,6 +60,116 @@ test('na pausa do Minueto, o violinista para o arco', async ({ page }) => {
       },
     });
   });
+
+const playedCount = async (page: Page, key: string): Promise<number> =>
+  (await readSound(page))?.played[key] ?? 0;
+
+/** Os quadros do primeiro figurante em um segundo, mais que a batida mais longa. */
+const danceFrames = (page: Page): Promise<number[]> =>
+  page.evaluate(async () => {
+    const seen = new Set<number>();
+    const end = performance.now() + 1000;
+    while (performance.now() < end) {
+      seen.add((window.__HAPPYDEL__?.extras?.[0]?.frame ?? -1) % 27);
+      await new Promise((resolve) => setTimeout(resolve, 30));
+    }
+    return [...seen].sort();
+  });
+
+test('quem dança segue o Corta-Jaca e para com o fim da música', async ({ page }) => {
+  await allowSkip(page);
+  await serveTestMap(page, [], undefined, {}, [DANCER]);
+  await openWorld(page);
+  await expect
+    .poll(async () =>
+      (await readSound(page))?.channels.some(({ key, isPlaying }) => key === 'som-palco' && isPlaying),
+    )
+    .toBe(true);
+  expect(await danceFrames(page)).toEqual([6, 7]);
+  // A última batida é em 172,55 s e a volta tem 175 s.
+  await page.evaluate(() => {
+    document.documentElement.dataset['skip'] = '167';
+  });
+  await expect
+    .poll(() => danceFrames(page), { message: 'parado depois da última batida', intervals: [0] })
+    .toHaveLength(1);
+  // O salto não alcança o áudio em si, que é quem dá a volta: aqui a música só retoma de onde estava.
+  await page.evaluate(() => {
+    document.documentElement.dataset['skip'] = '0';
+  });
+  await expect
+    .poll(() => danceFrames(page), { message: 'volta a dançar com a música', intervals: [0] })
+    .toEqual([6, 7]);
+});
+
+test('sem os arquivos de som, quem dança segue o relógio do jogo', async ({ page }) => {
+  await page.route('**/assets/audio/**', (route) => route.abort());
+  await serveTestMap(page, [], undefined, {}, [DANCER]);
+  await openWorld(page);
+  expect((await readSound(page))?.channels).toEqual([]);
+  for (let second = 0; second < 4; second++) {
+    expect(await danceFrames(page)).toEqual([6, 7]);
+  }
+});
+
+test('com o telescópio aberto, ouve-se o violino ao fundo e o show mais baixo', async ({ page }) => {
+  await serveTestMap(page, [], undefined, {}, [], { telescopio: BESIDE, palco: BESIDE });
+  await openWorld(page);
+  const stage = (): Promise<number> => volumeOf(page, 'som-palco');
+  const violin = (): Promise<number> => volumeOf(page, 'som-violino');
+  await expect.poll(stage).toBeGreaterThan(0.75);
+  expect(await violin()).toBeLessThan(0.01);
+
+  await page.keyboard.press('e');
+  await expect.poll(violin).toBeGreaterThan(0.24);
+  await expect.poll(stage).toBeLessThan(0.1);
+
+  await page.keyboard.press('e');
+  await expect.poll(stage).toBeGreaterThan(0.75);
+  await expect.poll(violin).toBeLessThan(0.01);
+});
+
+test('a conversa soa uma vez ao abrir, e não ao escolher, ao tirar postal nem ao fechar', async ({ page }) => {
+  await serveTestMap(page, [], undefined, { vendedora_momo: BESIDE });
+  await openWorld(page);
+  await expect.poll(async () => (await readSound(page))?.channels.length).toBe(4);
+  const conversation = (): Promise<unknown> =>
+    page.evaluate(() => window.__HAPPYDEL__?.talk?.conversation);
+  for (const times of [1, 2]) {
+    await page.keyboard.press('e');
+    await expect.poll(() => playedCount(page, 'conversa')).toBe(times);
+    await page.keyboard.press('ArrowRight');
+    await expect.poll(conversation).toEqual({ id: 'vendedora_momo', selected: 1 });
+    await page.keyboard.press('p');
+    await page.waitForTimeout(300);
+    await page.keyboard.press('Escape');
+    await expect.poll(conversation).toBeNull();
+    await page.waitForTimeout(300);
+    expect(await playedCount(page, 'conversa')).toBe(times);
+  }
+  expect(await playedCount(page, 'postal'), 'P não vale durante a conversa').toBe(0);
+});
+
+test('o postal soa uma vez por foto, no mapa e na vista', async ({ page }) => {
+  await serveTestMap(page, [], undefined, {}, [], { telescopio: BESIDE });
+  await openWorld(page);
+  await expect.poll(async () => (await readSound(page))?.channels.length).toBe(4);
+  const snap = (): Promise<unknown> =>
+    Promise.all([page.waitForEvent('download'), page.keyboard.press('p')]);
+  expect(await playedCount(page, 'postal')).toBe(0);
+  await snap();
+  expect(await playedCount(page, 'postal')).toBe(1);
+  await page.waitForTimeout(500);
+  await page.keyboard.press('e');
+  await expect.poll(() => page.evaluate(() => window.__HAPPYDEL__?.telescope?.progress)).toBe(1);
+  await snap();
+  await page.waitForTimeout(300);
+  expect(await playedCount(page, 'postal')).toBe(2);
+  expect(await playedCount(page, 'conversa'), 'o telescópio não é conversa').toBe(0);
+});
+
+test('na pausa do Minueto, o violinista para o arco', async ({ page }) => {
+  await allowSkip(page);
   await openWorld(page);
   await expect
     .poll(async () =>

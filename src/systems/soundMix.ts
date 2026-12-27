@@ -59,7 +59,7 @@ export function soundLevel(sound: SoundData, source: Point | null, listener: Lis
   const place = LISTENING_PLACES[listener.place];
   const { volume, cutoff } = 'level' in sound ? sound.level : placedLevel(sound, source, listener);
   return {
-    volume: volume * place.volume,
+    volume: volume * place.volume * ('level' in sound ? place.ambient : 1),
     cutoff: Math.min(cutoff, place.cutoff),
     pan: source && listener.place === 'largo' ? soundPan(source, listener) : 0,
   };

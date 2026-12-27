@@ -40,6 +40,7 @@ src/systems/talk.ts     regras da conversa e do "Oi!", sem Phaser
 src/systems/extras.ts   regras dos figurantes, sem Phaser
 src/systems/telescope.ts, postcard.ts, calls.ts  regras das novidades da Etapa 7, sem Phaser
 src/systems/walk.ts     regras do movimento, sem Phaser (ver docs/sistemas/movimento.md)
+src/systems/danceClock.ts relógio de quem dança e toca, pelas batidas da música, sem Phaser
 src/systems/footsteps.ts  quando soa um passo da Del e qual, sem Phaser
 src/systems/collision.ts  colisão dos pés com os retângulos do mapa, sem Phaser
 src/systems/mapObjects.ts  leitura dos objetos do mapa, sem Phaser
@@ -130,7 +131,7 @@ createPostcardKey(scene: Phaser.Scene): void
 | `@types/node` instalado | Os arquivos de configuração e de teste rodam em Node e passam pela mesma checagem de tipos. |
 | Som do próprio Phaser, sem Howler; sem banco de dados | Aprovado na Etapa 1. |
 | Limitador na saída, com o ganho automático do compressor desfeito | Junto ao palco a mistura quase não tinha folga. Abaixo de -3 dB nada muda de volume. |
-| O carro, a Del e o violinista falam direto com a SoundScene | O som sai no mesmo quadro do desenho, sem relógio à parte. |
+| O carro, a Del, o violinista, o palco, a conversa e o postal falam direto com a SoundScene | O som sai no mesmo quadro do desenho, sem relógio à parte. |
 | Os sons ficam em uma cena própria, sempre ativa | A música não recomeça quando a abertura dá lugar ao jogo, e os arquivos carregam sem segurar o começo. |
 
 ## Depuração

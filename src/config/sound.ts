@@ -12,14 +12,14 @@ export const OPEN_CUTOFF = 18000;
 /** Quanto o volume e o filtro levam para chegar perto do valor novo. */
 export const SOUND_EASE_MS = 350;
 
-/** Como a cena muda o que se ouve: `volume` multiplica e `cutoff` é o máximo do filtro. */
+/** Como a cena muda o que se ouve: `volume` multiplica, `ambient` multiplica só a praça e `cutoff` é o máximo do filtro. */
 export const LISTENING_PLACES = {
-  largo: { volume: 1, cutoff: OPEN_CUTOFF },
+  largo: { volume: 1, ambient: 1, cutoff: OPEN_CUTOFF },
   /** Dentro do carro, com os vidros fechados. */
-  carro: { volume: 0.4, cutoff: 600 },
+  carro: { volume: 0.4, ambient: 1, cutoff: 600 },
   /** A Del olha a praça pela janela: som leve de música, risadas e conversas. */
-  janela: { volume: 2, cutoff: 2500 },
-} as const satisfies Readonly<Record<string, SoundLevel>>;
+  janela: { volume: 2, ambient: 1.8, cutoff: 2500 },
+} as const satisfies Readonly<Record<string, SoundLevel & { readonly ambient: number }>>;
 
 export type ListeningPlace = keyof typeof LISTENING_PLACES;
 

@@ -8,7 +8,10 @@ Estado: sons do Largo aprovados em 26/12/2026, com o merge do PR 15. Direção, 
 | Tela inicial | Nada |
 | Na rua, na abertura | A praça e o show ao longe |
 | Dentro do carro | Os mesmos sons, baixos e abafados pelos vidros |
-| A Del olha pela janela | Os mesmos sons, mais abertos e um pouco mais altos |
+| A Del olha pela janela | Os mesmos sons, mais abertos e um pouco mais altos, com a praça em destaque |
+| No telescópio, com a vista aberta | O que se ouve em frente ao Teatro: o violino ao fundo e o show mais baixo |
+| Ao abrir uma conversa | Duas notinhas |
+| Ao tirar o postal | Um botão de câmera |
 | No Largo | A praça por igual, bem baixinha; o palco, conforme a distância; o violino, ao fundo em todo o Teatro e mais forte perto do violinista; a churrasqueira, só de perto |
 
 A tecla **M** desliga e liga tudo, em qualquer tela. Um alto-falante aparece no canto enquanto o som está desligado. A escolha não é guardada: o jogo não grava nada no aparelho.
@@ -22,11 +25,13 @@ O navegador só libera som depois do primeiro clique ou tecla. Quando a janela p
 | `src/config/sound.ts` | O que muda no carro e na janela, e a suavização |
 | `src/systems/soundMix.ts` | A conta do volume e do filtro, sem Phaser |
 | `src/scenes/SoundScene.ts` | Toca os sons por cima de todas as cenas; a música não recomeça quando a abertura acaba |
+| `src/data/stageBeats.ts` | O momento de cada batida do Corta-Jaca |
+| `src/systems/danceClock.ts` | O relógio de quem dança e toca, sem Phaser |
 | `src/ui/soundIcon.ts` | O alto-falante do canto |
 | `assets-src/sons/preparar.py` | Corta, nivela e fecha a volta de cada gravação |
 
 ### Sons que tocam uma vez
-Em mono, sem sobra nas pontas. Os do carro tocam com volume 1, o da amostra aprovada pela Delciane em 26/12/2026.
+Em mono, sem sobra nas pontas. Menos os passos, todos tocam com volume 1, o da amostra aprovada pela Delciane em 26/12/2026.
 
 | Arquivo | Duração | O que é |
 | --- | --- | --- |
@@ -35,9 +40,11 @@ Em mono, sem sobra nas pontas. Os do carro tocam com volume 1, o da amostra apro
 | `carro-porta-abre.mp3` | 1,15 s | A porta abre |
 | `carro-porta-fecha.mp3` | 0,67 s | A porta fecha |
 | `carro-sai.mp3` | 5,00 s | O carro vai embora |
+| `conversa.mp3` | 0,23 s | Duas notas curtas, ao abrir uma conversa |
+| `postal.mp3` | 0,35 s | Botão de câmera, ao tirar o postal |
 | `passos.mp3` | 3,30 s | Oito passos: 0,1 s de silêncio e uma fatia de 0,4 s para cada um. O ataque vem uns 10 ms depois do começo da fatia. Volume 0,64 para ficar em -37 LUFS |
 
-O `preparar.py` espera os originais com os nomes `carro-rua.mp3` (628547), `carro-dentro.mp3` (327715) e `passos.mp3` (170506). `preparar.py <pasta> carro passos` prepara só estes.
+O `preparar.py` espera os originais com os nomes `carro-rua.mp3` (628547), `carro-dentro.mp3` (327715), `passos.mp3` (170506) e `camera.mp3` (376205). `preparar.py <pasta> carro passos acao` prepara só estes.
 
 ## Regras
 - O volume cresce com o quadrado da proximidade, e o filtro abre em proporção. Assim o show muda pouco de longe e bastante na chegada.
@@ -51,6 +58,8 @@ O `preparar.py` espera os originais com os nomes `carro-rua.mp3` (628547), `carr
 - Passos: um som a cada dois passos desenhados (32 px), pela distância andada, para não soar corrido. Nunca o mesmo som duas vezes seguidas; o volume varia de -2 a +1 dB. Regras em `src/systems/footsteps.ts`.
 - Sem foco, os sons de uma vez só param e não disparam. Os que ainda não carregaram só não tocam.
 - A tecla M leva uns 30 ms para calar ou soltar o som, para não estalar.
+- Quem dança e a banda seguem as batidas do Corta-Jaca (`stageBeats.ts`): cada batida é um quadro. Se `palco.mp3` mudar, medir as batidas de novo. Sem o som, eles seguem o relógio do jogo.
+- Na janela do carro, `ambient` aumenta só a praça. Com o telescópio aberto, o som é o de `VIEW_LISTENER` (`src/config/telescope.ts`).
 - Na pausa do Minueto (55,5 a 59 s da volta) o violinista para o arco.
 
 ## Origem e licença
@@ -63,5 +72,7 @@ O `preparar.py` espera os originais com os nomes `carro-rua.mp3` (628547), `carr
 | `carro-chega.mp3`, `carro-porta-fecha.mp3`, `carro-sai.mp3` | [MixMessiah, Freesound 628547](https://freesound.org/people/MixMessiah/sounds/628547/), carro por fora, cortada | CC0, conferida na página em 26/12/2026 |
 | `carro-dentro.mp3`, `carro-porta-abre.mp3` | [buddhafish, Freesound 327715](https://freesound.org/people/buddhafish/sounds/327715/), carro por dentro, cortada | CC0, conferida na página em 26/12/2026 |
 | `passos.mp3` | [SpliceSound, Freesound 170506](https://freesound.org/people/SpliceSound/sounds/170506/), tênis em piso frio, oito passos escolhidos e nivelados. Provisório até a Delciane escolher | CC0, conferida na página em 26/12/2026 |
+| `conversa.mp3` | Feito no `preparar.py`: duas notas de onda triangular, 660 e 880 Hz | Próprio do jogo |
+| `postal.mp3` | [jdaniel1999, Freesound 376205](https://freesound.org/people/jdaniel1999/sounds/376205/), botão de câmera, cortada | CC0, conferida na página em 26/12/2026 |
 
 Os originais do Freesound são as prévias em MP3 do site.

@@ -7,18 +7,21 @@ export const LOOP_START = 0.2;
 /** Na volta do violino, a música toca até aqui, em segundos, e o resto é pausa. */
 export const VIOLIN_MUSIC_SECONDS = 55.5;
 
+export const STAGE_KEY = 'som-palco';
 export const VIOLIN_KEY = 'som-violino';
 
-/** O carro da abertura: cada som toca uma vez, já no volume certo. */
-export const CAR_SOUNDS = {
+/** Cada um toca uma vez, já no volume certo: o carro da abertura, a conversa que abre e o postal. */
+export const EFFECTS = {
   'carro-chega': 'assets/audio/carro-chega.mp3',
   'carro-dentro': 'assets/audio/carro-dentro.mp3',
   'carro-porta-abre': 'assets/audio/carro-porta-abre.mp3',
   'carro-porta-fecha': 'assets/audio/carro-porta-fecha.mp3',
   'carro-sai': 'assets/audio/carro-sai.mp3',
+  conversa: 'assets/audio/conversa.mp3',
+  postal: 'assets/audio/postal.mp3',
 } as const;
 
-export type CarSoundKey = keyof typeof CAR_SOUNDS;
+export type EffectKey = keyof typeof EFFECTS;
 
 /** Passos da Del: silêncio até `start` e depois uma fatia por passo, em segundos. */
 export const FOOTSTEPS = {
@@ -43,7 +46,7 @@ export const SOUNDS: readonly SoundData[] = [
   },
   {
     // "Corta-Jaca", de Chiquinha Gonzaga: baixo e abafado de longe, inteiro perto do palco.
-    key: 'som-palco',
+    key: STAGE_KEY,
     path: 'assets/audio/palco.mp3',
     loopSeconds: 175,
     point: 'palco',

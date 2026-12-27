@@ -41,7 +41,7 @@ export class Extra extends Character {
     this.path = walkTo && strollPath(extra, walkTo);
     this.stroll = walkTo && startStroll(extra, walkTo);
     this.setDepth(extra.depth);
-    this.animate(0);
+    this.animate(0, 0);
     if (!this.stroll) {
       this.faceSide(pose === 'esquerda');
     }
@@ -77,14 +77,15 @@ export class Extra extends Character {
     this.movingBody.y = bodyY;
   }
 
-  animate(timeMs: number): void {
+  /** `danceMs` é o relógio de quem dança. */
+  animate(timeMs: number, danceMs: number): void {
     if (this.stroll) {
       this.sprite.setFrame(strollFrame(this.stroll, this.extra.person, this.index, timeMs));
       this.faceSide(this.stroll.direction === 'left');
     } else if (this.extra.photoTurn) {
       this.sprite.setFrame(photoFrame(this.extra, this.extra.photoTurn, this.index, timeMs));
     } else {
-      this.sprite.setFrame(standingFrame(this.extra, this.index, timeMs));
+      this.sprite.setFrame(standingFrame(this.extra, this.index, this.extra.dances ? danceMs : timeMs));
     }
   }
 }

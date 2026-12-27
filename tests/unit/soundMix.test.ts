@@ -2,7 +2,9 @@ import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { LARGO_MAP } from '../../src/config/assets';
 import { OPEN_CUTOFF, PAN_MAX } from '../../src/config/sound';
-import { CAR_SOUNDS, FOOTSTEPS, SOUNDS } from '../../src/data/audio';
+import { VIEW_LISTENER } from '../../src/config/telescope';
+import { EFFECTS, FOOTSTEPS, SOUNDS } from '../../src/data/audio';
+import type { Point } from '../../src/systems/collision';
 import { findPoint, readPoints, type MapObject } from '../../src/systems/mapObjects';
 import { easeLevel, soundLevel, type Listener, type SoundData } from '../../src/systems/soundMix';
 
@@ -34,8 +36,26 @@ describe('sons do Largo', () => {
     expect(square).toBeLessThan(soundLevel(soundOf('som-churrasqueira'), stall, at(stall.x, stall.y)).volume);
   });
 
+  it('na janela do carro, só a praça ganha destaque', () => {
+    const ratio = (key: string, source: typeof stage | null): number =>
+      soundLevel(soundOf(key), source, at(start.x, start.y, 'janela')).volume /
+      soundLevel(soundOf(key), source, at(start.x, start.y)).volume;
+    expect(ratio('som-praca', null)).toBeGreaterThan(ratio('som-palco', stage) * 1.5);
+  });
+
+  it('com o telescópio aberto, o violino se ouve ao fundo e o show cede lugar', () => {
+    const telescope = findPoint(points, 'telescopio');
+    const violinist = findPoint(points, 'violinista');
+    const heard = (key: string, source: typeof stage, from: Point): number =>
+      soundLevel(soundOf(key), source, at(from.x, from.y)).volume;
+    const violin = heard('som-violino', violinist, VIEW_LISTENER);
+    expect(violin).toBeCloseTo(0.25);
+    expect(violin).toBeGreaterThan(heard('som-violino', violinist, telescope) * 3);
+    expect(heard('som-palco', stage, VIEW_LISTENER)).toBeLessThan(heard('som-palco', stage, telescope));
+  });
+
   it('todo arquivo existe e todo ponto está no mapa', () => {
-    for (const path of [...SOUNDS.map((sound) => sound.path), ...Object.values(CAR_SOUNDS), FOOTSTEPS.path]) {
+    for (const path of [...SOUNDS.map((sound) => sound.path), ...Object.values(EFFECTS), FOOTSTEPS.path]) {
       expect(existsSync(fileOf(path)), path).toBe(true);
     }
     for (const sound of SOUNDS) {

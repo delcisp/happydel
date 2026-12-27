@@ -1,6 +1,6 @@
 """Prepara os sons do jogo a partir das gravações originais, que não ficam no repositório.
 
-Uso: python3 assets-src/sons/preparar.py <pasta com os originais> [largo] [carro] [passos]
+Uso: python3 assets-src/sons/preparar.py <pasta com os originais> [largo] [carro] [passos] [acao]
 Sem dizer o grupo, prepara todos.
 A origem e a licença de cada um estão em docs/sistemas/audio.md. Precisa de ffmpeg e numpy.
 """
@@ -147,7 +147,33 @@ def passos(origem):
     gravar('passos.mp3', fatiar_passos(som, ataques, -6), '64k', canais=1, repete=False)
 
 
-GRUPOS = {'largo': largo, 'carro': carro, 'passos': passos}
+def nota(frequencia, segundos):
+    """Onda triangular que some aos poucos, como nos jogos antigos."""
+    t = np.arange(round(segundos * TAXA)) / TAXA
+    onda = 2 / np.pi * np.arcsin(np.sin(2 * np.pi * frequencia * t))
+    return (onda * np.exp(-4 * t / segundos))[:, None]
+
+
+def no_volume(som, db):
+    """Tira o silêncio do começo, apaga a ponta e deixa os 50 ms mais fortes em `db`."""
+    ataque = np.argmax(np.abs(som) > 0.03 * np.abs(som).max())
+    som = som[max(ataque - round(0.004 * TAXA), 0):].copy()
+    ponta = round(0.04 * TAXA)
+    som[-ponta:] *= np.linspace(1, 0, ponta)[:, None]
+    janela = round(0.05 * TAXA)
+    potencia = np.convolve(som[:, 0] ** 2, np.ones(janela) / janela, 'same').max()
+    return som * 10 ** (db / 20) / np.sqrt(potencia)
+
+
+def acao(origem):
+    # Os volumes são os das amostras escolhidas: no jogo, volume 1.
+    notas = np.concatenate([nota(660, 0.07), nota(880, 0.16)])
+    gravar('conversa.mp3', no_volume(notas, -29), '64k', canais=1, repete=False)
+    botao = ler(origem / 'camera.mp3', 0.93, 0.35, canais=1)
+    gravar('postal.mp3', no_volume(botao, -32), '64k', canais=1, repete=False)
+
+
+GRUPOS = {'largo': largo, 'carro': carro, 'passos': passos, 'acao': acao}
 
 
 def main(origem, grupos):

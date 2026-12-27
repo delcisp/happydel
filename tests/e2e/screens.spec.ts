@@ -134,7 +134,6 @@ for (const file of [
   'sprites/abertura/janela-chao.png',
   'sprites/abertura/janela-carro.png',
   'sprites/abertura/janela-pessoas.png',
-  'sprites/abertura/janela-del.png',
   'sprites/npcs/npcs-sheet.png',
   'sprites/banda/banda-sheet.png',
   'sprites/violinista/violinista-sheet.png',

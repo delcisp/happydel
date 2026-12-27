@@ -12,7 +12,6 @@ import {
   THEATRE_VIEW_GLOW,
   TITLE_BACKGROUND,
   WINDOW_CAR,
-  WINDOW_DEL,
   type SpriteSheetAsset,
 } from '../config/assets';
 import { DEBUG_FORCE_ASSET_ERROR } from '../config/debug';
@@ -35,7 +34,6 @@ const IMAGES = [
   CABIN_OUTSIDE,
   CABIN_LAMPS,
   WINDOW_CAR,
-  WINDOW_DEL,
   THEATRE_VIEW,
   THEATRE_VIEW_GLOW,
 ] as const;

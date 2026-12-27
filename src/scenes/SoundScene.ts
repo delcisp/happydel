@@ -3,14 +3,17 @@ import { LARGO_MAP } from '../config/assets';
 import { SCENE_KEYS } from '../config/sceneKeys';
 import { LIMITER, MUTE_EASE_S } from '../config/sound';
 import {
-  CAR_SOUNDS,
+  EFFECTS,
   FOOTSTEPS,
   LOOP_START,
   SOUNDS,
+  STAGE_KEY,
   VIOLIN_KEY,
   VIOLIN_MUSIC_SECONDS,
-  type CarSoundKey,
+  type EffectKey,
 } from '../data/audio';
+import { STAGE_BEATS } from '../data/stageBeats';
+import { danceClock } from '../systems/danceClock';
 import type { Footstep } from '../systems/footsteps';
 import { findPoint, readPoints } from '../systems/mapObjects';
 import type { Point } from '../systems/collision';
@@ -45,7 +48,7 @@ interface Channel {
  */
 export class SoundScene extends Phaser.Scene {
   private readonly channels: Channel[] = [];
-  /** Os que tocam uma vez só: o carro e os passos. */
+  /** Os que tocam uma vez só: os efeitos e os passos. */
   private readonly oneShots = new Map<string, Phaser.Sound.WebAudioSound>();
   private readonly played: Record<string, number> = {};
   private isMuted = false;
@@ -77,7 +80,7 @@ export class SoundScene extends Phaser.Scene {
       const source = 'point' in data ? findPoint(points, data.point) : null;
       this.loadSound(data, () => this.channels.push(openChannel(manager, data, source)));
     }
-    for (const [key, path] of Object.entries(CAR_SOUNDS)) {
+    for (const [key, path] of Object.entries(EFFECTS)) {
       this.loadSound({ key, path }, () => this.oneShots.set(key, addOneShot(manager, key)));
     }
     this.loadSound(FOOTSTEPS, () => {
@@ -114,7 +117,7 @@ export class SoundScene extends Phaser.Scene {
     }
   }
 
-  playCar(key: CarSoundKey): void {
+  playEffect(key: EffectKey): void {
     this.playOnce(key, (sound) => sound.play());
   }
 
@@ -127,6 +130,12 @@ export class SoundScene extends Phaser.Scene {
     const violin = this.channels.find(({ data }) => data.key === VIOLIN_KEY)?.sound;
     // `seek` conta a partir do começo da volta.
     return violin?.isPlaying === true && violin.seek >= VIOLIN_MUSIC_SECONDS;
+  }
+
+  /** Relógio de quem toca e dança no palco: segue a música; sem ela, o do jogo. */
+  get danceMs(): number {
+    const stage = this.channels.find(({ data }) => data.key === STAGE_KEY)?.sound;
+    return stage?.isPlaying === true ? danceClock(stage.seek, STAGE_BEATS) : this.time.now;
   }
 
   getState(): DebugSound {

@@ -4,6 +4,10 @@
 - Palco, violino e churrasqueira vêm do lado em que estão, e o show cresce ao longo do caminho até o palco.
 - O carro da abertura tem som: motor na rua e por dentro, porta e partida.
 - Passos da Del. A gravação é provisória, até a Delciane escolher.
+- O público e a banda se mexem no compasso do Corta-Jaca.
+- Na janela do carro, a praça se ouve mais, e a Del de costas saiu: aparece só a vista.
+- Com o telescópio aberto, o violino toca ao fundo.
+- Sons curtos ao abrir uma conversa e ao tirar o postal.
 - Correções: a tecla M não corta mais o som de uma vez, um limitador segura os picos junto ao palco e o violinista para o arco na pausa da música.
 
 ## Etapa 7: sons (aprovada em 26/12/2026)

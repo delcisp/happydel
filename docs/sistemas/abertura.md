@@ -37,7 +37,7 @@ O mesmo do Largo, abafado dentro do carro e mais aberto quando ela olha pela jan
 - A vista da janela é de lado: a frente do carro fica à esquerda da imagem. As distâncias são as do mapa. Só o Teatro foi trazido mais para perto do centro, para caber na janela.
 - Cada camada desliza conforme a distância até a rua. O chão desliza linha por linha.
 - Antes da vista, os vidros do carro mostram só árvores e luzes desfocadas: o Teatro é surpresa.
-- Na janela, a Del aparece de costas, sem o rosto (`del_costas.py`): o foco é o Teatro e o Largo. Pedido da Delciane em 24/12/2026.
+- Na janela aparece só a vista, sem a Del: o foco é o Teatro e o Largo. Pedido da Delciane em 26/12/2026; antes ela aparecia de costas.
 - Na dissolução, a cena ilustrada é composta como uma imagem só (`setFiltersForceComposite`).
 - `play()` é um gerador: cada `yield` espera o próximo quadro e recebe os milissegundos dele. A ordem do código é a ordem da cena.
 - O último enquadramento usa o mesmo `followFrame` da WorldScene, e a Del termina virada para baixo, como ela começa lá. Se `del_inicio` ou a direção inicial mudar, conferir a passagem.

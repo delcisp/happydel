@@ -3,7 +3,7 @@ import { CAR_BEAM, CAR_SHEET } from '../config/assets';
 import { CAR_ARRIVAL_MS } from '../config/opening';
 import { SCENE_KEYS } from '../config/sceneKeys';
 import { CAR_INSIDE_LEAD_MS } from '../config/sound';
-import type { CarSoundKey } from '../data/audio';
+import type { EffectKey } from '../data/audio';
 import type { SoundScene } from '../scenes/SoundScene';
 
 /** No quadro, a coluna do eixo do carro e a linha do chão na frente dele. */
@@ -87,8 +87,8 @@ export class Car extends Phaser.GameObjects.Container {
     this.upper.setY(-bob);
   }
 
-  private playSound(key: CarSoundKey): void {
-    this.scene.scene.get<SoundScene>(SCENE_KEYS.sound).playCar(key);
+  private playSound(key: EffectKey): void {
+    this.scene.scene.get<SoundScene>(SCENE_KEYS.sound).playEffect(key);
   }
 
   /** Multiplica a lataria pela luz do lugar; faróis e lanternas têm luz própria. */
