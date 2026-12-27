@@ -1,4 +1,11 @@
-import { LISTENING_PLACES, SOUND_EASE_MS, type ListeningPlace, type SoundLevel } from '../config/sound';
+import {
+  LISTENING_PLACES,
+  PAN_DISTANCE,
+  PAN_MAX,
+  SOUND_EASE_MS,
+  type ListeningPlace,
+  type SoundLevel,
+} from '../config/sound';
 import type { Point, Rect } from './collision';
 
 interface SoundFile {
@@ -41,11 +48,26 @@ export interface Listener extends Point {
   readonly place: ListeningPlace;
 }
 
+/** O que chega a quem ouve. */
+export interface HeardLevel extends SoundLevel {
+  /** De que lado vem: -1 é a esquerda, 0 o centro e 1 a direita. */
+  readonly pan: number;
+}
+
 /** O nível de um som para quem ouve. `source` é o ponto do mapa de onde ele vem. */
-export function soundLevel(sound: SoundData, source: Point | null, listener: Listener): SoundLevel {
+export function soundLevel(sound: SoundData, source: Point | null, listener: Listener): HeardLevel {
   const place = LISTENING_PLACES[listener.place];
   const { volume, cutoff } = 'level' in sound ? sound.level : placedLevel(sound, source, listener);
-  return { volume: volume * place.volume, cutoff: Math.min(cutoff, place.cutoff) };
+  return {
+    volume: volume * place.volume * ('level' in sound ? place.ambient : 1),
+    cutoff: Math.min(cutoff, place.cutoff),
+    pan: source && listener.place === 'largo' ? soundPan(source, listener) : 0,
+  };
+}
+
+function soundPan(source: Point, listener: Point): number {
+  const side = (source.x - listener.x) / PAN_DISTANCE;
+  return Math.min(Math.max(side, -1), 1) * PAN_MAX;
 }
 
 function placedLevel(sound: PlacedSound, source: Point | null, listener: Point): SoundLevel {
@@ -84,10 +106,11 @@ function distantLevel({ near, far }: PlacedSound, source: Point | null, listener
 }
 
 /** Aproxima o que se ouve do nível pedido, sem degrau. */
-export function easeLevel(from: SoundLevel, to: SoundLevel, elapsedMs: number): SoundLevel {
+export function easeLevel(from: HeardLevel, to: HeardLevel, elapsedMs: number): HeardLevel {
   const share = 1 - Math.exp(-elapsedMs / SOUND_EASE_MS);
   return {
     volume: from.volume + (to.volume - from.volume) * share,
     cutoff: from.cutoff * (to.cutoff / from.cutoff) ** share,
+    pan: from.pan + (to.pan - from.pan) * share,
   };
 }

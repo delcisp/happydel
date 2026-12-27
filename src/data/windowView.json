@@ -6,7 +6,6 @@
   "focus": 355,
   "turnPan": 184,
   "slide": 3,
-  "delPan": 34,
   "layers": [48, 43.8, 32, 24, 20.1, 17.4, 7.7],
   "people": [
     {"distance": 40, "along": -3.0, "look": 3, "facesLeft": true, "walks": true},

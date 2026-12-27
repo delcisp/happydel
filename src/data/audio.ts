@@ -4,6 +4,34 @@ import type { SoundData } from '../systems/soundMix';
 /** Os arquivos têm uma sobra antes e depois da volta: ver `assets-src/sons/preparar.py`. */
 export const LOOP_START = 0.2;
 
+/** Na volta do violino, a música toca até aqui, em segundos, e o resto é pausa. */
+export const VIOLIN_MUSIC_SECONDS = 55.5;
+
+export const STAGE_KEY = 'som-palco';
+export const VIOLIN_KEY = 'som-violino';
+
+/** Cada um toca uma vez, já no volume certo: o carro da abertura, a conversa que abre e o postal. */
+export const EFFECTS = {
+  'carro-chega': 'assets/audio/carro-chega.mp3',
+  'carro-dentro': 'assets/audio/carro-dentro.mp3',
+  'carro-porta-abre': 'assets/audio/carro-porta-abre.mp3',
+  'carro-porta-fecha': 'assets/audio/carro-porta-fecha.mp3',
+  'carro-sai': 'assets/audio/carro-sai.mp3',
+  conversa: 'assets/audio/conversa.mp3',
+  postal: 'assets/audio/postal.mp3',
+} as const;
+
+export type EffectKey = keyof typeof EFFECTS;
+
+/** Passos da Del: silêncio até `start` e depois uma fatia por passo, em segundos. */
+export const FOOTSTEPS = {
+  key: 'passos',
+  path: 'assets/audio/passos.mp3',
+  start: 0.1,
+  sliceSeconds: 0.4,
+  slices: 8,
+} as const;
+
 /** O terreno do Teatro, dentro das grades, e a rua em frente, onde fica o violinista. */
 const THEATRE_GROUNDS = { rect: { x: 944, y: 176, width: 992, height: 1104 }, fade: 240 } as const;
 
@@ -18,18 +46,18 @@ export const SOUNDS: readonly SoundData[] = [
   },
   {
     // "Corta-Jaca", de Chiquinha Gonzaga: baixo e abafado de longe, inteiro perto do palco.
-    key: 'som-palco',
+    key: STAGE_KEY,
     path: 'assets/audio/palco.mp3',
     loopSeconds: 175,
     point: 'palco',
     near: { distance: 160, volume: 0.8, cutoff: OPEN_CUTOFF },
-    far: { distance: 1600, volume: 0.16, cutoff: 500 },
+    far: { distance: 2000, volume: 0.12, cutoff: 500 },
     // No Teatro quem se ouve é o violino.
-    hushed: { ...THEATRE_GROUNDS, volume: 0.2 },
+    hushed: { ...THEATRE_GROUNDS, volume: 0.14 },
   },
   {
     // Ao fundo em todo o Teatro e mais forte perto do violinista (Delciane, 24/12/2026).
-    key: 'som-violino',
+    key: VIOLIN_KEY,
     path: 'assets/audio/violino.mp3',
     loopSeconds: 59,
     point: 'violinista',

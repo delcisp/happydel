@@ -2,6 +2,7 @@ import type Phaser from 'phaser';
 import { PALETTE } from '../config/palette';
 import { SCENE_KEYS } from '../config/sceneKeys';
 import { GROUP_GREETING, NPCS } from '../data/npcs';
+import type { SoundScene } from '../scenes/SoundScene';
 import type { WorldScene } from '../scenes/WorldScene';
 import type { Conversation } from '../systems/talk';
 import { aboveHead, BALLOON_HEIGHT, createBalloon } from './balloon';
@@ -49,6 +50,9 @@ export function createTalkOverlay(scene: Phaser.Scene): void {
     }
 
     if (conversation !== shown) {
+      if (!shown) {
+        scene.scene.get<SoundScene>(SCENE_KEYS.sound).playEffect('conversa');
+      }
       shown = conversation;
       box?.destroy();
       const npc = npcs.find(({ id }) => id === conversation?.id);

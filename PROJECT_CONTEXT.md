@@ -7,7 +7,7 @@
 - Etapa 4 (mapa): aprovada em 24/12/2026, com o merge do PR 7. Planta em blocos aprovada em 23/12/2026, com o merge do PR 5. Estilo da arte aprovado por ela no mesmo dia, com o pedido de mais luzes.
 - Etapa 5 (personagens e conversas): aprovada em 24/12/2026, com o merge do PR 8. Tela inicial e banda no palco aprovadas no mesmo dia, com o merge dos PRs 9 e 10. As falas provisórias ficam como estão por enquanto.
 - Etapa 6 (abertura): aprovada pela Delciane em 24/12/2026, sem som por enquanto. Inclui mais gente na rua e no Largo, com duplas tirando foto uma da outra.
-- Etapa 7 (ambientação): em andamento. Cenário, novidades e barracas aprovados em 24/12/2026, com o merge dos PRs 12, 13 e 14. Sons em revisão (`docs/sistemas/audio.md`).
+- Etapa 7 (ambientação): em andamento. Cenário, novidades e barracas aprovados em 24/12/2026, com o merge dos PRs 12, 13 e 14; sons, em 26/12/2026, com o merge do PR 15. Melhorias de som em revisão (`docs/sistemas/audio.md`); a Etapa 8 só começa depois delas.
 
 ## Decisões aprovadas na Etapa 1
 | Tema | Decisão |
@@ -24,6 +24,7 @@
 | Música do palco | "Corta-Jaca", de Chiquinha Gonzaga, em domínio público (escolha da Delciane em 23/12/2026). Instrumental de longe; quando a Del se aproxima, o vocalista canta (24/12/2026). Falta confirmar se a letra também está livre: ver `docs/juridico.md`. A gravação também precisa ser livre: versão nova para o jogo ou gravação antiga já liberada |
 | Banda do palco | Casa de Abelha, com quatro integrantes: vocalista, baterista, guitarra e baixo, todos negros (24/12/2026), nome fictício escolhido pela Delciane em 23/12/2026, no lugar do nome de uma banda real |
 | Sons escolhidos | Palco: gravação de 1912 do Corta-Jaca, instrumental por enquanto. Praça: rua no Brasil, mais baixa que todos os outros sons. Churrasqueira: bem baixa. Violinista: Minueto de Boccherini, ao fundo em todo o Teatro e mais forte perto dele (24/12/2026) |
+| Melhorias de som | Aprovadas em 26/12/2026, para entrar ainda na Etapa 7: som com direção, carro da abertura e passos da Del com outro barulho (tênis em piso frio, escolha dela). Também: dança no compasso da música, mais praça na janela do carro (só a vista, sem a Del de costas), violino no telescópio, duas notinhas ao abrir conversa e botão de câmera no postal. Palmas no fim da música: não foram pedidas |
 | Som do palco | Baixo e abafado de longe, inteiro de perto (aprovado em 23/12/2026, para a Etapa 7) |
 | Conversas | Tecla E perto do NPC; caixa com ícone, nome, fala e escolhas da Del (23/12/2026, Etapa 5). Detalhes em `GAME_DESIGN.md` |
 | Tela inicial | Quase igual à tela do HappyMandy, jogo que era da própria Delciane, com o Teatro ao fundo e "Uma noite no centro de Manaus" (pedido dela em 24/12/2026). Exceção à regra 8 só para esta tela; textos em `GAME_DESIGN.md` |
@@ -42,7 +43,6 @@
 **Jurídico:** pontos e conferência antes de publicar em `docs/juridico.md`.
 **Arte do mapa, a conferir:** cores do Manauara House; remate e placas do monumento; desenho da cúpula do Teatro, do relógio e dos sinos da Paróquia; quiosques verdes; fotos próprias do Largo, para deixar parecido; letreiros de comércios reais; dúvidas da planta em `docs/planta.md`. Medidas do Largo: resolvidas com o OpenStreetMap.
 **Antes da Etapa 5:** fala exata do Luiz Felipe; falas originais de Beatriz Lorena, Isabele e Wesley (hoje provisórias); fala da Caipirinha da Boa; grafia das falas; jogar no celular ou não.
-**Na Etapa 7:** sons da praça e das barracas; música do violinista.
 **Antes da Etapa 9:** confirmar que o e-mail do aviso de privacidade existe e é dela.
 
 ## Para o próximo ciclo

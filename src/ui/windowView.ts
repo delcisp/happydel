@@ -1,7 +1,6 @@
 import type Phaser from 'phaser';
 import {
   WINDOW_CAR,
-  WINDOW_DEL,
   WINDOW_FLOOR_SHEET,
   WINDOW_LAYERS_SHEET,
   WINDOW_PEOPLE_SHEET,
@@ -30,8 +29,6 @@ const TALK_FRAME_MS = 420;
 const FLOOR_TOP = 130;
 const FLOOR_ROWS = 76;
 
-const BREATH_MS = 900;
-
 /** Algo na tela que desliza com o olhar. */
 interface Sliding {
   readonly image: Phaser.GameObjects.Image;
@@ -46,7 +43,6 @@ export class WindowView implements OpeningView {
   readonly container: Phaser.GameObjects.Container;
   private readonly sliding: readonly Sliding[];
   private readonly people: readonly Phaser.GameObjects.Image[];
-  private readonly del: Phaser.GameObjects.Image;
   private elapsedMs = 0;
 
   constructor(scene: Phaser.Scene) {
@@ -74,9 +70,8 @@ export class WindowView implements OpeningView {
       image: this.people[index],
     }));
     const car = scene.add.image(0, 0, WINDOW_CAR.key).setOrigin(0);
-    this.del = scene.add.image(0, 0, WINDOW_DEL.key).setOrigin(0);
 
-    this.sliding = [far, ...floor, ...layers, { image: this.del, pan: view.delPan }];
+    this.sliding = [far, ...floor, ...layers];
     const byDepth = [...layers, ...crowd]
       .sort((a, b) => b.distance - a.distance)
       .flatMap(({ image }) => image ?? []);
@@ -86,7 +81,6 @@ export class WindowView implements OpeningView {
       ...floor.map(({ image }) => image),
       ...byDepth,
       car,
-      this.del,
     ]);
     this.step(0);
   }
@@ -98,7 +92,6 @@ export class WindowView implements OpeningView {
       image.setX(-Math.round(pan * share));
     }
     view.people.forEach((person, row) => this.stepPerson(person, row, share));
-    this.del.setY(Math.floor(this.elapsedMs / BREATH_MS) % 2);
   }
 
   private stepPerson(person: (typeof view.people)[number], row: number, share: number): void {

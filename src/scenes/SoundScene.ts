@@ -1,11 +1,29 @@
 import Phaser from 'phaser';
 import { LARGO_MAP } from '../config/assets';
 import { SCENE_KEYS } from '../config/sceneKeys';
-import type { SoundLevel } from '../config/sound';
-import { LOOP_START, SOUNDS } from '../data/audio';
+import { LIMITER, MUTE_EASE_S } from '../config/sound';
+import {
+  EFFECTS,
+  FOOTSTEPS,
+  LOOP_START,
+  SOUNDS,
+  STAGE_KEY,
+  VIOLIN_KEY,
+  VIOLIN_MUSIC_SECONDS,
+  type EffectKey,
+} from '../data/audio';
+import { STAGE_BEATS } from '../data/stageBeats';
+import { danceClock } from '../systems/danceClock';
+import type { Footstep } from '../systems/footsteps';
 import { findPoint, readPoints } from '../systems/mapObjects';
 import type { Point } from '../systems/collision';
-import { easeLevel, soundLevel, type Listener, type SoundData } from '../systems/soundMix';
+import {
+  easeLevel,
+  soundLevel,
+  type HeardLevel,
+  type Listener,
+  type SoundData,
+} from '../systems/soundMix';
 import type { DebugSound } from '../types/debug';
 import { createSoundIcon } from '../ui/soundIcon';
 import type { OpeningScene } from './OpeningScene';
@@ -21,7 +39,7 @@ interface Channel {
   readonly source: Point | null;
   readonly sound: Phaser.Sound.WebAudioSound;
   readonly filter: BiquadFilterNode;
-  level: SoundLevel;
+  level: HeardLevel;
 }
 
 /**
@@ -30,7 +48,9 @@ interface Channel {
  */
 export class SoundScene extends Phaser.Scene {
   private readonly channels: Channel[] = [];
-  /** Guardado aqui: `sound.mute` só muda de valor um instante depois. */
+  /** Os que tocam uma vez só: os efeitos e os passos. */
+  private readonly oneShots = new Map<string, Phaser.Sound.WebAudioSound>();
+  private readonly played: Record<string, number> = {};
   private isMuted = false;
 
   constructor() {
@@ -43,7 +63,7 @@ export class SoundScene extends Phaser.Scene {
     this.input.keyboard?.on('keydown-M', (event: KeyboardEvent) => {
       if (!event.repeat && !event.ctrlKey && !event.metaKey && !event.altKey) {
         this.isMuted = !this.isMuted;
-        this.sound.setMute(this.isMuted);
+        this.easeMute();
         showIcon(this.isMuted);
       }
     });
@@ -53,20 +73,33 @@ export class SoundScene extends Phaser.Scene {
     if (!(manager instanceof Phaser.Sound.WebAudioSoundManager)) {
       return;
     }
+    addLimiter(manager);
     const map = this.make.tilemap({ key: LARGO_MAP.key });
     const points = readPoints(map.getObjectLayer(LARGO_MAP.objectLayers.points)?.objects ?? []);
     for (const data of SOUNDS) {
       const source = 'point' in data ? findPoint(points, data.point) : null;
-      // Cada som entra quando chega, sem esperar os outros.
-      this.load.once(`filecomplete-audio-${data.key}`, () => {
-        this.channels.push(openChannel(manager, data, source));
-      });
-      this.load.audio(data.key, data.path);
+      this.loadSound(data, () => this.channels.push(openChannel(manager, data, source)));
     }
+    for (const [key, path] of Object.entries(EFFECTS)) {
+      this.loadSound({ key, path }, () => this.oneShots.set(key, addOneShot(manager, key)));
+    }
+    this.loadSound(FOOTSTEPS, () => {
+      const { key, start, sliceSeconds, slices } = FOOTSTEPS;
+      const steps = addOneShot(manager, key);
+      for (let slice = 0; slice < slices; slice++) {
+        const name = String(slice);
+        steps.addMarker({ name, start: start + slice * sliceSeconds, duration: sliceSeconds });
+      }
+      this.oneShots.set(key, steps);
+    });
     this.load.start();
   }
 
   override update(): void {
+    // Sem foco o som congela, mas o jogo segue: na volta, um som de uma vez só chegaria atrasado.
+    if (this.sound.gameLostFocus) {
+      this.oneShots.forEach((sound) => sound.stop());
+    }
     const listener = this.listener();
     if (!listener) {
       return;
@@ -78,9 +111,31 @@ export class SoundScene extends Phaser.Scene {
         sound.play(LOOP_MARKER);
       }
       channel.level = easeLevel(channel.level, soundLevel(data, source, listener), rawDelta);
-      sound.setVolume(channel.level.volume);
+      // Um som mono perde 3 dB em cada lado ao passar no centro do `pannerNode`: a raiz de 2 devolve.
+      sound.setVolume(channel.level.volume * (source ? Math.SQRT2 : 1)).setPan(channel.level.pan);
       filter.frequency.value = channel.level.cutoff;
     }
+  }
+
+  playEffect(key: EffectKey): void {
+    this.playOnce(key, (sound) => sound.play());
+  }
+
+  playFootstep({ slice, volume }: Footstep): void {
+    this.playOnce(FOOTSTEPS.key, (sound) => sound.play(String(slice), { volume }));
+  }
+
+  /** Se a música do violino está na pausa entre uma volta e outra. */
+  get isViolinPaused(): boolean {
+    const violin = this.channels.find(({ data }) => data.key === VIOLIN_KEY)?.sound;
+    // `seek` conta a partir do começo da volta.
+    return violin?.isPlaying === true && violin.seek >= VIOLIN_MUSIC_SECONDS;
+  }
+
+  /** Relógio de quem toca e dança no palco: segue a música; sem ela, o do jogo. */
+  get danceMs(): number {
+    const stage = this.channels.find(({ data }) => data.key === STAGE_KEY)?.sound;
+    return stage?.isPlaying === true ? danceClock(stage.seek, STAGE_BEATS) : this.time.now;
   }
 
   getState(): DebugSound {
@@ -91,7 +146,32 @@ export class SoundScene extends Phaser.Scene {
         isPlaying: sound.isPlaying,
         ...level,
       })),
+      played: { ...this.played },
     };
+  }
+
+  /** Cada som entra quando chega, sem esperar os outros. */
+  private loadSound({ key, path }: { key: string; path: string }, onReady: () => void): void {
+    this.load.once(`filecomplete-audio-${key}`, onReady);
+    this.load.audio(key, path);
+  }
+
+  /** O que ainda não chegou só não toca. */
+  private playOnce(key: string, play: (sound: Phaser.Sound.WebAudioSound) => void): void {
+    const sound = this.oneShots.get(key);
+    if (sound && !this.sound.gameLostFocus) {
+      play(sound);
+      this.played[key] = (this.played[key] ?? 0) + 1;
+    }
+  }
+
+  /** O `setMute` do Phaser corta a onda no meio, e isso estala. */
+  private easeMute(): void {
+    if (this.sound instanceof Phaser.Sound.WebAudioSoundManager) {
+      const { context, masterMuteNode } = this.sound;
+      const volume = this.isMuted ? 0 : 1;
+      masterMuteNode.gain.setTargetAtTime(volume, context.currentTime, MUTE_EASE_S);
+    }
   }
 
   /** De onde se ouve agora; `null` na tela inicial, que não tem som. */
@@ -106,7 +186,28 @@ export class SoundScene extends Phaser.Scene {
   }
 }
 
-/** Som já em condição de tocar, em silêncio, com o filtro entre o volume dele e a saída. */
+/** Entre todos os sons e a saída. Abaixo do limiar, nada muda de volume. */
+function addLimiter({ context, masterVolumeNode }: Phaser.Sound.WebAudioSoundManager): void {
+  const limiter = new DynamicsCompressorNode(context, LIMITER);
+  // Pela norma do Web Audio, o compressor devolve 0,6 da redução que faria em 0 dB; aqui ela é desfeita.
+  const reduction = LIMITER.threshold * (1 - 1 / LIMITER.ratio);
+  const level = new GainNode(context, { gain: 10 ** ((reduction * 0.6) / 20) });
+  masterVolumeNode.disconnect();
+  masterVolumeNode.connect(limiter).connect(level).connect(context.destination);
+}
+
+/** Vai direto à saída, sem direção: o `pannerNode` tiraria 3 dB. */
+function addOneShot(
+  manager: Phaser.Sound.WebAudioSoundManager,
+  key: string,
+): Phaser.Sound.WebAudioSound {
+  const sound = manager.add(key);
+  sound.volumeNode.disconnect();
+  sound.volumeNode.connect(manager.destination);
+  return sound;
+}
+
+/** Som já em condição de tocar, em silêncio, com o filtro entre o volume e o lado de onde ele vem. */
 function openChannel(
   manager: Phaser.Sound.WebAudioSoundManager,
   data: SoundData,
@@ -117,12 +218,21 @@ function openChannel(
   const filter = context.createBiquadFilter();
   sound.volumeNode.disconnect();
   sound.volumeNode.connect(filter);
-  filter.connect(destination);
+  const { pannerNode } = sound;
+  if (source && pannerNode) {
+    // O Phaser deixa outro nó, estéreo, ligado aqui: sem fixar em mono, o volume mudaria em 3 dB.
+    pannerNode.channelCount = 1;
+    pannerNode.channelCountMode = 'explicit';
+    filter.connect(pannerNode);
+  } else {
+    // Sem direção, a gravação segue em estéreo.
+    filter.connect(destination);
+  }
   sound.addMarker({
     name: LOOP_MARKER,
     start: LOOP_START,
     duration: data.loopSeconds,
     config: { loop: true, volume: 0 },
   });
-  return { data, source, sound, filter, level: { volume: 0, cutoff: START_CUTOFF } };
+  return { data, source, sound, filter, level: { volume: 0, cutoff: START_CUTOFF, pan: 0 } };
 }

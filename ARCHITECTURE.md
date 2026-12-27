@@ -40,6 +40,8 @@ src/systems/talk.ts     regras da conversa e do "Oi!", sem Phaser
 src/systems/extras.ts   regras dos figurantes, sem Phaser
 src/systems/telescope.ts, postcard.ts, calls.ts  regras das novidades da Etapa 7, sem Phaser
 src/systems/walk.ts     regras do movimento, sem Phaser (ver docs/sistemas/movimento.md)
+src/systems/danceClock.ts relógio de quem dança e toca, pelas batidas da música, sem Phaser
+src/systems/footsteps.ts  quando soa um passo da Del e qual, sem Phaser
 src/systems/collision.ts  colisão dos pés com os retângulos do mapa, sem Phaser
 src/systems/mapObjects.ts  leitura dos objetos do mapa, sem Phaser
 src/systems/cameraFrame.ts  o que a câmera mostra, sem Phaser (ver docs/sistemas/camera.md)
@@ -128,6 +130,8 @@ createPostcardKey(scene: Phaser.Scene): void
 | Paleta em `#rrggbb` com `hexToNumber` | Textos do Phaser pedem CSS e formas pedem número. |
 | `@types/node` instalado | Os arquivos de configuração e de teste rodam em Node e passam pela mesma checagem de tipos. |
 | Som do próprio Phaser, sem Howler; sem banco de dados | Aprovado na Etapa 1. |
+| Limitador na saída, com o ganho automático do compressor desfeito | Junto ao palco a mistura quase não tinha folga. Abaixo de -3 dB nada muda de volume. |
+| O carro, a Del, o violinista, o palco, a conversa e o postal falam direto com a SoundScene | O som sai no mesmo quadro do desenho, sem relógio à parte. |
 | Os sons ficam em uma cena própria, sempre ativa | A música não recomeça quando a abertura dá lugar ao jogo, e os arquivos carregam sem segurar o começo. |
 
 ## Depuração
@@ -137,7 +141,7 @@ Funciona também na versão de produção, só com o parâmetro na URL.
 - `?debug=nomes` faz o mesmo, escreve os nomes dos lugares no mapa e pula a abertura.
 - `?debug=sem-abertura` faz o mesmo e pula só a abertura.
 - `call`, em `window.__HAPPYDEL__`: chamada de barraca na tela agora.
-- `sound`, em `window.__HAPPYDEL__`: som desligado ou não, e volume e filtro de cada som. A SoundScene não aparece em `activeScenes`.
+- `sound`, em `window.__HAPPYDEL__`: som desligado ou não; volume, filtro e lado (`pan`) de cada som; e `played`, quantas vezes cada som de uma vez só já tocou. A SoundScene não aparece em `activeScenes`.
 - `opening`, em `window.__HAPPYDEL__`: carro, Del, fala e câmera; `null` fora da abertura.
 
 ## Luz

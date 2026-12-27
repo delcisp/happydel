@@ -1,7 +1,9 @@
 import type Phaser from 'phaser';
 import { BAND_SHEET } from '../config/assets';
+import { SCENE_KEYS } from '../config/sceneKeys';
 import { BAND, bandFrame } from '../systems/band';
 import { findPoint, type NamedPoint } from '../systems/mapObjects';
+import type { SoundScene } from './SoundScene';
 
 /** Rosa e âmbar dos refletores sobre a roupa e a pele. */
 const STAGE_LIGHT = 0xffe2d6;
@@ -33,8 +35,9 @@ export class WorldBand {
   }
 
   update(): void {
+    const { danceMs } = this.scene.scene.get<SoundScene>(SCENE_KEYS.sound);
     this.musicians.forEach((musician, row) => {
-      musician.setFrame(bandFrame(row, this.scene.time.now));
+      musician.setFrame(bandFrame(row, danceMs));
     });
   }
 }

@@ -3,6 +3,7 @@ import { LARGO_BACKGROUND, LARGO_MAP } from '../config/assets';
 import { CLOSE_VISTAS } from '../config/camera';
 import { DEBUG_LABELS } from '../config/debug';
 import { SCENE_KEYS } from '../config/sceneKeys';
+import { VIEW_LISTENER } from '../config/telescope';
 import { VENDOR_CALLS } from '../data/calls';
 import { Del, DEL_HALF_WIDTH, DEL_HEIGHT } from '../entities/Del';
 import type { StallOwner } from '../entities/StallOwner';
@@ -209,7 +210,8 @@ export class WorldScene extends Phaser.Scene {
 
   /** De onde se ouvem os sons do Largo. */
   get listener(): Listener {
-    return { x: this.del.x, y: this.del.y, place: 'largo' };
+    const { x, y } = this.telescope.isOpen ? VIEW_LISTENER : this.del;
+    return { x, y, place: 'largo' };
   }
 
   getPlayer(): DebugPlayer {

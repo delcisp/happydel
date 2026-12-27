@@ -1,6 +1,8 @@
 import type Phaser from 'phaser';
 import { VIOLINIST_SHEET } from '../config/assets';
 import { VIOLIN_FRAMES, VIOLIN_FRAME_MS } from '../config/extras';
+import { SCENE_KEYS } from '../config/sceneKeys';
+import type { SoundScene } from '../scenes/SoundScene';
 import { feetBodyAt, type Point, type Rect } from '../systems/collision';
 import { Character } from './Character';
 
@@ -19,7 +21,9 @@ export class Violinist extends Character {
     return feetBodyAt(this);
   }
 
+  /** Na pausa da música, o arco para. */
   play(timeMs: number): void {
-    this.sprite.setFrame(Math.floor(timeMs / VIOLIN_FRAME_MS) % VIOLIN_FRAMES);
+    const { isViolinPaused } = this.scene.scene.get<SoundScene>(SCENE_KEYS.sound);
+    this.sprite.setFrame(isViolinPaused ? 0 : Math.floor(timeMs / VIOLIN_FRAME_MS) % VIOLIN_FRAMES);
   }
 }

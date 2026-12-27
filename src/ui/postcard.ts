@@ -9,6 +9,7 @@ import {
   POSTCARD_WINDOW,
 } from '../config/postcard';
 import { SCENE_KEYS } from '../config/sceneKeys';
+import type { SoundScene } from '../scenes/SoundScene';
 import type { WorldScene } from '../scenes/WorldScene';
 import type { PostcardShot } from '../systems/postcard';
 import { addPixelText, PIXEL_TEXT_CAP_HEIGHT, PIXEL_TEXT_CAP_TOP } from './pixelFont';
@@ -36,6 +37,7 @@ export function createPostcardKey(scene: Phaser.Scene): void {
       return;
     }
     isBusy = true;
+    scene.scene.get<SoundScene>(SCENE_KEYS.sound).playEffect('postal');
     if (telescope.isOpen) {
       const view = addTheatreView(scene);
       paintPostcard(scene, { objects: view, frame: POSTCARD_WINDOW, zoom: POSTCARD_SCALE });

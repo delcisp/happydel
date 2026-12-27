@@ -1,9 +1,11 @@
 import type Phaser from 'phaser';
+import { SCENE_KEYS } from '../config/sceneKeys';
 import { Extra } from '../entities/Extra';
 import type { Point, Rect } from '../systems/collision';
 import { isInView, readExtras } from '../systems/extras';
 import { lightAt, type LightMap } from '../systems/light';
 import type { MapObject } from '../systems/mapObjects';
+import type { SoundScene } from './SoundScene';
 
 /** Os figurantes do Largo. Só quem aparece na câmera é animado e desenhado. */
 export class WorldExtras {
@@ -23,12 +25,13 @@ export class WorldExtras {
 
   /** Chamar depois do passo da Del e da câmera. */
   update(elapsedMs: number, del: Point, view: Rect): void {
+    const { danceMs } = this.scene.scene.get<SoundScene>(SCENE_KEYS.sound);
     for (const extra of this.extras) {
       extra.step(del, elapsedMs);
       const isVisible = isInView(extra, view);
       extra.setVisible(isVisible);
       if (isVisible) {
-        extra.animate(this.scene.time.now);
+        extra.animate(this.scene.time.now, danceMs);
         if (extra.strolls) {
           this.light(extra);
         }

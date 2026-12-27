@@ -1,5 +1,8 @@
 import type Phaser from 'phaser';
 import { DEL_SHEET } from '../config/assets';
+import { SCENE_KEYS } from '../config/sceneKeys';
+import type { SoundScene } from '../scenes/SoundScene';
+import { NO_FOOTSTEPS, stepFootsteps } from '../systems/footsteps';
 import {
   sheetFrame,
   stepWalk,
@@ -18,6 +21,7 @@ export const DEL_HALF_WIDTH = 14;
 /** A Del no mundo, sempre desenhada em pixel inteiro. */
 export class Del extends Character {
   private walk: WalkState;
+  private footsteps = NO_FOOTSTEPS;
 
   constructor(scene: Phaser.Scene, x: number, y: number) {
     const walk: WalkState = { x, y, direction: 'down', isWalking: false, walkedPx: 0, idleMs: 0 };
@@ -43,5 +47,11 @@ export class Del extends Character {
     // A fração fica em `walk`; desenhar em pixel inteiro evita tremor em relação à câmera.
     this.setPosition(Math.round(this.walk.x), Math.round(this.walk.y)).setDepth(this.walk.y);
     this.sprite.setFrame(sheetFrame(this.walk));
+
+    const { last } = this.footsteps;
+    this.footsteps = stepFootsteps(this.footsteps, this.walk.walkedPx, elapsedMs, Math.random);
+    if (this.footsteps.last && this.footsteps.last !== last) {
+      this.scene.scene.get<SoundScene>(SCENE_KEYS.sound).playFootstep(this.footsteps.last);
+    }
   }
 }
