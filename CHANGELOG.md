@@ -3,7 +3,7 @@
 ## Etapa 7: sons com direção, carro e passos (em revisão)
 - Palco, violino e churrasqueira vêm do lado em que estão, e o show cresce ao longo do caminho até o palco.
 - O carro da abertura tem som: motor na rua e por dentro, porta e partida.
-- Passos da Del. A gravação é provisória, até a Delciane escolher.
+- Passos da Del: tênis em piso frio, escolhido pela Delciane em 26/12/2026.
 - O público e a banda se mexem no compasso do Corta-Jaca.
 - Na janela do carro, a praça se ouve mais, e a Del de costas saiu: aparece só a vista.
 - Com o telescópio aberto, o violino toca ao fundo.

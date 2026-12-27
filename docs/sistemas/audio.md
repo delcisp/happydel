@@ -71,7 +71,7 @@ O `preparar.py` espera os originais com os nomes `carro-rua.mp3` (628547), `carr
 | `churrasqueira.mp3` | [YleArkisto, Freesound 272360](https://freesound.org/people/YleArkisto/sounds/272360/), cortada e nivelada | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): **precisa de crédito** |
 | `carro-chega.mp3`, `carro-porta-fecha.mp3`, `carro-sai.mp3` | [MixMessiah, Freesound 628547](https://freesound.org/people/MixMessiah/sounds/628547/), carro por fora, cortada | CC0, conferida na página em 26/12/2026 |
 | `carro-dentro.mp3`, `carro-porta-abre.mp3` | [buddhafish, Freesound 327715](https://freesound.org/people/buddhafish/sounds/327715/), carro por dentro, cortada | CC0, conferida na página em 26/12/2026 |
-| `passos.mp3` | [SpliceSound, Freesound 170506](https://freesound.org/people/SpliceSound/sounds/170506/), tênis em piso frio, oito passos escolhidos e nivelados. Provisório até a Delciane escolher | CC0, conferida na página em 26/12/2026 |
+| `passos.mp3` | [SpliceSound, Freesound 170506](https://freesound.org/people/SpliceSound/sounds/170506/), tênis em piso frio, oito passos escolhidos e nivelados. Escolhido pela Delciane em 26/12/2026 | CC0, conferida na página em 26/12/2026 |
 | `conversa.mp3` | Feito no `preparar.py`: duas notas de onda triangular, 660 e 880 Hz | Próprio do jogo |
 | `postal.mp3` | [jdaniel1999, Freesound 376205](https://freesound.org/people/jdaniel1999/sounds/376205/), botão de câmera, cortada | CC0, conferida na página em 26/12/2026 |
 
