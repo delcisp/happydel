@@ -249,6 +249,14 @@ Nenhum bug impede o uso. BUG-01, BUG-03 e BUG-04 foram corrigidos e têm teste a
 - **Causa:** o primeiro quadro contava o tempo de montar a cena.
 - **Correção:** a cena começa a contar no quadro seguinte.
 
+## BUG-33: em celular 16:9, a conversa fechava ao soltar o botão E (corrigido)
+- **Gravidade:** alta. Achado pelo teste independente antes de sair da branch.
+- **Passos:** em 667 x 375, tocar no E em frente ao Marcos e soltar.
+- **Causa:** o navegador manda um clique de mouse depois do toque; o botão já sumiu, e o clique caía na caixa.
+- **Correção:** os botões cancelam esse clique. Teste automático em `touch.spec.ts`.
+
 ## Limites conhecidos
+- Guarda-sóis e o monumento ainda podem cobrir boa parte da Del. Só as árvores ficam transparentes.
+- O painel "Controles" mostra só as teclas do teclado, também no celular.
 - No WebKitGTK, motor parecido com o do Safari, os pixels saem borrados: ele ignora `image-rendering: pixelated` em canvas WebGL. Falta ver em um Mac e em um iPhone de verdade.
 - Quem aperta Enter no instante em que o título aparece pode não ouvir o carro chegando: o som ainda está carregando.

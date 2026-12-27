@@ -52,7 +52,12 @@ export function createTouchControls(scene: Phaser.Scene): void {
   const world = scene.scene.get<WorldScene>(SCENE_KEYS.world);
   const root = document.createElement('div');
   root.id = 'toque';
-  root.addEventListener('contextmenu', (event) => event.preventDefault());
+  // Sem isto, ao soltar o dedo o navegador ainda manda um clique de mouse no mesmo ponto. O botão E
+  // já sumiu nessa hora, e o clique cairia na caixa de conversa e a fecharia (BUG-33). Começo e fim
+  // vão juntos: o Phaser ignora toque cancelado e, só sem o fim, acharia o dedo ainda na tela.
+  for (const type of ['contextmenu', 'touchstart', 'touchend'] as const) {
+    root.addEventListener(type, (event) => event.preventDefault());
+  }
 
   const pad = createPad();
   root.append(pad.element, ...BUTTONS.map(createButton));

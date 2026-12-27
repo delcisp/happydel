@@ -1,6 +1,6 @@
 # Interface
 
-Estado: Etapa 8. A tela inicial foi aprovada pela Delciane em 24/12/2026. Os botões de toque estão em revisão. O que vale para as próximas etapas é a fonte, as placas e a direção visual.
+Estado: Etapa 8. A tela inicial foi aprovada pela Delciane em 24/12/2026. Os botões de toque foram aprovados em 27/12/2026. O que vale para as próximas etapas é a fonte, as placas e a direção visual.
 
 ## Direção visual
 - **Placas vinho e molduras finas**, como na ficha aprovada da Del: a placa do título fica por cima da borda da moldura.

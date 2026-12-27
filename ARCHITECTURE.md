@@ -1,6 +1,6 @@
 # Arquitetura
 
-Estado: Etapa 7 (ambientação do Largo). Tudo o que está em "Estrutura" já existe; o que falta está em "Planejado".
+Estado: Etapa 8 (qualidade). Tudo o que está em "Estrutura" já existe; o que falta está em "Planejado".
 
 ## Tecnologia
 | Item | Versão |
@@ -23,6 +23,7 @@ src/config/camera.ts    tempo e folgas da câmera afastada
 src/config/palette.ts   cores de ASSET_CATALOG.md
 src/config/assets.ts    folhas de quadros e arquivos do mapa a carregar
 src/config/walk.ts      velocidade, ritmo do passo, teto de tempo por quadro e corpo dos pés
+src/config/props.ts     transparência da árvore que esconde a Del
 src/config/talk.ts      distâncias da conversa e do "Oi!", tempo do balão
 src/config/extras.ts    ritmo, velocidade e distâncias dos figurantes
 src/config/telescope.ts, postcard.ts, calls.ts  novidades da Etapa 7 (ver docs/sistemas/novidades.md)
@@ -36,6 +37,7 @@ src/scenes/worldExtras.ts  figurantes do mapa (ver docs/sistemas/figurantes.md)
 src/scenes/worldTelescope.ts  telescópio e a vista que ele abre
 src/data/npcs.ts        os oito NPCs e as falas aprovadas
 src/data/calls.ts       chamadas das barracas; falas aprovadas e os donos da folha `donos-sheet.png`
+src/systems/touchPad.ts lado do direcional em que está o dedo
 src/systems/talk.ts     regras da conversa e do "Oi!", sem Phaser
 src/systems/extras.ts   regras dos figurantes, sem Phaser
 src/systems/telescope.ts, postcard.ts, calls.ts  regras das novidades da Etapa 7, sem Phaser

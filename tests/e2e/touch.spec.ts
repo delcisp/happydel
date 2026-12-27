@@ -65,6 +65,28 @@ test('E abre a conversa, os botões somem e um toque na caixa fecha', async ({ p
   await expect(pad(page)).toBeVisible();
 });
 
+test('em celular 16:9, com o E por cima do canvas, a conversa continua aberta ao soltar', async ({
+  page,
+}) => {
+  const { x, y } = TEST_MAP.start;
+  await page.setViewportSize({ width: 667, height: 375 });
+  await serveTestMap(page, [], undefined, { marcos: { x, y: y + 40 } });
+  await openByTouch(page);
+  const button = await page.getByRole('button', { name: 'Interagir' }).boundingBox();
+  if (!button) {
+    throw new Error('sem botão E');
+  }
+  // O dedo fica no botão até ele sumir, como numa mão de verdade.
+  const finger = await createFinger(page);
+  await finger('touchStart', { x: button.x + button.width / 2, y: button.y + button.height / 2 });
+  const talking = () => page.evaluate(() => window.__HAPPYDEL__?.talk?.conversation?.id ?? null);
+  await expect.poll(talking).toBe('marcos');
+  await expect(page.locator('#toque')).toBeHidden();
+  await finger('touchEnd');
+  await page.waitForTimeout(500);
+  expect(await talking()).toBe('marcos');
+});
+
 test('o botão de som desliga e liga', async ({ page }) => {
   await openByTouch(page);
   const isMuted = () => page.evaluate(() => window.__HAPPYDEL__?.sound?.isMuted);

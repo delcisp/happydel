@@ -31,7 +31,7 @@ import type { DebugCamera, DebugExtra, DebugPlayer } from '../types/debug';
 import { addMapLabels } from '../ui/mapLabels';
 import { setCanvasDetail } from './canvasSize';
 import { readLightMap } from './lightMap';
-import { addMapProps, revealBehindProps, type MapProp } from './mapProps';
+import { addMapProps, revealBehindTrees, type MapProp } from './mapProps';
 import { canvasScale } from './screenCamera';
 import { addStallOwners } from './stallOwners';
 import { WorldBand } from './worldBand';
@@ -145,7 +145,7 @@ export class WorldScene extends Phaser.Scene {
     // Na vista a Del fica no pé da tela, onde a caixa de conversa a cobriria: a câmera se aproxima.
     this.vistaProgress = stepVista(this.vistaProgress, this.isInVista && !isTalking, rawDelta);
     this.placeCamera();
-    revealBehindProps(this.props, this.delFigure(), rawDelta);
+    revealBehindTrees(this.props, this.delFigure(), rawDelta);
     this.crowd.update(rawDelta, this.del, this.cameraFrame);
     this.band.update();
     this.violinist.play(this.time.now);
