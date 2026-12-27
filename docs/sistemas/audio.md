@@ -1,6 +1,6 @@
 # Sons do Largo
 
-Estado: sons do Largo aprovados em 26/12/2026, com o merge do PR 15. Direção, carro e passos em revisão. A Delciane escolheu em 24/12/2026 a gravação antiga do Corta-Jaca, a rua para o fundo da praça (o som mais baixo de todos) e a churrasqueira bem baixa. No violino ela escolheu o Minueto de Boccherini. O Corta-Jaca fica instrumental por enquanto, por decisão dela em 24/12/2026: a voz entra depois.
+Estado: sons do Largo aprovados em 26/12/2026, com o merge do PR 15. Direção, carro e passos aprovados no mesmo dia, com o merge do PR 17. A Delciane escolheu em 24/12/2026 a gravação antiga do Corta-Jaca, a rua para o fundo da praça (o som mais baixo de todos) e a churrasqueira bem baixa. No violino ela escolheu o Minueto de Boccherini. O Corta-Jaca fica instrumental por enquanto, por decisão dela em 24/12/2026: a voz entra depois.
 
 ## O que se ouve
 | Onde | O quê |

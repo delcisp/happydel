@@ -47,6 +47,11 @@ describe('computeZoom', () => {
     expect(GAME_HEIGHT * zoom).toBeLessThanOrEqual(height + 1e-6);
   });
 
+  it('em celular deitado, ocupa a altura toda', () => {
+    expect(computeZoom(844, 340, 3, true)).toBeCloseTo(340 / GAME_HEIGHT);
+    expect(computeZoom(800, 390, 2, true)).toBeCloseTo(390 / GAME_HEIGHT);
+  });
+
   it('1097,14 px em 175% preenche 1920 px, apesar do arredondamento (BUG-01)', () => {
     expect(computeZoom(1097.142822, 617.142822, 1.75) * 1.75).toBeCloseTo(4, 3);
   });

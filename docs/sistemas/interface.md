@@ -1,6 +1,6 @@
 # Interface
 
-Estado: Etapa 5. A tela inicial foi aprovada pela Delciane em 24/12/2026. O painel da etapa é técnico, não arte final. O que vale para as próximas etapas é a fonte, as placas e a direção visual.
+Estado: Etapa 8. A tela inicial foi aprovada pela Delciane em 24/12/2026. Os botões de toque estão em revisão. O que vale para as próximas etapas é a fonte, as placas e a direção visual.
 
 ## Direção visual
 - **Placas vinho e molduras finas**, como na ficha aprovada da Del: a placa do título fica por cima da borda da moldura.
@@ -18,7 +18,8 @@ Estado: Etapa 5. A tela inicial foi aprovada pela Delciane em 24/12/2026. O pain
 | `controlsPanel.ts` | Painel de controles da tela inicial: C abre e fecha; Enter, Esc e clique fecham |
 | `soundIcon.ts` | Alto-falante do canto (ver `audio.md`) |
 | `privacyLink.ts` | "Privacidade" na tela de título: abre `public/privacidade.html` em outra aba, por clique ou tecla P |
-| `testHud.ts` | Painel com a etapa e as teclas |
+| `keysHint.ts` | Teclas de andar, só até a Del dar os primeiros passos; não aparece em tela de toque |
+| `touchControls.ts` | Direcional, E, postal e som para tela de toque (ver "Celular") |
 | `talkOverlay.ts` | Indicador da tecla E, balões "Oi!" e abertura da caixa (ver `conversas.md`) |
 | `balloon.ts` | Balão creme do "Oi!" e das chamadas |
 | `callOverlay.ts`, `telescopeView.ts`, `postcard.ts` | Ver `novidades.md` |
@@ -38,7 +39,12 @@ addPixelText(scene, x, y, 'É aqui?', PALETTE.whiteLight).setMaxWidth(400);
 - **Caractere fora da lista não aparece**, sem aviso. Para incluir, desenhe em `GLYPH_SHEETS` ou combine em `ACCENTED`.
 - Todas as falas já aprovadas em `GAME_DESIGN.md` foram conferidas: nenhuma usa caractere que falte.
 
-## Painel da etapa
+## Câmera da interface
 A `UIScene` tem câmera própria (`useScreenCamera`): a interface é sempre desenhada em 480 × 270 e não muda quando a câmera do mapa se afasta.
 
-O painel é uma faixa no alto à esquerda. Quando a Del chega perto dele, nos cantos do mundo, o painel passa para baixo, e vice-versa. Assim nunca cobre a Del. Ele some durante as conversas. Por isso `testHud.ts` lê a posição na `WorldScene`; é provisório, para as entregas de teste.
+## Celular
+Pedido da Delciane em 27/12/2026. Joga-se com o celular deitado; em pé, aparece "Vire o celular de lado para jogar."
+- Os botões aparecem em aparelho de toque, ou depois do primeiro toque na tela, e somem com o teclado ou o mouse. O desenho fica no CSS de `index.html`.
+- O dedo pode deslizar de um lado para outro do direcional sem soltar.
+- Na conversa os botões somem: um toque na caixa encerra, e um toque na escolha responde.
+- Com o telescópio aberto ficam só E, postal e som.

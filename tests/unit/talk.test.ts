@@ -41,6 +41,13 @@ describe('nearestTalker', () => {
     expect(nearestTalker(FEET, 'up', [near, ahead])).toBe(near);
   });
 
+  it('quem está à frente vale mesmo um pouco mais longe que alguém ao lado', () => {
+    const beside = talker('ao lado', FEET.x + 40);
+    const ahead = { ...talker('à frente', FEET.x), y: FEET.y - TALK_DISTANCE - 15 };
+    expect(nearestTalker(FEET, 'up', [beside, ahead])).toBe(ahead);
+    expect(nearestTalker(FEET, 'down', [ahead])).toBeNull();
+  });
+
   it('ignora quem não tem fala, mesmo mais perto', () => {
     const near = talker('com fala', 130);
     expect(nearestTalker(FEET, 'down', [silent(105), near])).toBe(near);

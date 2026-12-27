@@ -2,7 +2,7 @@
 
 BUG-01, BUG-02 e BUG-04: verificação da Etapa 2, em 23/12/2026. BUG-03, BUG-05 e BUG-06: Etapa 3, em 24/12/2026. BUG-07 a BUG-09: planta em blocos da Etapa 4, em 24/12/2026. BUG-10 a BUG-12: arte do mapa da Etapa 4, em 24/12/2026. Tudo na versão de produção (`npm run preview`), Chromium 159 sem janela, Linux.
 
-Nenhum bug impede o uso. BUG-01, BUG-03 e BUG-04 foram corrigidos e têm teste automático; falta confirmar o BUG-01 em um monitor real e o BUG-04 em um Mac. O BUG-02 continua aberto e só afeta computador sem WebGL. BUG-05 e BUG-06 foram corrigidos. BUG-07 a BUG-09 foram corrigidos. BUG-10 a BUG-12 estão abertos.
+Nenhum bug impede o uso. BUG-01, BUG-03 e BUG-04 foram corrigidos e têm teste automático; falta confirmar o BUG-01 em um monitor real e o BUG-04 em um Mac. Todos os outros também foram corrigidos; o BUG-12 e o BUG-02, na Etapa 8, em 27/12/2026.
 
 ## BUG-01: em tela cheia com escala de 175%, o jogo fica um tamanho menor do que caberia (corrigido)
 - **Gravidade:** baixa (visual).
@@ -13,12 +13,13 @@ Nenhum bug impede o uso. BUG-01, BUG-03 e BUG-04 foram corrigidos e têm teste a
 - **Como foi visto:** janela simulada com um `iframe` de largura fracionária. Falta confirmar em um monitor real.
 - **Relacionado:** com zoom de 110%, cerca de 1,7% dos pixels do jogo saem com um pixel físico a mais ou a menos. As cores continuam certas, sem borrão.
 
-## BUG-02: sem WebGL, o texto das teclas fica ilegível
+## BUG-02: sem WebGL, o texto das teclas fica ilegível (corrigido)
 - **Gravidade:** baixa (só em computador ou navegador sem WebGL).
 - **Passos:** abrir o jogo com o WebGL indisponível (simulado, fazendo `getContext('webgl')` devolver `null`).
 - **Esperado:** "Enter" em vinho sobre a tecla creme.
 - **Obtido:** "Enter" em branco sobre creme, quase invisível. O resto do título aparece, com todos os textos em branco puro.
 - **Causa:** a cor da fonte vem de `setTint`, que não tem efeito no modo Canvas do Phaser.
+- **Correção:** cada cor tem a própria fonte, já pintada. Atingia também a escolha marcada nas conversas e o rodapé do postal.
 
 ## BUG-03: abaixo de uns 15 quadros por segundo, o movimento ficava mais lento (corrigido na Etapa 3)
 - **Gravidade:** baixa.
@@ -98,12 +99,13 @@ Nenhum bug impede o uso. BUG-01, BUG-03 e BUG-04 foram corrigidos e têm teste a
 - **Esperado:** um topo desenhado. O remate depende da Delciane, mas a coluna precisa de um fim.
 - **Obtido:** o fuste acaba em linha reta, sem contorno nem capitel, na mesma altura da borda do piso redondo. Parece um caminho no chão ou uma imagem cortada.
 
-## BUG-12: a Del some inteira atrás do palco (aberto)
+## BUG-12: a Del some inteira atrás do palco (corrigido)
 - **Gravidade:** baixa (visual).
 - **Atualização em 24/12/2026:** o palco mudou de lugar. O problema continua logo ao norte dele, agora perto de (-52,5, -1).
 - **Passos:** dar a volta por trás do palco e parar em (-52,5, -1).
 - **Esperado:** dar para saber onde ela está.
 - **Obtido:** ela some por completo em uma faixa de uns 8 por 3 m, a maior do mapa. Também some, em áreas menores, atrás das três árvores grandes, como em (-36,8, 83), e da estátua do monumento, em (-2,6, 72).
+- **Correção:** a faixa atrás do palco ficou fechada, e a cabeça dela sempre aparece. Uma árvore que a esconde inteira fica meio transparente.
 
 ## BUG-13: guarda-sóis dos bares sem mesa à vista, e a Del coberta entre eles (corrigido)
 - **Gravidade:** média (visual).
@@ -175,7 +177,7 @@ Nenhum bug impede o uso. BUG-01, BUG-03 e BUG-04 foram corrigidos e têm teste a
 - **Causa provável:** a árvore de (-37, 84) tem a base mais ao sul que o banco, então é desenhada por cima. O banco em si já ficava escondido antes.
 - **Correção:** ninguém senta mais nesse banco.
 
-## BUG-23: a Del some inteira atrás das cinco barracas novas (aberto) (corrigido)
+## BUG-23: a Del some inteira atrás das cinco barracas novas (corrigido)
 - **Gravidade:** média (visual). Novidades da Etapa 7, em 24/12/2026, como o BUG-24 e o BUG-25.
 - **Passos:** parar encostada atrás do meio de uma barraca: tacacá (1104, 1567), churrasquinho (640, 1887), kikão (544, 1887), cupuaçu (1888, 1935) ou pipoca (1624, 1823), em pixels do mapa.
 - **Esperado:** ver pelo menos a cabeça dela, como atrás da Caipirinha da Boa em (352, 2085).
@@ -183,7 +185,7 @@ Nenhum bug impede o uso. BUG-01, BUG-03 e BUG-04 foram corrigidos e têm teste a
 - **Causa provável:** a parede da barraca acaba uns 48 px acima do ponto dela, e o desenho é mais alto que isso mais os 46 px da Del.
 - **Correção:** as barracas novas fecham também os 2 m de trás. A cabeça da Del sempre aparece.
 
-## BUG-24: o postal corta a ponta da cúpula do Teatro (aberto) (corrigido)
+## BUG-24: o postal corta a ponta da cúpula do Teatro (corrigido)
 - **Gravidade:** média (visual).
 - **Passos:** em janela de 1366 × 768 ou 1920 × 1080, ir a (1440, 696), em frente ao Teatro, e apertar P.
 - **Esperado:** o Teatro inteiro, como na tela.
@@ -191,7 +193,7 @@ Nenhum bug impede o uso. BUG-01, BUG-03 e BUG-04 foram corrigidos e têm teste a
 - **Causa provável:** a vista nova tem 640 px de largura, então `postcardShot` usa zoom 3, e a janela da foto mostra só 304 px de altura do mapa, contra 360 da tela.
 - **Correção:** o postal passou a 2400 × 1350, com 380 px de altura do mapa na frente do Teatro.
 
-## BUG-25: a barraca chama, mas a fala não aparece se ela está no alto da tela (aberto) (corrigido)
+## BUG-25: a barraca chama, mas a fala não aparece se ela está no alto da tela (corrigido)
 - **Gravidade:** baixa.
 - **Passos:** ficar em (1104, 1705) por 10 s, com a barraca de tacacá cortada pelo alto da tela.
 - **Esperado:** ler a fala, ou a barraca não chamar.
@@ -222,3 +224,31 @@ Nenhum bug impede o uso. BUG-01, BUG-03 e BUG-04 foram corrigidos e têm teste a
 - **Obtido:** os clientes olham para uma barraca vazia. Na passagem para o jogo, o alto do cabelo dela surge no pé da tela.
 - **Causa provável:** a `OpeningScene` cria os figurantes, mas não os donos das barracas.
 - **Correção:** a abertura também cria os donos das barracas (`stallOwners.ts`).
+
+## BUG-29: sem WebGL, a abertura parava para sempre com o carro na rua (corrigido)
+- **Gravidade:** alta para quem cair nela; pouca gente. Etapa 8, em 27/12/2026, como o BUG-30 ao BUG-32. Reproduzido no Chromium e no Firefox.
+- **Passos:** abrir em um navegador sem WebGL e apertar Enter.
+- **Esperado:** a abertura segue.
+- **Obtido:** erro em `OpeningUIScene.fade`, e a cena não anda mais.
+- **Causa:** sem WebGL o Phaser não cria a câmera do filtro.
+- **Correção:** nesse caso a dissolução usa o próprio desenho. Teste automático em `opening.spec.ts`.
+
+## BUG-30: a Del pisava na caixa do violino (corrigido)
+- **Gravidade:** baixa (visual).
+- **Passos:** andar para cima a partir de (1717, 1270).
+- **Correção:** a caixa tem colisão.
+
+## BUG-31: um passo atrás da mesa dos amigos, a tecla E escolhia o Wesley (corrigido)
+- **Gravidade:** baixa. Resto do BUG-15.
+- **Passos:** parar em (296, 1970), olhando para cima, e apertar E.
+- **Esperado:** Beatriz Lorena.
+- **Correção:** quem está para onde a Del olha vale até 76 px; os outros, até 56.
+
+## BUG-32: em computador lento, a abertura começava com o carro já andando na tela (corrigido)
+- **Gravidade:** muito baixa. Deixava instável o teste "começa fora da tela".
+- **Causa:** o primeiro quadro contava o tempo de montar a cena.
+- **Correção:** a cena começa a contar no quadro seguinte.
+
+## Limites conhecidos
+- No WebKitGTK, motor parecido com o do Safari, os pixels saem borrados: ele ignora `image-rendering: pixelated` em canvas WebGL. Falta ver em um Mac e em um iPhone de verdade.
+- Quem aperta Enter no instante em que o título aparece pode não ouvir o carro chegando: o som ainda está carregando.

@@ -79,6 +79,7 @@ export class OpeningScene extends Phaser.Scene {
   private lightMap!: LightMap;
   private mapSize!: Size;
   private script!: Script;
+  private hasStarted = false;
 
   private frame!: Rect;
   private cameraFrom!: Rect;
@@ -124,13 +125,16 @@ export class OpeningScene extends Phaser.Scene {
     this.placeCamera(0);
 
     this.scene.launch(SCENE_KEYS.openingUi);
+    this.hasStarted = false;
     this.script = this.play();
     this.script.next(0);
   }
 
   override update(): void {
     // O mesmo relógio e o mesmo teto do movimento da Del (BUG-03).
-    const elapsedMs = Math.min(this.game.loop.rawDelta, MAX_STEP_MS);
+    // O primeiro quadro traz o tempo gasto para montar a cena, que ninguém viu passar.
+    const elapsedMs = this.hasStarted ? Math.min(this.game.loop.rawDelta, MAX_STEP_MS) : 0;
+    this.hasStarted = true;
     this.script.next(elapsedMs);
     this.car.setLight(lightAt(this.lightMap, this.car.x, this.car.y - CAR_MIDDLE));
     this.del.setLight(lightAt(this.lightMap, this.del.x, this.del.y));

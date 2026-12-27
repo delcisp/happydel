@@ -1,6 +1,13 @@
 # Changelog
 
-## Etapa 7: sons com direção, carro e passos (em revisão)
+## Etapa 8: qualidade (em revisão)
+- Dá para jogar no celular deitado, com direcional e botões E, postal e som.
+- Saiu o aviso "Etapa 7"; as teclas de andar aparecem só até os primeiros passos.
+- A árvore que esconde a Del inteira fica meio transparente, e a faixa atrás do palco ficou fechada.
+- Correções: abertura que parava sem placa de vídeo, letras ilegíveis nesse mesmo caso, caixa do violino sem colisão e tecla E escolhendo o Wesley (BUG-02, BUG-12 e BUG-29 a BUG-32).
+- Testado também no Firefox e no WebKitGTK.
+
+## Etapa 7: sons com direção, carro e passos (aprovada em 26/12/2026)
 - Palco, violino e churrasqueira vêm do lado em que estão, e o show cresce ao longo do caminho até o palco.
 - O carro da abertura tem som: motor na rua e por dentro, porta e partida.
 - Passos da Del: tênis em piso frio, escolhido pela Delciane em 26/12/2026.

@@ -229,6 +229,8 @@ MESAS_MADEIRA = [(-70, 50), (-70, 56), (-70, 73), (-70, 76), (-70, 94), (-70, 97
 # --- Decisões da Delciane --------------------------------------------------------
 # Decisão da Delciane em 24/12/2026: no começo da calçada, com a banda de frente e o público de costas para o Largo
 PALCO = (-57, 0, -48, 6)
+# Atrás do palco, onde o desenho dele esconderia a Del inteira
+PALCO_FUNDOS = (-57, -4, -48, 0)
 AREA_PUBLICO = (-57, 7, -45, 17)
 # Nas laterais, com a frente virada para o Largo, nenhuma dentro dele: decisão da Delciane em 24/12/2026.
 # Lugares escolhidos pela equipe: quatro na Rua José Clemente e três na beira da calçada da Rua 10 de Julho.
@@ -244,7 +246,8 @@ MONUMENTO_BLOCOS = [(-5, 72, 0, 81), (-6, 73, 1, 80), (-7, 74, 2, 79)]
 FRENTE_BACIA = 78.25
 # Luz suave no violinista e em quem assiste (24/12/2026)
 LUZ_VIOLINISTA = (18, 46, 3.6, 2.6)
-ESTOJO = (19.25, 46.125)  # aberto no chão, sem colisão
+ESTOJO = (19.25, 46.125)  # aberto no chão
+ESTOJO_CORPO = (19, 44, 20, 46)  # a Del não pisa nele nem passa entre ele e o muro
 # Refletores no chão, sem colisão (decisão da Delciane em 23/12/2026: mais luzes)
 REFLETORES = [(-6, 80), (0, 80), (-6, 10), (11, 10)]
 REFLETORES_JARDIM = [(-8, 27), (13, 27), (-10.5, 38), (15.5, 38), (2.5, 42)]  # vasos, jardins baixos e nicho
