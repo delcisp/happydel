@@ -50,7 +50,7 @@ export const SOUNDS: readonly SoundData[] = [
     near: { distance: 160, volume: 0.8, cutoff: OPEN_CUTOFF },
     far: { distance: 2000, volume: 0.12, cutoff: 500 },
     // No Teatro quem se ouve é o violino.
-    hushed: { ...THEATRE_GROUNDS, volume: 0.2 },
+    hushed: { ...THEATRE_GROUNDS, volume: 0.14 },
   },
   {
     // Ao fundo em todo o Teatro e mais forte perto do violinista (Delciane, 24/12/2026).

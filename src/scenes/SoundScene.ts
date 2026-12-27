@@ -209,7 +209,16 @@ function openChannel(
   const filter = context.createBiquadFilter();
   sound.volumeNode.disconnect();
   sound.volumeNode.connect(filter);
-  filter.connect(sound.pannerNode ?? destination);
+  const { pannerNode } = sound;
+  if (source && pannerNode) {
+    // O Phaser deixa outro nó, estéreo, ligado aqui: sem fixar em mono, o volume mudaria em 3 dB.
+    pannerNode.channelCount = 1;
+    pannerNode.channelCountMode = 'explicit';
+    filter.connect(pannerNode);
+  } else {
+    // Sem direção, a gravação segue em estéreo.
+    filter.connect(destination);
+  }
   sound.addMarker({
     name: LOOP_MARKER,
     start: LOOP_START,
