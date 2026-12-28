@@ -4,7 +4,7 @@ import { GAME_HEIGHT, GAME_WIDTH } from '../config/display';
 import { hexToNumber, PALETTE } from '../config/palette';
 import type { Conversation } from '../systems/talk';
 import { addPixelText, PIXEL_TEXT_CAP_HEIGHT, PIXEL_TEXT_CAP_TOP } from './pixelFont';
-import { createKeyCap, fillPlate, KEY_CAP_HEIGHT } from './shapes';
+import { addClickZone, createKeyCap, fillPlate, KEY_CAP_HEIGHT } from './shapes';
 
 /** Quadro da folha e a linha em que começa a cabeça de quem fala. */
 export interface Portrait {
@@ -66,7 +66,8 @@ export function createDialogueBox(
       MARGIN + WIDTH - PADDING - key.width,
       TOP + HEIGHT - PADDING - KEY_CAP_HEIGHT,
     );
-    box.add(key.container);
+    // Sem escolhas, um toque em qualquer parte da caixa encerra a conversa.
+    box.add([key.container, addClickZone(scene, MARGIN, TOP, WIDTH, HEIGHT, onChoose)]);
   }
   let x = TEXT_X;
   talk.choices.forEach((choice, index) => {

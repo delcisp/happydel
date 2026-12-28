@@ -13,7 +13,8 @@ let detail: CanvasDetail = 'jogo';
 export function fitCanvas(scale: Phaser.Scale.ScaleManager): void {
   // clientWidth arredonda; em telas com escala de 175% isso custaria um nível de zoom.
   const { width, height } = document.documentElement.getBoundingClientRect();
-  const zoom = computeZoom(width, height, window.devicePixelRatio);
+  const isHandheld = window.matchMedia('(pointer: coarse)').matches;
+  const zoom = computeZoom(width, height, window.devicePixelRatio, isHandheld);
   const canvasScale = {
     jogo: () => 1,
     metade: () => computeCanvasScale(zoom, window.devicePixelRatio),

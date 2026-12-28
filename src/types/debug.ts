@@ -62,6 +62,8 @@ export interface DebugTelescope {
 
 /** Os sons do Largo. */
 export interface DebugSound {
+  /** Se o navegador já deixou ligar o som; `null` sem Web Audio. */
+  readonly contextState: AudioContextState | null;
   readonly isMuted: boolean;
   /** Um por arquivo que carregou, na ordem de chegada. */
   readonly channels: readonly (HeardLevel & {

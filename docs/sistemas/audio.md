@@ -1,6 +1,6 @@
 # Sons do Largo
 
-Estado: sons do Largo aprovados em 26/12/2026, com o merge do PR 15. Direção, carro e passos em revisão. A Delciane escolheu em 24/12/2026 a gravação antiga do Corta-Jaca, a rua para o fundo da praça (o som mais baixo de todos) e a churrasqueira bem baixa. No violino ela escolheu o Minueto de Boccherini. O Corta-Jaca fica instrumental por enquanto, por decisão dela em 24/12/2026: a voz entra depois.
+Estado: sons do Largo aprovados em 26/12/2026, com o merge do PR 15. Direção, carro e passos aprovados no mesmo dia, com o merge do PR 17. A Delciane escolheu em 24/12/2026 a gravação antiga do Corta-Jaca, a rua para o fundo da praça (o som mais baixo de todos) e a churrasqueira bem baixa. No violino ela escolheu o Minueto de Boccherini. O Corta-Jaca fica instrumental por enquanto, por decisão dela em 24/12/2026: a voz entra depois.
 
 ## O que se ouve
 | Onde | O quê |
@@ -26,6 +26,7 @@ O navegador só libera som depois do primeiro clique ou tecla. Quando a janela p
 | `src/systems/soundMix.ts` | A conta do volume e do filtro, sem Phaser |
 | `src/scenes/SoundScene.ts` | Toca os sons por cima de todas as cenas; a música não recomeça quando a abertura acaba |
 | `src/data/stageBeats.ts` | O momento de cada batida do Corta-Jaca |
+| `src/data/violinPulses.ts` | O momento de cada pulso do Minueto |
 | `src/systems/danceClock.ts` | O relógio de quem dança e toca, sem Phaser |
 | `src/ui/soundIcon.ts` | O alto-falante do canto |
 | `assets-src/sons/preparar.py` | Corta, nivela e fecha a volta de cada gravação |
@@ -60,7 +61,7 @@ O `preparar.py` espera os originais com os nomes `carro-rua.mp3` (628547), `carr
 - A tecla M leva uns 30 ms para calar ou soltar o som, para não estalar.
 - Quem dança e a banda seguem as batidas do Corta-Jaca (`stageBeats.ts`): cada batida é um quadro. Se `palco.mp3` mudar, medir as batidas de novo. Sem o som, eles seguem o relógio do jogo.
 - Na janela do carro, `ambient` aumenta só a praça. Com o telescópio aberto, o som é o de `VIEW_LISTENER` (`src/config/telescope.ts`).
-- Na pausa do Minueto (55,5 a 59 s da volta) o violinista para o arco.
+- O arco do violinista segue os pulsos do Minueto (`violinPulses.ts`), dois por tempo, e vira de direção a cada tempo. Na pausa (55 a 59 s da volta) ele para. Se `violino.mp3` mudar, medir de novo.
 
 ## Origem e licença
 | Arquivo | Origem | Licença |
@@ -76,3 +77,6 @@ O `preparar.py` espera os originais com os nomes `carro-rua.mp3` (628547), `carr
 | `postal.mp3` | [jdaniel1999, Freesound 376205](https://freesound.org/people/jdaniel1999/sounds/376205/), botão de câmera, cortada | CC0, conferida na página em 26/12/2026 |
 
 Os originais do Freesound são as prévias em MP3 do site.
+
+## No celular
+O navegador só liga o som depois de um toque. `keepSoundAwake.ts` tenta de novo a cada toque e, no iPhone, pede o modo de mídia, que toca mesmo no silencioso (iOS 17 em diante).

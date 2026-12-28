@@ -1,5 +1,4 @@
 import type Phaser from 'phaser';
-import { hexToNumber } from '../config/palette';
 
 /*
  * Fonte bitmap própria do HappyDel, desenhada aqui.
@@ -228,11 +227,15 @@ function buildGlyphs(): Map<string, Glyph> {
   return glyphs;
 }
 
-/** Monta o atlas e registra a fonte no cache do jogo. Só trabalha na primeira chamada. */
-function ensurePixelFont(scene: Phaser.Scene): void {
+/**
+ * Monta o atlas de uma cor e registra a fonte no cache do jogo. Só trabalha na primeira chamada de
+ * cada cor. A cor vai no desenho, e não por tint, que não funciona sem WebGL (BUG-02).
+ */
+function ensurePixelFont(scene: Phaser.Scene, color: string): string {
   const { bitmapFont } = scene.cache;
-  if (bitmapFont.exists(FONT_KEY)) {
-    return;
+  const fontKey = `${FONT_KEY}-${color}`;
+  if (bitmapFont.exists(fontKey)) {
+    return fontKey;
   }
 
   const glyphs = buildGlyphs();
@@ -250,12 +253,11 @@ function ensurePixelFont(scene: Phaser.Scene): void {
   }
 
   const atlasHeight = cursorY + cellHeight;
-  const texture = scene.textures.createCanvas(FONT_KEY, ATLAS_WIDTH, atlasHeight);
+  const texture = scene.textures.createCanvas(fontKey, ATLAS_WIDTH, atlasHeight);
   if (!texture) {
-    return;
+    throw new Error('Não foi possível montar a fonte do jogo.');
   }
-  // Branco puro: a cor do texto entra depois, por tint.
-  texture.context.fillStyle = '#ffffff';
+  texture.context.fillStyle = color;
 
   const chars: Record<number, Phaser.Types.GameObjects.BitmapText.BitmapFontCharacterData> = {};
   const addChar = (char: string, x: number, y: number, width: number, advance: number): void => {
@@ -288,11 +290,12 @@ function ensurePixelFont(scene: Phaser.Scene): void {
   addChar(' ', 0, 0, 0, SPACE_ADVANCE);
   texture.refresh();
 
-  bitmapFont.add(FONT_KEY, {
-    data: { font: FONT_KEY, size: GLYPH_HEIGHT, lineHeight: LINE_HEIGHT, chars, retroFont: false },
-    texture: FONT_KEY,
+  bitmapFont.add(fontKey, {
+    data: { font: fontKey, size: GLYPH_HEIGHT, lineHeight: LINE_HEIGHT, chars, retroFont: false },
+    texture: fontKey,
     frame: null,
   });
+  return fontKey;
 }
 
 /** Distância do topo do texto até o topo das maiúsculas, para alinhar com molduras. */
@@ -310,6 +313,5 @@ export function addPixelText(
   text: string,
   color: string,
 ): Phaser.GameObjects.BitmapText {
-  ensurePixelFont(scene);
-  return scene.add.bitmapText(x, y, FONT_KEY, text).setTint(hexToNumber(color));
+  return scene.add.bitmapText(x, y, ensurePixelFont(scene, color), text);
 }

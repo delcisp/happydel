@@ -2,7 +2,7 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0f1833" />
     <link rel="icon" href="data:," />
     <title>HappyDel</title>
@@ -26,10 +26,145 @@
         display: block;
         image-rendering: pixelated;
       }
+
+      /* Botões para tela de toque: criados em src/ui/touchControls.ts. */
+      #toque {
+        --tecla: clamp(40px, 13vh, 56px);
+        --borda: max(12px, env(safe-area-inset-left), env(safe-area-inset-right));
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+        opacity: 0.85;
+      }
+
+      #toque[hidden],
+      #toque [hidden] {
+        display: none;
+      }
+
+      #toque .direcional {
+        position: absolute;
+        left: var(--borda);
+        bottom: 16px;
+        width: calc(var(--tecla) * 3);
+        height: calc(var(--tecla) * 3);
+        pointer-events: auto;
+        touch-action: none;
+      }
+
+      #toque .tecla {
+        position: absolute;
+        display: grid;
+        place-items: center;
+        width: var(--tecla);
+        height: var(--tecla);
+        padding: 0;
+        border: 0;
+        background: #f9dec0;
+        box-shadow: inset 0 -5px #c4717a;
+        clip-path: polygon(4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px), 0 4px, 4px 4px);
+        touch-action: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      #toque .tecla svg {
+        width: 46%;
+        max-height: 46%;
+        fill: #6a1d3e;
+        margin-bottom: 5px;
+      }
+
+      #toque button.tecla {
+        pointer-events: auto;
+      }
+
+      #toque button.tecla:active,
+      #toque [data-lado='up'] .up,
+      #toque [data-lado='down'] .down,
+      #toque [data-lado='left'] .left,
+      #toque [data-lado='right'] .right {
+        background: #ffc766;
+      }
+
+      #toque .up {
+        left: var(--tecla);
+      }
+
+      #toque .left {
+        top: var(--tecla);
+      }
+
+      #toque .right {
+        top: var(--tecla);
+        right: 0;
+      }
+
+      #toque .down {
+        left: var(--tecla);
+        bottom: 0;
+      }
+
+      #toque .left svg {
+        transform: rotate(-90deg);
+      }
+
+      #toque .right svg {
+        transform: rotate(90deg);
+      }
+
+      #toque .down svg {
+        transform: rotate(180deg);
+      }
+
+      #toque .interagir {
+        right: calc(var(--borda) + 8px);
+        bottom: 28px;
+        width: calc(var(--tecla) * 1.5);
+        height: calc(var(--tecla) * 1.5);
+      }
+
+      #toque .postal,
+      #toque .som {
+        right: calc(var(--borda) + 8px);
+        width: max(40px, calc(var(--tecla) * 0.85));
+        height: max(40px, calc(var(--tecla) * 0.85));
+      }
+
+      #toque .postal {
+        bottom: calc(var(--tecla) * 1.5 + 44px);
+      }
+
+      #toque .som {
+        bottom: calc(var(--tecla) * 2.5 + 52px);
+      }
+
+      #vire {
+        display: none;
+      }
+
+      @media (orientation: portrait) and (pointer: coarse) and (max-width: 600px) {
+        #vire {
+          position: fixed;
+          inset: 0;
+          z-index: 1;
+          display: grid;
+          place-items: center;
+          padding: 24px;
+          background: #0f1833;
+          color: #fff1d0;
+          font: 700 22px/1.4 system-ui, sans-serif;
+          text-align: center;
+        }
+      }
     </style>
   </head>
   <body>
     <div id="game"></div>
+    <div id="vire">Vire o celular de lado para jogar.</div>
     <noscript>O HappyDel precisa de JavaScript ativado para funcionar.</noscript>
     <script type="module" src="/src/main.ts"></script>
   </body>

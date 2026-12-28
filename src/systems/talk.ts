@@ -1,4 +1,4 @@
-import { GREET_DISTANCE, GREET_EXIT_MARGIN, GREET_MS, TALK_DISTANCE } from '../config/talk';
+import { GREET_DISTANCE, GREET_EXIT_MARGIN, GREET_MS, TALK_DISTANCE, TALK_DISTANCE_AHEAD } from '../config/talk';
 import type { Talk } from '../data/npcs';
 import type { Point } from './collision';
 import type { Direction } from './walk';
@@ -45,19 +45,18 @@ export function distance(from: Point, to: Point): number {
 }
 
 /**
- * Com quem a Del falaria: alguém com fala, até `TALK_DISTANCE`. Quem está para onde ela olha vem
- * antes; entre iguais, o mais próximo.
+ * Com quem a Del falaria: alguém com fala. Quem está para onde ela olha vem antes e pode estar um
+ * pouco mais longe; entre iguais, o mais próximo.
  */
 export function nearestTalker<T extends Talker>(
   feet: Point,
   facing: Direction,
   talkers: readonly T[],
 ): T | null {
-  const near = talkers.filter(
-    (talker) => talker.talk && distance(feet, talker) <= TALK_DISTANCE,
-  );
-  const ahead = near.filter((talker) => directionTo(feet, talker) === facing);
-  const [nearest] = (ahead.length > 0 ? ahead : near).sort(
+  const within = (reach: number): T[] =>
+    talkers.filter((talker) => talker.talk && distance(feet, talker) <= reach);
+  const ahead = within(TALK_DISTANCE_AHEAD).filter((talker) => directionTo(feet, talker) === facing);
+  const [nearest] = (ahead.length > 0 ? ahead : within(TALK_DISTANCE)).sort(
     (a, b) => distance(feet, a) - distance(feet, b),
   );
   return nearest ?? null;

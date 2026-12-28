@@ -12,15 +12,19 @@ const ZOOM_ROUNDING_TOLERANCE = 0.001;
  * Pixels CSS que cada pixel do jogo ocupa em uma área disponível em pixels CSS.
  *
  * Usa o maior múltiplo inteiro de pixels físicos que cabe, para que cada pixel do jogo ocupe
- * sempre o mesmo número de pixels da tela. Só quando nem 1x cabe o zoom fica fracionário:
- * perde nitidez, mas o canvas nunca passa da janela.
+ * sempre o mesmo número de pixels da tela. Só fica fracionário quando nem 1x cabe e no
+ * celular, que é pequeno e denso: ali vale mais ocupar a tela toda para ler as falas. Aí perde nitidez, mas o canvas nunca passa da janela.
  */
 export function computeZoom(
   availableWidth: number,
   availableHeight: number,
   devicePixelRatio: number,
+  isHandheld = false,
 ): number {
   const fit = Math.min(availableWidth / GAME_WIDTH, availableHeight / GAME_HEIGHT);
+  if (isHandheld) {
+    return fit;
+  }
   const physicalZoom = Math.floor(fit * devicePixelRatio + ZOOM_ROUNDING_TOLERANCE);
   return physicalZoom >= 1 ? physicalZoom / devicePixelRatio : fit;
 }

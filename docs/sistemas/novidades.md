@@ -8,7 +8,7 @@ Estado: aprovadas em 24/12/2026, com as barracas de lado. Telescópio, violinist
 - `vista-teatro.png` é a pintura e `vista-teatro-brilho.png`, as luzes: a opacidade delas vai de 35% a 100% e volta, a cada 4,2 s.
 
 ## Violinista
-Quatro quadros de 400 ms no ponto `violinista`. Recebe a luz do mapa uma vez e barra a Del com a área dos pés, como os figurantes. Sem tecla E e sem fala.
+Quatro quadros, no ritmo do Minueto (ver `audio.md`), no ponto `violinista`. Recebe a luz do mapa uma vez e barra a Del com a área dos pés, como os figurantes. Sem tecla E e sem fala.
 
 ## Postal da noite
 - **P** salva `happydel-postal.png`, de 2400 × 1350, no aparelho de quem joga. Vale no mapa e na vista do telescópio; não vale durante uma conversa, enquanto a vista fecha, na abertura nem na tela inicial (lá, P é "Privacidade"). Segurar P não repete, e a próxima foto só sai depois do clarão de 0,35 s.

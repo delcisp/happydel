@@ -4,7 +4,7 @@ Jogo 2D em pixel art, visto de cima, que se passa à noite no Largo de São Seba
 
 ## Em que ponto está
 
-**Etapa 7 de 9: ambientação.** O que abre hoje é a tela inicial, a abertura e o **Largo à noite**, com a Del andando, os personagens, as conversas e os sons. Faltam a revisão de qualidade e a publicação.
+**Etapa 8 de 9: qualidade.** O que abre hoje é a tela inicial, a abertura e o **Largo à noite**, com a Del andando, os personagens, as conversas e os sons. Falta a publicação.
 
 ## O que instalar antes
 

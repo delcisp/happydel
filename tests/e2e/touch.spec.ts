@@ -1,0 +1,151 @@
+import { expect, test, type Page } from '@playwright/test';
+import { activeScenes, readFrame } from './helpers';
+import { serveTestMap, TEST_MAP } from './testMap';
+
+test.use({ viewport: { width: 844, height: 340 }, deviceScaleFactor: 3, hasTouch: true, isMobile: true });
+
+const pad = (page: Page) => page.locator('#toque .direcional');
+
+async function openByTouch(page: Page): Promise<void> {
+  await page.goto('/?debug=sem-abertura');
+  await expect.poll(() => activeScenes(page)).toEqual(['TitleScene']);
+  const box = await page.locator('canvas').boundingBox();
+  if (!box) {
+    throw new Error('canvas sem tamanho');
+  }
+  await page.touchscreen.tap(box.x + box.width / 2, box.y + (156 * box.height) / 270);
+  await expect.poll(() => activeScenes(page)).toEqual(['WorldScene', 'UIScene']);
+}
+
+type TouchType = 'touchStart' | 'touchMove' | 'touchEnd';
+
+/** Dedo de verdade, pelo protocolo do navegador: sem ponto, ele solta. */
+async function createFinger(page: Page) {
+  const session = await page.context().newCDPSession(page);
+  return (type: TouchType, ...touchPoints: { x: number; y: number }[]) =>
+    session.send('Input.dispatchTouchEvent', { type, touchPoints });
+}
+
+test('no celular, joga só com toque: Jogar, andar, virar sem soltar e parar', async ({ page }) => {
+  await serveTestMap(page);
+  await openByTouch(page);
+  await expect(pad(page)).toBeVisible();
+  const box = await pad(page).boundingBox();
+  if (!box) {
+    throw new Error('sem direcional');
+  }
+  const middle = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+
+  const finger = await createFinger(page);
+  await finger('touchStart', { x: middle.x - box.width / 3, y: middle.y });
+  await expect.poll(async () => (await readFrame(page)).player.x).toBeLessThan(TEST_MAP.start.x - 20);
+  await finger('touchMove', { x: middle.x, y: middle.y + box.height / 3 });
+  await expect.poll(async () => (await readFrame(page)).player.y).toBeGreaterThan(TEST_MAP.start.y + 10);
+  expect((await readFrame(page)).player.direction).toBe('down');
+  await finger('touchEnd');
+  await expect.poll(async () => (await readFrame(page)).player.isWalking).toBe(false);
+});
+
+test('E abre a conversa, os botões somem e um toque na caixa fecha', async ({ page }) => {
+  const { x, y } = TEST_MAP.start;
+  await serveTestMap(page, [], undefined, { marcos: { x, y: y + 40 } });
+  await openByTouch(page);
+  const talking = () => page.evaluate(() => window.__HAPPYDEL__?.talk?.conversation?.id ?? null);
+  await page.getByRole('button', { name: 'Interagir' }).tap();
+  await expect.poll(talking).toBe('marcos');
+  await expect(page.locator('#toque')).toBeHidden();
+
+  const canvas = await page.locator('canvas').boundingBox();
+  if (!canvas) {
+    throw new Error('canvas sem tamanho');
+  }
+  await page.waitForTimeout(300);
+  await page.touchscreen.tap(canvas.x + canvas.width / 2, canvas.y + canvas.height * 0.85);
+  await expect.poll(talking).toBeNull();
+  await expect(pad(page)).toBeVisible();
+});
+
+test('em celular 16:9, com o E por cima do canvas, a conversa continua aberta ao soltar', async ({
+  page,
+}) => {
+  const { x, y } = TEST_MAP.start;
+  await page.setViewportSize({ width: 667, height: 375 });
+  await serveTestMap(page, [], undefined, { marcos: { x, y: y + 40 } });
+  await openByTouch(page);
+  const button = await page.getByRole('button', { name: 'Interagir' }).boundingBox();
+  if (!button) {
+    throw new Error('sem botão E');
+  }
+  // O dedo fica no botão até ele sumir, como numa mão de verdade.
+  const finger = await createFinger(page);
+  await finger('touchStart', { x: button.x + button.width / 2, y: button.y + button.height / 2 });
+  const talking = () => page.evaluate(() => window.__HAPPYDEL__?.talk?.conversation?.id ?? null);
+  await expect.poll(talking).toBe('marcos');
+  await expect(page.locator('#toque')).toBeHidden();
+  await finger('touchEnd');
+  await page.waitForTimeout(500);
+  expect(await talking()).toBe('marcos');
+});
+
+test('o botão de som desliga e liga', async ({ page }) => {
+  await openByTouch(page);
+  const isMuted = () => page.evaluate(() => window.__HAPPYDEL__?.sound?.isMuted);
+  const button = page.getByRole('button', { name: 'Ligar ou desligar o som' });
+  await button.tap();
+  await expect.poll(isMuted).toBe(true);
+  await button.tap();
+  await expect.poll(isMuted).toBe(false);
+});
+
+test('com o celular em pé, pede para virar', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 700 });
+  await page.goto('/');
+  await expect(page.getByText('Vire o celular de lado para jogar.')).toBeVisible();
+  await page.setViewportSize({ width: 844, height: 340 });
+  await expect(page.getByText('Vire o celular de lado para jogar.')).toBeHidden();
+});
+
+/** Imita o iPhone: só deixa ligar o som ao soltar o dedo, e recusa qualquer outra tentativa. */
+async function actLikeIPhone(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'audioSession', { value: { type: 'auto' } });
+    const Original = window.AudioContext;
+    window.AudioContext = class extends Original {
+      private isAllowed = false;
+      constructor() {
+        super();
+        void super.suspend();
+      }
+      override get state(): AudioContextState {
+        return this.isAllowed ? super.state : 'suspended';
+      }
+      override resume(): Promise<void> {
+        if (window.event?.type !== 'touchend' && !this.isAllowed) {
+          return Promise.reject(new DOMException('sem gesto', 'NotAllowedError'));
+        }
+        this.isAllowed = true;
+        return super.resume();
+      }
+    };
+  });
+}
+
+test('no iPhone, o som liga ao soltar o dedo e toca até no modo silencioso', async ({ page }) => {
+  await actLikeIPhone(page);
+  await openByTouch(page);
+  const state = () => page.evaluate(() => window.__HAPPYDEL__?.sound?.contextState ?? null);
+  await expect.poll(state).toBe('running');
+  expect(
+    await page.evaluate(() => (navigator as { audioSession?: { type: string } }).audioSession?.type),
+  ).toBe('playback');
+});
+
+test('depois de perder o foco, um toque devolve o som', async ({ page }) => {
+  await openByTouch(page);
+  const state = () => page.evaluate(() => window.__HAPPYDEL__?.sound?.contextState ?? null);
+  await expect.poll(state).toBe('running');
+  await page.evaluate(() => window.dispatchEvent(new Event('blur')));
+  await expect.poll(state).toBe('suspended');
+  await page.touchscreen.tap(600, 100);
+  await expect.poll(state).toBe('running');
+});

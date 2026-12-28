@@ -337,3 +337,26 @@ test("a abertura segue o roteiro e entrega a Del no Largo sem salto", async ({
 
   expect(problems).toEqual([]);
 });
+
+test("sem WebGL, a abertura não trava ao entrar no carro", async ({ page }) => {
+  const problems: string[] = [];
+  page.on("pageerror", (error) => problems.push(error.message));
+  await page.addInitScript(() => {
+    const { getContext } = HTMLCanvasElement.prototype;
+    Object.defineProperty(HTMLCanvasElement.prototype, "getContext", {
+      value(this: HTMLCanvasElement, kind: string, ...rest: unknown[]) {
+        return kind.includes("webgl")
+          ? null
+          : Reflect.apply(getContext, this, [kind, ...rest]);
+      },
+    });
+  });
+  await openTitle(page, "debug");
+  await page.keyboard.press("Enter");
+  await expect
+    .poll(() => page.evaluate(() => window.__HAPPYDEL__?.opening?.line), {
+      timeout: 30_000,
+    })
+    .toBe("É aqui?");
+  expect(problems).toEqual([]);
+});

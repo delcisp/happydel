@@ -1,6 +1,6 @@
 # Arquitetura
 
-Estado: Etapa 7 (ambientação do Largo). Tudo o que está em "Estrutura" já existe; o que falta está em "Planejado".
+Estado: Etapa 8 (qualidade). Tudo o que está em "Estrutura" já existe; o que falta está em "Planejado".
 
 ## Tecnologia
 | Item | Versão |
@@ -23,6 +23,7 @@ src/config/camera.ts    tempo e folgas da câmera afastada
 src/config/palette.ts   cores de ASSET_CATALOG.md
 src/config/assets.ts    folhas de quadros e arquivos do mapa a carregar
 src/config/walk.ts      velocidade, ritmo do passo, teto de tempo por quadro e corpo dos pés
+src/config/props.ts     transparência da árvore que esconde a Del
 src/config/talk.ts      distâncias da conversa e do "Oi!", tempo do balão
 src/config/extras.ts    ritmo, velocidade e distâncias dos figurantes
 src/config/telescope.ts, postcard.ts, calls.ts  novidades da Etapa 7 (ver docs/sistemas/novidades.md)
@@ -36,6 +37,7 @@ src/scenes/worldExtras.ts  figurantes do mapa (ver docs/sistemas/figurantes.md)
 src/scenes/worldTelescope.ts  telescópio e a vista que ele abre
 src/data/npcs.ts        os oito NPCs e as falas aprovadas
 src/data/calls.ts       chamadas das barracas; falas aprovadas e os donos da folha `donos-sheet.png`
+src/systems/touchPad.ts lado do direcional em que está o dedo
 src/systems/talk.ts     regras da conversa e do "Oi!", sem Phaser
 src/systems/extras.ts   regras dos figurantes, sem Phaser
 src/systems/telescope.ts, postcard.ts, calls.ts  regras das novidades da Etapa 7, sem Phaser
@@ -66,7 +68,7 @@ BootScene → PreloadScene → TitleScene → OpeningScene + OpeningUIScene → 
 - **OpeningScene e OpeningUIScene:** a abertura, aprovada em 24/12/2026. Ver `docs/sistemas/abertura.md`.
 - **WorldScene:** o mapa do Largo, a Del, os NPCs, os figurantes e a câmera.
 - **SoundScene:** toca os sons do Largo por cima de todas as cenas e ouve a tecla M. Ver `docs/sistemas/audio.md`.
-- **UIScene:** fica por cima da WorldScene, com câmera própria, e desenha o aviso de teste, as chamadas, as conversas e a vista do telescópio. Também ouve a tecla P do postal.
+- **UIScene:** fica por cima da WorldScene, com câmera própria, e desenha as teclas de andar, as chamadas, as conversas e a vista do telescópio. Também ouve a tecla P do postal.
 
 ## Contrato do mapa
 Cinco arquivos em `public/assets/maps/`, gerados por `assets-src/`. Os nomes ficam em `src/config/assets.ts`.
@@ -94,7 +96,8 @@ O jogo lê os arquivos ao abrir: mudar o mapa não pede mudança no código. A o
 ## Contratos com a interface
 ```ts
 createTitleScreen(scene: Phaser.Scene, onStart: () => void): void
-createTestHud(scene: Phaser.Scene): void
+createKeysHint(scene: Phaser.Scene): void
+createTouchControls(scene: Phaser.Scene): void
 createTalkOverlay(scene: Phaser.Scene): void
 createCallOverlay(scene: Phaser.Scene): void
 createTelescopeView(scene: Phaser.Scene): void
@@ -108,6 +111,8 @@ createPostcardKey(scene: Phaser.Scene): void
 | Zoom calculado por nós, com `Scale.NONE` | O `Scale.FIT` do Phaser usa zoom fracionário e deixa pixels de tamanhos diferentes. |
 | Zoom inteiro em pixels físicos, não em pixels CSS | Continua nítido com a tela do sistema em 125% ou 150%. |
 | Canvas de 480 × 270, maior só com a câmera afastada | Afastar a câmera em 480 × 270 descartaria pixels. Na resolução física o tempo todo, sem placa de vídeo, andar em 1920 × 1080 passava de 3,5 para 22 ms por quadro. Ver `docs/sistemas/camera.md`. |
+| No celular o jogo ocupa a altura toda, com zoom fracionário | A tela é pequena e densa: um pixel a mais ou a menos não se vê, e a letra maior ajuda a ler. |
+| Botões de toque em HTML, por cima da página | Aproveitam as sobras dos lados, que o canvas não cobre. Cada um envia a tecla que faz o mesmo, então não há segunda regra de controle. |
 | Zoom fracionário só quando nem 1x cabe | O canvas nunca passa da janela. Nesse caso perde nitidez. |
 | Sobra em volta do canvas na cor do céu | É o custo do zoom inteiro. Em 1280 × 720 o jogo ocupa 960 × 540. |
 | `pixelArt` e `roundPixels` ligados | Sem suavização e sem posição quebrada. `pixelArt` já liga o outro; está explícito para não depender disso. |

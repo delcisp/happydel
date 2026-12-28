@@ -9,10 +9,10 @@ import {
   SOUNDS,
   STAGE_KEY,
   VIOLIN_KEY,
-  VIOLIN_MUSIC_SECONDS,
   type EffectKey,
 } from '../data/audio';
 import { STAGE_BEATS } from '../data/stageBeats';
+import { VIOLIN_PULSES } from '../data/violinPulses';
 import { danceClock } from '../systems/danceClock';
 import type { Footstep } from '../systems/footsteps';
 import { findPoint, readPoints } from '../systems/mapObjects';
@@ -26,6 +26,7 @@ import {
 } from '../systems/soundMix';
 import type { DebugSound } from '../types/debug';
 import { createSoundIcon } from '../ui/soundIcon';
+import { keepSoundAwake } from './keepSoundAwake';
 import type { OpeningScene } from './OpeningScene';
 import { useScreenCamera } from './screenCamera';
 import type { WorldScene } from './WorldScene';
@@ -73,6 +74,7 @@ export class SoundScene extends Phaser.Scene {
     if (!(manager instanceof Phaser.Sound.WebAudioSoundManager)) {
       return;
     }
+    keepSoundAwake(this.game, manager);
     addLimiter(manager);
     const map = this.make.tilemap({ key: LARGO_MAP.key });
     const points = readPoints(map.getObjectLayer(LARGO_MAP.objectLayers.points)?.objects ?? []);
@@ -125,21 +127,21 @@ export class SoundScene extends Phaser.Scene {
     this.playOnce(FOOTSTEPS.key, (sound) => sound.play(String(slice), { volume }));
   }
 
-  /** Se a música do violino está na pausa entre uma volta e outra. */
-  get isViolinPaused(): boolean {
-    const violin = this.channels.find(({ data }) => data.key === VIOLIN_KEY)?.sound;
-    // `seek` conta a partir do começo da volta.
-    return violin?.isPlaying === true && violin.seek >= VIOLIN_MUSIC_SECONDS;
+  /** Relógio de quem toca e dança no palco. */
+  get danceMs(): number {
+    return this.musicClock(STAGE_KEY, STAGE_BEATS);
   }
 
-  /** Relógio de quem toca e dança no palco: segue a música; sem ela, o do jogo. */
-  get danceMs(): number {
-    const stage = this.channels.find(({ data }) => data.key === STAGE_KEY)?.sound;
-    return stage?.isPlaying === true ? danceClock(stage.seek, STAGE_BEATS) : this.time.now;
+  /** Relógio do arco do violinista: na pausa da música, ele para. */
+  get violinMs(): number {
+    return this.musicClock(VIOLIN_KEY, VIOLIN_PULSES);
   }
 
   getState(): DebugSound {
+    const manager = this.sound;
     return {
+      contextState:
+        manager instanceof Phaser.Sound.WebAudioSoundManager ? manager.context.state : null,
       isMuted: this.isMuted,
       channels: this.channels.map(({ data, sound, level }) => ({
         key: data.key,
@@ -148,6 +150,13 @@ export class SoundScene extends Phaser.Scene {
       })),
       played: { ...this.played },
     };
+  }
+
+  /** Segue a música; sem ela, o relógio do jogo. */
+  private musicClock(key: string, beats: readonly number[]): number {
+    const music = this.channels.find(({ data }) => data.key === key)?.sound;
+    // `seek` conta a partir do começo da volta.
+    return music?.isPlaying === true ? danceClock(music.seek, beats) : this.time.now;
   }
 
   /** Cada som entra quando chega, sem esperar os outros. */

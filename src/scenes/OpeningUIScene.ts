@@ -91,10 +91,11 @@ export class OpeningUIScene extends Phaser.Scene {
     onComplete?: () => void,
   ): void {
     container.enableFilters().setFiltersForceComposite(true);
-    const { filterCamera } = container;
-    filterCamera.setAlpha(from);
+    // Sem WebGL não há filtro: some peça por peça mesmo, para a abertura não parar.
+    const target = container.filterCamera ?? container;
+    target.setAlpha(from);
     this.tweens.add({
-      targets: filterCamera,
+      targets: target,
       alpha: to,
       duration: DISSOLVE_MS,
       onComplete: () => {
