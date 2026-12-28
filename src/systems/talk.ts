@@ -12,6 +12,8 @@ export interface Talker extends Point {
 export interface Conversation {
   readonly id: string;
   readonly talk: Talk;
+  /** Quantas falas já passaram. */
+  readonly page: number;
   /** Posição da escolha marcada em `talk.choices`. */
   readonly selected: number;
 }
@@ -63,8 +65,8 @@ export function nearestTalker<T extends Talker>(
 }
 
 /**
- * Conversa depois de `action`; `null` é nenhuma aberta. Uma ação ou abre ou fecha, nunca os dois,
- * então a tecla que fecha não reabre.
+ * Conversa depois de `action`; `null` é nenhuma aberta. Com mais falas, confirmar passa para a próxima.
+ * Uma ação ou abre ou fecha, nunca os dois, então a tecla que fecha não reabre.
  */
 export function nextConversation(
   current: Conversation | null,
@@ -73,14 +75,25 @@ export function nextConversation(
 ): Conversation | null {
   if (!current) {
     return action === 'interact' && nearest?.talk
-      ? { id: nearest.id, talk: nearest.talk, selected: 0 }
+      ? { id: nearest.id, talk: nearest.talk, page: 0, selected: 0 }
       : null;
   }
-  if (action !== 'previous' && action !== 'next') {
+  if (action === 'close') {
     return null;
+  }
+  const isLast = isLastPage(current);
+  if (action !== 'previous' && action !== 'next') {
+    return isLast ? null : { ...current, page: current.page + 1 };
+  }
+  if (!isLast) {
+    return current;
   }
   const selected = current.selected + (action === 'next' ? 1 : -1);
   return current.talk.choices[selected] === undefined ? current : { ...current, selected };
+}
+
+export function isLastPage({ talk, page }: Conversation): boolean {
+  return page >= (talk.more?.length ?? 0);
 }
 
 /** Lado para onde quem está em `from` olha para ver `to`. */

@@ -2,7 +2,7 @@ import type Phaser from 'phaser';
 import { NPC_SHEET } from '../config/assets';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/display';
 import { hexToNumber, PALETTE } from '../config/palette';
-import type { Conversation } from '../systems/talk';
+import { isLastPage, type Conversation } from '../systems/talk';
 import { addPixelText, PIXEL_TEXT_CAP_HEIGHT, PIXEL_TEXT_CAP_TOP } from './pixelFont';
 import { addClickZone, createKeyCap, fillPlate, KEY_CAP_HEIGHT } from './shapes';
 
@@ -43,16 +43,19 @@ export const CHOICE_CHROME = CHOICE_TEXT_X + CHOICE_PADDING_RIGHT + CHOICE_GAP;
 /** Caixa de conversa embaixo da tela. `onChoose` é chamado no clique ou toque em uma escolha. */
 export function createDialogueBox(
   scene: Phaser.Scene,
-  { talk, selected }: Conversation,
+  conversation: Conversation,
   portrait: Portrait,
   onChoose: () => void,
 ): Phaser.GameObjects.Container {
+  const { talk, page, selected } = conversation;
+  const spoken = [talk.line, ...(talk.more ?? [])];
+  const choices = isLastPage(conversation) ? talk.choices : [];
   const frame = scene.add.graphics();
   fillPlate(frame, MARGIN - 1, TOP - 1, WIDTH + 2, HEIGHT + 2, PALETTE.delHair);
   fillPlate(frame, MARGIN, TOP, WIDTH, HEIGHT, PALETTE.theatrePink);
   fillPlate(frame, MARGIN + 1, TOP + 1, WIDTH - 2, HEIGHT - 2, PALETTE.uiWine);
 
-  const line = addPixelText(scene, TEXT_X, LINE_Y - PIXEL_TEXT_CAP_TOP, talk.line, PALETTE.whiteLight);
+  const line = addPixelText(scene, TEXT_X, LINE_Y - PIXEL_TEXT_CAP_TOP, spoken[page] ?? '', PALETTE.whiteLight);
   const box = scene.add.container(0, 0, [
     frame,
     ...createPortrait(scene, portrait),
@@ -60,17 +63,21 @@ export function createDialogueBox(
     line.setMaxWidth(DIALOGUE_TEXT_WIDTH),
   ]);
 
-  if (talk.choices.length === 0) {
+  if (choices.length === 0) {
     const key = createKeyCap(scene, 0, 0, 'E');
     key.container.setPosition(
       MARGIN + WIDTH - PADDING - key.width,
       TOP + HEIGHT - PADDING - KEY_CAP_HEIGHT,
     );
-    // Sem escolhas, um toque em qualquer parte da caixa encerra a conversa.
+    // Sem escolhas, um toque em qualquer parte da caixa passa a fala ou encerra a conversa.
     box.add([key.container, addClickZone(scene, MARGIN, TOP, WIDTH, HEIGHT, onChoose)]);
   }
+  if (spoken.length > 1) {
+    const count = addPixelText(scene, 0, NAME_Y - PIXEL_TEXT_CAP_TOP, `${page + 1}/${spoken.length}`, PALETTE.lampLight);
+    box.add(count.setX(MARGIN + WIDTH - PADDING - Math.round(count.width)));
+  }
   let x = TEXT_X;
-  talk.choices.forEach((choice, index) => {
+  choices.forEach((choice, index) => {
     const { parts, width } = createChoice(scene, x, choice, index === selected, onChoose);
     box.add(parts);
     x += width + CHOICE_GAP;

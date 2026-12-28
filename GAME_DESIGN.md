@@ -66,8 +66,17 @@ Restaurante na fileira do Manauara House, no lugar da casa branca e azul (decis�
 - A Del não come nem compra: ouve o convite e segue (confirmado pela Delciane).
 
 ## Marcos
-Em frente ao Teatro Amazonas. Parecido com o Wesley, com óculos e sem barba, vestido de guia turístico (decisões da Delciane em 23 e 24/12/2026: os óculos são dele, e não do Wesley). Del não pode aceitar o convite nem entrar no Teatro.
-- "Ei! vem assistir eu guiando os turistas a conhecer o teatro, prometo falar em Frances"
+Em frente ao Teatro Amazonas. Parecido com o Wesley, com óculos e sem barba, vestido de guia turístico (decisões da Delciane em 23 e 24/12/2026: os óculos são dele, e não do Wesley). Del não entra no Teatro.
+
+Em 28/12/2026 a Delciane trocou o convite para a visita: ele diz que por enquanto não dá para visitar e conta a história do Teatro. Falas escritas pela equipe a pedido dela, com os fatos conferidos em fonte; o texto final espera a aprovação dela. Passam uma a uma com E ou um toque; Esc sai a qualquer momento.
+1. "Ei! Por enquanto não tá podendo visitar o Teatro, mas eu posso te contar mais sobre ele!"
+2. "A obra começou em 1884, parou por anos e só voltou no governo de Eduardo Ribeiro."
+3. "O Teatro foi inaugurado em 31 de dezembro de 1896, no tempo da riqueza da borracha."
+4. "A primeira ópera foi La Gioconda, uma semana depois, em 7 de janeiro de 1897."
+5. "Tá vendo a cúpula? São 36 mil peças de cerâmica, nas cores da bandeira do Brasil."
+6. "E em julho de 2026 ele virou Patrimônio Mundial da Unesco. Chique, né?"
+
+Fontes: obras, inauguração, ópera e cores da cúpula em [Crispim do Amaral e a concepção do Teatro Amazonas](https://seer.ufu.br/index.php/artcultura/article/view/80247) (revista ArtCultura, UFU); as 36 mil peças em [Portal Amazônia](https://portalamazonia.com/cultura/curiosidades-cupula-teatro-am/), que cita a Secretaria de Cultura do Amazonas; Unesco em [Agência Gov](https://agenciagov.ebc.com.br/noticias/202607/teatros-da-amazonia-sao-reconhecidos-pela-unesco-como-patrimonio-mundial-cultural), 27/07/2026.
 
 ## Barracas
 Sete, desde 24/12/2026: as duas Caipirinhas, abaixo, e cinco sem nome próprio, só com o produto: tacacá, churrasquinho, kikão (cachorro-quente), doce de cupuaçu e pipoca.

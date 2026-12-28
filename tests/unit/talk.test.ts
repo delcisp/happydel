@@ -78,6 +78,19 @@ describe('nextConversation', () => {
     expect(nextConversation(open(plain), action, plain)).toBeNull();
   });
 
+  it('com várias falas, confirmar passa uma a uma, e as escolhas só valem na última', () => {
+    const base = talker('várias', 110, ['um', 'dois']);
+    const several: Talker = { ...base, talk: base.talk && { ...base.talk, more: ['b', 'c'] } };
+    const first = open(several);
+    expect(nextConversation(first, 'next', several)).toBe(first);
+    const second = nextConversation(first, 'interact', several);
+    const third = nextConversation(second, 'confirm', several);
+    expect([first.page, second?.page, third?.page]).toEqual([0, 1, 2]);
+    expect(nextConversation(third, 'next', several)?.selected).toBe(1);
+    expect(nextConversation(third, 'interact', several)).toBeNull();
+    expect(nextConversation(second, 'close', several)).toBeNull();
+  });
+
   it('troca a escolha sem passar das pontas, e as duas fecham', () => {
     const first = open(withChoices);
     expect(nextConversation(first, 'previous', withChoices)).toBe(first);

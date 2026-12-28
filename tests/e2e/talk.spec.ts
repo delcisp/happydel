@@ -26,15 +26,15 @@ async function expectConversation(page: Page, expected: DebugTalk['conversation'
 }
 
 test('E abre a conversa, a Del vira para o NPC e fica parada até fechar', async ({ page }) => {
-  await openWith(page, { marcos: BESIDE });
-  await expect.poll(async () => (await readTalk(page)).prompted).toBe('marcos');
+  await openWith(page, { wesley: BESIDE });
+  await expect.poll(async () => (await readTalk(page)).prompted).toBe('wesley');
   for (const key of ['Enter', 'Space']) {
     await page.keyboard.press(key);
   }
   await expectConversation(page, null);
 
   await page.keyboard.press('e');
-  await expectConversation(page, { id: 'marcos', selected: 0 });
+  await expectConversation(page, { id: 'wesley', page: 0, selected: 0 });
   expect((await readTalk(page)).prompted, 'sem indicador durante a conversa').toBeNull();
 
   await page.keyboard.down('ArrowLeft');
@@ -50,9 +50,9 @@ test('E abre a conversa, a Del vira para o NPC e fica parada até fechar', async
 });
 
 test('a tecla que fecha não reabre, nem segurada', async ({ page }) => {
-  await openWith(page, { marcos: BESIDE });
+  await openWith(page, { wesley: BESIDE });
   await page.keyboard.press('e');
-  await expectConversation(page, { id: 'marcos', selected: 0 });
+  await expectConversation(page, { id: 'wesley', page: 0, selected: 0 });
 
   await page.keyboard.down('e');
   await expectConversation(page, null);
@@ -65,7 +65,23 @@ test('a tecla que fecha não reabre, nem segurada', async ({ page }) => {
   await page.keyboard.up('e');
 
   await page.keyboard.press('e');
-  await expectConversation(page, { id: 'marcos', selected: 0 });
+  await expectConversation(page, { id: 'wesley', page: 0, selected: 0 });
+});
+
+test('Marcos conta a história fala por fala; Esc sai no meio', async ({ page }) => {
+  await openWith(page, { marcos: BESIDE });
+  for (let spoken = 0; spoken < 6; spoken++) {
+    await page.keyboard.press('e');
+    await expectConversation(page, { id: 'marcos', page: spoken, selected: 0 });
+  }
+  await page.keyboard.press('e');
+  await expectConversation(page, null);
+
+  await page.keyboard.press('e');
+  await page.keyboard.press('e');
+  await expectConversation(page, { id: 'marcos', page: 1, selected: 0 });
+  await page.keyboard.press('Escape');
+  await expectConversation(page, null);
 });
 
 test('as duas escolhas da Caipirinha da Momo fecham a conversa', async ({ page }) => {
@@ -73,17 +89,17 @@ test('as duas escolhas da Caipirinha da Momo fecham a conversa', async ({ page }
   const id = 'vendedora_momo';
 
   await page.keyboard.press('e');
-  await expectConversation(page, { id, selected: 0 });
+  await expectConversation(page, { id, page: 0, selected: 0 });
   await page.keyboard.press('Enter');
   await expectConversation(page, null);
 
   await page.keyboard.press('e');
   await page.keyboard.press('ArrowRight');
-  await expectConversation(page, { id, selected: 1 });
+  await expectConversation(page, { id, page: 0, selected: 1 });
   await page.keyboard.press('a');
-  await expectConversation(page, { id, selected: 0 });
+  await expectConversation(page, { id, page: 0, selected: 0 });
   await page.keyboard.press('d');
-  await expectConversation(page, { id, selected: 1 });
+  await expectConversation(page, { id, page: 0, selected: 1 });
   await page.keyboard.press('Space');
   await expectConversation(page, null);
 });
@@ -99,7 +115,7 @@ test('clicar em uma escolha fecha; clicar fora dela, não', async ({ page }) => 
 
   for (const x of [130, 330]) {
     await page.keyboard.press('e');
-    await expectConversation(page, { id: 'vendedora_momo', selected: 0 });
+    await expectConversation(page, { id: 'vendedora_momo', page: 0, selected: 0 });
     await click(240, 100);
     await page.waitForTimeout(100);
     expect((await readTalk(page)).conversation).not.toBeNull();
@@ -141,7 +157,7 @@ test('os amigos dizem "Oi!" juntos, sem travar a Del, e param sozinhos', async (
 
 test('na vista, a câmera se aproxima para a conversa e se afasta depois', async ({ page }) => {
   const zone = { ...TEST_VISTA.zone, x: 400 };
-  await serveTestMap(page, [], { ...TEST_VISTA, zone }, { marcos: BESIDE });
+  await serveTestMap(page, [], { ...TEST_VISTA, zone }, { wesley: BESIDE });
   await openWorld(page);
   const cameraWidth = async (): Promise<number> => (await readFrame(page)).camera.width;
   expect(await cameraWidth()).toBeGreaterThan(480);
