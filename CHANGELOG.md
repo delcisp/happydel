@@ -1,5 +1,9 @@
 # Changelog
 
+## Etapa 9: laterais do Teatro (em revisão)
+- Laterais do Teatro Amazonas refeitas olhando as fotos da Delciane de 28/12/2026: quinas brancas, barrado escuro, balcão de ferro e um pórtico baixo de cada lado, com a estátua do globo aceso.
+- `docs/planta.md` registra o que as fotos confirmam no mapa e o que ainda falta.
+
 ## Etapa 8: qualidade (em revisão)
 - Dá para jogar no celular deitado, com direcional e botões E, postal e som.
 - Saiu o aviso "Etapa 7"; as teclas de andar aparecem só até os primeiros passos.
