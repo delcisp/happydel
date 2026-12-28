@@ -44,7 +44,7 @@ def colisao():
     gy, gx = np.mgrid[GY0:GY1, GX0:GX1] + .5
     c.solido &= ~montar_arte.na_praca(gx, gy, d.PRACA["borda"])
     tx0, _, tx1, ty1 = d.TEATRO["portico"]
-    fechados = d.JARDINS + [d.TEATRO["corpo"], d.PAROQUIA["lote"], d.PALCO, d.PALCO_FUNDOS, d.ESTOJO_CORPO, d.MESA_AMIGOS, *d.MONUMENTO_BLOCOS]
+    fechados = d.JARDINS + [d.TEATRO["corpo"], *d.PORTICOS_LATERAIS, d.PAROQUIA["lote"], d.PALCO, d.PALCO_FUNDOS, d.ESTOJO_CORPO, d.MESA_AMIGOS, *d.MONUMENTO_BLOCOS]
     fechados += [(tx0, d.TEATRO["corpo"][3], tx1, ty1 + 1)]  # pórtico e a grade na frente da porta
     fechados += [ret for ret, *_ in d.MUROS + d.GRADES + d.QUIOSQUES + list(d.PREDIOS.values())]
     # sem 2 m fechados atrás, o teto esconderia a Del inteira

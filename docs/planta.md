@@ -34,9 +34,16 @@ As ruas acabam em grades brancas de metal, como a da foto `area_lateral_fachadas
 Os outros prédios são casarões sem nome. A fonte de cada objeto está em `assets-src/tiled/largo_dados.py`.
 
 ## Estimado a olho, a confirmar
-O OpenStreetMap não traz estes itens. Foram estimados olhando as referências, na maioria capturas do Google, sem decalque. São provisórios: fotos próprias ou medidas da Delciane devem substituí-los antes de publicar o jogo. As cores de cinco fachadas vieram das mesmas imagens: Tambaqui de Boa e os casarões `f`, `g`, `k` e `l`.
-- Largura de ruas e calçadas (o OSM só dá o eixo), balaustradas, jardim e escadas.
-- Quiosques verdes, bolas de pedra e grades. Só um quiosque tem medida no OSM.
+O OpenStreetMap não traz estes itens. Na Etapa 4 foram estimados olhando as referências, na maioria capturas do Google, sem decalque. Em 28/12/2026 a Delciane mandou 22 fotos próprias, que passam a ser a fonte (só para observar: têm pessoas e placas, e não entram no repositório). Elas confirmam:
+- As cinco fachadas que vinham das capturas: Tambaqui de Boa (branca e azul, dois andares) e os casarões `f` (verde), `g` (bege), `k` (azul) e `l` (claro, ao lado da Paróquia), na mesma ordem do mapa.
+- Os quiosques verdes da praça, o da borda perto da Paróquia e o de telha na Rua José Clemente; as bolas de pedra; as balaustradas e o jardim do Teatro.
+- As laterais do Teatro: quinas brancas com sulcos, barrado escuro, balcões de ferro e o pórtico baixo de cada lado, com a estátua do globo (`PORTICOS_LATERAIS`). A largura do pórtico é encurtada, como o resto do prédio.
+
+Diferença: a casa que inspirou o Manauara House é branca, com faixa laranja e portas azuis. As cores do jogo ficam até a Delciane decidir.
+
+Ainda sem foto própria ou medida:
+- Largura de ruas e calçadas (o OSM só dá o eixo) e as escadas.
+- O quiosque do fundo da Rua José Clemente, em (-72, 10), e as grades.
 - Alturas das fachadas.
 - Três casarões sem lote no OSM: (-88, 43), (51, 77) e (51, 92).
 - Três plantas baixas entre árvores muito juntas na borda da praça, para não sobrar vão estreito.

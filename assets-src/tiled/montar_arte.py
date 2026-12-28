@@ -217,6 +217,8 @@ def edificios():
             peca = costas.casa(nome, x1 - x0, y1 - y0, cor, moldura, telhado)
         yield peca, *canto(ret)
     yield lado.paroquia_lado(), *canto(d.PAROQUIA["lote"])
+    for lado_, (x0, _, _, y1) in zip((-1, 1), d.PORTICOS_LATERAIS):
+        yield teatro.portico_lateral(lado_), x0, y1
     yield teatro.teatro(), d.TEATRO["corpo"][0], d.TEATRO["portico"][3]
 
 
