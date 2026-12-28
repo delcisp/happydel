@@ -148,7 +148,7 @@ export class WorldScene extends Phaser.Scene {
     revealBehindTrees(this.props, this.delFigure(), rawDelta);
     this.crowd.update(rawDelta, this.del, this.cameraFrame);
     this.band.update();
-    this.violinist.play(this.time.now);
+    this.violinist.play();
     this.stallOwners.forEach((owner) => owner.breathe(this.time.now));
     const isQuiet = this.talk.conversation !== null || this.telescope.isBusy;
     this.calls = stepCalls(this.calls, this.del, this.cameraFrame, this.callers, isQuiet, rawDelta);

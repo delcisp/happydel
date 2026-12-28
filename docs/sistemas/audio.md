@@ -26,6 +26,7 @@ O navegador só libera som depois do primeiro clique ou tecla. Quando a janela p
 | `src/systems/soundMix.ts` | A conta do volume e do filtro, sem Phaser |
 | `src/scenes/SoundScene.ts` | Toca os sons por cima de todas as cenas; a música não recomeça quando a abertura acaba |
 | `src/data/stageBeats.ts` | O momento de cada batida do Corta-Jaca |
+| `src/data/violinPulses.ts` | O momento de cada pulso do Minueto |
 | `src/systems/danceClock.ts` | O relógio de quem dança e toca, sem Phaser |
 | `src/ui/soundIcon.ts` | O alto-falante do canto |
 | `assets-src/sons/preparar.py` | Corta, nivela e fecha a volta de cada gravação |
@@ -60,7 +61,7 @@ O `preparar.py` espera os originais com os nomes `carro-rua.mp3` (628547), `carr
 - A tecla M leva uns 30 ms para calar ou soltar o som, para não estalar.
 - Quem dança e a banda seguem as batidas do Corta-Jaca (`stageBeats.ts`): cada batida é um quadro. Se `palco.mp3` mudar, medir as batidas de novo. Sem o som, eles seguem o relógio do jogo.
 - Na janela do carro, `ambient` aumenta só a praça. Com o telescópio aberto, o som é o de `VIEW_LISTENER` (`src/config/telescope.ts`).
-- Na pausa do Minueto (55,5 a 59 s da volta) o violinista para o arco.
+- O arco do violinista segue os pulsos do Minueto (`violinPulses.ts`), dois por tempo, e vira de direção a cada tempo. Na pausa (55 a 59 s da volta) ele para. Se `violino.mp3` mudar, medir de novo.
 
 ## Origem e licença
 | Arquivo | Origem | Licença |

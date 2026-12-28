@@ -6,6 +6,7 @@
 - A árvore que esconde a Del inteira fica meio transparente, e a faixa atrás do palco ficou fechada.
 - Correções: abertura que parava sem placa de vídeo, letras ilegíveis nesse mesmo caso, caixa do violino sem colisão e tecla E escolhendo o Wesley (BUG-02, BUG-12 e BUG-29 a BUG-32).
 - No celular, cada toque confere se o som está ligado, e o iPhone toca até no modo silencioso (BUG-34).
+- O violinista toca no ritmo do Minueto: o arco vira a cada tempo do compasso.
 - Testado também no Firefox e no WebKitGTK.
 
 ## Etapa 7: sons com direção, carro e passos (aprovada em 26/12/2026)

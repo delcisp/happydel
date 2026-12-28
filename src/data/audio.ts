@@ -4,9 +4,6 @@ import type { SoundData } from '../systems/soundMix';
 /** Os arquivos têm uma sobra antes e depois da volta: ver `assets-src/sons/preparar.py`. */
 export const LOOP_START = 0.2;
 
-/** Na volta do violino, a música toca até aqui, em segundos, e o resto é pausa. */
-export const VIOLIN_MUSIC_SECONDS = 55.5;
-
 export const STAGE_KEY = 'som-palco';
 export const VIOLIN_KEY = 'som-violino';
 
