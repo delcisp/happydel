@@ -26,6 +26,7 @@ import {
 } from '../systems/soundMix';
 import type { DebugSound } from '../types/debug';
 import { createSoundIcon } from '../ui/soundIcon';
+import { keepSoundAwake } from './keepSoundAwake';
 import type { OpeningScene } from './OpeningScene';
 import { useScreenCamera } from './screenCamera';
 import type { WorldScene } from './WorldScene';
@@ -73,6 +74,7 @@ export class SoundScene extends Phaser.Scene {
     if (!(manager instanceof Phaser.Sound.WebAudioSoundManager)) {
       return;
     }
+    keepSoundAwake(this.game, manager);
     addLimiter(manager);
     const map = this.make.tilemap({ key: LARGO_MAP.key });
     const points = readPoints(map.getObjectLayer(LARGO_MAP.objectLayers.points)?.objects ?? []);
@@ -139,7 +141,10 @@ export class SoundScene extends Phaser.Scene {
   }
 
   getState(): DebugSound {
+    const manager = this.sound;
     return {
+      contextState:
+        manager instanceof Phaser.Sound.WebAudioSoundManager ? manager.context.state : null,
       isMuted: this.isMuted,
       channels: this.channels.map(({ data, sound, level }) => ({
         key: data.key,

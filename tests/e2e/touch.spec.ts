@@ -104,3 +104,48 @@ test('com o celular em pé, pede para virar', async ({ page }) => {
   await page.setViewportSize({ width: 844, height: 340 });
   await expect(page.getByText('Vire o celular de lado para jogar.')).toBeHidden();
 });
+
+/** Imita o iPhone: só deixa ligar o som ao soltar o dedo, e recusa qualquer outra tentativa. */
+async function actLikeIPhone(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'audioSession', { value: { type: 'auto' } });
+    const Original = window.AudioContext;
+    window.AudioContext = class extends Original {
+      private isAllowed = false;
+      constructor() {
+        super();
+        void super.suspend();
+      }
+      override get state(): AudioContextState {
+        return this.isAllowed ? super.state : 'suspended';
+      }
+      override resume(): Promise<void> {
+        if (window.event?.type !== 'touchend' && !this.isAllowed) {
+          return Promise.reject(new DOMException('sem gesto', 'NotAllowedError'));
+        }
+        this.isAllowed = true;
+        return super.resume();
+      }
+    };
+  });
+}
+
+test('no iPhone, o som liga ao soltar o dedo e toca até no modo silencioso', async ({ page }) => {
+  await actLikeIPhone(page);
+  await openByTouch(page);
+  const state = () => page.evaluate(() => window.__HAPPYDEL__?.sound?.contextState ?? null);
+  await expect.poll(state).toBe('running');
+  expect(
+    await page.evaluate(() => (navigator as { audioSession?: { type: string } }).audioSession?.type),
+  ).toBe('playback');
+});
+
+test('depois de perder o foco, um toque devolve o som', async ({ page }) => {
+  await openByTouch(page);
+  const state = () => page.evaluate(() => window.__HAPPYDEL__?.sound?.contextState ?? null);
+  await expect.poll(state).toBe('running');
+  await page.evaluate(() => window.dispatchEvent(new Event('blur')));
+  await expect.poll(state).toBe('suspended');
+  await page.touchscreen.tap(600, 100);
+  await expect.poll(state).toBe('running');
+});

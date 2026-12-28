@@ -76,3 +76,6 @@ O `preparar.py` espera os originais com os nomes `carro-rua.mp3` (628547), `carr
 | `postal.mp3` | [jdaniel1999, Freesound 376205](https://freesound.org/people/jdaniel1999/sounds/376205/), botão de câmera, cortada | CC0, conferida na página em 26/12/2026 |
 
 Os originais do Freesound são as prévias em MP3 do site.
+
+## No celular
+O navegador só liga o som depois de um toque. `keepSoundAwake.ts` tenta de novo a cada toque e, no iPhone, pede o modo de mídia, que toca mesmo no silencioso (iOS 17 em diante).
