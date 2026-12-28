@@ -8,7 +8,8 @@
 - Etapa 5 (personagens e conversas): aprovada em 24/12/2026, com o merge do PR 8. Tela inicial e banda no palco aprovadas no mesmo dia, com o merge dos PRs 9 e 10. As falas provisórias ficam como estão por enquanto.
 - Etapa 6 (abertura): aprovada pela Delciane em 24/12/2026, sem som por enquanto. Inclui mais gente na rua e no Largo, com duplas tirando foto uma da outra.
 - Etapa 7 (ambientação): aprovada em 26/12/2026, com o merge do PR 17. Cenário, novidades e barracas aprovados em 24/12/2026, com o merge dos PRs 12, 13 e 14; sons, em 26/12/2026, com o merge do PR 15. Sons em `docs/sistemas/audio.md`.
-- Etapa 8 (qualidade): em andamento. Inclui jogar no celular, com botões na tela (decisão da Delciane em 27/12/2026).
+- Etapa 8 (qualidade): aprovada em 28/12/2026, com o merge do PR 18. Inclui jogar no celular, com botões na tela (decisão da Delciane em 27/12/2026).
+- Etapa 9 (publicação): em andamento. Revisão jurídica final feita; nada foi publicado.
 
 ## Decisões aprovadas na Etapa 1
 | Tema | Decisão |
@@ -44,7 +45,7 @@
 **Jurídico:** pontos e conferência antes de publicar em `docs/juridico.md`.
 **Arte do mapa, a conferir:** cores do Manauara House; remate e placas do monumento; desenho da cúpula do Teatro, do relógio e dos sinos da Paróquia; quiosques verdes; fotos próprias do Largo, para deixar parecido; letreiros de comércios reais; dúvidas da planta em `docs/planta.md`. Medidas do Largo: resolvidas com o OpenStreetMap.
 **Antes da Etapa 5:** fala exata do Luiz Felipe; falas originais de Beatriz Lorena, Isabele e Wesley (hoje provisórias); fala da Caipirinha da Boa; grafia das falas.
-**Antes da Etapa 9:** confirmar que o e-mail do aviso de privacidade existe e é dela.
+**Antes de publicar:** e-mail do aviso de privacidade, itens tirados de capturas do Google e classificação indicativa (`docs/juridico.md`); conta no Cloudflare (`docs/deploy.md`).
 
 ## Para o próximo ciclo
 A Delciane pediu em 23/12/2026 para rever estas ideias só depois de encerrar o ciclo atual (Etapa 9). Não implementar antes; reapresentar a ela.
