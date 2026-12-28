@@ -61,7 +61,7 @@ export const NPCS: readonly NpcData[] = [
       more: [
         'A obra começou em 1884, parou por anos e só voltou no governo de Eduardo Ribeiro.',
         'O Teatro foi inaugurado em 31 de dezembro de 1896, no tempo da riqueza da borracha.',
-        'A primeira ópera foi La Gioconda, uma semana depois, em 7 de janeiro de 1897.',
+        'A primeira ópera foi La Gioconda, em 7 de janeiro de 1897.',
         'Tá vendo a cúpula? São 36 mil peças de cerâmica, nas cores da bandeira do Brasil.',
         'E em julho de 2026 ele virou Patrimônio Mundial da Unesco. Chique, né?',
       ],

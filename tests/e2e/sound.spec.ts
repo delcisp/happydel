@@ -139,7 +139,7 @@ test('a conversa soa uma vez ao abrir, e não ao escolher, ao tirar postal nem a
     await page.keyboard.press('e');
     await expect.poll(() => playedCount(page, 'conversa')).toBe(times);
     await page.keyboard.press('ArrowRight');
-    await expect.poll(conversation).toEqual({ id: 'vendedora_momo', selected: 1 });
+    await expect.poll(conversation).toEqual({ id: 'vendedora_momo', page: 0, selected: 1 });
     await page.keyboard.press('p');
     await page.waitForTimeout(300);
     await page.keyboard.press('Escape');

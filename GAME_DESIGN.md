@@ -72,7 +72,7 @@ Em 28/12/2026 a Delciane trocou o convite para a visita: ele diz que por enquant
 1. "Ei! Por enquanto não tá podendo visitar o Teatro, mas eu posso te contar mais sobre ele!"
 2. "A obra começou em 1884, parou por anos e só voltou no governo de Eduardo Ribeiro."
 3. "O Teatro foi inaugurado em 31 de dezembro de 1896, no tempo da riqueza da borracha."
-4. "A primeira ópera foi La Gioconda, uma semana depois, em 7 de janeiro de 1897."
+4. "A primeira ópera foi La Gioconda, em 7 de janeiro de 1897."
 5. "Tá vendo a cúpula? São 36 mil peças de cerâmica, nas cores da bandeira do Brasil."
 6. "E em julho de 2026 ele virou Patrimônio Mundial da Unesco. Chique, né?"
 
