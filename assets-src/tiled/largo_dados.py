@@ -68,8 +68,8 @@ PREDIOS = {
                   "OSM 1517246635; area_lateral_fachadas_ref (verde); decisão da Delciane em 23/12/2026: bares virados para o Largo"),
     "casarao_i": ((-88, 79, -72, 85), 4, "#5f7fae", "#c8b06f", "#40506e",
                   "OSM 1517246633; area_lateral_fachadas_ref (azul)"),
-    "manauara_house": ((-88, 85, -72, 98), 6, "#bfa678", "#8f4038", "#7a3a36",
-                       "OSM 1517246632; area_lateral_fachadas_ref"),
+    "manauara_house": ((-88, 85, -72, 98), 6, "#dddcdf", "#e27a3e", "#7a3a36",
+                       "OSM 1517246632; fotos da Delciane de 28/12/2026 (branca, faixa laranja, portas azuis)"),
     # Rua 10 de Julho
     "casarao_j": ((51, -30, 66, 4), 6, "#8a8290", "#b3adaf", "#5a4350", "OSM 1517252479"),
     "casarao_k": ((51, 4, 66, 41), 7, "#6d8db0", "#c9ced4", "#5a4350",

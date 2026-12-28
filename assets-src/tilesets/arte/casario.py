@@ -4,8 +4,10 @@ from PIL import Image
 from base import T, Tela, sorte
 
 BARRO = ("#5a2838", "#823b3d", "#a65043", "#c0664c", "#d98a62")
-TERRACOTA = ("#6b2f3a", "#8e4240", "#b05a4a", "#cc7a5c")
-BEGE = ("#96735c", "#bf9b70", "#dab782", "#e6c993", "#f8e4b6")
+CAL = ("#a4968a", "#c8b8a4", "#efe4d0", "#f7eddc", "#fff9ec")  # parede branca
+TIJOLO = ("#5a2430", "#7d3034", "#a04538", "#bd6045")  # soco e filete
+LARANJA = ("#a8472c", "#cc5f30", "#e27a3e", "#f39a58")  # faixa do alto
+ANIL = ("#141c48", "#1f2f74", "#2c44a0", "#4a68c8")  # portas
 MADEIRA = ("#3a2232", "#5a3438", "#74463f", "#8e5b48")
 LUZ = ("#e08a3e", "#ffb84f", "#ffd77a", "#fff1d0")
 
@@ -38,76 +40,65 @@ def escurece(im, f):
 def porta(alto=64):
     """Folha dupla com almofadas, bandeira de vidro acesa e cercadura. 32 px de largura."""
     t, b = Tela(32, alto), Tela(32, alto)
-    t.r(0, 2, 32, alto - 2, TERRACOTA[2])
-    t.r(1, 0, 30, 3, TERRACOTA[3])
-    t.r(0, 2, 1, alto - 2, TERRACOTA[3])
-    t.r(31, 2, 1, alto - 2, TERRACOTA[1])
-    t.r(13, 0, 6, 5, TERRACOTA[3])  # fecho
-    t.r(13, 5, 6, 1, TERRACOTA[1])
-    t.r(4, 6, 24, alto - 6, MADEIRA[0])
+    t.r(0, 2, 32, alto - 2, CAL[3])
+    t.r(1, 0, 30, 3, CAL[4])
+    t.r(0, 2, 1, alto - 2, CAL[4])
+    t.r(31, 2, 1, alto - 2, CAL[1])
+    t.r(13, 0, 6, 5, CAL[4])  # fecho
+    t.r(13, 5, 6, 1, CAL[1])
+    t.r(4, 6, 24, alto - 6, ANIL[0])
     for x, y in ((4, 6), (5, 6), (4, 7), (26, 6), (27, 6), (27, 7)):  # verga em arco abatido
-        t.p(x, y, TERRACOTA[1])
+        t.p(x, y, CAL[1])
     for i in range(4):  # bandeira
         x = 6 + i * 5
         b.r(x, 8, 4, 9, LUZ[1])
         b.r(x, 8, 4, 2, LUZ[0])
         b.r(x + 1, 12, 2, 4, LUZ[2])
-    t.r(4, 19, 24, 2, TERRACOTA[1])
+    t.r(4, 19, 24, 2, CAL[1])
     for x in (5, 17):
-        t.r(x, 21, 10, alto - 23, MADEIRA[2])
-        t.r(x, 21, 1, alto - 23, MADEIRA[3])
+        t.r(x, 21, 10, alto - 23, ANIL[2])
+        t.r(x, 21, 1, alto - 23, ANIL[3])
         for k in range(3):  # vidros do alto da folha
             b.r(x + 2, 24 + k * 6, 3, 5, LUZ[1] if k else LUZ[0])
             b.r(x + 6, 24 + k * 6, 3, 5, LUZ[1] if k < 2 else LUZ[2])
-        t.r(x + 2, 45, 7, alto - 50, MADEIRA[1])
-        t.r(x + 3, 46, 6, alto - 51, MADEIRA[3])
-        t.r(x + 3, 47, 5, alto - 53, MADEIRA[2])
-    t.r(15, 21, 2, alto - 23, MADEIRA[0])
+        t.r(x + 2, 45, 7, alto - 50, ANIL[1])
+        t.r(x + 3, 46, 6, alto - 51, ANIL[3])
+        t.r(x + 3, 47, 5, alto - 53, ANIL[2])
+    t.r(15, 21, 2, alto - 23, ANIL[0])
     t.r(13, 43, 1, 3, LUZ[2])
     t.r(18, 43, 1, 3, LUZ[2])
-    t.r(0, alto - 7, 4, 7, TERRACOTA[1])
-    t.r(28, alto - 7, 4, 7, TERRACOTA[1])
-    t.r(2, alto - 2, 28, 2, BEGE[1])  # soleira
+    t.r(0, alto - 9, 4, 9, TIJOLO[1])
+    t.r(28, alto - 9, 4, 9, TIJOLO[1])
+    t.r(2, alto - 2, 28, 2, CAL[1])  # soleira
     return t.im, b.im
 
 
 def fachada(w, h, portas):
-    """Fachada do Manauara House: platibanda e `portas` portas iguais, uma por módulo."""
+    """Fachada do Manauara House: faixa laranja no alto e `portas` portas iguais, uma por módulo."""
     m = w // portas
-    t, b = Tela(w, h, BEGE[2]), Tela(w, h)
-    for i in range(w * h // 260):  # reboco com manchas pequenas
-        x, y = int(sorte(i, 1) * w), 24 + int(sorte(i, 2) * (h - 26))
-        t.r(x, y, 2 + int(sorte(i, 3) * 3), 1, BEGE[3] if i % 3 else BEGE[1])
-    # platibanda: capa, almofadas e cornija
-    t.r(0, 0, w, 24, BEGE[2])
-    t.r(0, 0, w, 2, BEGE[4])
-    t.r(0, 2, w, 2, BEGE[3])
-    t.r(0, 4, w, 1, BEGE[0])
-    for x in range(0, w, m):
-        t.r(x + 8, 7, m - 16, 8, TERRACOTA[2])
-        t.r(x + 8, 7, m - 16, 1, TERRACOTA[1])
-        t.r(x + 8, 7, 1, 8, TERRACOTA[1])
-        t.r(x + 8, 14, m - 16, 1, TERRACOTA[3])
-        t.r(x, 5, 1, 12, BEGE[1])
-        t.r(x + m - 1, 5, 1, 12, BEGE[1])
-    t.r(0, 17, w, 3, TERRACOTA[2])
-    t.r(0, 17, w, 1, TERRACOTA[3])
-    for x in range(1, w, 6):  # dentículos
-        t.r(x, 20, 3, 3, BEGE[3])
-        t.r(x + 3, 20, 3, 3, BEGE[0])
-    t.r(0, 23, w, 3, BEGE[0])
-    t.r(0, 26, w, 2, BEGE[1])
-    # soco e cunhais
-    t.r(0, h - 9, w, 9, TERRACOTA[1])
-    t.r(0, h - 9, w, 1, TERRACOTA[3])
-    t.r(0, h - 1, w, 1, TERRACOTA[0])
-    for x in (0, w - 6):
-        for y in range(28, h - 9, 8):
-            t.r(x, y, 6, 7, BEGE[4] if (y // 8) % 2 else BEGE[3])
-            t.r(x, y + 7, 6, 1, BEGE[1])
+    t, b = Tela(w, h, CAL[2]), Tela(w, h)
+    for i in range(w * h // 320):  # reboco com manchas pequenas
+        x, y = int(sorte(i, 1) * w), 12 + int(sorte(i, 2) * (h - 14))
+        t.r(x, y, 2 + int(sorte(i, 3) * 3), 1, CAL[3])
+    # faixa do alto
+    t.r(0, 0, w, 10, LARANJA[2])
+    t.r(0, 0, w, 2, LARANJA[3])
+    t.r(0, 6, w, 1, LARANJA[1])
+    t.r(0, 9, w, 1, LARANJA[0])
+    t.r(0, 10, w, 1, CAL[1])
+    for y, alto, tom in ((0, 2, "#d9834c"), (2, 4, "#c46a3c"), (6, 1, "#9c4c30"), (7, 2, "#c46a3c"), (9, 1, "#7c3a2c")):
+        b.r(0, y, w, alto, tom)  # iluminada: na sombra da noite o laranja viraria marrom
+    # filete debaixo do espaço do letreiro
+    t.r(0, 24, w, 1, CAL[4])
+    t.r(0, 25, w, 2, TIJOLO[1])
+    t.r(0, 27, w, 1, CAL[1])
+    # soco
+    t.r(0, h - 9, w, 9, TIJOLO[2])
+    t.r(0, h - 9, w, 1, TIJOLO[3])
+    t.r(0, h - 1, w, 1, TIJOLO[0])
     folha, luz = porta()
     for cx in range(m // 2, w, m):
-        t.r(cx + 16, h - 60, 2, 51, BEGE[1])  # sombra da cercadura
+        t.r(cx + 16, h - 60, 1, 51, CAL[1])  # sombra da cercadura
         t.im.alpha_composite(folha, (cx - 16, h - 64))
         b.im.alpha_composite(luz, (cx - 16, h - 64))
     return t.im, b.im

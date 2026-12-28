@@ -39,7 +39,7 @@ O OpenStreetMap não traz estes itens. Na Etapa 4 foram estimados olhando as ref
 - Os quiosques verdes da praça, o da borda perto da Paróquia e o de telha na Rua José Clemente; as bolas de pedra; as balaustradas e o jardim do Teatro.
 - As laterais do Teatro: quinas brancas com sulcos, barrado escuro, balcões de ferro e o pórtico baixo de cada lado, com a estátua do globo (`PORTICOS_LATERAIS`). A largura do pórtico é encurtada, como o resto do prédio.
 
-Diferença: a casa que inspirou o Manauara House é branca, com faixa laranja e portas azuis. As cores do jogo ficam até a Delciane decidir.
+A casa que inspirou o Manauara House é branca, com faixa laranja, soco cor de tijolo e portas azuis. A Delciane escolheu usar essas cores no jogo em 28/12/2026. O letreiro continua fora.
 
 Ainda sem foto própria ou medida:
 - Largura de ruas e calçadas (o OSM só dá o eixo) e as escadas.
