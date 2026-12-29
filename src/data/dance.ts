@@ -11,19 +11,19 @@ export interface DanceRound {
 export const DANCE_ROUNDS: readonly DanceRound[] = [
   {
     sides: ['left', 'right', 'left', 'right'],
-    line: 'Sabia que aqui no Largo tem projeto de música às quartas desde 2005?',
+    line: 'O Marcos te contou do Teatro? Pois em 2005 começou um projeto de música aqui fora, às quartas.',
   },
   {
     sides: ['left', 'left', 'right', 'right'],
-    line: 'Começou só com bossa nova. Depois entrou samba, choro, reggae...',
+    line: 'Eram umas dez pessoas ouvindo bossa nova. Depois veio samba, choro, reggae... e mais gente!',
   },
   {
     sides: ['right', 'left', 'left', 'right'],
-    line: 'Teve um Réveillon aqui com mais de 28 mil pessoas, acredita?',
+    line: 'Aí até a ópera veio pra praça, de graça! Umas quatro mil pessoas assistiram.',
   },
   {
     sides: ['left', 'right', 'right', 'left'],
-    line: 'Já teve ópera aqui na praça, de graça! Veio umas quatro mil pessoas.',
+    line: 'E num Réveillon foram mais de 28 mil! Cadê teus amigos, mana? Essa noite merece foto!',
   },
 ];
 

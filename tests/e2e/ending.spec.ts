@@ -56,7 +56,7 @@ async function finishMissions(page: Page): Promise<void> {
   await page.keyboard.press('e');
   await expect.poll(() => page.evaluate(() => window.__HAPPYDEL__?.telescope?.progress)).toBe(0);
   await walkUntil(page, 'ArrowDown', async () => (await readFrame(page)).player.y > START.y + 25);
-  for (let spoken = 0; spoken < 6; spoken++) {
+  for (let spoken = 0; spoken < 7; spoken++) {
     await page.keyboard.press('e');
     await expect
       .poll(() => page.evaluate(() => window.__HAPPYDEL__?.talk?.conversation?.page))

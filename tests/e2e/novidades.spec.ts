@@ -122,16 +122,16 @@ test('missão do Teatro: telescópio, depois o Marcos até o fim', async ({ page
   await expect.poll(talkPage).toBeNull();
   expect((await mission())?.completed).toBeNull();
 
-  for (let spoken = 0; spoken < 6; spoken++) {
+  for (let spoken = 0; spoken < 7; spoken++) {
     await page.keyboard.press('e');
     await expect.poll(talkPage).toBe(spoken);
   }
   await page.keyboard.press('e');
   await expect.poll(mission).toEqual({
-    hint: 'Dance no show, em frente ao palco',
+    hint: 'Siga a música até o show',
     completed: 'O Teatro Amazonas',
   });
-  await expect.poll(mission).toEqual({ hint: 'Dance no show, em frente ao palco', completed: null });
+  await expect.poll(mission).toEqual({ hint: 'Siga a música até o show', completed: null });
 });
 
 test('P salva o postal no mapa e na vista, sem repetir', async ({ page }) => {
