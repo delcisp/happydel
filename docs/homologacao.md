@@ -29,7 +29,7 @@ Nenhum deles testa código que escreveu nem corrige o que encontra.
 | Navegador | Como é testado |
 | --- | --- |
 | Chrome (Chromium) | Testes automáticos completos, computador e celular imitado |
-| Firefox | `npm run homologacao:navegadores` joga da abertura ao fim da conversa do Marcos |
+| Firefox | `npm run homologacao:navegadores` joga da abertura até o final, com todas as missões, e volta à tela inicial |
 | Safari | O mesmo comando, no WebKitGTK: o motor é da mesma família, mas não é o Safari |
 | iPhone de verdade | A Delciane, com o grupo "No iPhone" do roteiro |
 
@@ -79,6 +79,70 @@ As marcas do roteiro ficam só no navegador de quem testa, separadas por rodada.
 
 ## Rodadas
 
+### Rodada 6, 29/12/2026
+Versão: `main` a2fbccd com os PRs 29 (8c03aba, falas novas) e 30 (missão da foto). O time testou o PR 30 em 81d1874, achou um defeito grave, e a correção (d638d20) foi testada de novo.
+
+**Parecer do Project Lead: aprovada para a Delciane testar.** Nenhum problema grave ou médio em aberto.
+- Em 81d1874: 396 de 396 unitários e 130 dos 131 do navegador. O da abertura falhou na suíte e passou sozinho, como em outras rodadas.
+- Em d638d20: 396 de 396 unitários e os 33 de foto, conversa, figurantes, toque e final. O resto do navegador não foi repetido.
+- Firefox e motor do Safari, em d638d20: partida inteira no mapa original, com todas as missões, sem erro.
+- Falas e dicas iguais às de `GAME_DESIGN.md`. A foto de exemplo usa só desenhos do jogo.
+
+| Achado | Onde | Gravidade | Situação |
+| --- | --- | --- | --- |
+| Em tela de 144 Hz ou mais, a Del parava antes do lugar marcado e a missão travava | PR 30 | Grave | Corrigido; testado com 60, 120, 144, 165 e 240 Hz simulados |
+| O par de quem sai para tirar a foto continuava posando para ninguém | PR 30 | Leve | Corrigido, segundo quem fez; não conferido em captura |
+| A tecla E cobria o rosto da Del ao buscar a foto, e aparecia repetida no toque | PR 30 | Leve | Corrigido, segundo quem fez; não conferido em captura |
+| Quem aceita tirar a foto atravessa a Del se ela pediu por baixo | PR 30 | Leve | Aberto |
+| O teste da abertura (`opening.spec.ts:87`) ainda falha às vezes na suíte | `main` | Leve | Aberto |
+
+Impressões, para a Delciane decidir: quem passeia não aceita tirar a foto, sem explicação; depois da foto, os amigos repetem falas de chegada, como "Que bom te ver por aqui!".
+
+### Rodada 5, 29/12/2026
+Versão: `main` a2fbccd com o PR 29 (8c03aba, falas novas do Marcos e do público). No jogo, só os textos mudaram.
+
+**Parecer do Project Lead: aprovada para a Delciane testar.** Nenhum problema encontrado.
+- Testes automáticos: 385 de 385 unitários e os 30 de conversa, missões, dança e final. O resto do navegador não foi repetido.
+- Falas e dicas iguais às de `GAME_DESIGN.md`. As 11 novas ou mantidas cabem na caixa em 667x375, conferidas em captura.
+- Firefox e motor do Safari: jogo inteiro, com as sete falas do Marcos, sem erro.
+
+### Rodada 4, 29/12/2026
+Versão: `main` 963aa8c com o PR 28 (missão do show). O time testou o commit f6f315c, achou um defeito grave, e a correção (f016e25) foi testada de novo.
+
+**Parecer do Project Lead: aprovada para a Delciane testar.** Nenhum problema grave ou médio em aberto no jogo.
+- Em f6f315c: 385 de 385 unitários e 125 dos 126 do navegador. A falha era do próprio teste do final, que perdia o lugar da dança.
+- Em f016e25: 385 de 385 unitários e os 21 de dança, final e som. O resto do navegador não foi repetido.
+- Firefox e motor do Safari, em f016e25: jogo inteiro, com a dança, sem erro.
+- As falas do público estão iguais às aprovadas. As luzes chegam a até 19 ms da batida.
+
+| Achado | Onde | Gravidade | Situação |
+| --- | --- | --- | --- |
+| Quando o navegador não liga o som, as luzes não apareciam e a missão não terminava | PR 28 | Grave | Corrigido e testado no Firefox |
+| Esc na fala do público perdia a sequência feita | PR 28 | Leve | Corrigido; coberto pelo teste novo |
+| No fim da música, as luzes paravam uns 2,6 s (visto só no código) | PR 28 | Leve | Corrigido, segundo quem fez; não conferido no jogo |
+| No toque, a aba "Roteiro" roubava toques do lado esquerdo na dança | Painel de testes | Média | Corrigido e testado |
+| Entrando por baixo, a instrução cobre a cabeça do baterista até o primeiro acerto | PR 28 | Leve | Aberto |
+
+Impressões, para a Delciane decidir: quem dança antes de ouvir o Marcos precisa dançar de novo; apertar sempre o mesmo lado também conclui; o erro quase não aparece na tela.
+
+### Rodada 3, 29/12/2026
+Versão: `main` 6f8c202 com os PRs 25 (884ebd4, final com o carro) e 26 (8097640, som no iPhone silencioso).
+
+**Parecer do Project Lead: aprovada para a Delciane testar.** Nenhum problema grave ou médio. O PR 26 depende do iPhone dela.
+- Testes automáticos com o PR 25: 378 de 378 unitários e os 121 do navegador. O da abertura falhou com o computador ocupado e passou sozinho. Com o PR 26 junto, foram repetidos os unitários e os 25 de toque, som e final: todos passaram.
+- Firefox e motor do Safari: jogo inteiro até o final, sem erro.
+- Falas: 31 textos comparados, sem diferença.
+- Som: com um iPhone imitado que ignora o pedido, o arquivo de silêncio toca dentro da página de homologação.
+- Corrigidos desde a rodada 2: a cúpula para quem chega por baixo, o toque no aviso "Vire o celular" e os documentos da câmera do Marcos.
+
+| Achado | Onde | Gravidade | Situação |
+| --- | --- | --- | --- |
+| Figurantes, banda e violinista param por 0,4 s enquanto a tela escurece para o final (visto só no código) | PR 25 | Leve | Aberto |
+| Ao fechar a conversa do Marcos, com a câmera de volta, o alto da cúpula fica cortado e a dica cobre parte dela | Não comparado com a `main` | Leve | Aberto |
+| `audio.md` e `abertura.md` citam arquivos que mudaram de lugar | PR 25 | Leve | Aberto |
+
+Impressões, para a Delciane decidir: a dica "Volte para a Rua 10 de Julho" não diz a direção; quem entra na rua longe do carro reaparece perto dele depois do escuro; a resposta da Del fica completa na tela por cerca de 1,3 s.
+
 ### Rodada 2, 29/12/2026
 Versão: `main` 23f83b1 com os PRs 19 (4e4a363), 20 (281fff0), 21 (3dfe5bc) e 22 (55b3037). A Delciane fez o merge dos PRs 21 e 22 durante a rodada; o jogo testado é igual à `main` e1a9df4 com os PRs 19 e 20.
 
@@ -89,11 +153,11 @@ Versão: `main` 23f83b1 com os PRs 19 (4e4a363), 20 (281fff0), 21 (3dfe5bc) e 22
 
 | Achado | Onde | Gravidade | Situação |
 | --- | --- | --- | --- |
-| Falando com o Marcos por baixo, o caminho natural, a cúpula fica cortada, inclusive em "Tá vendo a cúpula?" | `main` (PR 21) | Média | Aberto |
-| Com o celular em pé, o toque no aviso "Vire o celular de lado" passa a fala escondida | `main` | Leve | Aberto |
+| Falando com o Marcos por baixo, o caminho natural, a cúpula fica cortada, inclusive em "Tá vendo a cúpula?" | `main` (PR 21) | Média | Corrigido no PR 25 |
+| Com o celular em pé, o toque no aviso "Vire o celular de lado" passa a fala escondida | `main` | Leve | Corrigido no PR 25 |
 | Desenho um pouco borrado no motor do Safari | `main`, já em `docs/bugs.md` | Leve | No iPhone da Delciane está nítido |
 | Som no Firefox | Todos | - | Não conferido: máquina sem placa de som |
-| `conversas.md` e `camera.md` contradizem a câmera do Marcos; `CHANGELOG.md` não cita os PRs 20 a 22 | Documentos | Leve | Aberto |
+| `conversas.md` e `camera.md` contradizem a câmera do Marcos; `CHANGELOG.md` não cita os PRs 20 a 22 | Documentos | Leve | Corrigido no PR 25 |
 | No motor do Safari, a aba "Roteiro" cobria o canto do jogo | Painel de testes | Leve | Corrigido |
 
 Impressões, para a Delciane decidir: a dica não diz para que lado fica o telescópio; quem ouve o Marcos antes do telescópio precisa ouvir tudo de novo.
