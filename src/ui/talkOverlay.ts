@@ -30,7 +30,7 @@ export function createTalkOverlay(scene: Phaser.Scene): void {
   };
 
   const update = (): void => {
-    const { conversation, prompted, greeters, npcs } = world.talk;
+    const { conversation, prompted, greeters, portrait } = world.talk;
     balloons.forEach((balloon, index) => {
       const npc = greeters[index];
       balloon.setVisible(false);
@@ -47,6 +47,8 @@ export function createTalkOverlay(scene: Phaser.Scene): void {
       placeAbove(prompt, prompted, isSpeaking ? BALLOON_HEIGHT + 2 : 0);
     } else if (world.telescope.isPrompted) {
       placeAbove(prompt, world.telescope, 0);
+    } else if (world.dance.isPrompted) {
+      placeAbove(prompt, world.dance, 0);
     }
 
     if (conversation !== shown) {
@@ -55,12 +57,9 @@ export function createTalkOverlay(scene: Phaser.Scene): void {
       }
       shown = conversation;
       box?.destroy();
-      const npc = npcs.find(({ id }) => id === conversation?.id);
       box =
-        conversation && npc
-          ? createDialogueBox(scene, conversation, { frame: npc.restFrame, headRow: npc.headRow }, () =>
-              world.talk.act('confirm'),
-            )
+        conversation && portrait
+          ? createDialogueBox(scene, conversation, portrait, () => world.talk.act('confirm'))
           : null;
     }
   };

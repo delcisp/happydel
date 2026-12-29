@@ -56,7 +56,7 @@ O `preparar.py` espera os originais com os nomes `carro-rua.mp3` (628547), `carr
 - O filtro fica entre o volume do som (`volumeNode`) e o lado de onde ele vem (`pannerNode`). Não usar o som espacial do Phaser nesses sons: ele refaz essa ligação.
 
 - Palco, violino e churrasqueira vêm do lado em que estão: a 900 px para o lado, o desvio é o máximo (0,6). A praça não tem direção, e nada tem direção dentro do carro e na janela.
-- O carro dispara os próprios sons (`src/entities/Car.ts`): motor na chegada, interior 0,1 s antes da passagem, porta ao abrir e ao fechar, e partida.
+- O carro dispara os próprios sons (`src/entities/Car.ts`): motor na chegada, porta ao abrir e ao fechar, e partida, na abertura e no final. O do interior, 0,1 s antes da passagem, é da `OpeningScene.ts`.
 - Passos: um som a cada dois passos desenhados (32 px), pela distância andada, para não soar corrido. Nunca o mesmo som duas vezes seguidas; o volume varia de -2 a +1 dB. Regras em `src/systems/footsteps.ts`.
 - Sem foco, os sons de uma vez só param e não disparam. Os que ainda não carregaram só não tocam.
 - A tecla M leva uns 30 ms para calar ou soltar o som, para não estalar.

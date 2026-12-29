@@ -1,5 +1,6 @@
 import type Phaser from 'phaser';
 import { SCENE_KEYS } from '../config/sceneKeys';
+import { visibleLights } from '../systems/dance';
 import type { HappyDelDebug } from '../types/debug';
 import type { EndingScene } from './EndingScene';
 import type { OpeningScene } from './OpeningScene';
@@ -62,6 +63,15 @@ export function installDebugHook(game: Phaser.Game): void {
       return telescope
         ? { isPrompted: telescope.isPrompted, isOpen: telescope.isOpen, progress: telescope.progress }
         : null;
+    },
+    get dance() {
+      const dance = activeWorld()?.dance;
+      if (!dance) {
+        return null;
+      }
+      const { isPrompted, isBusy, roundIndex: round, current } = dance;
+      const [light = null] = current ? visibleLights(current) : [];
+      return { isPrompted, isBusy, round, hits: current?.hits ?? 0, light };
     },
     get talk() {
       const talk = activeWorld()?.talk;

@@ -1,12 +1,14 @@
 import Phaser from 'phaser';
 import { LARGO_BACKGROUND, LARGO_MAP } from '../config/assets';
 import { CLOSE_VISTAS } from '../config/camera';
+import { DANCE_CAMERA_LIFT } from '../config/dance';
 import { DEBUG_LABELS } from '../config/debug';
 import { LEAVE_FADE_MS, STREET_X } from '../config/ending';
 import { FADE_COLOR } from '../config/opening';
 import { SCENE_KEYS } from '../config/sceneKeys';
 import { VIEW_LISTENER } from '../config/telescope';
 import { VENDOR_CALLS } from '../data/calls';
+import { DANCE_ROUNDS } from '../data/dance';
 import type { MissionEvent, MissionStep } from '../data/missions';
 import { Del, DEL_HALF_WIDTH, DEL_HEIGHT } from '../entities/Del';
 import type { Npc } from '../entities/Npc';
@@ -40,6 +42,7 @@ import { addMapProps, revealBehindTrees, type MapProp } from './mapProps';
 import { canvasScale } from './screenCamera';
 import { addStallOwners } from './stallOwners';
 import { WorldBand } from './worldBand';
+import { WorldDance } from './worldDance';
 import { WorldExtras } from './worldExtras';
 import { WorldTalk } from './worldTalk';
 import { WorldTelescope } from './worldTelescope';
@@ -52,6 +55,7 @@ export class WorldScene extends Phaser.Scene {
   /** NPCs e conversas; a UIScene lê daqui o que desenhar. */
   talk!: WorldTalk;
   telescope!: WorldTelescope;
+  dance!: WorldDance;
   private violinist!: Violinist;
   private stallOwners!: readonly StallOwner[];
   private callers!: readonly Caller[];
@@ -81,7 +85,7 @@ export class WorldScene extends Phaser.Scene {
   }
 
   create(): void {
-    const { key, objectLayers, startPoint, telescopePoint, violinistPoint, vistas } = LARGO_MAP;
+    const { key, objectLayers, startPoint, telescopePoint, violinistPoint, dancePoint, vistas } = LARGO_MAP;
     const map = this.make.tilemap({ key });
     const objectsOf = (name: string): Phaser.Types.Tilemaps.TiledObject[] => {
       const layer = map.getObjectLayer(name);
@@ -113,10 +117,19 @@ export class WorldScene extends Phaser.Scene {
     this.telescope = new WorldTelescope(this.del, findPoint(points, telescopePoint), () =>
       record('olhou o telescópio'),
     );
-    this.talk = new WorldTalk(this, this.del, points, this.lightMap, this.telescope, (id) =>
-      record(`ouviu ${id}`),
-    );
     this.crowd = new WorldExtras(this, objectsOf(objectLayers.extras), this.lightMap);
+    const danceSpot = findPoint(points, dancePoint);
+    const speakers = this.crowd.dancersNear(danceSpot, DANCE_ROUNDS.length);
+    this.dance = new WorldDance(this, this.del, danceSpot, speakers, () => record('dançou no show'));
+    this.talk = new WorldTalk(
+      this,
+      this.del,
+      points,
+      this.lightMap,
+      this.telescope,
+      this.dance,
+      (id) => record(`ouviu ${id}`),
+    );
     this.band = new WorldBand(this, points);
     this.violinist = new Violinist(this, findPoint(points, violinistPoint));
     this.violinist.setLight(lightAt(this.lightMap, this.violinist.x, this.violinist.y));
@@ -160,10 +173,11 @@ export class WorldScene extends Phaser.Scene {
     const { rawDelta } = this.game.loop;
     if (this.isLeaving) {
       this.del.step(null, rawDelta, this.walkArea);
+      this.animateLargo(rawDelta);
       return;
     }
     const isTalking = this.talk.conversation !== null;
-    const isWaiting = isTalking || this.telescope.isBusy;
+    const isWaiting = isTalking || this.telescope.isBusy || this.dance.isBusy;
     this.del.step(isWaiting ? null : this.readDirection(), rawDelta, this.walkArea);
     this.lightDel();
     this.talk.update(rawDelta);
@@ -174,17 +188,23 @@ export class WorldScene extends Phaser.Scene {
     this.storyProgress = stepVista(this.storyProgress, this.storyteller !== undefined, rawDelta);
     this.placeCamera();
     revealBehindTrees(this.props, this.delFigure(), rawDelta);
-    this.crowd.update(rawDelta, this.del, this.cameraFrame);
-    this.band.update();
-    this.violinist.play();
-    this.stallOwners.forEach((owner) => owner.breathe(this.time.now));
-    const isQuiet = this.talk.conversation !== null || this.telescope.isBusy;
+    this.animateLargo(rawDelta);
+    const isQuiet =
+      this.talk.conversation !== null || this.telescope.isBusy || this.dance.isBusy;
     // O aviso de missão cumprida fica escondido enquanto isso: o tempo dele espera.
     if (!isQuiet) {
       this.missionState = tickMissions(this.missionState, rawDelta);
       this.checkEnding();
     }
     this.calls = stepCalls(this.calls, this.del, this.cameraFrame, this.callers, isQuiet, rawDelta);
+  }
+
+  /** Quem está no Largo não para, nem enquanto a tela escurece. */
+  private animateLargo(elapsedMs: number): void {
+    this.crowd.update(elapsedMs, this.del, this.cameraFrame);
+    this.band.update();
+    this.violinist.play();
+    this.stallOwners.forEach((owner) => owner.breathe(this.time.now));
   }
 
   /** Com as missões feitas e o último aviso lido, pisar na rua abre o final. */
@@ -247,7 +267,12 @@ export class WorldScene extends Phaser.Scene {
     const isClose = this.vista !== undefined && CLOSE_VISTAS.includes(this.vista.name);
     setCanvasDetail(this.scale, this.vistaProgress === 0 ? 'jogo' : isClose ? 'janela' : 'metade');
     const figure = this.delFigure();
-    const near = followFrame(figure, this.mapSize);
+    // Na dança ela sobe, para a banda aparecer inteira acima da faixa das luzes.
+    const near = blendFrames(
+      followFrame(figure, this.mapSize),
+      followFrame({ ...figure, y: figure.y - DANCE_CAMERA_LIFT }, this.mapSize),
+      this.dance.cameraProgress,
+    );
     const zoom = (isClose ? closeVistaZoom : vistaZoom)(canvasScale(this));
     if (this.vista) {
       const { subject } = this.vista;

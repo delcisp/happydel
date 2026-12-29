@@ -1,6 +1,8 @@
 import type Phaser from 'phaser';
+import { EXTRA_SHEET, NPC_SHEET } from '../config/assets';
 import { NPCS } from '../data/npcs';
 import type { Del } from '../entities/Del';
+import { findHeadRow } from '../entities/Character';
 import { Npc } from '../entities/Npc';
 import type { Point } from '../systems/collision';
 import { lightAt, type LightMap } from '../systems/light';
@@ -16,7 +18,9 @@ import {
   type Greeting,
   type TalkAction,
 } from '../systems/talk';
+import type { WorldDance } from './worldDance';
 import type { WorldTelescope } from './worldTelescope';
+import type { Portrait } from '../ui/dialogueBox';
 
 /** Os NPCs do Largo e a conversa com eles. A caixa e os balões são desenhados pela UIScene. */
 export class WorldTalk {
@@ -32,6 +36,7 @@ export class WorldTalk {
     points: readonly NamedPoint[],
     lightMap: LightMap,
     private readonly telescope: WorldTelescope,
+    private readonly dance: WorldDance,
     /** Ouviu tudo o que o NPC tinha a dizer; sair com Esc não conta. */
     private readonly onHeard: (npcId: string) => void,
   ) {
@@ -53,12 +58,23 @@ export class WorldTalk {
   }
 
   get conversation(): Conversation | null {
-    return this.current;
+    return this.current ?? this.dance.conversation;
+  }
+
+  /** O rosto de quem fala. */
+  get portrait(): Portrait | null {
+    const { conversation, dance } = this;
+    if (dance.speaker) {
+      const frame = dance.speaker.frontFrame;
+      return { sheet: EXTRA_SHEET, frame, headRow: findHeadRow(this.scene, EXTRA_SHEET, frame) };
+    }
+    const npc = this.npcs.find(({ id }) => id === conversation?.id);
+    return npc ? { sheet: NPC_SHEET, frame: npc.restFrame, headRow: npc.headRow } : null;
   }
 
   /** Quem está com o indicador da tecla E. */
   get prompted(): Npc | null {
-    return this.current ? null : this.nearest;
+    return this.conversation ? null : this.nearest;
   }
 
   /** Quem está dizendo "Oi!". */
@@ -67,7 +83,7 @@ export class WorldTalk {
   }
 
   act(action: TalkAction): void {
-    if (this.telescope.act(action)) {
+    if (this.telescope.act(action) || this.dance.act(action)) {
       return;
     }
     const before = this.current;
@@ -84,7 +100,8 @@ export class WorldTalk {
   update(elapsedMs: number): void {
     const feet: Point = this.del;
     this.telescope.update(this.npcs, elapsedMs);
-    this.nearest = this.telescope.isNear
+    this.dance.update(elapsedMs);
+    this.nearest = this.telescope.isNear || this.dance.isNear
       ? null
       : nearestTalker(feet, this.del.direction, this.npcs);
     this.greeting = stepGreeting(this.greeting, feet, this.friends, elapsedMs);

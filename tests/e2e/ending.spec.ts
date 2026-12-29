@@ -1,9 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { STREET_X } from '../../src/config/ending';
+import { DANCE_ROUNDS } from '../../src/data/dance';
 import { feetBodyAt, type Rect } from '../../src/systems/collision';
 import type { DebugCutscene } from '../../src/types/debug';
-import { activeScenes, openWorld, readFrame } from './helpers';
+import { activeScenes, byKey, dance, finishRound, openWorld, readFrame } from './helpers';
 
 interface MapObject extends Rect {
   readonly name: string;
@@ -19,11 +20,12 @@ const MONUMENT = { x: 1296, y: 1632, width: 144, height: 144 };
 const readMap = (): LargoMap =>
   JSON.parse(readFileSync('public/assets/maps/largo.tmj', 'utf8')) as LargoMap;
 
-/** O Largo de verdade, com o telescópio e o Marcos ao lado de onde a Del começa. */
+/** O Largo de verdade, com o telescópio, o Marcos e o lugar da dança ao lado de onde a Del começa. */
 async function serveNearMissions(page: Page): Promise<void> {
   const near: Readonly<Record<string, { x: number; y: number }>> = {
     telescopio: { x: START.x + 30, y: START.y },
     npc_marcos: { x: START.x, y: START.y + 60 },
+    publico: { x: START.x - 60, y: START.y },
   };
   const map = readMap();
   const points = map.layers.find(({ name }) => name === 'pontos');
@@ -62,6 +64,15 @@ async function finishMissions(page: Page): Promise<void> {
   await page.keyboard.press('e');
   await expect.poll(() => mission(page)).toMatchObject({ completed: 'O Teatro Amazonas' });
   await walkUntil(page, 'ArrowUp', async () => (await readFrame(page)).player.y <= START.y);
+  await walkUntil(page, 'ArrowLeft', async () => (await dance(page))?.isPrompted ?? false);
+  await page.keyboard.press('e');
+  for (const round of DANCE_ROUNDS.keys()) {
+    await expect.poll(() => dance(page)).toMatchObject({ round, hits: 0 });
+    await finishRound(page, byKey(page));
+    await page.waitForTimeout(500);
+    await page.keyboard.press('e');
+  }
+  await expect.poll(() => mission(page)).toMatchObject({ completed: 'O show no Largo' });
 }
 
 interface Sample extends DebugCutscene {
@@ -98,7 +109,7 @@ test('antes da última missão, pisar na rua não acaba o jogo', async ({ page }
 });
 
 test('no fim ela entra no carro e vai embora, e dá para jogar de novo', async ({ page }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(200_000);
   const problems: string[] = [];
   page.on('pageerror', (error) => problems.push(error.message));
   await serveNearMissions(page);

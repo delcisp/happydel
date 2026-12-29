@@ -23,6 +23,7 @@ Estado: Etapa 8. A tela inicial foi aprovada pela Delciane em 24/12/2026. Os bot
 | `touchControls.ts` | Direcional, E, postal e som para tela de toque (ver "Celular") |
 | `talkOverlay.ts` | Indicador da tecla E, balões "Oi!" e abertura da caixa (ver `conversas.md`) |
 | `balloon.ts` | Balão creme do "Oi!" e das chamadas |
+| `danceOverlay.ts` | Faixa das luzes na dança (ver `show.md`) |
 | `callOverlay.ts`, `telescopeView.ts`, `postcard.ts` | Ver `novidades.md` |
 | `dialogueBox.ts` | Caixa de conversa |
 | `mapLabels.ts` | Nomes dos lugares no mapa, só com `?debug=nomes` |
