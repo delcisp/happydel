@@ -60,14 +60,20 @@ export function createTouchControls(scene: Phaser.Scene): void {
   }
 
   const pad = createPad();
-  root.append(pad.element, ...BUTTONS.map(createButton));
+  const halves = (['left', 'right'] as const).map(createHalf);
+  root.append(...halves, pad.element, ...BUTTONS.map(createButton));
   document.body.append(root);
 
   const update = (): void => {
     const isTalking = world.talk.conversation !== null;
     // Na conversa, um toque na caixa responde; com o telescópio aberto não se anda.
     root.hidden = !isTouch || isTalking;
-    pad.element.hidden = world.telescope.isBusy;
+    const isDancing = world.dance.current !== null;
+    root.classList.toggle('danca', isDancing);
+    halves.forEach((half) => {
+      half.hidden = !isDancing;
+    });
+    pad.element.hidden = world.telescope.isBusy || isDancing;
     if (root.hidden || pad.element.hidden) {
       pad.release();
     }
@@ -135,6 +141,17 @@ function createPad(): { readonly element: HTMLElement; release(): void } {
     });
   }
   return { element, release };
+}
+
+/** Metade da tela, usada na dança. Vale a hora em que o dedo encosta. */
+function createHalf(side: 'left' | 'right'): HTMLElement {
+  const element = document.createElement('div');
+  element.className = `lado ${side}`;
+  element.addEventListener('pointerdown', () => {
+    sendKey('keydown', DIRECTION_KEYS[side]);
+    sendKey('keyup', DIRECTION_KEYS[side]);
+  });
+  return element;
 }
 
 function createButton({ id, label, key, icon }: (typeof BUTTONS)[number]): HTMLButtonElement {

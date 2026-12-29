@@ -25,6 +25,8 @@ export class WorldDance {
   private lineMs = 0;
   /** Sequência atual. Quem sai no meio volta para a mesma. */
   private round = 0;
+  /** Mostra como se joga, do começo da dança até o primeiro acerto. */
+  private isLearning = false;
   /** 0 é a câmera normal e 1, a do show. */
   private viewProgress = 0;
 
@@ -72,6 +74,10 @@ export class WorldDance {
     return this.round;
   }
 
+  get needsNote(): boolean {
+    return this.isLearning;
+  }
+
   get conversation(): Conversation | null {
     return this.line;
   }
@@ -91,6 +97,7 @@ export class WorldDance {
       if (action !== 'interact' || !this.near) {
         return false;
       }
+      this.isLearning = true;
       this.startRound();
       return true;
     }
@@ -98,7 +105,9 @@ export class WorldDance {
       this.answer(action);
     } else if (action === 'previous' || action === 'next') {
       this.dance = pressDance(this.dance, action === 'previous' ? 'left' : 'right');
-    } else if (action !== 'confirm') {
+      this.isLearning &&= this.dance.hits === 0;
+    } else if (action !== 'confirm' && !isDanceDone(this.dance)) {
+      // Com a sequência completa, a fala já vem: sair agora a perderia.
       this.stop();
     }
     return true;

@@ -60,16 +60,29 @@ test('sair no meio guarda as sequências feitas, e errar não encerra', async ({
   await expect.poll(() => dance(page)).toMatchObject({ isBusy: true, round: 1 });
 });
 
+test('E logo depois do último acerto não perde a sequência', async ({ page }) => {
+  await openShow(page);
+  await page.keyboard.press('e');
+  await finishRound(page, async (side) => {
+    await byKey(page)(side);
+    if ((await dance(page))?.light === null) {
+      await page.keyboard.press('e');
+    }
+  });
+  expect(await dance(page)).toMatchObject({ isBusy: true, round: 0 });
+});
+
 test.describe('no toque', () => {
   test.use({ hasTouch: true, isMobile: true, viewport: { width: 844, height: 390 } });
 
-  test('tocar no lado da luz vale, e o botão E sai', async ({ page }) => {
+  test('o polegar em qualquer ponto do lado da luz vale, e o botão E sai', async ({ page }) => {
     await openShow(page);
     // A tela inicial foi passada com o teclado: o primeiro toque traz os botões.
     await page.touchscreen.tap(600, 60);
     await page.locator('.interagir').tap();
     await expect.poll(() => dance(page)).toMatchObject({ isBusy: true });
-    await finishRound(page, (side) => page.touchscreen.tap(side === 'left' ? 330 : 514, 150));
+    await expect(page.locator('.postal')).toBeHidden();
+    await finishRound(page, (side) => page.touchscreen.tap(side === 'left' ? 12 : 785, 320));
     await page.waitForTimeout(500);
     await page.touchscreen.tap(422, 340);
     await expect.poll(() => dance(page)).toMatchObject({ round: 1 });

@@ -30,6 +30,8 @@ const NOTE_PADDING_X = 6;
 const NOTE_PADDING_Y = 3;
 /** À esquerda do alto-falante de `soundIcon.ts`. */
 const EXIT_RIGHT = GAME_WIDTH - 36;
+/** No toque, o botão E fica no canto. */
+const TOUCH_EXIT_RIGHT = GAME_WIDTH - 58;
 const KEYS_NOTE = 'Aperte ← ou → quando a luz chegar na tecla';
 const TOUCH_NOTE = 'Toque no lado da luz quando ela chegar na tecla';
 
@@ -45,34 +47,19 @@ export function createDanceOverlay(scene: Phaser.Scene): void {
       panel = null;
       return;
     }
-    panel ??= createPanel(scene, world.dance.roundIndex, (side) =>
-      world.talk.act(side === 'left' ? 'previous' : 'next'),
-    );
-    panel.draw(dance);
+    panel ??= createPanel(scene, world.dance.roundIndex);
+    panel.draw(dance, world.dance.needsNote);
   };
   scene.events.on('update', update);
   scene.events.once('shutdown', () => scene.events.off('update', update));
 }
 
 interface Panel {
-  draw(dance: DanceState): void;
+  draw(dance: DanceState, needsNote: boolean): void;
   destroy(): void;
 }
 
-function createPanel(
-  scene: Phaser.Scene,
-  round: number,
-  onPress: (side: DanceSide) => void,
-): Panel {
-  const zones = (['left', 'right'] as const).map((side) =>
-    scene.add
-      .zone(side === 'left' ? 0 : MIDDLE_X, 0, MIDDLE_X, GAME_HEIGHT)
-      .setOrigin(0)
-      .setInteractive()
-      // No ritmo vale a hora em que o dedo encosta, e não a em que solta.
-      .on('pointerdown', () => onPress(side)),
-  );
-
+function createPanel(scene: Phaser.Scene, round: number): Panel {
   const plate = scene.add.graphics();
   fillPlate(plate, MARGIN - 1, TOP - 1, GAME_WIDTH - MARGIN * 2 + 2, HEIGHT + 2, PALETTE.delHair);
   fillPlate(plate, MARGIN, TOP, GAME_WIDTH - MARGIN * 2, HEIGHT, PALETTE.theatrePink);
@@ -99,7 +86,7 @@ function createPanel(
   const exit = createExit(scene, `${round + 1}/${DANCE_ROUNDS.length}`);
 
   return {
-    draw: (dance) => {
+    draw: (dance, needsNote) => {
       const { last, beat, hits, sides } = dance;
       const isFresh = last !== null && beat - last.beat < STEP_HOP_BEATS;
       marks.clear();
@@ -124,10 +111,10 @@ function createPanel(
       if (isFresh && !last.isHit) {
         drawLight(lights, last.side, KEY_DISTANCE, PALETTE.stoneLight);
       }
-      note.setVisible(round === 0 && hits === 0);
+      note.setVisible(needsNote);
     },
     destroy: () => {
-      const parts = [...zones, plate, marks, lights, note, exit];
+      const parts = [plate, marks, lights, note, exit];
       [...parts, keys.left.container, keys.right.container].forEach((part) => part.destroy());
     },
   };
@@ -182,5 +169,5 @@ function createExit(scene: Phaser.Scene, count: string): Phaser.GameObjects.Cont
   const width = countX + Math.round(rounds.width) + NOTE_PADDING_X;
   const frame = scene.add.graphics();
   fillPlate(frame, 0, 0, width, KEY_CAP_HEIGHT + NOTE_PADDING_Y * 2, PALETTE.uiWine);
-  return scene.add.container(EXIT_RIGHT - width, NOTE_TOP, [frame, key.container, label, rounds]);
+  return scene.add.container((isUsingTouch() ? TOUCH_EXIT_RIGHT : EXIT_RIGHT) - width, NOTE_TOP, [frame, key.container, label, rounds]);
 }
