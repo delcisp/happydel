@@ -60,7 +60,11 @@ export function installDebugHook(game: Phaser.Game): void {
       }
       const { conversation, prompted, greeters } = talk;
       return {
-        conversation: conversation && { id: conversation.id, selected: conversation.selected },
+        conversation: conversation && {
+          id: conversation.id,
+          page: conversation.page,
+          selected: conversation.selected,
+        },
         prompted: prompted?.id ?? null,
         greeters: greeters.map(({ id }) => id),
       };

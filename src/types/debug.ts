@@ -45,7 +45,7 @@ export interface DebugExtra extends DebugPoint {
 /** Conversas: ids dos NPCs, como em `src/data/npcs.ts`. */
 export interface DebugTalk {
   /** Com quem a Del conversa e a escolha marcada. */
-  readonly conversation: { readonly id: string; readonly selected: number } | null;
+  readonly conversation: { readonly id: string; readonly page: number; readonly selected: number } | null;
   /** Quem está com o indicador da tecla E. */
   readonly prompted: string | null;
   /** Quem está dizendo "Oi!". */

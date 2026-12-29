@@ -33,7 +33,7 @@ describe('fonte de pixels', () => {
     // Garante que a leitura do documento achou as falas, da primeira à última.
     expect(lines).toContain('É aqui?');
     expect(lines).toContain('Oi!');
-    expect(lines.some((line) => line.endsWith('prometo falar em Frances'))).toBe(true);
+    expect(lines.some((line) => line.endsWith('Chique, né?'))).toBe(true);
     expect(lines.length).toBeGreaterThanOrEqual(8);
 
     expect(findMissing(lines.join(''))).toEqual([]);

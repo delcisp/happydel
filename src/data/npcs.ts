@@ -1,8 +1,10 @@
-/** Conversa de um NPC. Sem `choices`, a fala aparece e a caixa fecha. */
+/** Conversa de um NPC. Sem `choices`, a caixa fecha depois da última fala. */
 export interface Talk {
   readonly name: string;
   readonly line: string;
-  /** Respostas da Del; todas fecham a conversa. */
+  /** Falas seguintes, uma por vez. */
+  readonly more?: readonly string[];
+  /** Respostas da Del, junto da última fala; todas fecham a conversa. */
   readonly choices: readonly string[];
 }
 
@@ -55,7 +57,14 @@ export const NPCS: readonly NpcData[] = [
     id: 'marcos',
     talk: {
       name: 'Marcos',
-      line: 'Ei! vem assistir eu guiando os turistas a conhecer o teatro, prometo falar em Frances',
+      line: 'Ei! Por enquanto não tá podendo visitar o Teatro, mas eu posso te contar mais sobre ele!',
+      more: [
+        'A obra começou em 1884, parou por anos e só voltou no governo de Eduardo Ribeiro.',
+        'O Teatro foi inaugurado em 31 de dezembro de 1896, no tempo da riqueza da borracha.',
+        'A primeira ópera foi La Gioconda, em 7 de janeiro de 1897.',
+        'Tá vendo a cúpula? São 36 mil peças de cerâmica, nas cores da bandeira do Brasil.',
+        'E em julho de 2026 ele virou Patrimônio Mundial da Unesco. Chique, né?',
+      ],
       choices: [],
     },
     greets: false,

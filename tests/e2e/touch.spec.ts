@@ -48,11 +48,11 @@ test('no celular, joga só com toque: Jogar, andar, virar sem soltar e parar', a
 
 test('E abre a conversa, os botões somem e um toque na caixa fecha', async ({ page }) => {
   const { x, y } = TEST_MAP.start;
-  await serveTestMap(page, [], undefined, { marcos: { x, y: y + 40 } });
+  await serveTestMap(page, [], undefined, { wesley: { x, y: y + 40 } });
   await openByTouch(page);
   const talking = () => page.evaluate(() => window.__HAPPYDEL__?.talk?.conversation?.id ?? null);
   await page.getByRole('button', { name: 'Interagir' }).tap();
-  await expect.poll(talking).toBe('marcos');
+  await expect.poll(talking).toBe('wesley');
   await expect(page.locator('#toque')).toBeHidden();
 
   const canvas = await page.locator('canvas').boundingBox();
@@ -65,12 +65,31 @@ test('E abre a conversa, os botões somem e um toque na caixa fecha', async ({ p
   await expect(pad(page)).toBeVisible();
 });
 
+test('um toque na caixa passa só uma fala do Marcos', async ({ page }) => {
+  const { x, y } = TEST_MAP.start;
+  await serveTestMap(page, [], undefined, { marcos: { x, y: y + 40 } });
+  await openByTouch(page);
+  const spoken = () => page.evaluate(() => window.__HAPPYDEL__?.talk?.conversation?.page ?? null);
+  await page.getByRole('button', { name: 'Interagir' }).tap();
+  await expect.poll(spoken).toBe(0);
+  const canvas = await page.locator('canvas').boundingBox();
+  if (!canvas) {
+    throw new Error('canvas sem tamanho');
+  }
+  for (const expected of [1, 2]) {
+    await page.waitForTimeout(300);
+    await page.touchscreen.tap(canvas.x + canvas.width / 2, canvas.y + canvas.height * 0.85);
+    await page.waitForTimeout(300);
+    expect(await spoken()).toBe(expected);
+  }
+});
+
 test('em celular 16:9, com o E por cima do canvas, a conversa continua aberta ao soltar', async ({
   page,
 }) => {
   const { x, y } = TEST_MAP.start;
   await page.setViewportSize({ width: 667, height: 375 });
-  await serveTestMap(page, [], undefined, { marcos: { x, y: y + 40 } });
+  await serveTestMap(page, [], undefined, { wesley: { x, y: y + 40 } });
   await openByTouch(page);
   const button = await page.getByRole('button', { name: 'Interagir' }).boundingBox();
   if (!button) {
@@ -80,11 +99,11 @@ test('em celular 16:9, com o E por cima do canvas, a conversa continua aberta ao
   const finger = await createFinger(page);
   await finger('touchStart', { x: button.x + button.width / 2, y: button.y + button.height / 2 });
   const talking = () => page.evaluate(() => window.__HAPPYDEL__?.talk?.conversation?.id ?? null);
-  await expect.poll(talking).toBe('marcos');
+  await expect.poll(talking).toBe('wesley');
   await expect(page.locator('#toque')).toBeHidden();
   await finger('touchEnd');
   await page.waitForTimeout(500);
-  expect(await talking()).toBe('marcos');
+  expect(await talking()).toBe('wesley');
 });
 
 test('o botão de som desliga e liga', async ({ page }) => {
