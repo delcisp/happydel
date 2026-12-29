@@ -44,6 +44,12 @@ const LAMPS_STOP_X = 260;
 /** Largura das bordas fixas, que tapam a fresta quando o carro balança. */
 const EDGE = 6;
 
+/** `chegando`: anda, freia e para; `parado`: ela vai responder; `indo`: anda o tempo todo. */
+export type CabinRide = 'chegando' | 'parado' | 'indo';
+
+/** Na volta, as luzes dos postes se repetem neste intervalo. */
+const HOME_LIGHTS_MS = 3400;
+
 /** A Del no banco de trás, em tela cheia: respira, pisca, sorri e fala, com a rua atrás dos vidros. */
 export class Cabin implements OpeningView {
   readonly container: Phaser.GameObjects.Container;
@@ -54,11 +60,11 @@ export class Cabin implements OpeningView {
   private readonly face: Phaser.GameObjects.Image;
   private readonly light: Phaser.GameObjects.Image;
   private elapsedMs = 0;
+  private hasTalked = false;
 
-  /** `isRiding`: começa com o carro andando; senão, ele já está parado e ela vai responder. */
   constructor(
     scene: Phaser.Scene,
-    private readonly isRiding: boolean,
+    private readonly rideKind: CabinRide,
   ) {
     const strip = (key: string): Phaser.GameObjects.TileSprite =>
       scene.add.tileSprite(0, OUTSIDE_TOP, GAME_WIDTH, OUTSIDE_HEIGHT, key).setOrigin(0);
@@ -93,13 +99,16 @@ export class Cabin implements OpeningView {
 
   private mouth(isDelTalking: boolean): number {
     if (isDelTalking) {
+      this.hasTalked = true;
       return TALK_COLUMNS[Math.floor(this.elapsedMs / MOUTH_FRAME_MS) % TALK_COLUMNS.length] ?? 0;
     }
-    return !this.isRiding && this.elapsedMs > SILENCE_SMILE_MS ? SMILE_COLUMN : 0;
+    const isSmiling =
+      this.rideKind === 'parado' ? this.elapsedMs > SILENCE_SMILE_MS : this.hasTalked;
+    return isSmiling ? SMILE_COLUMN : 0;
   }
 
   private isBlinking(): boolean {
-    if (!this.isRiding && this.elapsedMs < SILENCE_BLINK.endMs) {
+    if (this.rideKind === 'parado' && this.elapsedMs < SILENCE_BLINK.endMs) {
       return this.elapsedMs >= SILENCE_BLINK.startMs;
     }
     return this.elapsedMs % BLINK_EVERY_MS > BLINK_EVERY_MS - BLINK_MS;
@@ -107,21 +116,28 @@ export class Cabin implements OpeningView {
 
   /** A frente do carro fica à esquerda, então a rua passa para a direita. */
   private ride(): void {
-    const elapsedMs = this.isRiding ? this.elapsedMs : Infinity;
-    const left = this.isRiding ? rideDistance(RIDE_STOP_MS) - rideDistance(elapsedMs) : 0;
+    const { rideKind } = this;
+    const elapsedMs = rideKind === 'parado' ? Infinity : this.elapsedMs;
+    // Quanto falta para a parada; na volta, quanto já se afastou dela.
+    const left = {
+      chegando: () => rideDistance(RIDE_STOP_MS) - rideDistance(elapsedMs),
+      parado: () => 0,
+      indo: () => (-RIDE_SPEED * elapsedMs) / 1000,
+    }[rideKind]();
     this.outside.setTilePosition(Math.round(OUTSIDE_STOP_X + left * OUTSIDE_SHARE), 0);
     this.lamps.setTilePosition(Math.round(LAMPS_STOP_X + left), 0);
 
-    const isMoving = left > RIDE_SPEED / 100;
+    const isMoving = Math.abs(left) > RIDE_SPEED / 100;
     const bump = isMoving && Math.floor(elapsedMs / BUMP_MS) % 3 === 0 ? 1 : 0;
-    this.inside.setPosition(this.isRiding ? Math.round(rideSway(elapsedMs)) : 0, bump);
+    this.inside.setPosition(rideKind === 'chegando' ? Math.round(rideSway(elapsedMs)) : 0, bump);
 
+    const lightsMs = rideKind === 'indo' ? elapsedMs % HOME_LIGHTS_MS : elapsedMs;
     const passing = RIDE_LIGHTS.find(
-      ({ startMs, durationMs }) => elapsedMs >= startMs && elapsedMs < startMs + durationMs,
+      ({ startMs, durationMs }) => lightsMs >= startMs && lightsMs < startMs + durationMs,
     );
     this.light.setVisible(passing !== undefined);
     if (passing) {
-      const share = (elapsedMs - passing.startMs) / passing.durationMs;
+      const share = (lightsMs - passing.startMs) / passing.durationMs;
       this.light.setFrame(Math.floor(share * LIGHT_FRAMES));
     }
   }

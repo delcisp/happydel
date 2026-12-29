@@ -17,7 +17,7 @@ export class WorldTelescope {
   constructor(
     private readonly del: Del,
     private readonly point: Point,
-    private readonly onClose: () => void,
+    private readonly onSeen: () => void,
   ) {
     this.x = Math.round(point.x);
     this.headY = Math.round(point.y) - TELESCOPE_HEIGHT;
@@ -51,7 +51,10 @@ export class WorldTelescope {
     if (this.isBusy) {
       if (this.opened && action !== 'previous' && action !== 'next') {
         this.opened = false;
-        this.onClose();
+        // Fechar antes de a vista abrir inteira não conta como olhar.
+        if (this.viewProgress === 1) {
+          this.onSeen();
+        }
       }
       return true;
     }

@@ -1,6 +1,7 @@
 import type Phaser from 'phaser';
 import { SCENE_KEYS } from '../config/sceneKeys';
 import type { HappyDelDebug } from '../types/debug';
+import type { EndingScene } from './EndingScene';
 import type { OpeningScene } from './OpeningScene';
 import type { SoundScene } from './SoundScene';
 import type { WorldScene } from './WorldScene';
@@ -21,6 +22,11 @@ export function installDebugHook(game: Phaser.Game): void {
     get opening() {
       return game.scene.isActive(SCENE_KEYS.opening)
         ? game.scene.getScene<OpeningScene>(SCENE_KEYS.opening).getState()
+        : null;
+    },
+    get ending() {
+      return game.scene.isActive(SCENE_KEYS.ending)
+        ? game.scene.getScene<EndingScene>(SCENE_KEYS.ending).getState()
         : null;
     },
     get player() {
