@@ -79,6 +79,20 @@ As marcas do roteiro ficam só no navegador de quem testa, separadas por rodada.
 
 ## Rodadas
 
+### Rodada 7, 29/12/2026
+Versão: `main` efcca3d com os PRs 30 (d638d20, missão da foto) e 31 (8d1709c, som na última fala do Marcos). Rodada curta, só com a parte que mudou, feita pelo Project Lead.
+
+**Parecer do Project Lead: aprovada para a Delciane testar.** Nenhum problema grave ou médio.
+- Testes automáticos: 397 de 397 unitários e os 41 de som, conversa, vista e dança. O resto do navegador não foi repetido.
+- Som no mapa original, pelos volumes do jogo: na sétima fala o show vai de 0,05 a 0,30 e o violino, de 0,25 a 0,08. Fechar com E ou Esc dá no mesmo. Descendo para a praça ou indo ao show, volta ao normal sem salto.
+- Firefox e motor do Safari: partida inteira, sem erro. O som no Firefox não foi conferido.
+
+| Achado | Onde | Gravidade | Situação |
+| --- | --- | --- | --- |
+| Quem ouve o Marcos e vai direto ao telescópio ouve ali o show mais alto que o violino; o normal é o contrário | PR 31 | Leve | Aberto; fora da ordem das missões |
+
+Ninguém ouviu de ouvido: os números são do jogo, e o ajuste fino é da Delciane.
+
 ### Rodada 6, 29/12/2026
 Versão: `main` a2fbccd com os PRs 29 (8c03aba, falas novas) e 30 (missão da foto). O time testou o PR 30 em 81d1874, achou um defeito grave, e a correção (d638d20) foi testada de novo.
 
