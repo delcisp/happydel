@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { SCENE_KEYS } from '../config/sceneKeys';
 import { createCallOverlay } from '../ui/callOverlay';
+import { createDanceOverlay } from '../ui/danceOverlay';
 import { createKeysHint } from '../ui/keysHint';
 import { createMissionHint } from '../ui/missionHint';
 import { createPostcardKey } from '../ui/postcard';
@@ -20,6 +21,7 @@ export class UIScene extends Phaser.Scene {
     createKeysHint(this);
     createMissionHint(this);
     createCallOverlay(this);
+    createDanceOverlay(this);
     createTalkOverlay(this);
     createTelescopeView(this);
     createPostcardKey(this);

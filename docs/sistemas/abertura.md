@@ -18,7 +18,8 @@ O Teatro não cabe na câmera do fim: da beira da praça até ele são mais de 9
 ## Arquivos
 | Arquivo | O que faz |
 | --- | --- |
-| `src/scenes/OpeningScene.ts` | O roteiro, em `play()`, e a câmera |
+| `src/scenes/OpeningScene.ts` | O roteiro, em `play()` |
+| `src/scenes/StreetCutscene.ts` | O que a abertura e o final têm em comum: rua, carro, Del e câmera |
 | `src/scenes/OpeningUIScene.ts` | Faixas pretas e falas |
 | `src/config/opening.ts` | Tempos, velocidades e distâncias |
 | `src/data/opening.ts` | As falas |

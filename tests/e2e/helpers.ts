@@ -75,3 +75,31 @@ export async function countCanvasColors(page: Page): Promise<number> {
     return new Set(new Uint32Array(bytes.buffer)).size;
   }, png);
 }
+
+/** Estado da dança no show. */
+export const dance = (page: Page) => page.evaluate(() => window.__HAPPYDEL__?.dance);
+const talking = (page: Page) => page.evaluate(() => window.__HAPPYDEL__?.talk?.conversation?.id);
+
+/** Espera a próxima luz chegar à tecla e diz de que lado ela veio. */
+export async function nextLight(page: Page): Promise<'left' | 'right'> {
+  const side = await page.waitForFunction(() => {
+    const light = window.__HAPPYDEL__?.dance?.light;
+    return light && light.progress > 0.93 ? light.side : null;
+  });
+  return (await side.jsonValue()) ?? 'left';
+}
+
+export async function finishRound(page: Page, press: (side: 'left' | 'right') => Promise<void>): Promise<void> {
+  for (let hits = 1; hits <= 4; hits++) {
+    await press(await nextLight(page));
+    if (hits < 4) {
+      await expect.poll(async () => (await dance(page))?.hits).toBe(hits);
+    }
+  }
+  await expect.poll(() => talking(page)).toBe('publico');
+}
+
+export const byKey =
+  (page: Page) =>
+  (side: 'left' | 'right'): Promise<void> =>
+    page.keyboard.press(side === 'left' ? 'ArrowLeft' : 'ArrowRight');

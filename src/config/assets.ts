@@ -171,6 +171,7 @@ export const LARGO_MAP = {
   carStopPoint: 'carro_parada',
   telescopePoint: 'telescopio',
   violinistPoint: 'violinista',
+  dancePoint: 'publico',
   /** Cada nome tem `zona_` e `quadro_` na camada `vistas`. */
   vistas: ['teatro', 'monumento'],
 } as const;
