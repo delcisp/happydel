@@ -1,6 +1,6 @@
 """Prepara os sons do jogo a partir das gravações originais, que não ficam no repositório.
 
-Uso: python3 assets-src/sons/preparar.py <pasta com os originais> [largo] [carro] [passos] [acao]
+Uso: python3 assets-src/sons/preparar.py <pasta com os originais> [largo] [carro] [passos] [acao] [silencio]
 Sem dizer o grupo, prepara todos.
 A origem e a licença de cada um estão em docs/sistemas/audio.md. Precisa de ffmpeg e numpy.
 """
@@ -173,7 +173,12 @@ def acao(origem):
     gravar('postal.mp3', no_volume(botao, -32), '64k', canais=1, repete=False)
 
 
-GRUPOS = {'largo': largo, 'carro': carro, 'passos': passos, 'acao': acao}
+def silencio(origem):
+    # Só mantém o iPhone no modo de mídia: ver src/scenes/keepSoundAwake.ts.
+    gravar('silencio.mp3', np.zeros((TAXA, 1), np.float32), '32k', canais=1, repete=False)
+
+
+GRUPOS = {'largo': largo, 'carro': carro, 'passos': passos, 'acao': acao, 'silencio': silencio}
 
 
 def main(origem, grupos):
