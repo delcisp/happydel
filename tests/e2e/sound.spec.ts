@@ -1,6 +1,7 @@
+import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import type { DebugSound } from '../../src/types/debug';
-import { activeScenes, openTitle, openWorld } from './helpers';
+import { activeScenes, openTitle, openWorld, readFrame } from './helpers';
 import { serveTestMap, TEST_MAP } from './testMap';
 
 const { start } = TEST_MAP;
@@ -293,4 +294,55 @@ test('sem os arquivos de som, o jogo funciona mudo', async ({ page }) => {
   expect(await readSound(page)).toMatchObject({ channels: [], played: {} });
   expect(await activeScenes(page)).toEqual(['WorldScene', 'UIScene']);
   expect(errors).toEqual([]);
+});
+
+test('na última fala do Marcos o show passa o violino, até a Del sair de perto do Teatro', async ({ page }) => {
+  test.setTimeout(90_000);
+  const map = JSON.parse(readFileSync('public/assets/maps/largo.tmj', 'utf8')) as {
+    layers: { name: string; objects: { name: string; x: number; y: number }[] }[];
+  };
+  const points = map.layers.find(({ name }) => name === 'pontos')?.objects ?? [];
+  const marcos = points.find(({ name }) => name === 'npc_marcos');
+  const start = points.find(({ name }) => name === 'del_inicio');
+  if (!marcos || !start) {
+    throw new Error('Falta um ponto no mapa.');
+  }
+  Object.assign(start, { x: marcos.x, y: marcos.y + 30 });
+  // Sem paredes nem figurantes, ela desce até a praça em linha reta.
+  for (const layer of map.layers) {
+    layer.objects = ['colisao', 'figurantes'].includes(layer.name) ? [] : layer.objects;
+  }
+  await page.route('**/assets/maps/largo.tmj', (route) => route.fulfill({ json: map }));
+  await openWorld(page);
+  const [show, violin] = ['som-palco', 'som-violino'];
+  await expect.poll(() => volumeOf(page, violin)).toBeGreaterThan(0.2);
+  expect(await volumeOf(page, show)).toBeLessThan(0.1);
+
+  await page.keyboard.down('ArrowUp');
+  await page.waitForTimeout(100);
+  await page.keyboard.up('ArrowUp');
+  for (let spoken = 0; spoken < 7; spoken++) {
+    expect(await volumeOf(page, show), `antes da fala ${spoken + 1}`).toBeLessThan(0.1);
+    await page.keyboard.press('e');
+    await expect
+      .poll(() => page.evaluate(() => window.__HAPPYDEL__?.talk?.conversation?.page))
+      .toBe(spoken);
+  }
+  await expect.poll(() => volumeOf(page, show)).toBeGreaterThan(0.28);
+  await expect.poll(() => volumeOf(page, violin)).toBeLessThan(0.09);
+  await page.keyboard.press('e');
+  await page.waitForTimeout(1500);
+  expect(await volumeOf(page, show), 'continua depois da conversa').toBeGreaterThan(0.28);
+
+  // Descendo para a praça e voltando, vale de novo o violino.
+  await page.keyboard.down('ArrowDown');
+  await expect
+    .poll(async () => (await readFrame(page)).player.y, { timeout: 30_000 })
+    .toBeGreaterThan(1530);
+  await page.keyboard.up('ArrowDown');
+  await page.keyboard.down('ArrowUp');
+  await expect.poll(async () => (await readFrame(page)).player.y, { timeout: 30_000 }).toBeLessThan(1200);
+  await page.keyboard.up('ArrowUp');
+  await expect.poll(() => volumeOf(page, violin)).toBeGreaterThan(0.2);
+  expect(await volumeOf(page, show)).toBeLessThan(0.1);
 });

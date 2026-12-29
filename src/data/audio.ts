@@ -33,7 +33,10 @@ export const FOOTSTEPS = {
 } as const;
 
 /** O terreno do Teatro, dentro das grades, e a rua em frente, onde fica o violinista. */
-const THEATRE_GROUNDS = { rect: { x: 944, y: 176, width: 992, height: 1104 }, fade: 240 } as const;
+export const THEATRE_GROUNDS = { rect: { x: 944, y: 176, width: 992, height: 1104 }, fade: 240 } as const;
+
+/** Quem, na última fala, manda ouvir o show. */
+export const SHOW_CALLER = 'marcos';
 
 /** Sons do Largo, todos em repetição. Origem e licença de cada um em `docs/sistemas/audio.md`. */
 export const SOUNDS: readonly SoundData[] = [
@@ -54,6 +57,8 @@ export const SOUNDS: readonly SoundData[] = [
     far: { distance: 2000, volume: 0.12, cutoff: 500 },
     // No Teatro quem se ouve é o violino.
     hushed: { ...THEATRE_GROUNDS, volume: 0.14 },
+    // Menos quando o Marcos manda ouvir o show (Delciane, 29/12/2026).
+    featured: { ...THEATRE_GROUNDS, volume: 0.3, cutoff: 6000 },
   },
   {
     // Ao fundo em todo o Teatro e mais forte perto do violinista (Delciane, 24/12/2026).
@@ -64,6 +69,7 @@ export const SOUNDS: readonly SoundData[] = [
     near: { distance: 60, volume: 0.6, cutoff: OPEN_CUTOFF },
     far: { distance: 480, volume: 0, cutoff: 1500 },
     background: { ...THEATRE_GROUNDS, volume: 0.25, cutoff: 4000 },
+    yielding: { ...THEATRE_GROUNDS, volume: 0.3 },
   },
   {
     key: 'som-churrasqueira',

@@ -8,6 +8,7 @@ import { FADE_COLOR } from '../config/opening';
 import { HELPER_RANGE } from '../config/photo';
 import { SCENE_KEYS } from '../config/sceneKeys';
 import { VIEW_LISTENER } from '../config/telescope';
+import { SHOW_CALLER, THEATRE_GROUNDS } from '../data/audio';
 import { VENDOR_CALLS } from '../data/calls';
 import { DANCE_ROUNDS } from '../data/dance';
 import type { MissionEvent, MissionStep } from '../data/missions';
@@ -40,7 +41,8 @@ import {
   type MissionState,
 } from '../systems/missions';
 import { postcardShot, type PostcardShot } from '../systems/postcard';
-import type { Listener } from '../systems/soundMix';
+import { isWithinReach, type Listener } from '../systems/soundMix';
+import { isLastPage } from '../systems/talk';
 import type { Direction, WalkArea } from '../systems/walk';
 import type { DebugCamera, DebugExtra, DebugPlayer } from '../types/debug';
 import { addMapLabels } from '../ui/mapLabels';
@@ -71,6 +73,7 @@ export class WorldScene extends Phaser.Scene {
   private callers!: readonly Caller[];
   private calls: CallState = NO_CALLS;
   private missionState: MissionState = FIRST_STEP;
+  private isShowCalled = false;
   private props!: readonly MapProp[];
   private crowd!: WorldExtras;
   private band!: WorldBand;
@@ -120,6 +123,7 @@ export class WorldScene extends Phaser.Scene {
     this.lightMap = readLightMap(this);
     this.lightDel();
     this.missionState = DEBUG_START_AT_PHOTO ? stateAt('aceitou o convite') : FIRST_STEP;
+    this.isShowCalled = false;
     this.isLeaving = false;
     const record = (event: MissionEvent): void => {
       this.missionState = advance(this.missionState, event);
@@ -209,6 +213,7 @@ export class WorldScene extends Phaser.Scene {
     this.placeCamera();
     revealBehindTrees(this.props, this.delFigure(), rawDelta);
     this.animateLargo(rawDelta);
+    this.checkShowCall();
     const isQuiet = this.talk.conversation !== null || this.isOccupied;
     // O aviso de missão cumprida fica escondido enquanto isso: o tempo dele espera.
     if (!isQuiet) {
@@ -276,6 +281,16 @@ export class WorldScene extends Phaser.Scene {
       : undefined;
   }
 
+  /** Da última fala do Marcos até a Del sair de perto do Teatro, o show se ouve mais que o violino. */
+  private checkShowCall(): void {
+    const { conversation } = this.talk;
+    if (conversation?.id === SHOW_CALLER) {
+      this.isShowCalled = isLastPage(conversation);
+    } else if (!isWithinReach(THEATRE_GROUNDS, this.del)) {
+      this.isShowCalled = false;
+    }
+  }
+
   private checkVista(): void {
     const viewer = this.storyteller ?? this.del;
     const entered = this.vistas.find((vista) =>
@@ -325,7 +340,7 @@ export class WorldScene extends Phaser.Scene {
   /** De onde se ouvem os sons do Largo. */
   get listener(): Listener {
     const { x, y } = this.telescope.isOpen ? VIEW_LISTENER : this.del;
-    return { x, y, place: 'largo' };
+    return { x, y, place: 'largo', isShowCalled: this.isShowCalled };
   }
 
   getPlayer(): DebugPlayer {

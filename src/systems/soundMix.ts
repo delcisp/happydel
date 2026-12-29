@@ -33,10 +33,14 @@ export interface PlacedSound extends SoundFile {
   readonly background?: SoundArea & SoundLevel;
   /** Área em que ele cede lugar a outro som: o volume é multiplicado por `volume`. */
   readonly hushed?: SoundArea & Pick<SoundLevel, 'volume'>;
+  /** O mesmo que `background`, só enquanto alguém chama a atenção para o show. */
+  readonly featured?: SoundArea & SoundLevel;
+  /** O mesmo que `hushed`, só enquanto alguém chama a atenção para o show. */
+  readonly yielding?: SoundArea & Pick<SoundLevel, 'volume'>;
 }
 
 /** Vale inteira dentro do retângulo e some aos poucos em `fade` pixels em volta. */
-interface SoundArea {
+export interface SoundArea {
   readonly rect: Rect;
   readonly fade: number;
 }
@@ -46,6 +50,8 @@ export type SoundData = AmbientSound | PlacedSound;
 /** De onde se ouve. */
 export interface Listener extends Point {
   readonly place: ListeningPlace;
+  /** Alguém acabou de mandar ouvir o show. */
+  readonly isShowCalled?: boolean;
 }
 
 /** O que chega a quem ouve. */
@@ -70,8 +76,8 @@ function soundPan(source: Point, listener: Point): number {
   return Math.min(Math.max(side, -1), 1) * PAN_MAX;
 }
 
-function placedLevel(sound: PlacedSound, source: Point | null, listener: Point): SoundLevel {
-  const { background, hushed } = sound;
+function placedLevel(sound: PlacedSound, source: Point | null, listener: Listener): SoundLevel {
+  const { background, hushed, featured, yielding } = sound;
   let { volume, cutoff } = distantLevel(sound, source, listener);
   if (background) {
     volume = Math.max(volume, background.volume * areaShare(background, listener));
@@ -80,7 +86,21 @@ function placedLevel(sound: PlacedSound, source: Point | null, listener: Point):
   if (hushed) {
     volume *= 1 - (1 - hushed.volume) * areaShare(hushed, listener);
   }
+  if (listener.isShowCalled && featured) {
+    // Aos poucos com a distância: ao sair da área, já está no nível de sempre.
+    const share = areaShare(featured, listener);
+    volume += Math.max(featured.volume - volume, 0) * share;
+    cutoff *= (Math.max(featured.cutoff, cutoff) / cutoff) ** share;
+  }
+  if (listener.isShowCalled && yielding) {
+    volume *= 1 - (1 - yielding.volume) * areaShare(yielding, listener);
+  }
   return { volume, cutoff };
+}
+
+/** Se quem ouve está na área ou na passagem em volta dela. */
+export function isWithinReach(area: SoundArea, listener: Point): boolean {
+  return areaShare(area, listener) > 0;
 }
 
 /** 1 dentro da área e 0 longe dela. */

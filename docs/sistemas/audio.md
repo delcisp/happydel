@@ -52,6 +52,7 @@ O `preparar.py` espera os originais com os nomes `carro-rua.mp3` (628547), `carr
 ## Regras
 - O volume cresce com o quadrado da proximidade, e o filtro abre em proporção. Assim o show muda pouco de longe e bastante na chegada.
 - Um som pode ter uma área em que se ouve ao fundo (`background`) e outra em que cede lugar (`hushed`). O violino usa a primeira no terreno do Teatro, e o palco usa a segunda ali, para as duas músicas não brigarem.
+- Na última fala do Marcos ("Tá ouvindo? Vem da praça!") o show sobe e o violino abaixa (`featured` e `yielding`), até a Del sair de perto do Teatro. Escolha da Delciane em 29/12/2026.
 - Cada MP3 tem 0,2 s de sobra da própria volta em cada ponta, porque o formato acrescenta silêncio. O jogo toca só o miolo.
 - Os sons carregam em segundo plano, e cada um entra quando chega. Se um arquivo faltar, o jogo segue sem ele.
 - O filtro fica entre o volume do som (`volumeNode`) e o lado de onde ele vem (`pannerNode`). Não usar o som espacial do Phaser nesses sons: ele refaz essa ligação.
