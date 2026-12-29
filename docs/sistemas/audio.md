@@ -42,6 +42,7 @@ Em mono, sem sobra nas pontas. Menos os passos, todos tocam com volume 1, o da a
 | `carro-porta-fecha.mp3` | 0,67 s | A porta fecha |
 | `carro-sai.mp3` | 5,00 s | O carro vai embora |
 | `conversa.mp3` | 0,23 s | Duas notas curtas, ao abrir uma conversa |
+| `silencio.mp3` | Feito no `preparar.py`: um segundo sem som | Próprio do jogo |
 | `postal.mp3` | 0,35 s | Botão de câmera, ao tirar o postal |
 | `passos.mp3` | 3,30 s | Oito passos: 0,1 s de silêncio e uma fatia de 0,4 s para cada um. O ataque vem uns 10 ms depois do começo da fatia. Volume 0,64 para ficar em -37 LUFS |
 
@@ -79,4 +80,4 @@ O `preparar.py` espera os originais com os nomes `carro-rua.mp3` (628547), `carr
 Os originais do Freesound são as prévias em MP3 do site.
 
 ## No celular
-O navegador só liga o som depois de um toque. `keepSoundAwake.ts` tenta de novo a cada toque e, no iPhone, pede o modo de mídia, que toca mesmo no silencioso (iOS 17 em diante).
+O navegador só liga o som depois de um toque. `keepSoundAwake.ts` tenta de novo a cada toque e, no iPhone, pede o modo de mídia, que toca mesmo no silencioso (iOS 17 em diante). Quando o jogo está dentro de outra página, como na prévia e na homologação, o Safari ignora esse pedido; aí `silencio.mp3` toca em repetição e dá o mesmo resultado. Ele para quando a página fica escondida.

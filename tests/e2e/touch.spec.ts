@@ -144,9 +144,18 @@ test('o toque no aviso de virar o celular não passa a fala escondida', async ({
 });
 
 /** Imita o iPhone: só deixa ligar o som ao soltar o dedo, e recusa qualquer outra tentativa. */
-async function actLikeIPhone(page: Page): Promise<void> {
-  await page.addInitScript(() => {
-    Object.defineProperty(navigator, 'audioSession', { value: { type: 'auto' } });
+async function actLikeIPhone(page: Page, isEmbedded = false): Promise<void> {
+  await page.addInitScript((ignoresRequest) => {
+    // Dentro de outra página, o Safari ignora o pedido do modo de mídia, sem erro.
+    const session = ignoresRequest
+      ? { get type() { return 'auto'; }, set type(_) {} }
+      : { type: 'auto' };
+    Object.defineProperty(navigator, 'audioSession', { value: session });
+    const { play } = HTMLMediaElement.prototype;
+    HTMLMediaElement.prototype.play = function () {
+      Object.assign(window, { silence: this });
+      return play.call(this);
+    };
     const Original = window.AudioContext;
     window.AudioContext = class extends Original {
       private isAllowed = false;
@@ -165,7 +174,7 @@ async function actLikeIPhone(page: Page): Promise<void> {
         return super.resume();
       }
     };
-  });
+  }, isEmbedded);
 }
 
 test('no iPhone, o som liga ao soltar o dedo e toca até no modo silencioso', async ({ page }) => {
@@ -176,6 +185,20 @@ test('no iPhone, o som liga ao soltar o dedo e toca até no modo silencioso', as
   expect(
     await page.evaluate(() => (navigator as { audioSession?: { type: string } }).audioSession?.type),
   ).toBe('playback');
+  expect(await page.evaluate(() => 'silence' in window), 'sem o arquivo de silêncio').toBe(false);
+});
+
+test('no iPhone, com o jogo dentro de outra página, um silêncio em repetição segura o som', async ({
+  page,
+}) => {
+  await actLikeIPhone(page, true);
+  await openByTouch(page);
+  const silence = () =>
+    page.evaluate(() => {
+      const { silence: audio } = window as { silence?: HTMLAudioElement };
+      return audio ? { isPlaying: !audio.paused && audio.currentTime > 0, loop: audio.loop } : null;
+    });
+  await expect.poll(silence).toEqual({ isPlaying: true, loop: true });
 });
 
 test('depois de perder o foco, um toque devolve o som', async ({ page }) => {
