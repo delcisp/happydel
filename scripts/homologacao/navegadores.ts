@@ -136,7 +136,7 @@ class Session {
     return game;
   }
 
-  private key(type: 'keyDown' | 'keyUp', value: string): Promise<unknown> {
+  key(type: 'keyDown' | 'keyUp', value: string): Promise<unknown> {
     return this.send('POST', '/actions', {
       actions: [{ type: 'key', id: 'teclado', actions: [{ type, value }] }],
     });
@@ -267,6 +267,26 @@ async function play(session: Session, name: string): Promise<string[]> {
   await session.press('m');
   await until('som desligado', async () => (await session.game()).sound?.isMuted === true);
   report.push('tecla M');
+
+  // De volta à rua, pelo mesmo caminho: começa o final.
+  await session.walk('x', 1480);
+  await session.walk('y', 1008);
+  await session.walk('x', 1560);
+  await session.walk('y', 1480);
+  await session.walk('x', 1576);
+  await session.walk('y', start.player?.y ?? 0);
+  await session.walk('x', 1930);
+  await session.key('keyDown', KEYS.right[0]);
+  await until('o final começar', inScene('EndingScene'));
+  await session.key('keyUp', KEYS.right[0]);
+  await sleep(6000);
+  await shot('6-final-rua');
+  await sleep(6500);
+  await shot('7-final-carro');
+  await until('tela inicial depois do final', inScene('TitleScene'), 40_000);
+  await sleep(1500);
+  await shot('8-titulo-de-novo');
+  report.push('final, até a tela inicial');
   const errors = JSON.parse(String(await session.run('return JSON.stringify(window.__erros)'))) as string[];
   report.push(errors.length ? `ERROS: ${errors.join(' | ')}` : 'nenhum erro de JavaScript');
   return report;

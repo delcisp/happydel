@@ -29,7 +29,7 @@ Nenhum deles testa código que escreveu nem corrige o que encontra.
 | Navegador | Como é testado |
 | --- | --- |
 | Chrome (Chromium) | Testes automáticos completos, computador e celular imitado |
-| Firefox | `npm run homologacao:navegadores` joga da abertura ao fim da conversa do Marcos |
+| Firefox | `npm run homologacao:navegadores` joga da abertura até o final e a volta à tela inicial |
 | Safari | O mesmo comando, no WebKitGTK: o motor é da mesma família, mas não é o Safari |
 | iPhone de verdade | A Delciane, com o grupo "No iPhone" do roteiro |
 
@@ -79,6 +79,24 @@ As marcas do roteiro ficam só no navegador de quem testa, separadas por rodada.
 
 ## Rodadas
 
+### Rodada 3, 29/12/2026
+Versão: `main` 6f8c202 com os PRs 25 (884ebd4, final com o carro) e 26 (8097640, som no iPhone silencioso).
+
+**Parecer do Project Lead: aprovada para a Delciane testar.** Nenhum problema grave ou médio. O PR 26 depende do iPhone dela.
+- Testes automáticos com o PR 25: 378 de 378 unitários e os 121 do navegador. O da abertura falhou com o computador ocupado e passou sozinho. Com o PR 26 junto, foram repetidos os unitários e os 25 de toque, som e final: todos passaram.
+- Firefox e motor do Safari: jogo inteiro até o final, sem erro.
+- Falas: 31 textos comparados, sem diferença.
+- Som: com um iPhone imitado que ignora o pedido, o arquivo de silêncio toca dentro da página de homologação.
+- Corrigidos desde a rodada 2: a cúpula para quem chega por baixo, o toque no aviso "Vire o celular" e os documentos da câmera do Marcos.
+
+| Achado | Onde | Gravidade | Situação |
+| --- | --- | --- | --- |
+| Figurantes, banda e violinista param por 0,4 s enquanto a tela escurece para o final (visto só no código) | PR 25 | Leve | Aberto |
+| Ao fechar a conversa do Marcos, com a câmera de volta, o alto da cúpula fica cortado e a dica cobre parte dela | Não comparado com a `main` | Leve | Aberto |
+| `audio.md` e `abertura.md` citam arquivos que mudaram de lugar | PR 25 | Leve | Aberto |
+
+Impressões, para a Delciane decidir: a dica "Volte para a Rua 10 de Julho" não diz a direção; quem entra na rua longe do carro reaparece perto dele depois do escuro; a resposta da Del fica completa na tela por cerca de 1,3 s.
+
 ### Rodada 2, 29/12/2026
 Versão: `main` 23f83b1 com os PRs 19 (4e4a363), 20 (281fff0), 21 (3dfe5bc) e 22 (55b3037). A Delciane fez o merge dos PRs 21 e 22 durante a rodada; o jogo testado é igual à `main` e1a9df4 com os PRs 19 e 20.
 
@@ -89,11 +107,11 @@ Versão: `main` 23f83b1 com os PRs 19 (4e4a363), 20 (281fff0), 21 (3dfe5bc) e 22
 
 | Achado | Onde | Gravidade | Situação |
 | --- | --- | --- | --- |
-| Falando com o Marcos por baixo, o caminho natural, a cúpula fica cortada, inclusive em "Tá vendo a cúpula?" | `main` (PR 21) | Média | Aberto |
-| Com o celular em pé, o toque no aviso "Vire o celular de lado" passa a fala escondida | `main` | Leve | Aberto |
+| Falando com o Marcos por baixo, o caminho natural, a cúpula fica cortada, inclusive em "Tá vendo a cúpula?" | `main` (PR 21) | Média | Corrigido no PR 25 |
+| Com o celular em pé, o toque no aviso "Vire o celular de lado" passa a fala escondida | `main` | Leve | Corrigido no PR 25 |
 | Desenho um pouco borrado no motor do Safari | `main`, já em `docs/bugs.md` | Leve | No iPhone da Delciane está nítido |
 | Som no Firefox | Todos | - | Não conferido: máquina sem placa de som |
-| `conversas.md` e `camera.md` contradizem a câmera do Marcos; `CHANGELOG.md` não cita os PRs 20 a 22 | Documentos | Leve | Aberto |
+| `conversas.md` e `camera.md` contradizem a câmera do Marcos; `CHANGELOG.md` não cita os PRs 20 a 22 | Documentos | Leve | Corrigido no PR 25 |
 | No motor do Safari, a aba "Roteiro" cobria o canto do jogo | Painel de testes | Leve | Corrigido |
 
 Impressões, para a Delciane decidir: a dica não diz para que lado fica o telescópio; quem ouve o Marcos antes do telescópio precisa ouvir tudo de novo.
