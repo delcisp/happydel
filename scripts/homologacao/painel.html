@@ -1,0 +1,175 @@
+<meta name="claude:search" content="Ambiente de testes de um jogo em pixel art noturno. Tem o jogo inteiro e um painel com a versão em teste, um roteiro de conferência para marcar o que funcionou e um botão para copiar o resultado.">
+<style>
+  #hml-aba[hidden] { display: none; }
+  /* No span, porque o motor do Safari ignora a escrita vertical em botões. */
+  #hml-aba span { writing-mode: vertical-rl; }
+  #hml-aba, #hml, #hml * { box-sizing: border-box; font-family: system-ui, sans-serif; }
+  #hml-aba {
+    position: fixed; left: 0; top: 18%; z-index: 10; display: grid; place-items: center; width: 32px; min-height: 84px;
+    padding: 10px 4px; border: 0; border-radius: 0 6px 6px 0; background: #ffc766; color: #221d22;
+    font-size: 13px; font-weight: 700; cursor: pointer; touch-action: manipulation;
+  }
+  #hml { position: fixed; inset: 0; z-index: 20; overflow-y: auto; background: #0f1833; color: #fff1d0; font-size: 16px; line-height: 1.5; }
+  #hml[hidden] { display: none; }
+  #hml .miolo { max-width: 760px; margin: 0 auto; padding: 28px max(18px, env(safe-area-inset-right)) 40px max(18px, env(safe-area-inset-left)); }
+  #hml .capa { height: clamp(110px, 26vh, 240px); background: url(assets/ui/titulo-fundo.png) center 62% / cover; image-rendering: pixelated; }
+  #hml h1 { margin: 0 0 8px; font-size: 34px; line-height: 1.1; }
+  #hml h2 { margin: 32px 0 8px; font-size: 20px; color: #ffc766; }
+  #hml p { margin: 0 0 12px; }
+  #hml .versao { font-size: 14px; color: #c9c3b4; }
+  #hml button { min-height: 44px; padding: 8px 16px; border: 2px solid #c9c3b4; border-radius: 6px; background: transparent; color: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
+  #hml button.forte { border-color: #ffc766; background: #ffc766; color: #221d22; }
+  #hml button:focus-visible, #hml textarea:focus-visible, #hml-aba:focus-visible { outline: 3px solid #f2a08f; outline-offset: 2px; }
+  #hml .linha { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  #hml ol { list-style: none; margin: 0; padding: 0; }
+  #hml li { padding: 14px 0; border-top: 1px solid #2e3348; }
+  #hml li b { display: block; }
+  #hml li .linha { margin-top: 8px; }
+  #hml button[aria-pressed=true][data-r=ok] { border-color: #8fd6a5; background: #8fd6a5; color: #0f1833; }
+  #hml button[aria-pressed=true][data-r=erro] { border-color: #f2a08f; background: #f2a08f; color: #0f1833; }
+  #hml textarea { display: block; width: 100%; min-height: 72px; margin-top: 10px; padding: 10px; border: 2px solid #c9c3b4; border-radius: 6px; background: #1b2a4e; color: inherit; font-size: 16px; }
+  #hml textarea[hidden] { display: none; }
+</style>
+<script>
+{
+  const dados = /*DADOS*/null;
+  const chave = `happydel-homologacao-${dados.rodada}`;
+  let marcas = {};
+  try { marcas = JSON.parse(localStorage.getItem(chave)) ?? {}; } catch { /* Sem memória: o painel funciona igual. */ }
+  if (Object.keys(marcas).length === 0) {
+    // Versão nova pede marcas novas, mas o que a pessoa escreveu na rodada anterior não se perde.
+    try {
+      const antes = JSON.parse(localStorage.getItem(`happydel-homologacao-${dados.rodada - 1}`)) ?? {};
+      const notas = Object.values(antes).map((marca) => (typeof marca === 'string' ? marca : marca.nota)).filter(Boolean);
+      if (notas.length) marcas.geral = `Da rodada ${dados.rodada - 1}: ${notas.join(' / ')}`;
+    } catch { /* Nada a trazer. */ }
+  }
+  const guardar = () => { try { localStorage.setItem(chave, JSON.stringify(marcas)); } catch { /* Idem. */ } };
+  const itens = dados.roteiro.flatMap((grupo) => grupo.itens);
+  const nomeVersao = `rodada ${dados.rodada}, main ${dados.main}${dados.prs.map((pr) => ` + PR ${pr.number} (${pr.commit})`).join('')}`;
+
+  let painel;
+  // Com o painel aberto, o teclado é dele, não do jogo. Soltar a tecla passa, senão a Del anda sozinha.
+  for (const tipo of ['keydown', 'keypress']) {
+    addEventListener(tipo, (evento) => {
+      if (painel && !painel.hidden) {
+        evento.stopImmediatePropagation();
+        if (tipo === 'keydown' && evento.key === 'Escape') mostrar(false);
+      }
+    }, true);
+  }
+
+  const criar = (tag, props = {}, ...filhos) => {
+    const el = Object.assign(document.createElement(tag), props);
+    el.append(...filhos);
+    return el;
+  };
+
+  let aba;
+  function mostrar(aberto) {
+    painel.hidden = !aberto;
+    aba.hidden = aberto;
+    if (aberto) painel.querySelector('button').focus();
+    else { aba.blur(); document.activeElement?.blur(); }
+  }
+
+  function criarItem(item) {
+    const marca = () => (marcas[item.id] ??= { r: '', nota: '' });
+    const nota = criar('textarea', { id: `hml-nota-${item.id}`, value: marcas[item.id]?.nota ?? '', placeholder: 'O que aconteceu?', ariaLabel: `O que aconteceu: ${item.faca}` });
+    nota.addEventListener('input', () => { marca().nota = nota.value; guardar(); });
+    const botoes = [['ok', 'Funcionou'], ['erro', 'Tem problema']].map(([r, texto]) => {
+      const botao = criar('button', { type: 'button', textContent: texto });
+      botao.dataset.r = r;
+      botao.addEventListener('click', () => { marca().r = marca().r === r ? '' : r; guardar(); pintar(); });
+      return botao;
+    });
+    const pintar = () => {
+      const atual = marcas[item.id]?.r;
+      for (const botao of botoes) botao.setAttribute('aria-pressed', String(botao.dataset.r === atual));
+      nota.hidden = atual !== 'erro';
+      contar();
+    };
+    const li = criar('li', {}, criar('b', { textContent: item.faca }), criar('span', { textContent: item.espera }), criar('div', { className: 'linha' }, ...botoes), nota);
+    return { li, pintar };
+  }
+
+  let contar = () => {};
+  function resultado() {
+    const linhas = itens.map((item) => {
+      const marca = marcas[item.id];
+      if (marca?.r === 'erro') return `[PROBLEMA] ${item.faca} ${marca.nota ? `Aconteceu: ${marca.nota}` : ''}`.trim();
+      return `${marca?.r === 'ok' ? '[ok]' : '[não testado]'} ${item.faca}`;
+    });
+    const geral = marcas.geral ? [`Observações: ${marcas.geral}`] : [];
+    return [`Homologação do HappyDel, ${nomeVersao}`, `Tela: ${innerWidth} x ${innerHeight}, ${matchMedia('(pointer: coarse)').matches ? 'toque' : 'mouse'}`, ...linhas, ...geral].join('\n');
+  }
+
+  addEventListener('DOMContentLoaded', () => {
+    const jogar = criar('button', { type: 'button', className: 'forte', textContent: 'Jogar esta versão' });
+    jogar.addEventListener('click', () => mostrar(false));
+    const placar = criar('p', { ariaLive: 'polite' });
+    contar = () => {
+      const feitos = itens.filter((item) => marcas[item.id]?.r);
+      const ruins = feitos.filter((item) => marcas[item.id].r === 'erro').length;
+      placar.textContent = `${feitos.length} de ${itens.length} conferidos, ${ruins} com problema.`;
+    };
+    const numeros = new Intl.ListFormat('pt-BR').format(dados.prs.map((pr) => `PR ${pr.number}`));
+    const listaPrs = dados.prs.length ? `É o jogo já aprovado mais ${numeros}.` : 'É o jogo já aprovado, sem PR em teste.';
+    const quando = new Date(dados.data).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+    const miolo = criar('div', { className: 'miolo' },
+      criar('h1', { textContent: 'HappyDel em teste' }),
+      criar('p', { textContent: 'Aqui você joga a próxima versão antes de ela ir ao ar. Nada do que fizer aqui muda o jogo.' }),
+      criar('p', { className: 'versao', textContent: `Rodada ${dados.rodada}, montada em ${quando}. ${listaPrs}` }),
+      criar('div', { className: 'linha' }, jogar),
+      criar('p', { style: 'margin-top:12px', textContent: 'Durante o jogo, a aba amarela "Roteiro" traz você de volta para cá. O jogo continua de onde estava.' }),
+    );
+    const pintores = [];
+    for (const grupo of dados.roteiro) {
+      const lista = criar('ol');
+      for (const item of grupo.itens) {
+        const { li, pintar } = criarItem(item);
+        lista.append(li);
+        pintores.push(pintar);
+      }
+      miolo.append(criar('h2', { textContent: grupo.titulo }), lista);
+    }
+    const geral = criar('textarea', { id: 'hml-geral', value: marcas.geral ?? '', placeholder: 'Qualquer outra coisa que você notou', ariaLabel: 'Outras observações' });
+    geral.addEventListener('input', () => { marcas.geral = geral.value; guardar(); });
+    const saida = criar('textarea', { id: 'hml-saida', readOnly: true, hidden: true, ariaLabel: 'Resultado para copiar' });
+    const copiar = criar('button', { type: 'button', className: 'forte', textContent: 'Copiar resultado' });
+    copiar.addEventListener('click', async () => {
+      const texto = resultado();
+      try {
+        await navigator.clipboard.writeText(texto);
+        copiar.textContent = 'Copiado. Agora cole na conversa';
+        setTimeout(() => { copiar.textContent = 'Copiar resultado'; }, 4000);
+      } catch {
+        saida.hidden = false;
+        saida.value = texto;
+        saida.select();
+        copiar.textContent = 'Copie o texto abaixo e cole na conversa';
+      }
+    });
+    miolo.append(criar('h2', { textContent: 'Resultado' }), geral, criar('div', { style: 'height:12px' }), placar, criar('div', { className: 'linha' }, copiar), saida);
+    painel = criar('section', { id: 'hml', ariaLabel: 'Painel de homologação' }, criar('div', { className: 'capa' }), miolo);
+    // O Phaser ouve toques e cliques na janela inteira: sem isto, tocar no painel passa falas do jogo.
+    for (const tipo of ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'touchstart', 'touchend', 'touchcancel']) {
+      painel.addEventListener(tipo, (evento) => evento.stopPropagation(), { passive: true });
+    }
+    aba = criar('button', { id: 'hml-aba', type: 'button', hidden: true }, criar('span', { textContent: 'Roteiro' }));
+    aba.addEventListener('click', () => mostrar(true));
+    document.body.append(painel, aba);
+    pintores.forEach((pintar) => pintar());
+  });
+
+  // Dentro do Claude, o postal (tecla P) só é salvo pelo recurso de downloads da página.
+  const clicar = HTMLAnchorElement.prototype.click;
+  HTMLAnchorElement.prototype.click = function () {
+    if (!this.download || !this.href.startsWith('data:') || !window.claude) return clicar.call(this);
+    const bytes = Uint8Array.from(atob(this.href.split(',')[1]), (letra) => letra.charCodeAt(0));
+    window.claude.use('downloads')
+      .then((downloads) => downloads?.save({ filename: this.download, data: new Blob([bytes], { type: 'image/png' }) }))
+      .catch(() => undefined);
+  };
+}
+</script>

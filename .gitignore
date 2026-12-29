@@ -4,6 +4,9 @@ node_modules/
 # Versão gerada por npm run build
 dist/
 
+# Versão em homologação, gerada por npm run homologacao
+.homologacao/
+
 # Resultados de testes
 test-results/
 playwright-report/

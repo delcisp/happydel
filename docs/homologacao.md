@@ -1,0 +1,121 @@
+# Homologação
+
+Espaço de testes do HappyDel, criado a pedido da Delciane em 29/12/2026. Aqui a próxima versão é jogada inteira, com todos os PRs juntos, antes do merge e antes de ir ao ar.
+
+## Os três lugares do jogo
+
+| Lugar | O que mostra | Para que serve |
+| --- | --- | --- |
+| Prévia | O trabalho em andamento | Ver uma novidade enquanto é feita |
+| **Homologação** | A `main` mais os PRs prontos, juntos | Testar e decidir se pode entrar |
+| Jogo publicado | A `main` | Quem joga. Ainda não existe (Etapa 9) |
+
+A homologação é uma página privada, só da Delciane, separada das outras duas. Nada do que se faz nela muda o jogo. Ela não usa o Cloudflare.
+
+## O time
+
+| Agente | O que faz na rodada |
+| --- | --- |
+| `release-manager` | Monta a versão, reúne os relatos e dá o parecer |
+| `qa-engineer` | Roda os testes automáticos na versão montada |
+| `playtester` | Joga do começo ao fim no computador |
+| `mobile-tester` | Joga só com toque, em tamanhos de celular e tablet |
+| `content-checker` | Confere falas, nomes e regras com o que foi aprovado |
+
+Nenhum deles testa código que escreveu nem corrige o que encontra.
+
+## Navegadores
+
+| Navegador | Como é testado |
+| --- | --- |
+| Chrome (Chromium) | Testes automáticos completos, computador e celular imitado |
+| Firefox | `npm run homologacao:navegadores` joga da abertura ao fim da conversa do Marcos |
+| Safari | O mesmo comando, no WebKitGTK: o motor é da mesma família, mas não é o Safari |
+| iPhone de verdade | A Delciane, com o grupo "No iPhone" do roteiro |
+
+Firefox e motor do Safari entraram a pedido da Delciane em 29/12/2026. Na nuvem, instale os dois com `sh scripts/homologacao/instalar-navegadores.sh` e rode depois de montar a versão:
+```
+xvfb-run -a npm run homologacao:navegadores
+```
+As capturas ficam em `.homologacao/navegadores/`; olhe todas. Os testes do Playwright não rodam neles, porque os navegadores próprios dele não podem ser baixados na nuvem. Sem placa de som, o Firefox não liga o som, e o comando avisa.
+
+## Uma rodada
+
+1. **Abrir.** Com os PRs prontos, atualizar o grupo "Novidades desta rodada" em `scripts/homologacao/roteiro.json`; cada item precisa de um `id` próprio. Depois, montar a versão:
+   ```
+   npm run homologacao -- --rodada 1 --pr 19:etapa-9-publicacao --pr 20:laterais-teatro
+   ```
+   Se dois PRs não se juntarem, o comando para e diz quais arquivos. Sem `--pr`, monta só a `main`.
+2. **Testar.** `qa-engineer`, `playtester`, `mobile-tester` e `content-checker` trabalham ao mesmo tempo, e o Project Lead roda o jogo nos outros navegadores. Cada um fica com a sua pasta temporária. O comando apaga e refaz a versão montada: não o rode enquanto alguém testa.
+3. **Dar o parecer.** Problema grave volta para quem fez o PR, e a rodada seguinte testa de novo. Problemas confirmados vão para `docs/bugs.md`.
+4. **Delciane testa.** O Project Lead atualiza a página, e ela marca o roteiro, toca em "Copiar resultado" e cola na conversa.
+5. **Merge.** Sempre dela, nos PRs. Se um PR mudar depois da rodada, a parte alterada é testada de novo.
+
+### Gravidade
+
+| Gravidade | Exemplo | A rodada |
+| --- | --- | --- |
+| Grave | Trava, impede de seguir, quebra uma regra inegociável ou muda uma fala aprovada | Volta |
+| Média | Algo claramente errado, mas dá para continuar | Volta, ou segue se a Delciane aceitar |
+| Leve | Detalhe visual | Segue, e fica anotado |
+
+## O que o comando cria
+
+Fica tudo em `.homologacao/`, fora do GitHub, refeito a cada vez:
+- `candidata/`: cópia do projeto com os PRs juntos. Os testes no navegador rodam aqui, com `npm run test:e2e`. Na nuvem, use o Chromium que já existe lá: `PLAYWRIGHT_CHROMIUM_PATH=/opt/pw-browsers/chromium_headless_shell`.
+- `pagina/`: o jogo gerado, com o painel de testes por cima. É o que vai para a página privada. O painel não existe no código do jogo.
+- `versao.json`: os commits exatos.
+
+Para abrir no computador: `npx vite preview --outDir .homologacao/pagina`.
+
+Só na página, o mapa `largo.tmj` vira `largo.json`, porque ela não entrega arquivos `.tmj`.
+
+As marcas do roteiro ficam só no navegador de quem testa, separadas por rodada.
+
+## Limites
+- Os agentes só imitam celulares. O teste em aparelho de verdade é da Delciane, no iPhone dela, em cada rodada.
+- As regras de `public/_headers` não valem nesta página; elas são testadas com o Wrangler (ver `docs/deploy.md`).
+- Quando o jogo estiver no ar, a homologação continua aqui, e as prévias do Cloudflare seguem desligadas.
+
+## Rodadas
+
+### Rodada 2, 29/12/2026
+Versão: `main` 23f83b1 com os PRs 19 (4e4a363), 20 (281fff0), 21 (3dfe5bc) e 22 (55b3037). A Delciane fez o merge dos PRs 21 e 22 durante a rodada; o jogo testado é igual à `main` e1a9df4 com os PRs 19 e 20.
+
+**Parecer do Project Lead: os PRs 19 e 20 podem entrar. A câmera do Marcos, que já está na `main`, precisa de uma correção.**
+- Testes automáticos: 376 de 376 unitários e os 117 do navegador. O da abertura falhou de novo com o computador ocupado e passou sozinho.
+- Firefox e motor do Safari: abertura, passeio, telescópio, postal e Marcos até o fim, sem erro, a 60 quadros por segundo.
+- Falas: 45 textos comparados, sem diferença.
+
+| Achado | Onde | Gravidade | Situação |
+| --- | --- | --- | --- |
+| Falando com o Marcos por baixo, o caminho natural, a cúpula fica cortada, inclusive em "Tá vendo a cúpula?" | `main` (PR 21) | Média | Aberto |
+| Com o celular em pé, o toque no aviso "Vire o celular de lado" passa a fala escondida | `main` | Leve | Aberto |
+| Desenho um pouco borrado no motor do Safari | `main`, já em `docs/bugs.md` | Leve | No iPhone da Delciane está nítido |
+| Som no Firefox | Todos | - | Não conferido: máquina sem placa de som |
+| `conversas.md` e `camera.md` contradizem a câmera do Marcos; `CHANGELOG.md` não cita os PRs 20 a 22 | Documentos | Leve | Aberto |
+| No motor do Safari, a aba "Roteiro" cobria o canto do jogo | Painel de testes | Leve | Corrigido |
+
+Impressões, para a Delciane decidir: a dica não diz para que lado fica o telescópio; quem ouve o Marcos antes do telescópio precisa ouvir tudo de novo.
+
+**Teste da Delciane, 29/12/2026:** 15 de 16 itens certos. No iPhone, a nitidez, os botões, a troca de aplicativo e o postal funcionaram. Falhou um: no modo silencioso não se ouve nada.
+- **Causa provável (gravidade média):** `keepSoundAwake.ts` pede o modo de mídia por `navigator.audioSession`, mas o WebKit ignora o pedido, sem erro, em página que está dentro de outra sem permissão de microfone ([código do WebKit](https://github.com/WebKit/WebKit/blob/main/Source/WebCore/Modules/audiosession/DOMAudioSession.cpp)). É o caso da homologação e da prévia. No site próprio o pedido deve valer, desde que `public/_headers` não proíba o microfone; falta ver em um iPhone.
+
+Os achados da rodada 1 no `licencas.txt` e nos documentos sobre fachadas foram corrigidos nos PRs 19 e 20.
+
+### Rodada 1, 29/12/2026
+Versão: `main` 23f83b1 com os PRs 19 (7bd0075), 20 (a1b22ec) e 21 (3d2621a).
+
+**Parecer: aprovada para a Delciane testar.** Nenhum problema grave no jogo.
+- Testes automáticos: 367 de 367 unitários e os 115 do navegador. Um deles, o da abertura, falhou uma vez com o computador ocupado e passou ao ser repetido sozinho.
+- Falas: 29 textos comparados, sem diferença. Os fatos do Marcos têm apoio nas fontes registradas.
+
+| Achado | Onde | Gravidade | Situação |
+| --- | --- | --- | --- |
+| Na fala "Tá vendo a cúpula?", a câmera se aproxima e a cúpula sai da tela | PR 21 | Leve | Aberto |
+| Acentos trocados em `licencas.txt` quando o servidor não informa a codificação | PR 19 | Leve | Aberto; falta conferir no Wrangler |
+| A vista do telescópio mostra o Teatro sem os pórticos novos | PR 20 | Leve | A Delciane decide |
+| `ASSET_CATALOG.md`, `PROJECT_CONTEXT.md` e `docs/juridico.md` com pontos desatualizados sobre as fachadas | Documentos | Leve | Aberto |
+| Toque no painel passava falas do jogo; a Del andava sozinha ao voltar | Painel de testes | Média | Corrigido e testado de novo |
+
+Não testado pelos agentes: celular de verdade, que a Delciane testa, som de ouvido e todas as quinas do mapa.

@@ -1,0 +1,33 @@
+[
+  {
+    "titulo": "Novidades desta rodada",
+    "itens": [
+      { "id": "missao-dica", "faca": "Quando a Del ficar livre no Largo, siga a dica no alto da tela.", "espera": "Dá para entender o que fazer, e a dica leva ao telescópio." },
+      { "id": "missao-marcos", "faca": "Olhe pelo telescópio, vá até o Marcos e ouça tudo até o fim.", "espera": "A dica muda para o Marcos e, depois da sexta fala, aparece \"Missão cumprida!\"." },
+      { "id": "cupula", "faca": "Repare na tela quando o Marcos fala da cúpula.", "espera": "O Teatro aparece inteiro, com a cúpula, e a câmera volta ao normal no fim da conversa." },
+      { "id": "teatro", "faca": "Olhe os dois lados do Teatro Amazonas.", "espera": "Pórtico baixo com a estátua do globo aceso, e a Del não atravessa." },
+      { "id": "manauara", "faca": "Vá até o Manauara House.", "espera": "Fachada branca, faixa laranja no alto e portas azuis." }
+    ]
+  },
+  {
+    "titulo": "O que sempre precisa funcionar",
+    "itens": [
+      { "id": "abertura", "faca": "Comece pelo Jogar e veja a abertura inteira.", "espera": "O carro chega, os dois conversam, a Del desce e você passa a controlar." },
+      { "id": "andar", "faca": "Dê uma volta no Largo.", "espera": "A Del anda macio, não atravessa nada e não fica presa." },
+      { "id": "conversas", "faca": "Passe pela mesa dos amigos e fale com cada um.", "espera": "Todos dizem \"Oi!\" e cada um tem a sua fala." },
+      { "id": "momo", "faca": "Fale com a Caipirinha da Momo e escolha uma resposta.", "espera": "As duas respostas aparecem e fecham a conversa." },
+      { "id": "som", "faca": "Chegue perto do palco e depois se afaste.", "espera": "A música cresce perto e fica baixinha longe. O botão de som desliga tudo." },
+      { "id": "postal", "faca": "Tire um postal.", "espera": "Aparece a imagem para salvar." }
+    ]
+  },
+  {
+    "titulo": "No iPhone, deitado",
+    "itens": [
+      { "id": "ip-som", "faca": "Jogue com o som ligado e, depois, com o iPhone no modo silencioso.", "espera": "Dá para ouvir a música e os passos nos dois casos." },
+      { "id": "ip-volta", "faca": "No meio do jogo, abra outro aplicativo e volte.", "espera": "O jogo continua, e o som volta no próximo toque." },
+      { "id": "ip-nitidez", "faca": "Repare nas letras do título e no rosto da Del.", "espera": "Os quadradinhos do desenho aparecem nítidos, sem borrão. Se parecer embaçado, mande uma captura de tela." },
+      { "id": "ip-toque", "faca": "Ande, converse e vire de direção sem soltar o dedo.", "espera": "Os botões respondem, cabem no polegar e não cobrem as falas." },
+      { "id": "ip-postal", "faca": "Tire um postal e salve.", "espera": "A imagem chega às suas fotos ou aos arquivos." }
+    ]
+  }
+]
