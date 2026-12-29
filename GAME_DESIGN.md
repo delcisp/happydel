@@ -35,13 +35,16 @@ Livre, com missões que contam a história do lugar (quatro pedidas pela Delcian
 **Guia por som e luz** (ideia 2, aprovada em 23/12/2026): quando o controle é liberado, já se ouve o show ao longe e se vê a luz do palco. Sem seta no mapa; a dica da missão é só uma linha no alto da tela.
 
 ## Missões
-Sprint pedida pela Delciane em 29/12/2026. Os textos das dicas são proposta, à espera da aprovação dela.
+Sprint pedida pela Delciane em 29/12/2026. A dica "Siga a música até o show" foi aprovada com as falas; os textos das outras dicas são proposta.
+
+**Fio da história** (pedido e aprovado pela Delciane em 29/12/2026): a música nasceu dentro do Teatro e foi parar na praça. Uma fala puxa a outra, e o fim de cada missão chama a próxima: o Marcos manda ouvir o show, e o público pergunta pelos amigos da foto.
+
 1. **O Teatro Amazonas:** olhar o Teatro pelo telescópio e ouvir o Marcos até o fim, na frente do prédio. Dicas: "Olhe o Teatro pelo telescópio" e "Fale com o Marcos, no Teatro". No fim: "Missão cumprida!".
-2. **O show no Largo:** no meio do público, a Del dança com esquerda e direita no ritmo do Corta-Jaca. A cada sequência certa, alguém do público conta algo. Errar não tira nada, e sair guarda as sequências feitas. Dica: "Dance no show, em frente ao palco". Falas aprovadas pela Delciane em 29/12/2026:
-   - "Sabia que aqui no Largo tem projeto de música às quartas desde 2005?"
-   - "Começou só com bossa nova. Depois entrou samba, choro, reggae..."
-   - "Teve um Réveillon aqui com mais de 28 mil pessoas, acredita?"
-   - "Já teve ópera aqui na praça, de graça! Veio umas quatro mil pessoas."
+2. **O show no Largo:** no meio do público, a Del dança com esquerda e direita no ritmo do Corta-Jaca. A cada sequência certa, alguém do público conta algo. Errar não tira nada, e sair guarda as sequências feitas. Dica: "Siga a música até o show". Falas aprovadas pela Delciane em 29/12/2026, em uma história que continua a do Marcos:
+   - "O Marcos te contou do Teatro? Pois em 2005 começou um projeto de música aqui fora, às quartas."
+   - "Eram umas dez pessoas ouvindo bossa nova. Depois veio samba, choro, reggae... e mais gente!"
+   - "Aí até a ópera veio pra praça, de graça! Umas quatro mil pessoas assistiram."
+   - "E num Réveillon foram mais de 28 mil! Cadê teus amigos, mana? Essa noite merece foto!"
 
    Fontes: [A Crítica, 2005](https://www.acritica.com/entretenimento/tacaca-na-bossa-leva-boa-musica-desde-2005-1.213076), [D24am](https://d24am.com/plus/artes-e-shows/tacaca-na-bossa-abre-nova-temporada/), [Informe Manaus](https://informemanaus.com/2024/reveillon-do-largo-da-boas-vindas-a-2024-em-noite-historica-com-28-mil-pessoas) e [A Crítica, ópera](https://www.acritica.com/entretenimento/encerramento-do-16-fao-leva-quatro-mil-pessoas-ao-largo-s-o-sebasti-o-1.211659). O nome do projeto de música não aparece no jogo.
 3. **A foto com os amigos** (próxima etapa; falas aprovadas pela Delciane em 29/12/2026):
@@ -95,15 +98,16 @@ Restaurante na fileira do Manauara House, no lugar da casa branca e azul (decis�
 ## Marcos
 Em frente ao Teatro Amazonas. Parecido com o Wesley, com óculos e sem barba, vestido de guia turístico (decisões da Delciane em 23 e 24/12/2026: os óculos são dele, e não do Wesley). Del não entra no Teatro.
 
-Em 28/12/2026 a Delciane trocou o convite para a visita: ele diz que por enquanto não dá para visitar e conta a história do Teatro. Falas escritas pela equipe a pedido dela, com os fatos conferidos em fonte; o texto final espera a aprovação dela. Passam uma a uma com E ou um toque; Esc sai a qualquer momento. A partir da segunda, a câmera mostra o Teatro inteiro, mesmo que a Del fique fora da tela.
+Em 28/12/2026 a Delciane trocou o convite para a visita: ele diz que por enquanto não dá para visitar e conta a história do Teatro. Falas aprovadas pela Delciane em 29/12/2026, com os fatos conferidos em fonte. Passam uma a uma com E ou um toque; Esc sai a qualquer momento. A partir da segunda, a câmera mostra o Teatro inteiro, mesmo que a Del fique fora da tela.
 1. "Ei! Por enquanto não tá podendo visitar o Teatro, mas eu posso te contar mais sobre ele!"
-2. "A obra começou em 1884, parou por anos e só voltou no governo de Eduardo Ribeiro."
-3. "O Teatro foi inaugurado em 31 de dezembro de 1896, no tempo da riqueza da borracha."
-4. "A primeira ópera foi La Gioconda, em 7 de janeiro de 1897."
-5. "Tá vendo a cúpula? São 36 mil peças de cerâmica, nas cores da bandeira do Brasil."
-6. "E em julho de 2026 ele virou Patrimônio Mundial da Unesco. Chique, né?"
+2. "Ele nasceu no tempo da borracha, quando a cidade era rica e queria ópera no meio da Amazônia."
+3. "A obra começou em 1884 e parou no ano seguinte. Foram doze anos até a inauguração!"
+4. "Em 31 de dezembro de 1896, as portas abriram. Uma semana depois, já tinha ópera lá dentro!"
+5. "Aí a borracha perdeu a força, e o Teatro passou décadas malcuidado. Até a cúpula desbotou!"
+6. "Mas ele voltou a brilhar, e em julho de 2026 virou Patrimônio Mundial da Unesco. Chique, né?"
+7. "E o melhor: a música não ficou só lá dentro. Tá ouvindo? Vem da praça! Vai lá ver o show!"
 
-Fontes: obras, inauguração, ópera e cores da cúpula em [Crispim do Amaral e a concepção do Teatro Amazonas](https://seer.ufu.br/index.php/artcultura/article/view/80247) (revista ArtCultura, UFU); as 36 mil peças em [Portal Amazônia](https://portalamazonia.com/cultura/curiosidades-cupula-teatro-am/), que cita a Secretaria de Cultura do Amazonas; Unesco em [Agência Gov](https://agenciagov.ebc.com.br/noticias/202607/teatros-da-amazonia-sao-reconhecidos-pela-unesco-como-patrimonio-mundial-cultural), 27/07/2026.
+Fontes: obras, inauguração e ópera em [Crispim do Amaral e a concepção do Teatro Amazonas](https://seer.ufu.br/index.php/artcultura/article/view/80247) (revista ArtCultura, UFU); as décadas de descuido em [Portal Amazônia](https://portalamazonia.com/cultura/teatro-amazonas-abandonado/), onde a cúpula desbotada vem só da legenda de um vídeo antigo; Unesco em [Agência Gov](https://agenciagov.ebc.com.br/noticias/202607/teatros-da-amazonia-sao-reconhecidos-pela-unesco-como-patrimonio-mundial-cultural), 27/07/2026.
 
 ## Barracas
 Sete, desde 24/12/2026: as duas Caipirinhas, abaixo, e cinco sem nome próprio, só com o produto: tacacá, churrasquinho, kikão (cachorro-quente), doce de cupuaçu e pipoca.
