@@ -2,10 +2,11 @@
   {
     "titulo": "Novidades desta rodada",
     "itens": [
-      { "id": "show-dica", "faca": "Olhe pelo telescópio, ouça o Marcos até o fim e siga a dica do show.", "espera": "A dica diz \"Dance no show, em frente ao palco\", e uma luz no chão marca o lugar no meio do público." },
+      { "id": "falas-marcos", "faca": "Olhe pelo telescópio e ouça as sete falas do Marcos.", "espera": "Elas contam uma história só, da borracha até a música na praça, e dá tempo de ler." },
+      { "id": "falas-dica", "faca": "Siga a dica depois do Marcos.", "espera": "A dica diz \"Siga a música até o show\" e dá para achar o lugar, com uma luz no chão no meio do público." },
       { "id": "show-ritmo", "faca": "Comece a dança e aperte o lado certo quando a luz chegar na tecla.", "espera": "Dá para entender sem ajuda, e as luzes combinam com a música." },
+      { "id": "falas-publico", "faca": "Complete as quatro sequências e leia o que o público conta.", "espera": "As quatro falas continuam a história do Marcos, e a última pergunta pelos seus amigos." },
       { "id": "show-errar", "faca": "Erre de propósito, saia no meio e volte.", "espera": "Errar não tira nada, e a dança volta na sequência em que você parou." },
-      { "id": "show-falas", "faca": "Complete as quatro sequências e leia o que o público conta.", "espera": "Quatro falas sobre a música no Largo e, no fim, \"Missão cumprida!\"." },
       { "id": "final-carro", "faca": "Volte para a Rua 10 de Julho e assista até o fim.", "espera": "O carro busca a Del, os dois conversam, o Largo aparece aceso e volta a tela inicial." }
     ]
   },

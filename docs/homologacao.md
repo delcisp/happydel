@@ -79,6 +79,14 @@ As marcas do roteiro ficam só no navegador de quem testa, separadas por rodada.
 
 ## Rodadas
 
+### Rodada 5, 29/12/2026
+Versão: `main` a2fbccd com o PR 29 (8c03aba, falas novas do Marcos e do público). No jogo, só os textos mudaram.
+
+**Parecer do Project Lead: aprovada para a Delciane testar.** Nenhum problema encontrado.
+- Testes automáticos: 385 de 385 unitários e os 30 de conversa, missões, dança e final. O resto do navegador não foi repetido.
+- Falas e dicas iguais às de `GAME_DESIGN.md`. As 11 novas ou mantidas cabem na caixa em 667x375, conferidas em captura.
+- Firefox e motor do Safari: jogo inteiro, com as sete falas do Marcos, sem erro.
+
 ### Rodada 4, 29/12/2026
 Versão: `main` 963aa8c com o PR 28 (missão do show). O time testou o commit f6f315c, achou um defeito grave, e a correção (f016e25) foi testada de novo.
 
