@@ -29,7 +29,7 @@ Nenhum deles testa código que escreveu nem corrige o que encontra.
 | Navegador | Como é testado |
 | --- | --- |
 | Chrome (Chromium) | Testes automáticos completos, computador e celular imitado |
-| Firefox | `npm run homologacao:navegadores` joga da abertura até o final, com a dança, e volta à tela inicial |
+| Firefox | `npm run homologacao:navegadores` joga da abertura até o final, com todas as missões, e volta à tela inicial |
 | Safari | O mesmo comando, no WebKitGTK: o motor é da mesma família, mas não é o Safari |
 | iPhone de verdade | A Delciane, com o grupo "No iPhone" do roteiro |
 
@@ -78,6 +78,25 @@ As marcas do roteiro ficam só no navegador de quem testa, separadas por rodada.
 - Quando o jogo estiver no ar, a homologação continua aqui, e as prévias do Cloudflare seguem desligadas.
 
 ## Rodadas
+
+### Rodada 6, 29/12/2026
+Versão: `main` a2fbccd com os PRs 29 (8c03aba, falas novas) e 30 (missão da foto). O time testou o PR 30 em 81d1874, achou um defeito grave, e a correção (d638d20) foi testada de novo.
+
+**Parecer do Project Lead: aprovada para a Delciane testar.** Nenhum problema grave ou médio em aberto.
+- Em 81d1874: 396 de 396 unitários e 130 dos 131 do navegador. O da abertura falhou na suíte e passou sozinho, como em outras rodadas.
+- Em d638d20: 396 de 396 unitários e os 33 de foto, conversa, figurantes, toque e final. O resto do navegador não foi repetido.
+- Firefox e motor do Safari, em d638d20: partida inteira no mapa original, com todas as missões, sem erro.
+- Falas e dicas iguais às de `GAME_DESIGN.md`. A foto de exemplo usa só desenhos do jogo.
+
+| Achado | Onde | Gravidade | Situação |
+| --- | --- | --- | --- |
+| Em tela de 144 Hz ou mais, a Del parava antes do lugar marcado e a missão travava | PR 30 | Grave | Corrigido; testado com 60, 120, 144, 165 e 240 Hz simulados |
+| O par de quem sai para tirar a foto continuava posando para ninguém | PR 30 | Leve | Corrigido, segundo quem fez; não conferido em captura |
+| A tecla E cobria o rosto da Del ao buscar a foto, e aparecia repetida no toque | PR 30 | Leve | Corrigido, segundo quem fez; não conferido em captura |
+| Quem aceita tirar a foto atravessa a Del se ela pediu por baixo | PR 30 | Leve | Aberto |
+| O teste da abertura (`opening.spec.ts:87`) ainda falha às vezes na suíte | `main` | Leve | Aberto |
+
+Impressões, para a Delciane decidir: quem passeia não aceita tirar a foto, sem explicação; depois da foto, os amigos repetem falas de chegada, como "Que bom te ver por aqui!".
 
 ### Rodada 5, 29/12/2026
 Versão: `main` a2fbccd com o PR 29 (8c03aba, falas novas do Marcos e do público). No jogo, só os textos mudaram.

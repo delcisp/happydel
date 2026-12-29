@@ -154,26 +154,32 @@ class Session {
     await this.send('POST', `/element/${Object.values(element)[0]}/click`, {});
   }
 
-  /** Aperta a tecla de verdade; a página a solta no quadro certo, porque o driver chega atrasado. */
-  async walk(axis: 'x' | 'y', target: number): Promise<void> {
-    const position = async (): Promise<number> => (await this.game()).player?.[axis] ?? Number.NaN;
-    const forward = target > (await position());
-    const [key, code] = axis === 'x' ? (forward ? KEYS.right : KEYS.left) : forward ? KEYS.down : KEYS.up;
+  /** Aperta a tecla de verdade; a página a solta no quadro em que `condition` vale, porque o driver chega atrasado. */
+  async hold([key, code]: (typeof KEYS)[keyof typeof KEYS], what: string, condition: string): Promise<void> {
     await this.run(`window.__chegou = false; (function olhar() {
-      const agora = window.__HAPPYDEL__.player.${axis};
-      if (${forward} ? agora >= ${target} : agora <= ${target}) {
+      if (${condition}) {
         window.dispatchEvent(new KeyboardEvent('keyup', { keyCode: ${code}, bubbles: true }));
         window.__chegou = true;
       } else requestAnimationFrame(olhar);
     })()`);
     await this.key('keyDown', key);
     try {
-      await until(`a Del chegar em ${axis}=${target}`, async () => (await this.run('return window.__chegou')) === true, 25_000);
+      await until(what, async () => (await this.run('return window.__chegou')) === true, 25_000);
     } catch (error) {
       throw new Error(`${String(error)}; ela parou em ${JSON.stringify((await this.game()).player)}`);
     } finally {
       await this.key('keyUp', key);
     }
+  }
+
+  async walk(axis: 'x' | 'y', target: number): Promise<void> {
+    const forward = target > ((await this.game()).player?.[axis] ?? Number.NaN);
+    const direction = axis === 'x' ? (forward ? KEYS.right : KEYS.left) : forward ? KEYS.down : KEYS.up;
+    await this.hold(
+      direction,
+      `a Del chegar em ${axis}=${target}`,
+      `window.__HAPPYDEL__.player.${axis} ${forward ? '>=' : '<='} ${target}`,
+    );
   }
 
   async shot(file: string): Promise<void> {
@@ -299,8 +305,42 @@ async function play(session: Session, name: string): Promise<string[]> {
   }
   report.push(`dança: ${rounds} sequências, dica "${await session.run('return window.__HAPPYDEL__.mission.hint')}"`);
 
+  // Até a mesa dos amigos, pelo lado da rua.
+  for (const [axis, target] of [['y', 776], ['x', 340], ['y', 1888], ['x', 380], ['y', 1948]] as const) {
+    await session.walk(axis, target);
+  }
+  const photoLine = async (): Promise<void> => {
+    await until('fala da foto', async () => (await session.game()).talk?.conversation?.id === 'foto', 20_000);
+    await sleep(600);
+    await session.press('e');
+    await sleep(300);
+  };
+  const hintIs = (hint: string) => async (): Promise<boolean> => (await session.game()).mission?.hint === hint;
+  const free = async (): Promise<boolean> => (await session.run('return window.__HAPPYDEL__.photo.isBusy')) === false;
+  await session.press('e');
+  await photoLine();
+  await until('a praça', hintIs('Peça uma foto a alguém por perto'));
+  await until('a tela clarear', free);
+  await session.walk('y', 1905);
+  await session.hold(KEYS.left, 'alguém para tirar a foto', 'window.__HAPPYDEL__.photo.isPrompted');
+  await session.press('e');
+  await photoLine();
+  await photoLine();
+  await session.walk('x', 1364);
+  await session.hold(KEYS.up, 'a pose', 'window.__HAPPYDEL__.photo.isBusy');
+  await sleep(1000);
+  await shot('8-pose');
+  await photoLine();
+  await session.hold(KEYS.down, 'quem tirou a foto', 'window.__HAPPYDEL__.photo.isPrompted');
+  await session.press('e');
+  await sleep(2500);
+  await shot('9-foto');
+  await session.press('e');
+  await until('a foto fechar', free);
+  report.push(`foto, dica "${(await session.game()).mission?.hint}"`);
+
   // De volta à rua: começa o final.
-  for (const [axis, target] of [['y', 1016], ['x', 788], ['y', 1544], ['x', 1900], ['y', start.player?.y ?? 0]] as const) {
+  for (const [axis, target] of [['x', 1540], ['y', 1584], ['x', 1900], ['y', start.player?.y ?? 0]] as const) {
     await session.walk(axis, target);
   }
   await session.walk('x', 1930);
@@ -308,12 +348,12 @@ async function play(session: Session, name: string): Promise<string[]> {
   await until('o final começar', inScene('EndingScene'));
   await session.key('keyUp', KEYS.right[0]);
   await sleep(6000);
-  await shot('8-final-rua');
+  await shot('10-final-rua');
   await sleep(6500);
-  await shot('9-final-carro');
+  await shot('11-final-carro');
   await until('tela inicial depois do final', inScene('TitleScene'), 40_000);
   await sleep(1500);
-  await shot('10-titulo-de-novo');
+  await shot('12-titulo-de-novo');
   report.push('final, até a tela inicial');
   const errors = JSON.parse(String(await session.run('return JSON.stringify(window.__erros)'))) as string[];
   report.push(errors.length ? `ERROS: ${errors.join(' | ')}` : 'nenhum erro de JavaScript');
