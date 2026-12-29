@@ -35,7 +35,7 @@ Livre, com missões que contam a história do lugar (quatro pedidas pela Delcian
 **Guia por som e luz** (ideia 2, aprovada em 23/12/2026): quando o controle é liberado, já se ouve o show ao longe e se vê a luz do palco. Sem seta no mapa; a dica da missão é só uma linha no alto da tela.
 
 ## Missões
-Sprint pedida pela Delciane em 29/12/2026. Os textos das dicas são proposta, à espera da aprovação dela.
+Sprint pedida pela Delciane em 29/12/2026. A dica "Siga a música até o show" foi aprovada com as falas; os textos das outras dicas são proposta.
 
 **Fio da história** (pedido e aprovado pela Delciane em 29/12/2026): a música nasceu dentro do Teatro e foi parar na praça. Uma fala puxa a outra, e o fim de cada missão chama a próxima: o Marcos manda ouvir o show, e o público pergunta pelos amigos da foto.
 
