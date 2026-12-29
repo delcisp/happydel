@@ -70,7 +70,7 @@ test('a tecla que fecha não reabre, nem segurada', async ({ page }) => {
 
 test('Marcos conta a história fala por fala; Esc sai no meio', async ({ page }) => {
   await openWith(page, { marcos: BESIDE });
-  for (let spoken = 0; spoken < 6; spoken++) {
+  for (let spoken = 0; spoken < 7; spoken++) {
     await page.keyboard.press('e');
     await expectConversation(page, { id: 'marcos', page: spoken, selected: 0 });
   }

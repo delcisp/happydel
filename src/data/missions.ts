@@ -23,7 +23,7 @@ export const MISSION_STEPS: readonly MissionStep[] = [
   },
   {
     mission: 'O show no Largo',
-    hint: 'Dance no show, em frente ao palco',
+    hint: 'Siga a música até o show',
     doneBy: 'dançou no show',
   },
   // Sempre o último: abre o final.
