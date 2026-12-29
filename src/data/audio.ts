@@ -20,6 +20,9 @@ export const EFFECTS = {
 
 export type EffectKey = keyof typeof EFFECTS;
 
+/** Um segundo de silêncio, só para o iPhone: ver `src/scenes/keepSoundAwake.ts`. */
+export const SILENCE_PATH = 'assets/audio/silencio.mp3';
+
 /** Passos da Del: silêncio até `start` e depois uma fatia por passo, em segundos. */
 export const FOOTSTEPS = {
   key: 'passos',

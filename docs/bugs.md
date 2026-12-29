@@ -255,10 +255,11 @@ Nenhum bug impede o uso. BUG-01, BUG-03 e BUG-04 foram corrigidos e têm teste a
 - **Causa:** o navegador manda um clique de mouse depois do toque; o botão já sumiu, e o clique caía na caixa.
 - **Correção:** os botões cancelam esse clique. Teste automático em `touch.spec.ts`.
 
-## BUG-34: no celular, o jogo ficava sem som (corrigido)
+## BUG-34: no celular, o jogo ficava sem som (correção nova à espera do iPhone)
 - **Gravidade:** alta. Relatado pela Delciane em 27/12/2026, ao jogar a prévia no celular.
 - **Causa:** o iPhone no modo silencioso cala o Web Audio (WebKit, bug 237322), como a Delciane confirmou. Outras duas falhas possíveis foram tratadas junto: o Phaser desistia de ligar o som na primeira recusa, e um toque nem sempre devolvia o foco.
 - **Correção:** `src/scenes/keepSoundAwake.ts` confere o som a cada toque e pede ao iPhone o modo de mídia (iOS 17 em diante). Testes automáticos em `touch.spec.ts`, com um iPhone imitado.
+- **Voltou em 29/12/2026:** no iPhone da Delciane, em modo silencioso, a página de homologação continuava muda. Causa provável: dentro de outra página o Safari ignora o pedido do modo de mídia, sem erro (código do WebKit). Correção: um silêncio em repetição quando o pedido não vale. Falta ela confirmar no aparelho.
 
 ## Limites conhecidos
 - Guarda-sóis e o monumento ainda podem cobrir boa parte da Del. Só as árvores ficam transparentes.
