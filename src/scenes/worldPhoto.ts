@@ -21,7 +21,7 @@ import { SCENE_KEYS } from '../config/sceneKeys';
 import { MAX_STEP_MS } from '../config/walk';
 import type { MissionEvent } from '../data/missions';
 import { DEL_NAME, PHOTO_LINES, PHOTOGRAPHER_NAME } from '../data/photo';
-import type { Del } from '../entities/Del';
+import { DEL_HALF_WIDTH, type Del } from '../entities/Del';
 import type { Extra } from '../entities/Extra';
 import type { Npc } from '../entities/Npc';
 import { stepVista } from '../systems/cameraFrame';
@@ -60,6 +60,8 @@ export class WorldPhoto {
   private lineMs = 0;
   private moment: Moment | null = null;
   private momentMs = 0;
+  /** Onde a Del está ao se ajeitar, com fração: a posição dela é arredondada, e em tela rápida o passo se perderia. */
+  private settling: Point | null = null;
   private helper: Extra | null = null;
   /** De quem a tecla E é agora. */
   private near: Extra | null = null;
@@ -119,6 +121,12 @@ export class WorldPhoto {
   /** Quem tem o indicador da tecla E. */
   get prompted(): Extra | null {
     return this.isBusy || this.line ? null : this.near;
+  }
+
+  /** Se a Del está logo acima de quem tem a tecla E, com o rosto onde ela apareceria. */
+  get isDelAbove(): boolean {
+    const { near, del } = this;
+    return near !== null && del.y < near.y && Math.abs(del.x - near.x) < DEL_HALF_WIDTH * 2;
   }
 
   get conversation(): Conversation | null {
@@ -219,6 +227,7 @@ export class WorldPhoto {
     this.say(DEL_NAME, PHOTO_LINES.ask, 'del', () =>
       this.say(PHOTOGRAPHER_NAME, PHOTO_LINES.accept, { extra }, () => {
         this.helper = extra;
+        this.partner()?.pause();
         const corner = { x: extra.x, y: this.cameraPlace.y };
         extra.goAlong([corner, this.cameraPlace], () => extra.turnTo('costas'));
         this.record('pediu a foto');
@@ -228,11 +237,19 @@ export class WorldPhoto {
 
   /** Ajeita a Del no lugar, espera quem fotografa chegar e conta até o clarão. */
   private pose(elapsedMs: number): void {
-    const { x, y } = this.del;
-    const left = distance(this.del, this.place);
+    const from = this.settling ?? { x: this.del.x, y: this.del.y };
+    const left = distance(from, this.place);
     if (left > 0) {
       const share = Math.min(1, (SPOT_SPEED * Math.min(elapsedMs, MAX_STEP_MS)) / 1000 / left);
-      this.del.placeAt({ x: x + (this.place.x - x) * share, y: y + (this.place.y - y) * share });
+      // No fim, o ponto exato: a soma das frações poderia parar ao lado.
+      this.settling =
+        share === 1
+          ? this.place
+          : {
+              x: from.x + (this.place.x - from.x) * share,
+              y: from.y + (this.place.y - from.y) * share,
+            };
+      this.del.placeAt(this.settling);
       return;
     }
     this.del.face('down');
@@ -245,6 +262,12 @@ export class WorldPhoto {
       this.scene.cameras.main.flash(FLASH_MS, 255, 255, 255, true);
       this.start('revelando');
     }
+  }
+
+  /** Quem estava em dupla com a pessoa que veio: sem ela, espera parado. */
+  private partner(): Extra | undefined {
+    const { helper } = this;
+    return helper ? this.helpers.find((extra) => extra.isPairedWith(helper)) : undefined;
   }
 
   private announce(): void {
@@ -260,7 +283,8 @@ export class WorldPhoto {
     if (this.canClose && action !== 'previous' && action !== 'next') {
       this.opened = false;
       this.record('viu a foto');
-      this.helper?.goBack();
+      const partner = this.partner();
+      this.helper?.goBack(() => partner?.turnTo(null));
       this.helper = null;
     }
   }
@@ -268,6 +292,7 @@ export class WorldPhoto {
   private start(moment: Moment): void {
     this.moment = moment;
     this.momentMs = 0;
+    this.settling = null;
   }
 
   private say(

@@ -8,6 +8,7 @@ import { PHOTO_CAPTION } from '../data/photo';
 import type { WorldScene } from '../scenes/WorldScene';
 import { addPixelText, PIXEL_TEXT_CAP_HEIGHT, PIXEL_TEXT_CAP_TOP } from './pixelFont';
 import { addClickZone, createKeyCap, fillPlate, KEY_CAP_HEIGHT } from './shapes';
+import { isUsingTouch } from './touchControls';
 
 /** Área da imagem no papel; a foto pode ter qualquer tamanho, de preferência 3 por 2. */
 const PICTURE = { width: 288, height: 192 } as const;
@@ -50,7 +51,7 @@ export function createPhotoView(scene: Phaser.Scene): void {
   const update = (): void => {
     const { progress, openedMs, canClose } = world.photo;
     view.setVisible(progress > 0);
-    key.container.setVisible(canClose);
+    key.container.setVisible(canClose && !isUsingTouch());
     if (progress > 0) {
       const eased = 1 - (1 - progress) ** 3;
       dim.setAlpha(DIM_ALPHA * progress);

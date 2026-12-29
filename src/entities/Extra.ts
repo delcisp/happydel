@@ -29,6 +29,9 @@ const NOWHERE: Point = { x: -1000, y: -1000 };
 /** De quem está sentado. Quem a barra é o móvel. */
 const SEATED_BODY: Rect = { ...NOWHERE, width: 0, height: 0 };
 
+/** Maior distância entre os dois de uma dupla de fotos. */
+const PAIR_DISTANCE = 64;
+
 /** Caminho de quem foi chamado. */
 interface Errand {
   readonly state: StrollState;
@@ -93,13 +96,30 @@ export class Extra extends Character {
   }
 
   /** Volta ao lugar do mapa e ao que fazia lá. */
-  goBack(): void {
+  goBack(onArrive: () => void): void {
     const { x, y } = this.extra;
     this.goAlong([{ x, y: this.y }, { x, y }], () => {
       this.isAway = false;
       this.placeFeet({ x, y });
       this.turnTo(null);
+      onArrive();
     });
+  }
+
+  /** Se os dois são a mesma dupla de fotos, que fica na mesma linha do mapa. */
+  isPairedWith(other: Extra): boolean {
+    return (
+      other !== this &&
+      this.extra.photoTurn !== null &&
+      other.extra.photoTurn !== null &&
+      this.extra.y === other.extra.y &&
+      Math.abs(this.extra.x - other.extra.x) <= PAIR_DISTANCE
+    );
+  }
+
+  /** Para o que fazia e fica olhando para o mesmo lado, até `turnTo(null)`. */
+  pause(): void {
+    this.turnTo(this.extra.pose);
   }
 
   /** Quadro mostrado agora, na folha. */

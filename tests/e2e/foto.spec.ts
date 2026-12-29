@@ -47,6 +47,25 @@ test('do convite à foto na mão', async ({ page }) => {
   expect(problems).toEqual([]);
 });
 
+test('em tela de 144 Hz a foto também sai', async ({ page }) => {
+  test.setTimeout(120_000);
+  // Quadros de 1/144 s, no ritmo de uma tela assim, sem depender da deste computador.
+  await page.addInitScript(() => {
+    let waiting: FrameRequestCallback[] = [];
+    let now = 0;
+    window.requestAnimationFrame = (callback) => waiting.push(callback);
+    window.setInterval(() => {
+      now += 1000 / 144;
+      const callbacks = waiting;
+      waiting = [];
+      callbacks.forEach((callback) => callback(now));
+    }, 1000 / 144);
+  });
+  await openTable(page);
+  await enterByKey(page);
+  await finishPhoto(page);
+});
+
 test('Esc no convite e no pedido não avança, e dá para falar de novo', async ({ page }) => {
   await openTable(page);
   await enterByKey(page);
