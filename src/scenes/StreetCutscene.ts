@@ -180,15 +180,20 @@ export abstract class StreetCutscene extends Phaser.Scene {
     yield* this.idle(DOOR_FRAME_MS);
   }
 
-  /** O carro parte e segue pela rua: o trecho entre dois momentos, contados da partida. */
-  protected *leave(fromMs: number, toMs: number): Script {
-    for (let elapsed = fromMs; elapsed < toMs; ) {
+  /**
+   * O carro parte e segue pela rua: o trecho entre dois momentos, contados da partida. Devolve o
+   * momento em que parou, um pouco depois de `toMs`, para o trecho seguinte continuar dele.
+   */
+  protected *leave(fromMs: number, toMs: number): Generator<undefined, number, number> {
+    let elapsed = fromMs;
+    while (elapsed < toMs) {
       const ms = yield;
       elapsed += ms;
       this.car.driveTo(this.stop.y + departureDistance(elapsed));
       this.car.runEngine(ms, true);
       this.stand(ms);
     }
+    return elapsed;
   }
 
   /** Espera com o motor ligado e a Del respirando. */

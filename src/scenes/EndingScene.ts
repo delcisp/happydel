@@ -101,9 +101,9 @@ export class EndingScene extends StreetCutscene {
 
   /** De dentro do carro, já andando: o motorista pergunta, ela responde e sorri. */
   private *rideHome(): Script {
-    yield* this.leave(0, DEPARTURE_MS);
+    const departedMs = yield* this.leave(0, DEPARTURE_MS);
     this.ui.dissolveTo('home');
-    yield* this.leave(DEPARTURE_MS, DEPARTURE_MS + DISSOLVE_MS);
+    yield* this.leave(departedMs, departedMs + DISSOLVE_MS);
     // A cena ilustrada cobre o mapa: a câmera já vai para o Largo.
     this.car.driveTo(this.stop.y + CAR_GONE_DISTANCE);
     this.moveCamera(() => this.wideFrame(this.largoSubject, this.largoSubject), 0);

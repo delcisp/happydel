@@ -30,6 +30,11 @@ async function serveNearMissions(page: Page): Promise<void> {
   if (points) {
     points.objects = points.objects.map((point) => ({ ...point, ...near[point.name] }));
   }
+  // Uma bola de pedra a menos: se a tecla demorar a soltar, a Del ainda acha a passagem.
+  const collision = map.layers.find(({ name }) => name === 'colisao');
+  if (collision) {
+    collision.objects = collision.objects.filter(({ x, y }) => x !== 1952 || y !== 1536);
+  }
   await page.route('**/assets/maps/largo.tmj', (route) => route.fulfill({ json: map }));
 }
 
