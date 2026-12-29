@@ -1,8 +1,11 @@
 <meta name="claude:search" content="Ambiente de testes de um jogo em pixel art noturno. Tem o jogo inteiro e um painel com a versão em teste, um roteiro de conferência para marcar o que funcionou e um botão para copiar o resultado.">
 <style>
+  #hml-aba[hidden] { display: none; }
+  /* No span, porque o motor do Safari ignora a escrita vertical em botões. */
+  #hml-aba span { writing-mode: vertical-rl; }
   #hml-aba, #hml, #hml * { box-sizing: border-box; font-family: system-ui, sans-serif; }
   #hml-aba {
-    position: fixed; left: 0; top: 18%; z-index: 10; writing-mode: vertical-rl; min-width: 32px; min-height: 84px;
+    position: fixed; left: 0; top: 18%; z-index: 10; display: grid; place-items: center; width: 32px; min-height: 84px;
     padding: 10px 4px; border: 0; border-radius: 0 6px 6px 0; background: #ffc766; color: #221d22;
     font-size: 13px; font-weight: 700; cursor: pointer; touch-action: manipulation;
   }
@@ -33,6 +36,14 @@
   const chave = `happydel-homologacao-${dados.rodada}`;
   let marcas = {};
   try { marcas = JSON.parse(localStorage.getItem(chave)) ?? {}; } catch { /* Sem memória: o painel funciona igual. */ }
+  if (Object.keys(marcas).length === 0) {
+    // Versão nova pede marcas novas, mas o que a pessoa escreveu na rodada anterior não se perde.
+    try {
+      const antes = JSON.parse(localStorage.getItem(`happydel-homologacao-${dados.rodada - 1}`)) ?? {};
+      const notas = Object.values(antes).map((marca) => (typeof marca === 'string' ? marca : marca.nota)).filter(Boolean);
+      if (notas.length) marcas.geral = `Da rodada ${dados.rodada - 1}: ${notas.join(' / ')}`;
+    } catch { /* Nada a trazer. */ }
+  }
   const guardar = () => { try { localStorage.setItem(chave, JSON.stringify(marcas)); } catch { /* Idem. */ } };
   const itens = dados.roteiro.flatMap((grupo) => grupo.itens);
   const nomeVersao = `rodada ${dados.rodada}, main ${dados.main}${dados.prs.map((pr) => ` + PR ${pr.number} (${pr.commit})`).join('')}`;
@@ -145,7 +156,7 @@
     for (const tipo of ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'touchstart', 'touchend', 'touchcancel']) {
       painel.addEventListener(tipo, (evento) => evento.stopPropagation(), { passive: true });
     }
-    aba = criar('button', { id: 'hml-aba', type: 'button', textContent: 'Roteiro', hidden: true });
+    aba = criar('button', { id: 'hml-aba', type: 'button', hidden: true }, criar('span', { textContent: 'Roteiro' }));
     aba.addEventListener('click', () => mostrar(true));
     document.body.append(painel, aba);
     pintores.forEach((pintar) => pintar());

@@ -24,6 +24,21 @@ A homologação é uma página privada, só da Delciane, separada das outras dua
 
 Nenhum deles testa código que escreveu nem corrige o que encontra.
 
+## Navegadores
+
+| Navegador | Como é testado |
+| --- | --- |
+| Chrome (Chromium) | Testes automáticos completos, computador e celular imitado |
+| Firefox | `npm run homologacao:navegadores` joga da abertura ao fim da conversa do Marcos |
+| Safari | O mesmo comando, no WebKitGTK: o motor é da mesma família, mas não é o Safari |
+| iPhone de verdade | A Delciane, com o grupo "No iPhone" do roteiro |
+
+Firefox e motor do Safari entraram a pedido da Delciane em 29/12/2026. Na nuvem, instale os dois com `sh scripts/homologacao/instalar-navegadores.sh` e rode depois de montar a versão:
+```
+xvfb-run -a npm run homologacao:navegadores
+```
+As capturas ficam em `.homologacao/navegadores/`; olhe todas. Os testes do Playwright não rodam neles, porque os navegadores próprios dele não podem ser baixados na nuvem. Sem placa de som, o Firefox não liga o som, e o comando avisa.
+
 ## Uma rodada
 
 1. **Abrir.** Com os PRs prontos, atualizar o grupo "Novidades desta rodada" em `scripts/homologacao/roteiro.json`; cada item precisa de um `id` próprio. Depois, montar a versão:
@@ -31,7 +46,7 @@ Nenhum deles testa código que escreveu nem corrige o que encontra.
    npm run homologacao -- --rodada 1 --pr 19:etapa-9-publicacao --pr 20:laterais-teatro
    ```
    Se dois PRs não se juntarem, o comando para e diz quais arquivos. Sem `--pr`, monta só a `main`.
-2. **Testar.** `qa-engineer`, `playtester`, `mobile-tester` e `content-checker` trabalham ao mesmo tempo, cada um com a sua pasta temporária. O comando apaga e refaz a versão montada: não o rode enquanto alguém testa.
+2. **Testar.** `qa-engineer`, `playtester`, `mobile-tester` e `content-checker` trabalham ao mesmo tempo, e o Project Lead roda o jogo nos outros navegadores. Cada um fica com a sua pasta temporária. O comando apaga e refaz a versão montada: não o rode enquanto alguém testa.
 3. **Dar o parecer.** Problema grave volta para quem fez o PR, e a rodada seguinte testa de novo. Problemas confirmados vão para `docs/bugs.md`.
 4. **Delciane testa.** O Project Lead atualiza a página, e ela marca o roteiro, toca em "Copiar resultado" e cola na conversa.
 5. **Merge.** Sempre dela, nos PRs. Se um PR mudar depois da rodada, a parte alterada é testada de novo.
@@ -63,6 +78,27 @@ As marcas do roteiro ficam só no navegador de quem testa, separadas por rodada.
 - Quando o jogo estiver no ar, a homologação continua aqui, e as prévias do Cloudflare seguem desligadas.
 
 ## Rodadas
+
+### Rodada 2, 29/12/2026
+Versão: `main` 23f83b1 com os PRs 19 (4e4a363), 20 (281fff0), 21 (3dfe5bc) e 22 (55b3037). A Delciane fez o merge dos PRs 21 e 22 durante a rodada; o jogo testado é igual à `main` e1a9df4 com os PRs 19 e 20.
+
+**Parecer do Project Lead: os PRs 19 e 20 podem entrar. A câmera do Marcos, que já está na `main`, precisa de uma correção.**
+- Testes automáticos: 376 de 376 unitários e os 117 do navegador. O da abertura falhou de novo com o computador ocupado e passou sozinho.
+- Firefox e motor do Safari: abertura, passeio, telescópio, postal e Marcos até o fim, sem erro, a 60 quadros por segundo.
+- Falas: 45 textos comparados, sem diferença.
+
+| Achado | Onde | Gravidade | Situação |
+| --- | --- | --- | --- |
+| Falando com o Marcos por baixo, o caminho natural, a cúpula fica cortada, inclusive em "Tá vendo a cúpula?" | `main` (PR 21) | Média | Aberto |
+| Com o celular em pé, o toque no aviso "Vire o celular de lado" passa a fala escondida | `main` | Leve | Aberto |
+| Desenho um pouco borrado no motor do Safari | `main`, já em `docs/bugs.md` | Leve | Falta ver no iPhone |
+| Som no Firefox | Todos | - | Não conferido: máquina sem placa de som |
+| `conversas.md` e `camera.md` contradizem a câmera do Marcos; `CHANGELOG.md` não cita os PRs 20 a 22 | Documentos | Leve | Aberto |
+| No motor do Safari, a aba "Roteiro" cobria o canto do jogo | Painel de testes | Leve | Corrigido |
+
+Impressões, para a Delciane decidir: a dica não diz para que lado fica o telescópio; quem ouve o Marcos antes do telescópio precisa ouvir tudo de novo.
+
+Os achados da rodada 1 no `licencas.txt` e nos documentos sobre fachadas foram corrigidos nos PRs 19 e 20.
 
 ### Rodada 1, 29/12/2026
 Versão: `main` 23f83b1 com os PRs 19 (7bd0075), 20 (a1b22ec) e 21 (3d2621a).
