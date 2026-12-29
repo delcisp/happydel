@@ -8,7 +8,7 @@ Estado: Etapa 5. Oito NPCs parados no Largo; seis conversam. Luiz Felipe e a ven
 - Com escolhas, setas ou A/D trocam a marcada; clique ou toque também escolhe. Hoje só a Caipirinha da Momo tem escolhas, e as duas fecham.
 - Segurar a tecla que fechou não reabre: repetições do teclado são ignoradas.
 - **"Oi!":** a até 80 px de qualquer amigo da mesa, os quatro mostram o balão por 2 s, sem travar a Del. Só repete depois de ela passar de 128 px de todos.
-- Em frente ao Teatro a câmera se aproxima durante a conversa (ver `camera.md`).
+- Em frente ao Teatro a câmera se aproxima na primeira fala do Marcos e mostra o Teatro inteiro nas seguintes (ver `camera.md`).
 
 ## Arquivos
 | Arquivo | O que faz |

@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import type { Point } from '../../src/systems/collision';
 import type { DebugTalk } from '../../src/types/debug';
-import { openWorld, readFrame } from './helpers';
+import { openWorld, readFrame, recordFrames } from './helpers';
 import { serveTestMap, TEST_MAP, TEST_VISTA } from './testMap';
 
 const { start } = TEST_MAP;
@@ -184,4 +184,38 @@ test('quem conta uma história mostra a vista, mesmo com a Del fora dela', async
   await page.keyboard.down('ArrowLeft');
   await expect.poll(cameraWidth).toBe(480);
   await page.keyboard.up('ArrowLeft');
+});
+
+test('a história mostra o quadro inteiro mesmo com a Del embaixo dele, sem salto na câmera', async ({
+  page,
+}) => {
+  // O Marcos fica bem embaixo do quadro: com a Del na tela, o alto dele ficaria de fora.
+  const low = {
+    zone: { x: start.x - 100, y: 440, width: 200, height: 100 },
+    subject: { x: 288, y: 60, width: 384, height: 336 },
+  };
+  await serveTestMap(page, [], low, { marcos: { x: start.x, y: 520 } }, [], {}, 'teatro');
+  await openWorld(page);
+  await page.keyboard.down('ArrowDown');
+  await expect
+    .poll(() => page.evaluate(() => window.__HAPPYDEL__?.talk?.prompted))
+    .toBe('marcos');
+  await page.keyboard.up('ArrowDown');
+  await page.keyboard.press('e');
+  await page.keyboard.press('e');
+  await expect
+    .poll(async () => (await readFrame(page)).camera.y)
+    .toBeLessThanOrEqual(low.subject.y);
+
+  const recording = recordFrames(page, 2000);
+  await page.keyboard.press('Escape');
+  const frames = await recording;
+  frames.forEach(({ camera, time }, i) => {
+    const before = frames[i - 1];
+    if (before) {
+      expect(Math.abs(camera.y - before.camera.y)).toBeLessThan(0.8 * (time - before.time) + 8);
+    }
+  });
+  const last = frames.at(-1);
+  expect((last?.camera.y ?? 0) + (last?.camera.height ?? 0)).toBeGreaterThan(last?.player.y ?? 0);
 });

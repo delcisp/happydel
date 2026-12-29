@@ -153,7 +153,7 @@ Funciona também na versão de produção, só com o parâmetro na URL.
 - `?debug=sem-abertura` faz o mesmo e pula só a abertura.
 - `call`, em `window.__HAPPYDEL__`: chamada de barraca na tela agora.
 - `sound`, em `window.__HAPPYDEL__`: som desligado ou não; volume, filtro e lado (`pan`) de cada som; e `played`, quantas vezes cada som de uma vez só já tocou. A SoundScene não aparece em `activeScenes`.
-- `opening`, em `window.__HAPPYDEL__`: carro, Del, fala e câmera; `null` fora da abertura. `ending`: o mesmo, sem fala, no final.
+- `opening`, em `window.__HAPPYDEL__`: carro, Del, fala e câmera; `null` fora da abertura. `ending`: o mesmo, no final.
 
 ## Luz
 A noite e as poças de luz são pintadas pelo gerador direto em `largo-fundo.png` e `largo-objetos.png`. O jogo não tem camada de luz: por quadro, a luz custa uma consulta de cor para a Del, com qualquer número de postes.

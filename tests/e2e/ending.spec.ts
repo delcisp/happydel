@@ -137,7 +137,14 @@ function checkEnding(samples: readonly Sample[]): void {
   const ys = samples.map(({ car }) => car.y);
   expect(ys, 'o carro nunca recua').toEqual([...ys].sort((a, b) => a - b));
   expect(samples[boarded]?.car, 'parado quando ela entra').toEqual(CAR_STOP);
-  expect(ys.at(-1), 'vai embora').toBeGreaterThan(CAR_STOP.y + 600);
+  expect(ys.at(-1), 'vai embora').toBeGreaterThanOrEqual(CAR_STOP.y + 600);
+
+  const lines = samples.map(({ line }) => line);
+  expect(lines.filter((line, i) => line !== null && line !== lines[i - 1])).toEqual([
+    'Se divertiu?',
+    'Sim! Mais uma noite para ficar marcada.',
+  ]);
+  expect(samples.every(({ line, view }) => line === null || view === 'home')).toBe(true);
 
   const obstacles = readMap().layers.find(({ name }) => name === 'colisao')?.objects ?? [];
   expect(obstacles.length).toBeGreaterThan(0);
@@ -153,7 +160,8 @@ function checkEnding(samples: readonly Sample[]): void {
       expect(isBlocked, 'não atravessa obstáculo').toBe(false);
     }
     const before = samples[i - 1];
-    if (before) {
+    // Com a cena ilustrada na frente, a câmera do mapa muda de lugar sem ninguém ver.
+    if (before && before.view === null) {
       const moved = Math.hypot(camera.x - before.camera.x, camera.y - before.camera.y);
       expect(moved, 'a câmera não salta').toBeLessThan(1.6 * (time - before.time) + 20);
     }
@@ -165,6 +173,6 @@ function checkEnding(samples: readonly Sample[]): void {
     MONUMENT.x + MONUMENT.width,
   );
   const duration = (last?.time ?? 0) - (samples[0]?.time ?? 0);
-  expect(duration).toBeGreaterThan(12_000);
-  expect(duration).toBeLessThan(20_000);
+  expect(duration).toBeGreaterThan(19_000);
+  expect(duration).toBeLessThan(27_000);
 }

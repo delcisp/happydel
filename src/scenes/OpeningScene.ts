@@ -7,7 +7,6 @@ import {
   CAR_LEAVING_MS,
   DISSOLVE_MS,
   LETTERBOX_MS,
-  LINE_MS,
   REVEAL_HOLD_MS,
   REVEAL_MOVE_MS,
   RIDE_MS,
@@ -18,12 +17,11 @@ import {
 } from '../config/opening';
 import { SCENE_KEYS } from '../config/sceneKeys';
 import { CAR_INSIDE_LEAD_MS } from '../config/sound';
-import { DEL_LINE, DRIVER_LINE, type OpeningLine } from '../data/opening';
+import { DEL_LINE, DRIVER_LINE } from '../data/opening';
 import { followFrame } from '../systems/cameraFrame';
 import { arrivalDistance } from '../systems/carRide';
 import type { Rect } from '../systems/collision';
 import type { Listener } from '../systems/soundMix';
-import type { DebugOpening } from '../types/debug';
 import type { SoundScene } from './SoundScene';
 import { StreetCutscene, type Script } from './StreetCutscene';
 
@@ -54,10 +52,6 @@ export class OpeningScene extends StreetCutscene {
     const { x, y } = this.del.visible ? this.del : this.car;
     const { viewName } = this.ui;
     return { x, y, place: viewName === null ? 'largo' : viewName === 'window' ? 'janela' : 'carro' };
-  }
-
-  override getState(): DebugOpening {
-    return { ...super.getState(), line: this.ui.spokenText, view: this.ui.viewName };
   }
 
   protected *play(): Script {
@@ -117,12 +111,6 @@ export class OpeningScene extends StreetCutscene {
     yield* this.idle(REVEAL_MOVE_MS - LETTERBOX_MS);
     this.ui.openBars();
     yield* this.idle(LETTERBOX_MS);
-  }
-
-  private *say(line: OpeningLine): Script {
-    this.ui.say(line);
-    yield* this.idle(LINE_MS);
-    this.ui.hush();
   }
 
   private *getOut(): Script {

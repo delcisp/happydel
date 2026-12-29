@@ -36,6 +36,13 @@ const game = new Phaser.Game({
   ],
 });
 
+// O aviso "Vire o celular" cobre o jogo: sem isto, o toque nele passaria a fala que está atrás.
+for (const type of ['touchstart', 'touchend'] as const) {
+  document
+    .getElementById('vire')
+    ?.addEventListener(type, (event) => event.preventDefault(), { passive: false });
+}
+
 if (DEBUG_ENABLED) {
   installDebugHook(game);
 }

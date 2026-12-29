@@ -19,17 +19,13 @@ export interface DebugCamera extends DebugPoint {
   readonly height: number;
 }
 
-/** Estado de uma cena com o carro. */
+/** Estado da abertura ou do final. */
 export interface DebugCutscene {
   /** Chão no meio da frente do carro. */
   readonly car: DebugPoint;
   /** `null` enquanto ela está dentro do carro. */
   readonly del: DebugPlayer | null;
   readonly camera: DebugCamera;
-}
-
-/** Estado da abertura. */
-export interface DebugOpening extends DebugCutscene {
   /** Fala na tela. */
   readonly line: string | null;
   /** Cena ilustrada na tela; `null` no mapa. */
@@ -83,7 +79,7 @@ export interface HappyDelDebug {
   /** Chaves das cenas ativas, na ordem de desenho. A dos sons fica de fora: está sempre ativa. */
   readonly activeScenes: readonly string[];
   /** `null` fora da abertura. */
-  readonly opening: DebugOpening | null;
+  readonly opening: DebugCutscene | null;
   /** `null` fora do final. */
   readonly ending: DebugCutscene | null;
   /** `null` fora da WorldScene. */

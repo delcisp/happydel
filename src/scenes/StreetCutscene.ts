@@ -9,12 +9,14 @@ import {
   FADE_COLOR,
   FADE_IN_MS,
   GET_OUT_MS,
+  LINE_MS,
   SEATED_DROP,
   SEATED_X,
   TALK_CAMERA_OFFSET,
 } from '../config/opening';
 import { SCENE_KEYS } from '../config/sceneKeys';
 import { MAX_STEP_MS } from '../config/walk';
+import type { OpeningLine } from '../data/opening';
 import { Car, type DoorFrame } from '../entities/Car';
 import { Del, DEL_HALF_WIDTH, DEL_HEIGHT } from '../entities/Del';
 import type { StallOwner } from '../entities/StallOwner';
@@ -135,11 +137,19 @@ export abstract class StreetCutscene extends Phaser.Scene {
       car: { x: this.car.x, y: this.car.y },
       del: visible ? { x, y, direction, isWalking } : null,
       camera: this.frame,
+      line: this.ui.spokenText,
+      view: this.ui.viewName,
     };
   }
 
   protected get ui(): OpeningUIScene {
     return this.scene.get<OpeningUIScene>(SCENE_KEYS.openingUi);
+  }
+
+  protected *say(line: OpeningLine, durationMs = LINE_MS): Script {
+    this.ui.say(line);
+    yield* this.idle(durationMs);
+    this.ui.hush();
   }
 
   /** Ela se levanta do banco (`isRising`) ou se senta nele, atrás da porta aberta. */

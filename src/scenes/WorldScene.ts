@@ -70,6 +70,8 @@ export class WorldScene extends Phaser.Scene {
   private isInVista = false;
   /** 0 é a câmera normal e 1, a vista. */
   private vistaProgress = 0;
+  /** 1 enquanto alguém conta uma história: a vista não precisa mostrar a Del, que a caixa cobre. */
+  private storyProgress = 0;
   private cameraFrame!: Rect;
   /** A tela está escurecendo para o final. */
   private isLeaving = false;
@@ -144,6 +146,7 @@ export class WorldScene extends Phaser.Scene {
     // Se ela já nasce na zona, a tela abre afastada, sem passagem.
     this.vista = undefined;
     this.isInVista = false;
+    this.storyProgress = 0;
     this.checkVista();
     this.vistaProgress = this.isInVista ? 1 : 0;
     this.cameras.main.setOrigin(0);
@@ -168,6 +171,7 @@ export class WorldScene extends Phaser.Scene {
     // Na vista a Del fica no pé da tela, onde a caixa de conversa a cobriria: a câmera se aproxima.
     const isClose = isTalking && !this.storyteller;
     this.vistaProgress = stepVista(this.vistaProgress, this.isInVista && !isClose, rawDelta);
+    this.storyProgress = stepVista(this.storyProgress, this.storyteller !== undefined, rawDelta);
     this.placeCamera();
     revealBehindTrees(this.props, this.delFigure(), rawDelta);
     this.crowd.update(rawDelta, this.del, this.cameraFrame);
@@ -245,13 +249,14 @@ export class WorldScene extends Phaser.Scene {
     const figure = this.delFigure();
     const near = followFrame(figure, this.mapSize);
     const zoom = (isClose ? closeVistaZoom : vistaZoom)(canvasScale(this));
-    this.cameraFrame = this.vista
-      ? blendFrames(
-          near,
-          vistaFrame(this.vista.subject, figure, this.mapSize, zoom, this.scale),
-          this.vistaProgress,
-        )
-      : near;
+    if (this.vista) {
+      const { subject } = this.vista;
+      const show = (shown: Rect): Rect => vistaFrame(subject, shown, this.mapSize, zoom, this.scale);
+      const far = blendFrames(show(figure), show(subject), this.storyProgress);
+      this.cameraFrame = blendFrames(near, far, this.vistaProgress);
+    } else {
+      this.cameraFrame = near;
+    }
     this.cameras.main
       .setZoom(this.scale.width / this.cameraFrame.width)
       .setScroll(this.cameraFrame.x, this.cameraFrame.y);
