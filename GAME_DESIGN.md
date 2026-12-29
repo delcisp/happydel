@@ -30,14 +30,30 @@ O motorista é um figurante fictício, autorizado pela Delciane em 24/12/2026. O
 Del sai, o carro vai embora, ela caminha até o Largo com a câmera atrás. Quando ela pisa no calçamento em ondas, a câmera se afasta, mostra o Largo aceso e volta para ela; só então o controle é liberado (pedido da Delciane em 24/12/2026). Sem opção de pular a abertura.
 
 ## Exploração
-Livre, com quatro missões que contam a história do lugar (decisão da Delciane em 29/12/2026; antes, não havia missão). Elas seguem uma ordem, mas nada tranca o passeio. Conversas opcionais e repetíveis. Nenhum evento automático depois delas.
+Livre, com missões que contam a história do lugar (quatro pedidas pela Delciane em 29/12/2026, e depois a dos bois; antes, não havia missão). Elas seguem uma ordem, mas nada tranca o passeio. Conversas opcionais e repetíveis. Nenhum evento automático depois delas.
 
 **Guia por som e luz** (ideia 2, aprovada em 23/12/2026): quando o controle é liberado, já se ouve o show ao longe e se vê a luz do palco. Sem seta no mapa; a dica da missão é só uma linha no alto da tela.
 
 ## Missões
 Sprint pedida pela Delciane em 29/12/2026. Os textos das dicas são proposta, à espera da aprovação dela.
 1. **O Teatro Amazonas:** olhar o Teatro pelo telescópio e ouvir o Marcos até o fim, na frente do prédio. Dicas: "Olhe o Teatro pelo telescópio" e "Fale com o Marcos, no Teatro". No fim: "Missão cumprida!".
-2. **O show**, 3. **a foto com os amigos** e 4. **o monumento:** nas próximas etapas da sprint. No show, dançar no ritmo; no monumento, "Quatro barcos, quatro lembranças" (escolhas da Delciane em 29/12/2026).
+2. **O show no Largo:** no meio do público, a Del dança com esquerda e direita no ritmo do Corta-Jaca. A cada sequência certa, alguém do público conta algo. Errar não tira nada, e sair guarda as sequências feitas. Dica: "Dance no show, em frente ao palco". Falas aprovadas pela Delciane em 29/12/2026:
+   - "Sabia que aqui no Largo tem projeto de música às quartas desde 2005?"
+   - "Começou só com bossa nova. Depois entrou samba, choro, reggae..."
+   - "Teve um Réveillon aqui com mais de 28 mil pessoas, acredita?"
+   - "Já teve ópera aqui na praça, de graça! Veio umas quatro mil pessoas."
+
+   Fontes: [A Crítica, 2005](https://www.acritica.com/entretenimento/tacaca-na-bossa-leva-boa-musica-desde-2005-1.213076), [D24am](https://d24am.com/plus/artes-e-shows/tacaca-na-bossa-abre-nova-temporada/), [Informe Manaus](https://informemanaus.com/2024/reveillon-do-largo-da-boas-vindas-a-2024-em-noite-historica-com-28-mil-pessoas) e [A Crítica, ópera](https://www.acritica.com/entretenimento/encerramento-do-16-fao-leva-quatro-mil-pessoas-ao-largo-s-o-sebasti-o-1.211659). O nome do projeto de música não aparece no jogo.
+3. **A foto com os amigos** (próxima etapa; falas aprovadas pela Delciane em 29/12/2026):
+   - Convite dos amigos: "Hoje é uma noite especial! Vamos tirar uma foto no Largo!" A tela escurece e eles aparecem na praça.
+   - Del, a alguém que está por perto: "Oi! Tira uma foto da gente?" Resposta: "Claro! Fica ali com eles."
+   - A Del vai ao lugar marcado, a câmera dispara e revela na hora: "Prontinho! Vem ver como ficou." Ela pega a foto, que abre na tela. Por enquanto, uma imagem de exemplo.
+4. **O monumento:** "Quatro barcos, quatro lembranças" (escolha da Delciane em 29/12/2026). Falas a propor.
+5. **Os bois**, por último. Um preto e um branco, inspirados na festa, sem nome, estrela nem coração, e com o mesmo destaque. O desenho das camisas passa pela Delciane antes. Falas aprovadas em 29/12/2026:
+   - Boi preto: "Boi não se explica, mana. Boi se sente!" · "Quando o meu boi entra, eu me arrepio todinha!" · "Eu já era dele na barriga da minha mãe!"
+   - Boi branco: "Meu coração bate no ritmo desse boi!" · "Ele dança e eu choro mesmo. É amor demais!" · "Por ele eu fico sem voz, e feliz da vida!"
+   - Pergunta: "E aí, mana? Qual boi mora no teu coração?" Escolhas: "O boi preto!" e "O boi branco!" Depois: "Agora tu é da nossa galera!"
+   - A Del ganha a camisa lisa, azul (boi preto) ou vermelha (boi branco), que aparece na cena do carro.
 
 **Final:** depois das missões, a dica é "Volte para a Rua 10 de Julho". Quando a Del pisa na rua, o carro encosta, ela entra e vai embora. Dentro do carro, já andando, o motorista pergunta se ela se divertiu e ela diz que sim, mais uma noite para ficar marcada (pedido da Delciane em 29/12/2026). Depois a câmera mostra o Largo aceso e o jogo volta para a tela inicial.
 - Motorista: "Se divertiu?"
@@ -121,7 +137,7 @@ Show ao ar livre da banda fictícia Casa de Abelha, na Rua José Clemente, ao la
 - **Som por distância:** de longe, o show chega baixo e abafado; perto do palco, chega inteiro (ideia 1 da pesquisa de jogos, aprovada pela Delciane em 23/12/2026).
 
 ## Figurantes
-Dançando, conversando, clientes, vendedores, pedestres e pessoas perto da Paróquia. Sem nome nem história.
+Dançando, conversando, clientes, vendedores, pedestres e pessoas perto da Paróquia. Sem nome nem história. Não conversam; na missão do show, quatro do público contam algo à Del.
 
 ## Atmosfera
 Noite urbana e vibrante: céu azul-marinho, luzes amarelas, brancas e coloridas, sem neon futurista.

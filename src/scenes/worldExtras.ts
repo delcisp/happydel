@@ -5,7 +5,11 @@ import type { Point, Rect } from '../systems/collision';
 import { isInView, readExtras } from '../systems/extras';
 import { lightAt, type LightMap } from '../systems/light';
 import type { MapObject } from '../systems/mapObjects';
+import { distance } from '../systems/talk';
 import type { SoundScene } from './SoundScene';
+
+/** Até quantos pixels abaixo do ponto alguém ainda está ao lado dele. */
+const BESIDE_BELOW = 8;
 
 /** Os figurantes do Largo. Só quem aparece na câmera é animado e desenhado. */
 export class WorldExtras {
@@ -21,6 +25,14 @@ export class WorldExtras {
       this.light(extra);
       return extra;
     });
+  }
+
+  /** Quem dança ao lado de `point` ou à frente dele, do mais perto para o mais longe. */
+  dancersNear(point: Point, count: number): readonly Extra[] {
+    return this.extras
+      .filter(({ dances, y }) => dances && y <= point.y + BESIDE_BELOW)
+      .sort((a, b) => distance(a, point) - distance(b, point))
+      .slice(0, count);
   }
 
   /** Chamar depois do passo da Del e da câmera. */

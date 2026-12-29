@@ -4,7 +4,7 @@ import { NPC_IDLE_OFFSET_MS } from '../config/talk';
 import { IDLE_FRAME_MS } from '../config/walk';
 import type { NpcData, Talk } from '../data/npcs';
 import { feetBodyAt, type Point, type Rect } from '../systems/collision';
-import { Character, FEET_Y } from './Character';
+import { Character, FEET_Y, findHeadRow } from './Character';
 
 const IDLE_FRAMES = 2;
 
@@ -30,7 +30,7 @@ export class Npc extends Character {
     this.talk = talk;
     this.greets = greets;
     this.restFrame = restFrame;
-    this.headRow = findHeadRow(scene, restFrame);
+    this.headRow = findHeadRow(scene, NPC_SHEET, restFrame);
   }
 
   get headY(): number {
@@ -46,16 +46,4 @@ export class Npc extends Character {
     const shifted = timeMs + (this.restFrame / IDLE_FRAMES) * NPC_IDLE_OFFSET_MS;
     this.sprite.setFrame(this.mapFrame + (Math.floor(shifted / IDLE_FRAME_MS) % IDLE_FRAMES));
   }
-}
-
-/** Os NPCs têm alturas diferentes; medir no desenho evita repetir a altura de cada um no código. */
-function findHeadRow(scene: Phaser.Scene, frame: number): number {
-  for (let row = 0; row < FEET_Y; row++) {
-    for (let column = 0; column < NPC_SHEET.frameWidth; column++) {
-      if ((scene.textures.getPixelAlpha(column, row, NPC_SHEET.key, frame) ?? 0) > 0) {
-        return row;
-      }
-    }
-  }
-  return 0;
 }

@@ -1,5 +1,5 @@
 import type Phaser from 'phaser';
-import { NPC_SHEET } from '../config/assets';
+import type { SpriteSheetAsset } from '../config/assets';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/display';
 import { hexToNumber, PALETTE } from '../config/palette';
 import { isLastPage, type Conversation } from '../systems/talk';
@@ -8,6 +8,7 @@ import { addClickZone, createKeyCap, fillPlate, KEY_CAP_HEIGHT } from './shapes'
 
 /** Quadro da folha e a linha em que começa a cabeça de quem fala. */
 export interface Portrait {
+  readonly sheet: SpriteSheetAsset;
   readonly frame: number;
   readonly headRow: number;
 }
@@ -87,7 +88,7 @@ export function createDialogueBox(
 
 function createPortrait(
   scene: Phaser.Scene,
-  { frame, headRow }: Portrait,
+  { sheet, frame, headRow }: Portrait,
 ): Phaser.GameObjects.GameObject[] {
   const x = MARGIN + PADDING;
   const y = TOP + (HEIGHT - PORTRAIT_SIZE) / 2;
@@ -97,10 +98,10 @@ function createPortrait(
     .fillRect(x - 1, y - 1, PORTRAIT_SIZE + 2, PORTRAIT_SIZE + 2)
     .fillStyle(hexToNumber(PALETTE.nightShadow))
     .fillRect(x, y, PORTRAIT_SIZE, PORTRAIT_SIZE);
-  const cropX = (NPC_SHEET.frameWidth - PORTRAIT_CROP) / 2;
+  const cropX = (sheet.frameWidth - PORTRAIT_CROP) / 2;
   const cropY = headRow - PORTRAIT_HEADROOM;
   const head = scene.add
-    .image(x - cropX * PORTRAIT_SCALE, y - cropY * PORTRAIT_SCALE, NPC_SHEET.key, frame)
+    .image(x - cropX * PORTRAIT_SCALE, y - cropY * PORTRAIT_SCALE, sheet.key, frame)
     .setOrigin(0)
     .setScale(PORTRAIT_SCALE)
     .setCrop(cropX, cropY, PORTRAIT_CROP, PORTRAIT_CROP);

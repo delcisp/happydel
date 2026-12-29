@@ -1,5 +1,6 @@
 import type Phaser from 'phaser';
 import { DEL_SHEET } from '../config/assets';
+import { STEP_HOP_PX } from '../config/dance';
 import { SCENE_KEYS } from '../config/sceneKeys';
 import type { SoundScene } from '../scenes/SoundScene';
 import type { Point } from '../systems/collision';
@@ -47,6 +48,12 @@ export class Del extends Character {
   /** Vira sem sair do lugar. */
   face(direction: Direction): void {
     this.walk = { ...this.walk, direction };
+  }
+
+  /** Passo de dança no lugar: vira e, no começo dele, dá um pulinho. */
+  dance(direction: Direction, isHopping: boolean): void {
+    this.face(direction);
+    this.sprite.setY(isHopping ? -STEP_HOP_PX : 0);
   }
 
   step(pressed: Direction | null, elapsedMs: number, area: WalkArea): void {

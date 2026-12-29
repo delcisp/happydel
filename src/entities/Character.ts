@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import type { SpriteSheetAsset } from '../config/assets';
 
 /** No quadro de todos os personagens, a coluna do eixo dos pés e a linha logo abaixo deles. */
 const FEET_X = 16;
@@ -10,6 +11,18 @@ export const FEET_Y = 55;
 const SHADOW_HALF_WIDTHS = [5, 8, 9, 8, 5];
 const SHADOW_TOP = -3;
 const SHADOW_ALPHA = 0.45;
+
+/** Primeira linha do quadro com desenho: o alto do cabelo. Medir evita repetir cada altura no código. */
+export function findHeadRow(scene: Phaser.Scene, sheet: SpriteSheetAsset, frame: number): number {
+  for (let row = 0; row < FEET_Y; row++) {
+    for (let column = 0; column < sheet.frameWidth; column++) {
+      if ((scene.textures.getPixelAlpha(column, row, sheet.key, frame) ?? 0) > 0) {
+        return row;
+      }
+    }
+  }
+  return 0;
+}
 
 /** Figura com sombra. A posição do objeto é a dos pés, e a profundidade, a linha do chão. */
 export class Character extends Phaser.GameObjects.Container {

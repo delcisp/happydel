@@ -9,6 +9,7 @@ import {
   strollFrame,
   strollPath,
   type ExtraData,
+  type ExtraPose,
   type StrollPath,
   type StrollState,
 } from '../systems/extras';
@@ -24,10 +25,11 @@ const BODY_STEPS_PER_PX = 16;
 /** De quem está sentado: fora do mapa, onde a Del não chega. Quem a barra é o móvel. */
 const SEATED_BODY: Rect = { x: -1000, y: -1000, width: 0, height: 0 };
 
-/** Figurante: dança, respira, fica sentado, tira foto ou passeia. Nunca conversa. `index` é a ordem dele no mapa. */
+/** Figurante: dança, respira, fica sentado, tira foto ou passeia. Não conversa; no show, conta algo à Del. `index` é a ordem dele no mapa. */
 export class Extra extends Character {
   private readonly path: StrollPath | null;
   private stroll: StrollState | null;
+  private turned: ExtraPose | null = null;
   private readonly movingBody: { x: number; y: number; width: number; height: number };
 
   constructor(
@@ -77,9 +79,27 @@ export class Extra extends Character {
     this.movingBody.y = bodyY;
   }
 
+  get dances(): boolean {
+    return this.extra.dances;
+  }
+
+  /** Quadro de frente, usado no retrato. */
+  get frontFrame(): number {
+    return standingFrame({ ...this.extra, pose: 'frente', dances: false }, 0, 0);
+  }
+
+  /** Para de dançar e olha para um lado; `null` volta ao que estava fazendo. */
+  turnTo(pose: ExtraPose | null): void {
+    this.turned = pose;
+    this.faceSide((pose ?? this.extra.pose) === 'esquerda');
+  }
+
   /** `danceMs` é o relógio de quem dança. */
   animate(timeMs: number, danceMs: number): void {
-    if (this.stroll) {
+    if (this.turned) {
+      const standing = { ...this.extra, pose: this.turned, dances: false };
+      this.sprite.setFrame(standingFrame(standing, this.index, timeMs));
+    } else if (this.stroll) {
       this.sprite.setFrame(strollFrame(this.stroll, this.extra.person, this.index, timeMs));
       this.faceSide(this.stroll.direction === 'left');
     } else if (this.extra.photoTurn) {

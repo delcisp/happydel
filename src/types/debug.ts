@@ -1,3 +1,4 @@
+import type { DanceLight } from '../systems/dance';
 import type { HeardLevel } from '../systems/soundMix';
 import type { Direction } from '../systems/walk';
 import type { OpeningViewName } from '../ui/openingView';
@@ -60,6 +61,17 @@ export interface DebugTelescope {
   readonly progress: number;
 }
 
+/** A dança do show. */
+export interface DebugDance {
+  readonly isPrompted: boolean;
+  /** Dançando ou ouvindo o público. */
+  readonly isBusy: boolean;
+  readonly round: number;
+  readonly hits: number;
+  /** A luz mais perto da tecla: 1 é a hora de apertar. */
+  readonly light: DanceLight | null;
+}
+
 /** Os sons do Largo. */
 export interface DebugSound {
   /** Se o navegador já deixou ligar o som; `null` sem Web Audio. */
@@ -96,6 +108,8 @@ export interface HappyDelDebug {
   readonly violinist: DebugExtra | null;
   /** `null` fora da WorldScene. */
   readonly telescope: DebugTelescope | null;
+  /** `null` fora da WorldScene. */
+  readonly dance: DebugDance | null;
   /** `null` antes da tela inicial. */
   readonly sound: DebugSound | null;
   /** Dica do passo atual e a missão que acabou de terminar; `null` fora da WorldScene. */

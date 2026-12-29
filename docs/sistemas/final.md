@@ -1,6 +1,6 @@
 # Final
 
-Estado: etapa 2 da sprint das missões, em revisão. Dura cerca de 23 s e não aceita comandos.
+Estado: aprovado em 29/12/2026 (etapa 2 da sprint das missões). Dura cerca de 23 s e não aceita comandos.
 
 ## Quando começa
 O último passo de `MISSION_STEPS` é sempre "Volte para a Rua 10 de Julho". Com ele na tela, e o aviso da missão anterior já fora dela, pisar na rua (`STREET_X`) escurece a tela e abre a cena. Antes disso, a rua é só um lugar do passeio.

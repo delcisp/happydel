@@ -98,11 +98,11 @@
         left: var(--tecla);
       }
 
-      #toque .left {
+      #toque .tecla.left {
         top: var(--tecla);
       }
 
-      #toque .right {
+      #toque .tecla.right {
         top: var(--tecla);
         right: 0;
       }
@@ -138,12 +138,42 @@
         height: max(40px, calc(var(--tecla) * 0.85));
       }
 
+      /* Na dança, metade da tela para cada lado, e o E sai de perto do polegar. */
+      #toque .lado {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 50%;
+        pointer-events: auto;
+        touch-action: none;
+      }
+
+      #toque .lado.left {
+        left: 0;
+      }
+
+      #toque .lado.right {
+        right: 0;
+      }
+
+      #toque.danca .interagir {
+        top: 12px;
+        bottom: auto;
+        width: var(--tecla);
+        height: var(--tecla);
+      }
+
       #toque .postal {
         bottom: calc(var(--tecla) * 1.5 + 44px);
       }
 
       #toque .som {
         bottom: calc(var(--tecla) * 2.5 + 52px);
+      }
+
+      #toque.danca .postal,
+      #toque.danca .som {
+        display: none;
       }
 
       #vire {
