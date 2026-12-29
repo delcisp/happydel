@@ -2,6 +2,8 @@ import Phaser from 'phaser';
 import { LARGO_BACKGROUND, LARGO_MAP } from '../config/assets';
 import { CLOSE_VISTAS } from '../config/camera';
 import { DEBUG_LABELS } from '../config/debug';
+import { LEAVE_FADE_MS, STREET_X } from '../config/ending';
+import { FADE_COLOR } from '../config/opening';
 import { SCENE_KEYS } from '../config/sceneKeys';
 import { VIEW_LISTENER } from '../config/telescope';
 import { VENDOR_CALLS } from '../data/calls';
@@ -69,6 +71,8 @@ export class WorldScene extends Phaser.Scene {
   /** 0 é a câmera normal e 1, a vista. */
   private vistaProgress = 0;
   private cameraFrame!: Rect;
+  /** A tela está escurecendo para o final. */
+  private isLeaving = false;
 
   constructor() {
     super(SCENE_KEYS.world);
@@ -100,6 +104,7 @@ export class WorldScene extends Phaser.Scene {
     this.lightMap = readLightMap(this);
     this.lightDel();
     this.missionState = FIRST_STEP;
+    this.isLeaving = false;
     const record = (event: MissionEvent): void => {
       this.missionState = advance(this.missionState, event);
     };
@@ -137,6 +142,8 @@ export class WorldScene extends Phaser.Scene {
     const vistaObjects = objectsOf(objectLayers.vistas);
     this.vistas = vistas.map((name) => findVista(vistaObjects, name));
     // Se ela já nasce na zona, a tela abre afastada, sem passagem.
+    this.vista = undefined;
+    this.isInVista = false;
     this.checkVista();
     this.vistaProgress = this.isInVista ? 1 : 0;
     this.cameras.main.setOrigin(0);
@@ -148,6 +155,10 @@ export class WorldScene extends Phaser.Scene {
   override update(): void {
     // O `delta` que o Phaser entrega é suavizado e encolhe abaixo de ~15 quadros/s (BUG-03).
     const { rawDelta } = this.game.loop;
+    if (this.isLeaving) {
+      this.del.step(null, rawDelta, this.walkArea);
+      return;
+    }
     const isTalking = this.talk.conversation !== null;
     const isWaiting = isTalking || this.telescope.isBusy;
     this.del.step(isWaiting ? null : this.readDirection(), rawDelta, this.walkArea);
@@ -167,8 +178,24 @@ export class WorldScene extends Phaser.Scene {
     // O aviso de missão cumprida fica escondido enquanto isso: o tempo dele espera.
     if (!isQuiet) {
       this.missionState = tickMissions(this.missionState, rawDelta);
+      this.checkEnding();
     }
     this.calls = stepCalls(this.calls, this.del, this.cameraFrame, this.callers, isQuiet, rawDelta);
+  }
+
+  /** Com as missões feitas e o último aviso lido, pisar na rua abre o final. */
+  private checkEnding(): void {
+    const { step, completed } = this.missions;
+    if (step?.doneBy !== 'voltou para a rua' || completed !== null || this.del.x < STREET_X) {
+      return;
+    }
+    this.isLeaving = true;
+    this.scene.stop(SCENE_KEYS.ui);
+    this.cameras.main
+      .fadeOut(LEAVE_FADE_MS, ...FADE_COLOR)
+      .once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () =>
+        this.scene.start(SCENE_KEYS.ending),
+      );
   }
 
   /** Chamada de dono de barraca na tela agora. */

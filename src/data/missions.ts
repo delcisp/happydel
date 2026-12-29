@@ -1,5 +1,5 @@
 /** O que acontece no Largo e pode concluir um passo. */
-export type MissionEvent = 'olhou o telescópio' | `ouviu ${string}`;
+export type MissionEvent = 'olhou o telescópio' | 'voltou para a rua' | `ouviu ${string}`;
 
 export interface MissionStep {
   /** Nome da missão; passos seguidos com o mesmo nome são da mesma missão. */
@@ -20,5 +20,11 @@ export const MISSION_STEPS: readonly MissionStep[] = [
     mission: 'O Teatro Amazonas',
     hint: 'Fale com o Marcos, no Teatro',
     doneBy: 'ouviu marcos',
+  },
+  // Sempre o último: abre o final.
+  {
+    mission: 'A volta para casa',
+    hint: 'Volte para a Rua 10 de Julho',
+    doneBy: 'voltou para a rua',
   },
 ];

@@ -4,6 +4,7 @@ import { GAME_HEIGHT, GAME_PARENT_ID, GAME_WIDTH } from './config/display';
 import { PALETTE } from './config/palette';
 import { BootScene } from './scenes/BootScene';
 import { installDebugHook } from './scenes/debugHook';
+import { EndingScene } from './scenes/EndingScene';
 import { OpeningScene } from './scenes/OpeningScene';
 import { OpeningUIScene } from './scenes/OpeningUIScene';
 import { PreloadScene } from './scenes/PreloadScene';
@@ -27,6 +28,7 @@ const game = new Phaser.Game({
     PreloadScene,
     TitleScene,
     OpeningScene,
+    EndingScene,
     OpeningUIScene,
     WorldScene,
     UIScene,

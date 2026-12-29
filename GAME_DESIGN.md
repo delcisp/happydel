@@ -37,9 +37,9 @@ Livre, com quatro missões que contam a história do lugar (decisão da Delciane
 ## Missões
 Sprint pedida pela Delciane em 29/12/2026. Os textos das dicas são proposta, à espera da aprovação dela.
 1. **O Teatro Amazonas:** olhar o Teatro pelo telescópio e ouvir o Marcos até o fim, na frente do prédio. Dicas: "Olhe o Teatro pelo telescópio" e "Fale com o Marcos, no Teatro". No fim: "Missão cumprida!".
-2. **O show**, 3. **a foto com os amigos** e 4. **o monumento:** nas próximas etapas da sprint.
+2. **O show**, 3. **a foto com os amigos** e 4. **o monumento:** nas próximas etapas da sprint. No show, dançar no ritmo; no monumento, "Quatro barcos, quatro lembranças" (escolhas da Delciane em 29/12/2026).
 
-Depois delas, a Del volta para o carro e vai embora. Sair de uma conversa com Esc não conclui o passo. Recarregar a página recomeça.
+**Final:** depois das missões, a dica é "Volte para a Rua 10 de Julho". Quando a Del pisa na rua, o carro encosta, ela entra e vai embora. A câmera mostra o Largo aceso e o jogo volta para a tela inicial. Sem falas. Sair de uma conversa com Esc não conclui o passo. Recarregar a página recomeça.
 
 ## Conversas
 Decisão da Delciane em 23/12/2026 (ideia 3), com uma imagem enviada por ela como referência da caixa.

@@ -127,8 +127,11 @@ test('missão do Teatro: telescópio, depois o Marcos até o fim', async ({ page
     await expect.poll(talkPage).toBe(spoken);
   }
   await page.keyboard.press('e');
-  await expect.poll(mission).toEqual({ hint: null, completed: 'O Teatro Amazonas' });
-  await expect.poll(mission).toEqual({ hint: null, completed: null });
+  await expect.poll(mission).toEqual({
+    hint: 'Volte para a Rua 10 de Julho',
+    completed: 'O Teatro Amazonas',
+  });
+  await expect.poll(mission).toEqual({ hint: 'Volte para a Rua 10 de Julho', completed: null });
 });
 
 test('P salva o postal no mapa e na vista, sem repetir', async ({ page }) => {

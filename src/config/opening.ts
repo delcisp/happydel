@@ -18,6 +18,8 @@ export const ARRIVAL_SUBJECT = { x: 1744, y: 1255, width: 720, height: 405 } as 
 export const TALK_CAMERA_OFFSET = { x: -181, y: -184 } as const;
 
 export const FADE_IN_MS = 700;
+/** Azul da noite de quando a tela clareia ou escurece: vermelho, verde e azul. */
+export const FADE_COLOR = [15, 24, 51] as const;
 /** Passagem do mapa para dentro do carro e de volta: uma cena aparece por cima da outra. */
 export const DISSOLVE_MS = 500;
 

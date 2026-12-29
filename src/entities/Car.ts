@@ -1,8 +1,6 @@
 import Phaser from 'phaser';
 import { CAR_BEAM, CAR_SHEET } from '../config/assets';
-import { CAR_ARRIVAL_MS } from '../config/opening';
 import { SCENE_KEYS } from '../config/sceneKeys';
-import { CAR_INSIDE_LEAD_MS } from '../config/sound';
 import type { EffectKey } from '../data/audio';
 import type { SoundScene } from '../scenes/SoundScene';
 
@@ -21,13 +19,10 @@ const IDLE_BOB_MS = 420;
 /** A lataria clara devolve mais luz que o chão: só parte da noite entra na cor dela. */
 const NIGHT_SHARE = 0.65;
 
-/** Com o motor ligado há este tempo, a cena está para passar para dentro. */
-const INSIDE_SOUND_MS = CAR_ARRIVAL_MS - CAR_INSIDE_LEAD_MS;
-
 /** 0 fechada, 1 entreaberta e 2 aberta. */
 export type DoorFrame = 0 | 1 | 2;
 
-/** O carro da abertura, com os sons dele. A posição é a do chão, no meio da frente. */
+/** O carro da abertura e do final, com os sons dele. A posição é a do chão, no meio da frente. */
 export class Car extends Phaser.GameObjects.Container {
   private readonly metal: Phaser.GameObjects.Image;
   private readonly tail: Phaser.GameObjects.Image;
@@ -35,6 +30,7 @@ export class Car extends Phaser.GameObjects.Container {
   private readonly beam: Phaser.GameObjects.Image;
   private engineMs = 0;
   private isMoving = false;
+  private hasArrived = false;
   private door: DoorFrame = 0;
 
   constructor(scene: Phaser.Scene, x: number, y: number) {
@@ -74,13 +70,10 @@ export class Car extends Phaser.GameObjects.Container {
   }
 
   runEngine(elapsedMs: number, isMoving: boolean): void {
-    const before = this.engineMs;
     this.engineMs += elapsedMs;
     if (isMoving && !this.isMoving) {
-      this.playSound(before === 0 ? 'carro-chega' : 'carro-sai');
-    }
-    if (before < INSIDE_SOUND_MS && this.engineMs >= INSIDE_SOUND_MS) {
-      this.playSound('carro-dentro');
+      this.playSound(this.hasArrived ? 'carro-sai' : 'carro-chega');
+      this.hasArrived = true;
     }
     this.isMoving = isMoving;
     const bob = Math.floor(this.engineMs / (isMoving ? MOVING_BOB_MS : IDLE_BOB_MS)) % 2;

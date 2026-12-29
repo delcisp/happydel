@@ -2,6 +2,7 @@ import type Phaser from 'phaser';
 import { DEL_SHEET } from '../config/assets';
 import { SCENE_KEYS } from '../config/sceneKeys';
 import type { SoundScene } from '../scenes/SoundScene';
+import type { Point } from '../systems/collision';
 import { NO_FOOTSTEPS, stepFootsteps } from '../systems/footsteps';
 import {
   sheetFrame,
@@ -35,6 +36,12 @@ export class Del extends Character {
 
   get isWalking(): boolean {
     return this.walk.isWalking;
+  }
+
+  /** Coloca em outro ponto, sem andar. */
+  placeAt({ x, y }: Point): void {
+    this.walk = { ...this.walk, x, y };
+    this.setPosition(x, y).setDepth(y);
   }
 
   /** Vira sem sair do lugar. */

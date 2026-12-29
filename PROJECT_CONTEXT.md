@@ -55,7 +55,7 @@ As ideias 10 (virou o telescópio), 11 e 12 entraram na Etapa 7, a pedido dela e
 Também para o próximo ciclo: escolhas da Del nas conversas com os outros personagens.
 
 ## Sprint das quatro missões
-Pedida pela Delciane em 29/12/2026. Um PR por etapa, e o merge aprova a etapa: 1 base e missão do Teatro (em revisão) · 2 final com o carro · 3 show · 4 foto com os amigos (imagem de exemplo até ela mandar a real) · 5 monumento · 6 revisão jurídica e teste geral. Detalhes em `GAME_DESIGN.md`, seção Missões.
+Pedida pela Delciane em 29/12/2026. Um PR por etapa, e o merge aprova a etapa: 1 base e missão do Teatro (aprovada em 29/12/2026) · 2 final com o carro (em revisão) · 3 show · 4 foto com os amigos (imagem de exemplo até ela mandar a real) · 5 monumento · 6 revisão jurídica e teste geral. Detalhes em `GAME_DESIGN.md`, seção Missões.
 
 ## Etapas
 1 Planejamento · 2 Configuração · 3 Personagem · 4 Mapa · 5 NPCs e interações · 6 Cinemática · 7 Ambientação · 8 Qualidade · 9 Publicação

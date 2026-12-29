@@ -1,3 +1,4 @@
+import { PICKUP_BRAKING_MS, PICKUP_DISTANCE } from '../config/ending';
 import {
   CAR_ARRIVAL_DISTANCE,
   CAR_CRUISE_SPEED,
@@ -17,6 +18,21 @@ const SWAY_RHYTHM_MS = 85;
 /** No mapa: quanto falta para o carro chegar à parada, sempre na mesma velocidade. */
 export function arrivalDistance(elapsedMs: number): number {
   return Math.max(0, CAR_ARRIVAL_DISTANCE - (CAR_CRUISE_SPEED * elapsedMs) / 1000);
+}
+
+const PICKUP_BRAKING_DISTANCE = (CAR_CRUISE_SPEED * PICKUP_BRAKING_MS) / 2000;
+const PICKUP_CRUISE_MS =
+  ((PICKUP_DISTANCE - PICKUP_BRAKING_DISTANCE) * 1000) / CAR_CRUISE_SPEED;
+/** Quanto o carro do final leva para chegar e parar. */
+export const PICKUP_MS = PICKUP_CRUISE_MS + PICKUP_BRAKING_MS;
+
+/** No final: quanto falta para o carro chegar à parada. Velocidade constante e depois freada por igual. */
+export function pickupDistance(elapsedMs: number): number {
+  if (elapsedMs <= PICKUP_CRUISE_MS) {
+    return PICKUP_DISTANCE - (CAR_CRUISE_SPEED * elapsedMs) / 1000;
+  }
+  const left = Math.max(PICKUP_MS - elapsedMs, 0) / PICKUP_BRAKING_MS;
+  return PICKUP_BRAKING_DISTANCE * left * left;
 }
 
 /** Quanto o carro já andou desde que partiu. */

@@ -63,12 +63,15 @@ src/ui/                 telas, fonte de pixels própria e formas (ver docs/siste
 ## Fluxo das cenas
 ```
 BootScene → PreloadScene → TitleScene → OpeningScene + OpeningUIScene → WorldScene + UIScene
+                                   ↑                                                  │
+                                   └──────── EndingScene + OpeningUIScene ←───────────┘
                  └─ falha de arquivo: mensagem de erro e para aqui
 ```
 - **BootScene:** ajusta o canvas à janela e acompanha o redimensionamento.
 - **PreloadScene:** carrega `SPRITE_SHEETS` e os arquivos do mapa. Se algo falhar, mostra a mensagem em português com o arquivo.
 - **TitleScene:** chama `createTitleScreen(scene, onStart)`; `onStart` abre a OpeningScene.
 - **OpeningScene e OpeningUIScene:** a abertura, aprovada em 24/12/2026. Ver `docs/sistemas/abertura.md`.
+- **EndingScene:** o final, que volta para a TitleScene. Divide com a abertura a classe `StreetCutscene` e as faixas da OpeningUIScene. Ver `docs/sistemas/final.md`.
 - **WorldScene:** o mapa do Largo, a Del, os NPCs, os figurantes e a câmera.
 - **SoundScene:** toca os sons do Largo por cima de todas as cenas e ouve a tecla M. Ver `docs/sistemas/audio.md`.
 - **UIScene:** fica por cima da WorldScene, com câmera própria, e desenha as teclas de andar, as chamadas, as conversas e a vista do telescópio. Também ouve a tecla P do postal.
@@ -150,7 +153,7 @@ Funciona também na versão de produção, só com o parâmetro na URL.
 - `?debug=sem-abertura` faz o mesmo e pula só a abertura.
 - `call`, em `window.__HAPPYDEL__`: chamada de barraca na tela agora.
 - `sound`, em `window.__HAPPYDEL__`: som desligado ou não; volume, filtro e lado (`pan`) de cada som; e `played`, quantas vezes cada som de uma vez só já tocou. A SoundScene não aparece em `activeScenes`.
-- `opening`, em `window.__HAPPYDEL__`: carro, Del, fala e câmera; `null` fora da abertura.
+- `opening`, em `window.__HAPPYDEL__`: carro, Del, fala e câmera; `null` fora da abertura. `ending`: o mesmo, sem fala, no final.
 
 ## Luz
 A noite e as poças de luz são pintadas pelo gerador direto em `largo-fundo.png` e `largo-objetos.png`. O jogo não tem camada de luz: por quadro, a luz custa uma consulta de cor para a Del, com qualquer número de postes.

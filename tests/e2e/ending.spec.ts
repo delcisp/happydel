@@ -1,0 +1,170 @@
+import { readFileSync } from 'node:fs';
+import { expect, test, type Page } from '@playwright/test';
+import { STREET_X } from '../../src/config/ending';
+import { feetBodyAt, type Rect } from '../../src/systems/collision';
+import type { DebugCutscene } from '../../src/types/debug';
+import { activeScenes, openWorld, readFrame } from './helpers';
+
+interface MapObject extends Rect {
+  readonly name: string;
+}
+interface LargoMap {
+  readonly layers: { readonly name: string; objects: MapObject[] }[];
+}
+
+const START = { x: 1822, y: 1580 };
+const CAR_STOP = { x: 2082, y: 1584 };
+const MONUMENT = { x: 1296, y: 1632, width: 144, height: 144 };
+
+const readMap = (): LargoMap =>
+  JSON.parse(readFileSync('public/assets/maps/largo.tmj', 'utf8')) as LargoMap;
+
+/** O Largo de verdade, com o telescópio e o Marcos ao lado de onde a Del começa. */
+async function serveNearMissions(page: Page): Promise<void> {
+  const near: Readonly<Record<string, { x: number; y: number }>> = {
+    telescopio: { x: START.x + 30, y: START.y },
+    npc_marcos: { x: START.x, y: START.y + 60 },
+  };
+  const map = readMap();
+  const points = map.layers.find(({ name }) => name === 'pontos');
+  if (points) {
+    points.objects = points.objects.map((point) => ({ ...point, ...near[point.name] }));
+  }
+  await page.route('**/assets/maps/largo.tmj', (route) => route.fulfill({ json: map }));
+}
+
+const mission = (page: Page) => page.evaluate(() => window.__HAPPYDEL__?.mission);
+
+async function walkUntil(page: Page, key: string, isThere: () => Promise<boolean>): Promise<void> {
+  await page.keyboard.down(key);
+  await expect.poll(isThere).toBe(true);
+  await page.keyboard.up(key);
+}
+
+async function finishMissions(page: Page): Promise<void> {
+  await expect.poll(() => mission(page)).toMatchObject({ hint: 'Olhe o Teatro pelo telescópio' });
+  await page.keyboard.press('e');
+  await expect.poll(() => page.evaluate(() => window.__HAPPYDEL__?.telescope?.progress)).toBe(1);
+  await page.keyboard.press('e');
+  await expect.poll(() => page.evaluate(() => window.__HAPPYDEL__?.telescope?.progress)).toBe(0);
+  await walkUntil(page, 'ArrowDown', async () => (await readFrame(page)).player.y > START.y + 25);
+  for (let spoken = 0; spoken < 6; spoken++) {
+    await page.keyboard.press('e');
+    await expect
+      .poll(() => page.evaluate(() => window.__HAPPYDEL__?.talk?.conversation?.page))
+      .toBe(spoken);
+  }
+  await page.keyboard.press('e');
+  await expect.poll(() => mission(page)).toMatchObject({ completed: 'O Teatro Amazonas' });
+  await walkUntil(page, 'ArrowUp', async () => (await readFrame(page)).player.y <= START.y);
+}
+
+interface Sample extends DebugCutscene {
+  readonly time: number;
+}
+
+/** Grava o final a cada quadro, até a tela inicial voltar. */
+async function recordEnding(page: Page): Promise<Sample[]> {
+  return page.evaluate(
+    () =>
+      new Promise<Sample[]>((resolve) => {
+        const samples: Sample[] = [];
+        const tick = (): void => {
+          const { ending, activeScenes: scenes } = window.__HAPPYDEL__ ?? {};
+          if (ending) {
+            samples.push({ time: performance.now(), ...ending });
+          }
+          if (samples.length > 0 && scenes?.includes('TitleScene')) {
+            resolve(samples);
+          } else {
+            requestAnimationFrame(tick);
+          }
+        };
+        requestAnimationFrame(tick);
+      }),
+  );
+}
+
+test('antes da última missão, pisar na rua não acaba o jogo', async ({ page }) => {
+  await openWorld(page);
+  await walkUntil(page, 'ArrowRight', async () => (await readFrame(page)).player.x > STREET_X + 30);
+  await page.waitForTimeout(600);
+  expect(await activeScenes(page)).toEqual(['WorldScene', 'UIScene']);
+});
+
+test('no fim ela entra no carro e vai embora, e dá para jogar de novo', async ({ page }) => {
+  test.setTimeout(120_000);
+  const problems: string[] = [];
+  page.on('pageerror', (error) => problems.push(error.message));
+  await serveNearMissions(page);
+  await openWorld(page);
+
+  for (const round of [1, 2]) {
+    await test.step(`volta ${round}`, async () => {
+      await finishMissions(page);
+      await expect
+        .poll(() => mission(page))
+        .toEqual({ hint: 'Volte para a Rua 10 de Julho', completed: null });
+      const recording = recordEnding(page);
+      await walkUntil(page, 'ArrowRight', async () =>
+        (await activeScenes(page)).includes('EndingScene'),
+      );
+      // Nenhuma tecla muda a cena.
+      for (const key of ['e', 'Enter', 'Escape', 'ArrowLeft', 'p']) {
+        await page.keyboard.press(key);
+      }
+      checkEnding(await recording);
+
+      await expect.poll(() => activeScenes(page)).toEqual(['TitleScene']);
+      await expect
+        .poll(() =>
+          page.evaluate(() => window.__HAPPYDEL__?.sound?.channels.some(({ isPlaying }) => isPlaying)),
+        )
+        .toBe(false);
+      await page.keyboard.press('Enter');
+      await expect.poll(() => activeScenes(page)).toEqual(['WorldScene', 'UIScene']);
+      expect((await readFrame(page)).player).toMatchObject(START);
+    });
+  }
+  expect(problems).toEqual([]);
+});
+
+function checkEnding(samples: readonly Sample[]): void {
+  const boarded = samples.findIndex(({ del }) => del === null);
+  expect(boarded).toBeGreaterThan(0);
+  expect(samples.slice(boarded).every(({ del }) => del === null), 'não sai mais do carro').toBe(true);
+
+  const ys = samples.map(({ car }) => car.y);
+  expect(ys, 'o carro nunca recua').toEqual([...ys].sort((a, b) => a - b));
+  expect(samples[boarded]?.car, 'parado quando ela entra').toEqual(CAR_STOP);
+  expect(ys.at(-1), 'vai embora').toBeGreaterThan(CAR_STOP.y + 600);
+
+  const obstacles = readMap().layers.find(({ name }) => name === 'colisao')?.objects ?? [];
+  expect(obstacles.length).toBeGreaterThan(0);
+  samples.forEach(({ del, camera, time }, i) => {
+    if (del) {
+      expect(del.x - 14).toBeGreaterThanOrEqual(camera.x);
+      expect(del.x + 14).toBeLessThanOrEqual(camera.x + camera.width);
+      const feet = feetBodyAt(del);
+      const isBlocked = obstacles.some(
+        ({ x, y, width, height }) =>
+          feet.x < x + width && feet.x + feet.width > x && feet.y < y + height && feet.y + feet.height > y,
+      );
+      expect(isBlocked, 'não atravessa obstáculo').toBe(false);
+    }
+    const before = samples[i - 1];
+    if (before) {
+      const moved = Math.hypot(camera.x - before.camera.x, camera.y - before.camera.y);
+      expect(moved, 'a câmera não salta').toBeLessThan(1.6 * (time - before.time) + 20);
+    }
+  });
+
+  const last = samples.at(-1);
+  expect(last?.camera.x).toBeLessThanOrEqual(MONUMENT.x);
+  expect((last?.camera.x ?? 0) + (last?.camera.width ?? 0)).toBeGreaterThanOrEqual(
+    MONUMENT.x + MONUMENT.width,
+  );
+  const duration = (last?.time ?? 0) - (samples[0]?.time ?? 0);
+  expect(duration).toBeGreaterThan(12_000);
+  expect(duration).toBeLessThan(20_000);
+}

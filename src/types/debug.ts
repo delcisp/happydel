@@ -19,17 +19,21 @@ export interface DebugCamera extends DebugPoint {
   readonly height: number;
 }
 
-/** Estado da abertura. */
-export interface DebugOpening {
+/** Estado de uma cena com o carro. */
+export interface DebugCutscene {
   /** Chão no meio da frente do carro. */
   readonly car: DebugPoint;
   /** `null` enquanto ela está dentro do carro. */
   readonly del: DebugPlayer | null;
+  readonly camera: DebugCamera;
+}
+
+/** Estado da abertura. */
+export interface DebugOpening extends DebugCutscene {
   /** Fala na tela. */
   readonly line: string | null;
   /** Cena ilustrada na tela; `null` no mapa. */
   readonly view: OpeningViewName | null;
-  readonly camera: DebugCamera;
 }
 
 /** Um figurante, com os pés no ponto dado. */
@@ -80,6 +84,8 @@ export interface HappyDelDebug {
   readonly activeScenes: readonly string[];
   /** `null` fora da abertura. */
   readonly opening: DebugOpening | null;
+  /** `null` fora do final. */
+  readonly ending: DebugCutscene | null;
   /** `null` fora da WorldScene. */
   readonly player: DebugPlayer | null;
   /** Cor da luz que a Del recebe, em `0xrrggbb`; `null` fora da WorldScene. */
