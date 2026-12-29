@@ -1,4 +1,20 @@
+# Vale para o site todo. A política (CSP) só aceita arquivos do próprio site: um script de medição ou
+# anúncio, mesmo posto por engano no painel do Cloudflare, é barrado pelo navegador.
+# blob: e data: são imagens que o Phaser monta. 'unsafe-inline' vale só para estilo, não para script.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+
 # O nome destes arquivos muda quando o conteúdo muda, então podem ficar guardados por um ano.
 # Só .js: as imagens de public/assets mantêm o nome e, com esta regra, ficariam desatualizadas.
 /assets/*.js
   Cache-Control: public, max-age=31536000, immutable
+
+# O Cloudflare não conhece .tmj (o mapa) e o entregaria sem tipo.
+/assets/maps/*.tmj
+  Content-Type: application/json
+
+# Sem o charset, os acentos podem aparecer trocados.
+/*.txt
+  Content-Type: text/plain; charset=utf-8
