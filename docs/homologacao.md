@@ -29,7 +29,7 @@ Nenhum deles testa código que escreveu nem corrige o que encontra.
 | Navegador | Como é testado |
 | --- | --- |
 | Chrome (Chromium) | Testes automáticos completos, computador e celular imitado |
-| Firefox | `npm run homologacao:navegadores` joga da abertura até o final e a volta à tela inicial |
+| Firefox | `npm run homologacao:navegadores` joga da abertura até o final, com a dança, e volta à tela inicial |
 | Safari | O mesmo comando, no WebKitGTK: o motor é da mesma família, mas não é o Safari |
 | iPhone de verdade | A Delciane, com o grupo "No iPhone" do roteiro |
 
@@ -78,6 +78,25 @@ As marcas do roteiro ficam só no navegador de quem testa, separadas por rodada.
 - Quando o jogo estiver no ar, a homologação continua aqui, e as prévias do Cloudflare seguem desligadas.
 
 ## Rodadas
+
+### Rodada 4, 29/12/2026
+Versão: `main` 963aa8c com o PR 28 (missão do show). O time testou o commit f6f315c, achou um defeito grave, e a correção (f016e25) foi testada de novo.
+
+**Parecer do Project Lead: aprovada para a Delciane testar.** Nenhum problema grave ou médio em aberto no jogo.
+- Em f6f315c: 385 de 385 unitários e 125 dos 126 do navegador. A falha era do próprio teste do final, que perdia o lugar da dança.
+- Em f016e25: 385 de 385 unitários e os 21 de dança, final e som. O resto do navegador não foi repetido.
+- Firefox e motor do Safari, em f016e25: jogo inteiro, com a dança, sem erro.
+- As falas do público estão iguais às aprovadas. As luzes chegam a até 19 ms da batida.
+
+| Achado | Onde | Gravidade | Situação |
+| --- | --- | --- | --- |
+| Quando o navegador não liga o som, as luzes não apareciam e a missão não terminava | PR 28 | Grave | Corrigido e testado no Firefox |
+| Esc na fala do público perdia a sequência feita | PR 28 | Leve | Corrigido; coberto pelo teste novo |
+| No fim da música, as luzes paravam uns 2,6 s (visto só no código) | PR 28 | Leve | Corrigido, segundo quem fez; não conferido no jogo |
+| No toque, a aba "Roteiro" roubava toques do lado esquerdo na dança | Painel de testes | Média | Corrigido e testado |
+| Entrando por baixo, a instrução cobre a cabeça do baterista até o primeiro acerto | PR 28 | Leve | Aberto |
+
+Impressões, para a Delciane decidir: quem dança antes de ouvir o Marcos precisa dançar de novo; apertar sempre o mesmo lado também conclui; o erro quase não aparece na tela.
 
 ### Rodada 3, 29/12/2026
 Versão: `main` 6f8c202 com os PRs 25 (884ebd4, final com o carro) e 26 (8097640, som no iPhone silencioso).

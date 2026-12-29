@@ -268,24 +268,52 @@ async function play(session: Session, name: string): Promise<string[]> {
   await until('som desligado', async () => (await session.game()).sound?.isMuted === true);
   report.push('tecla M');
 
-  // De volta à rua, pelo mesmo caminho: começa o final.
-  await session.walk('x', 1480);
-  await session.walk('y', 1008);
-  await session.walk('x', 1560);
-  await session.walk('y', 1480);
-  await session.walk('x', 1576);
-  await session.walk('y', start.player?.y ?? 0);
+  // Pelo lado do palco até a luz no chão, no meio do público; caminho conferido no mapa.
+  for (const [axis, target] of [['y', 776], ['x', 956], ['y', 1200], ['x', 688], ['y', 684], ['x', 568]] as const) {
+    await session.walk(axis, target);
+  }
+  await until('indicador da dança', async () => (await session.run('return window.__HAPPYDEL__.dance.isPrompted')) === true);
+  // A página aperta na hora da luz, porque o driver chega atrasado.
+  await session.run(`(function dancar(podeApertar) {
+    const luz = window.__HAPPYDEL__.dance?.light;
+    const naHora = Boolean(luz && luz.progress > 0.95);
+    if (naHora && podeApertar) {
+      const [key, keyCode] = luz.side === 'left' ? ['ArrowLeft', ${KEYS.left[1]}] : ['ArrowRight', ${KEYS.right[1]}];
+      for (const type of ['keydown', 'keyup']) window.dispatchEvent(new KeyboardEvent(type, { key, keyCode, bubbles: true }));
+    }
+    requestAnimationFrame(() => dancar(!naHora));
+  })(true)`);
+  await session.press('e');
+  let rounds = 0;
+  for (; (await session.run('return window.__HAPPYDEL__.dance.isBusy')) === true; rounds++) {
+    if (rounds > 4) throw new Error('a dança não termina');
+    if (rounds === 0) {
+      await sleep(3500);
+      await shot('6-danca');
+    }
+    await until('fala do público', async () => (await session.game()).talk?.conversation?.id === 'publico', 30_000);
+    await sleep(600);
+    if (rounds === 0) await shot('7-publico');
+    await session.press('e');
+    await sleep(400);
+  }
+  report.push(`dança: ${rounds} sequências, dica "${await session.run('return window.__HAPPYDEL__.mission.hint')}"`);
+
+  // De volta à rua: começa o final.
+  for (const [axis, target] of [['y', 1016], ['x', 788], ['y', 1544], ['x', 1900], ['y', start.player?.y ?? 0]] as const) {
+    await session.walk(axis, target);
+  }
   await session.walk('x', 1930);
   await session.key('keyDown', KEYS.right[0]);
   await until('o final começar', inScene('EndingScene'));
   await session.key('keyUp', KEYS.right[0]);
   await sleep(6000);
-  await shot('6-final-rua');
+  await shot('8-final-rua');
   await sleep(6500);
-  await shot('7-final-carro');
+  await shot('9-final-carro');
   await until('tela inicial depois do final', inScene('TitleScene'), 40_000);
   await sleep(1500);
-  await shot('8-titulo-de-novo');
+  await shot('10-titulo-de-novo');
   report.push('final, até a tela inicial');
   const errors = JSON.parse(String(await session.run('return JSON.stringify(window.__erros)'))) as string[];
   report.push(errors.length ? `ERROS: ${errors.join(' | ')}` : 'nenhum erro de JavaScript');

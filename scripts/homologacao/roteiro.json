@@ -2,12 +2,11 @@
   {
     "titulo": "Novidades desta rodada",
     "itens": [
-      { "id": "final-dica", "faca": "Olhe pelo telescópio, ouça o Marcos até a sexta fala e siga a dica.", "espera": "Aparece \"Missão cumprida!\" e a dica pede para voltar à Rua 10 de Julho." },
-      { "id": "final-carro", "faca": "Volte para a Rua 10 de Julho e assista.", "espera": "A Del atravessa, o carro para na frente dela, ela entra e ele vai embora." },
-      { "id": "final-falas", "faca": "Leia a conversa dentro do carro.", "espera": "Motorista: \"Se divertiu?\" Del: \"Sim! Mais uma noite para ficar marcada.\" Dá tempo de ler." },
-      { "id": "final-largo", "faca": "Veja o fim e toque em Jogar outra vez.", "espera": "O Largo aparece aceso, o som baixa, volta a tela inicial e o jogo recomeça do zero." },
-      { "id": "cupula-baixo", "faca": "Chegue ao Marcos vindo de baixo, pela praça, e ouça tudo.", "espera": "A partir da segunda fala o Teatro aparece inteiro, com a cúpula." },
-      { "id": "vire-celular", "faca": "No meio de uma conversa, ponha o celular em pé, toque no aviso e deite de novo.", "espera": "A conversa continua na mesma fala." }
+      { "id": "show-dica", "faca": "Olhe pelo telescópio, ouça o Marcos até o fim e siga a dica do show.", "espera": "A dica diz \"Dance no show, em frente ao palco\", e uma luz no chão marca o lugar no meio do público." },
+      { "id": "show-ritmo", "faca": "Comece a dança e aperte o lado certo quando a luz chegar na tecla.", "espera": "Dá para entender sem ajuda, e as luzes combinam com a música." },
+      { "id": "show-errar", "faca": "Erre de propósito, saia no meio e volte.", "espera": "Errar não tira nada, e a dança volta na sequência em que você parou." },
+      { "id": "show-falas", "faca": "Complete as quatro sequências e leia o que o público conta.", "espera": "Quatro falas sobre a música no Largo e, no fim, \"Missão cumprida!\"." },
+      { "id": "final-carro", "faca": "Volte para a Rua 10 de Julho e assista até o fim.", "espera": "O carro busca a Del, os dois conversam, o Largo aparece aceso e volta a tela inicial." }
     ]
   },
   {
@@ -24,6 +23,7 @@
   {
     "titulo": "No iPhone, deitado",
     "itens": [
+      { "id": "ip-danca", "faca": "Dance usando os dois polegares, um em cada metade da tela.", "espera": "Cada toque conta do lado certo, sem apertar outra coisa, e a música não parece atrasada." },
       { "id": "ip-som", "faca": "Ponha o iPhone no modo silencioso, suba o volume e jogue. Depois tire do silencioso.", "espera": "Dá para ouvir a música e os passos nos dois casos." },
       { "id": "ip-volta", "faca": "No meio do jogo, abra outro aplicativo e volte.", "espera": "O jogo continua, e o som volta no próximo toque." },
       { "id": "ip-nitidez", "faca": "Repare nas letras do título e no rosto da Del.", "espera": "Os quadradinhos do desenho aparecem nítidos, sem borrão. Se parecer embaçado, mande uma captura de tela." },
