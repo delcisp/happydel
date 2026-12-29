@@ -91,12 +91,15 @@ Versão: `main` 23f83b1 com os PRs 19 (4e4a363), 20 (281fff0), 21 (3dfe5bc) e 22
 | --- | --- | --- | --- |
 | Falando com o Marcos por baixo, o caminho natural, a cúpula fica cortada, inclusive em "Tá vendo a cúpula?" | `main` (PR 21) | Média | Aberto |
 | Com o celular em pé, o toque no aviso "Vire o celular de lado" passa a fala escondida | `main` | Leve | Aberto |
-| Desenho um pouco borrado no motor do Safari | `main`, já em `docs/bugs.md` | Leve | Falta ver no iPhone |
+| Desenho um pouco borrado no motor do Safari | `main`, já em `docs/bugs.md` | Leve | No iPhone da Delciane está nítido |
 | Som no Firefox | Todos | - | Não conferido: máquina sem placa de som |
 | `conversas.md` e `camera.md` contradizem a câmera do Marcos; `CHANGELOG.md` não cita os PRs 20 a 22 | Documentos | Leve | Aberto |
 | No motor do Safari, a aba "Roteiro" cobria o canto do jogo | Painel de testes | Leve | Corrigido |
 
 Impressões, para a Delciane decidir: a dica não diz para que lado fica o telescópio; quem ouve o Marcos antes do telescópio precisa ouvir tudo de novo.
+
+**Teste da Delciane, 29/12/2026:** 15 de 16 itens certos. No iPhone, a nitidez, os botões, a troca de aplicativo e o postal funcionaram. Falhou um: no modo silencioso não se ouve nada.
+- **Causa provável (gravidade média):** `keepSoundAwake.ts` pede o modo de mídia por `navigator.audioSession`, mas o WebKit ignora o pedido, sem erro, em página que está dentro de outra sem permissão de microfone ([código do WebKit](https://github.com/WebKit/WebKit/blob/main/Source/WebCore/Modules/audiosession/DOMAudioSession.cpp)). É o caso da homologação e da prévia. No site próprio o pedido deve valer, desde que `public/_headers` não proíba o microfone; falta ver em um iPhone.
 
 Os achados da rodada 1 no `licencas.txt` e nos documentos sobre fachadas foram corrigidos nos PRs 19 e 20.
 
