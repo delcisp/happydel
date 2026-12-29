@@ -38,6 +38,10 @@ export function installDebugHook(game: Phaser.Game): void {
     get violinist() {
       return activeWorld()?.getViolinist() ?? null;
     },
+    get mission() {
+      const missions = activeWorld()?.missions;
+      return missions ? { hint: missions.step?.hint ?? null, completed: missions.completed } : null;
+    },
     get call() {
       const call = activeWorld()?.currentCall;
       return call ? { line: call.line, isNear: call.isNear } : null;

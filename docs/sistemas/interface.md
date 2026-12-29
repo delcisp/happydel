@@ -19,6 +19,7 @@ Estado: Etapa 8. A tela inicial foi aprovada pela Delciane em 24/12/2026. Os bot
 | `soundIcon.ts` | Alto-falante do canto (ver `audio.md`) |
 | `privacyLink.ts` | "Privacidade" na tela de título: abre `public/privacidade.html` em outra aba, por clique ou tecla P |
 | `keysHint.ts` | Teclas de andar, só até a Del dar os primeiros passos; não aparece em tela de toque |
+| `missionHint.ts` | Dica do passo da missão e aviso de missão cumprida, no alto à direita; some na conversa e no telescópio |
 | `touchControls.ts` | Direcional, E, postal e som para tela de toque (ver "Celular") |
 | `talkOverlay.ts` | Indicador da tecla E, balões "Oi!" e abertura da caixa (ver `conversas.md`) |
 | `balloon.ts` | Balão creme do "Oi!" e das chamadas |

@@ -7,6 +7,7 @@ import { lightAt, type LightMap } from '../systems/light';
 import { findPoint, type NamedPoint } from '../systems/mapObjects';
 import {
   directionTo,
+  isLastPage,
   nearestTalker,
   nextConversation,
   stepGreeting,
@@ -31,6 +32,8 @@ export class WorldTalk {
     points: readonly NamedPoint[],
     lightMap: LightMap,
     private readonly telescope: WorldTelescope,
+    /** Ouviu tudo o que o NPC tinha a dizer; sair com Esc não conta. */
+    private readonly onHeard: (npcId: string) => void,
   ) {
     this.npcs = NPCS.map((data, row) => {
       const npc = new Npc(scene, findPoint(points, `npc_${data.id}`), data, row);
@@ -67,10 +70,13 @@ export class WorldTalk {
     if (this.telescope.act(action)) {
       return;
     }
-    const wasTalking = this.current !== null;
+    const before = this.current;
     this.current = nextConversation(this.current, action, this.nearest);
-    if (this.current && !wasTalking && this.nearest) {
+    if (this.current && !before && this.nearest) {
       this.del.face(directionTo(this.del, this.nearest));
+    }
+    if (before && !this.current && action !== 'close' && isLastPage(before)) {
+      this.onHeard(before.id);
     }
   }
 
