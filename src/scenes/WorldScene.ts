@@ -6,6 +6,7 @@ import { SCENE_KEYS } from '../config/sceneKeys';
 import { VIEW_LISTENER } from '../config/telescope';
 import { VENDOR_CALLS } from '../data/calls';
 import { Del, DEL_HALF_WIDTH, DEL_HEIGHT } from '../entities/Del';
+import type { Npc } from '../entities/Npc';
 import type { StallOwner } from '../entities/StallOwner';
 import { Violinist } from '../entities/Violinist';
 import { NO_CALLS, stepCalls, type Call, type Caller, type CallState } from '../systems/calls';
@@ -143,7 +144,8 @@ export class WorldScene extends Phaser.Scene {
     this.talk.update(rawDelta);
     this.checkVista();
     // Na vista a Del fica no pé da tela, onde a caixa de conversa a cobriria: a câmera se aproxima.
-    this.vistaProgress = stepVista(this.vistaProgress, this.isInVista && !isTalking, rawDelta);
+    const isClose = isTalking && !this.storyteller;
+    this.vistaProgress = stepVista(this.vistaProgress, this.isInVista && !isClose, rawDelta);
     this.placeCamera();
     revealBehindTrees(this.props, this.delFigure(), rawDelta);
     this.crowd.update(rawDelta, this.del, this.cameraFrame);
@@ -171,9 +173,18 @@ export class WorldScene extends Phaser.Scene {
     return { ...shot, objects };
   }
 
+  /** Quem conta uma história, a partir da segunda fala: a câmera mostra o lugar em que ele está. */
+  private get storyteller(): Npc | undefined {
+    const { conversation, npcs } = this.talk;
+    return conversation && conversation.page > 0
+      ? npcs.find(({ id }) => id === conversation.id)
+      : undefined;
+  }
+
   private checkVista(): void {
+    const viewer = this.storyteller ?? this.del;
     const entered = this.vistas.find((vista) =>
-      isVistaActive(this.isInVista && vista === this.vista, this.del, vista.zone),
+      isVistaActive(this.isInVista && vista === this.vista, viewer, vista.zone),
     );
     this.isInVista = entered !== undefined;
     this.vista = entered ?? this.vista;

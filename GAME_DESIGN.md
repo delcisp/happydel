@@ -68,7 +68,7 @@ Restaurante na fileira do Manauara House, no lugar da casa branca e azul (decis�
 ## Marcos
 Em frente ao Teatro Amazonas. Parecido com o Wesley, com óculos e sem barba, vestido de guia turístico (decisões da Delciane em 23 e 24/12/2026: os óculos são dele, e não do Wesley). Del não entra no Teatro.
 
-Em 28/12/2026 a Delciane trocou o convite para a visita: ele diz que por enquanto não dá para visitar e conta a história do Teatro. Falas escritas pela equipe a pedido dela, com os fatos conferidos em fonte; o texto final espera a aprovação dela. Passam uma a uma com E ou um toque; Esc sai a qualquer momento.
+Em 28/12/2026 a Delciane trocou o convite para a visita: ele diz que por enquanto não dá para visitar e conta a história do Teatro. Falas escritas pela equipe a pedido dela, com os fatos conferidos em fonte; o texto final espera a aprovação dela. Passam uma a uma com E ou um toque; Esc sai a qualquer momento. A partir da segunda, a câmera mostra o Teatro inteiro.
 1. "Ei! Por enquanto não tá podendo visitar o Teatro, mas eu posso te contar mais sobre ele!"
 2. "A obra começou em 1884, parou por anos e só voltou no governo de Eduardo Ribeiro."
 3. "O Teatro foi inaugurado em 31 de dezembro de 1896, no tempo da riqueza da borracha."

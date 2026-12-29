@@ -167,3 +167,21 @@ test('na vista, a câmera se aproxima para a conversa e se afasta depois', async
   await page.keyboard.press('e');
   await expect.poll(cameraWidth).toBeGreaterThan(700);
 });
+
+test('quem conta uma história mostra a vista, mesmo com a Del fora dela', async ({ page }) => {
+  // A zona pega o Marcos, mas não a Del.
+  const zone = { ...TEST_VISTA.zone, x: BESIDE.x - 8 };
+  await serveTestMap(page, [], { ...TEST_VISTA, zone }, { marcos: BESIDE });
+  await openWorld(page);
+  const cameraWidth = async (): Promise<number> => (await readFrame(page)).camera.width;
+  await page.keyboard.press('e');
+  await expectConversation(page, { id: 'marcos', page: 0, selected: 0 });
+  expect(await cameraWidth()).toBe(480);
+  await page.keyboard.press('e');
+  await expect.poll(cameraWidth).toBeGreaterThan(700);
+  await page.keyboard.press('Escape');
+  // A saída da vista tem folga: a câmera volta quando a Del se afasta.
+  await page.keyboard.down('ArrowLeft');
+  await expect.poll(cameraWidth).toBe(480);
+  await page.keyboard.up('ArrowLeft');
+});
