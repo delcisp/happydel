@@ -14,3 +14,7 @@
 # O Cloudflare não conhece .tmj (o mapa) e o entregaria sem tipo.
 /assets/maps/*.tmj
   Content-Type: application/json
+
+# Sem o charset, os acentos podem aparecer trocados.
+/*.txt
+  Content-Type: text/plain; charset=utf-8
