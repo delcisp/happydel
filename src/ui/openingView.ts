@@ -6,5 +6,8 @@ export interface OpeningView {
   step(elapsedMs: number, isDelTalking: boolean): void;
 }
 
-/** `ride`: dentro do carro, chegando; `window`: o que ela vê pela janela; `answer`: ela responde. */
-export type OpeningViewName = 'ride' | 'window' | 'answer';
+/**
+ * `ride`: dentro do carro, chegando; `window`: o que ela vê pela janela; `answer`: ela responde;
+ * `home`: a volta.
+ */
+export type OpeningViewName = 'ride' | 'window' | 'answer' | 'home';

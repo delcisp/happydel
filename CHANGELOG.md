@@ -1,5 +1,11 @@
 # Changelog
 
+## Sprint das missões (em andamento)
+- **Final com o carro (em revisão):** com as missões feitas, a Del volta para a Rua 10 de Julho, entra no carro e conversa com o motorista. O Largo aparece aceso, e o jogo volta para a tela inicial. Dá para jogar de novo sem recarregar a página.
+- **Missão do Teatro (aprovada em 29/12/2026):** olhar pelo telescópio e ouvir o Marcos, que agora conta a história do Teatro em seis falas. Uma dica no alto da tela diz o próximo passo.
+- Laterais do Teatro refeitas pelas fotos da Delciane, com quinas brancas, balcões e pórticos, e Manauara House nas cores reais (aprovadas em 29/12/2026).
+- Correções: a câmera mostra a cúpula inteira para quem chega ao Marcos por baixo, o toque no aviso de virar o celular não passa a fala, e o telescópio só conta depois de abrir inteiro.
+
 ## Etapa 9: publicação (em andamento, nada no ar)
 - Revisão jurídica final em `docs/juridico.md`.
 - Licenças do Phaser e do eventemitter3 em `public/licencas.txt`, com link no aviso de privacidade, que agora fala do postal e do e-mail.

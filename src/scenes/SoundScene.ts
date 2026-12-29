@@ -26,6 +26,7 @@ import {
 } from '../systems/soundMix';
 import type { DebugSound } from '../types/debug';
 import { createSoundIcon } from '../ui/soundIcon';
+import type { EndingScene } from './EndingScene';
 import { keepSoundAwake } from './keepSoundAwake';
 import type { OpeningScene } from './OpeningScene';
 import { useScreenCamera } from './screenCamera';
@@ -34,6 +35,8 @@ import type { WorldScene } from './WorldScene';
 const LOOP_MARKER = 'volta';
 /** Filtro de um som que está começando. */
 const START_CUTOFF = 500;
+/** Abaixo disto ninguém ouve: o som pode parar sem estalo. */
+const SILENT_VOLUME = 0.001;
 
 interface Channel {
   readonly data: SoundData;
@@ -44,7 +47,7 @@ interface Channel {
 }
 
 /**
- * Os sons do Largo, por cima de todas as cenas, do título ao fim: assim a música não recomeça quando
+ * Os sons do Largo, por cima de todas as cenas, da abertura ao fim: assim a música não recomeça quando
  * a abertura dá lugar ao jogo. Os arquivos chegam em segundo plano, e o jogo funciona sem eles.
  */
 export class SoundScene extends Phaser.Scene {
@@ -103,10 +106,11 @@ export class SoundScene extends Phaser.Scene {
       this.oneShots.forEach((sound) => sound.stop());
     }
     const listener = this.listener();
+    const { rawDelta } = this.game.loop;
     if (!listener) {
+      this.quiet(rawDelta);
       return;
     }
-    const { rawDelta } = this.game.loop;
     for (const channel of this.channels) {
       const { data, source, sound, filter } = channel;
       if (!sound.isPlaying && !sound.isPaused) {
@@ -116,6 +120,22 @@ export class SoundScene extends Phaser.Scene {
       // Um som mono perde 3 dB em cada lado ao passar no centro do `pannerNode`: a raiz de 2 devolve.
       sound.setVolume(channel.level.volume * (source ? Math.SQRT2 : 1)).setPan(channel.level.pan);
       filter.frequency.value = channel.level.cutoff;
+    }
+  }
+
+  /** Fim do jogo: os sons baixam até parar, e recomeçam do início na próxima abertura. */
+  private quiet(elapsedMs: number): void {
+    for (const channel of this.channels) {
+      const { sound } = channel;
+      if (!sound.isPlaying) {
+        continue;
+      }
+      channel.level = easeLevel(channel.level, { ...channel.level, volume: 0 }, elapsedMs);
+      sound.setVolume(channel.level.volume * (channel.source ? Math.SQRT2 : 1));
+      if (channel.level.volume < SILENT_VOLUME) {
+        channel.level = { ...channel.level, volume: 0 };
+        sound.stop();
+      }
     }
   }
 
@@ -183,13 +203,16 @@ export class SoundScene extends Phaser.Scene {
     }
   }
 
-  /** De onde se ouve agora; `null` na tela inicial, que não tem som. */
+  /** De onde se ouve agora; `null` na tela inicial e quando o jogo acaba. */
   private listener(): Listener | null {
     if (this.scene.isActive(SCENE_KEYS.world)) {
       return this.scene.get<WorldScene>(SCENE_KEYS.world).listener;
     }
     if (this.scene.isActive(SCENE_KEYS.opening)) {
       return this.scene.get<OpeningScene>(SCENE_KEYS.opening).listener;
+    }
+    if (this.scene.isActive(SCENE_KEYS.ending)) {
+      return this.scene.get<EndingScene>(SCENE_KEYS.ending).listener;
     }
     return null;
   }

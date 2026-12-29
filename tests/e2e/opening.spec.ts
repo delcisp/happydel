@@ -3,12 +3,12 @@ import { expect, test, type Page } from "@playwright/test";
 import { feetBodyAt, type Rect } from "../../src/systems/collision";
 import type {
   DebugCamera,
-  DebugOpening,
+  DebugCutscene,
   DebugPlayer,
 } from "../../src/types/debug";
 import { activeScenes, openTitle, readFrame } from "./helpers";
 
-interface Sample extends DebugOpening {
+interface Sample extends DebugCutscene {
   readonly time: number;
 }
 

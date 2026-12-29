@@ -3,7 +3,7 @@ import { GAME_HEIGHT, GAME_WIDTH } from '../config/display';
 import { DISSOLVE_MS, LETTERBOX_HEIGHT, LETTERBOX_MS } from '../config/opening';
 import { hexToNumber, PALETTE } from '../config/palette';
 import { SCENE_KEYS } from '../config/sceneKeys';
-import { DEL_LINE, type OpeningLine } from '../data/opening';
+import type { OpeningLine } from '../data/opening';
 import { Cabin } from '../ui/cabin';
 import type { OpeningView, OpeningViewName } from '../ui/openingView';
 import { SpeechBox } from '../ui/speechBox';
@@ -14,12 +14,13 @@ import { useScreenCamera } from './screenCamera';
 const BARS_DEPTH = 2;
 
 const VIEWS: Readonly<Record<OpeningViewName, (scene: Phaser.Scene) => OpeningView>> = {
-  ride: (scene) => new Cabin(scene, true),
+  ride: (scene) => new Cabin(scene, 'chegando'),
   window: (scene) => new WindowView(scene),
-  answer: (scene) => new Cabin(scene, false),
+  answer: (scene) => new Cabin(scene, 'parado'),
+  home: (scene) => new Cabin(scene, 'indo'),
 };
 
-/** Faixas de cinema, cenas ilustradas e falas da abertura, por cima da OpeningScene. */
+/** Faixas de cinema, cenas ilustradas e falas da abertura e do final, por cima do mapa. */
 export class OpeningUIScene extends Phaser.Scene {
   private bars!: readonly Phaser.GameObjects.Rectangle[];
   private speech: SpeechBox | null = null;
@@ -47,7 +48,9 @@ export class OpeningUIScene extends Phaser.Scene {
   override update(): void {
     const { rawDelta } = this.game.loop;
     this.speech?.step(rawDelta);
-    this.view?.step(rawDelta, this.line === DEL_LINE && this.speech?.isTalking === true);
+    // Quem fala sem retrato já está na cena: é a Del.
+    const isDelTalking = this.line?.portraitRow === null && this.speech?.isTalking === true;
+    this.view?.step(rawDelta, isDelTalking);
   }
 
   say(line: OpeningLine): void {

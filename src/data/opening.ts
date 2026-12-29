@@ -1,4 +1,4 @@
-/** Quem fala na abertura. */
+/** Fala da abertura ou do final. */
 export interface OpeningLine {
   readonly speaker: string;
   /** Linha da folha de retratos; `null` quando a pessoa já está na tela. */

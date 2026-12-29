@@ -37,9 +37,13 @@ Livre, com quatro missões que contam a história do lugar (decisão da Delciane
 ## Missões
 Sprint pedida pela Delciane em 29/12/2026. Os textos das dicas são proposta, à espera da aprovação dela.
 1. **O Teatro Amazonas:** olhar o Teatro pelo telescópio e ouvir o Marcos até o fim, na frente do prédio. Dicas: "Olhe o Teatro pelo telescópio" e "Fale com o Marcos, no Teatro". No fim: "Missão cumprida!".
-2. **O show**, 3. **a foto com os amigos** e 4. **o monumento:** nas próximas etapas da sprint.
+2. **O show**, 3. **a foto com os amigos** e 4. **o monumento:** nas próximas etapas da sprint. No show, dançar no ritmo; no monumento, "Quatro barcos, quatro lembranças" (escolhas da Delciane em 29/12/2026).
 
-Depois delas, a Del volta para o carro e vai embora. Sair de uma conversa com Esc não conclui o passo. Recarregar a página recomeça.
+**Final:** depois das missões, a dica é "Volte para a Rua 10 de Julho". Quando a Del pisa na rua, o carro encosta, ela entra e vai embora. Dentro do carro, já andando, o motorista pergunta se ela se divertiu e ela diz que sim, mais uma noite para ficar marcada (pedido da Delciane em 29/12/2026). Depois a câmera mostra o Largo aceso e o jogo volta para a tela inicial.
+- Motorista: "Se divertiu?"
+- Del: "Sim! Mais uma noite para ficar marcada."
+
+Sair de uma conversa com Esc não conclui o passo. Recarregar a página recomeça.
 
 ## Conversas
 Decisão da Delciane em 23/12/2026 (ideia 3), com uma imagem enviada por ela como referência da caixa.
@@ -75,7 +79,7 @@ Restaurante na fileira do Manauara House, no lugar da casa branca e azul (decis�
 ## Marcos
 Em frente ao Teatro Amazonas. Parecido com o Wesley, com óculos e sem barba, vestido de guia turístico (decisões da Delciane em 23 e 24/12/2026: os óculos são dele, e não do Wesley). Del não entra no Teatro.
 
-Em 28/12/2026 a Delciane trocou o convite para a visita: ele diz que por enquanto não dá para visitar e conta a história do Teatro. Falas escritas pela equipe a pedido dela, com os fatos conferidos em fonte; o texto final espera a aprovação dela. Passam uma a uma com E ou um toque; Esc sai a qualquer momento. A partir da segunda, a câmera mostra o Teatro inteiro.
+Em 28/12/2026 a Delciane trocou o convite para a visita: ele diz que por enquanto não dá para visitar e conta a história do Teatro. Falas escritas pela equipe a pedido dela, com os fatos conferidos em fonte; o texto final espera a aprovação dela. Passam uma a uma com E ou um toque; Esc sai a qualquer momento. A partir da segunda, a câmera mostra o Teatro inteiro, mesmo que a Del fique fora da tela.
 1. "Ei! Por enquanto não tá podendo visitar o Teatro, mas eu posso te contar mais sobre ele!"
 2. "A obra começou em 1884, parou por anos e só voltou no governo de Eduardo Ribeiro."
 3. "O Teatro foi inaugurado em 31 de dezembro de 1896, no tempo da riqueza da borracha."

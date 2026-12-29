@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { PICKUP_DISTANCE } from '../../src/config/ending';
 import {
   CAR_ARRIVAL_DISTANCE,
   CAR_ARRIVAL_MS,
@@ -14,6 +15,8 @@ import {
 import {
   arrivalDistance,
   departureDistance,
+  PICKUP_MS,
+  pickupDistance,
   rideDistance,
   rideSway,
 } from '../../src/systems/carRide';
@@ -37,6 +40,21 @@ describe('arrivalDistance', () => {
 
   it('o carro ainda está andando quando a cena do mapa termina de sumir', () => {
     expect(arrivalDistance(CAR_ARRIVAL_MS + DISSOLVE_MS)).toBeGreaterThan(0);
+  });
+});
+
+describe('pickupDistance', () => {
+  it('vem de longe, freia sem salto e para na frente dela', () => {
+    expect(pickupDistance(0)).toBe(PICKUP_DISTANCE);
+    expect(pickupDistance(PICKUP_MS)).toBe(0);
+    expect(pickupDistance(PICKUP_MS + 5000)).toBe(0);
+    const moves = steps((ms) => -pickupDistance(ms), PICKUP_MS);
+    moves.forEach((move, i) => {
+      expect(move).toBeGreaterThanOrEqual(0);
+      expect(move).toBeLessThanOrEqual((moves[i - 1] ?? move) + 1e-9);
+      expect(Math.abs(move - (moves[i - 1] ?? move))).toBeLessThan(0.05);
+    });
+    expect(moves.at(-1)).toBeLessThan(0.01);
   });
 });
 

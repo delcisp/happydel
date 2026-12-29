@@ -124,6 +124,25 @@ test('com o celular em pé, pede para virar', async ({ page }) => {
   await expect(page.getByText('Vire o celular de lado para jogar.')).toBeHidden();
 });
 
+test('o toque no aviso de virar o celular não passa a fala escondida', async ({ page }) => {
+  const { x, y } = TEST_MAP.start;
+  await serveTestMap(page, [], undefined, { marcos: { x, y: y + 40 } });
+  await openByTouch(page);
+  const spoken = () => page.evaluate(() => window.__HAPPYDEL__?.talk?.conversation?.page ?? null);
+  await page.getByRole('button', { name: 'Interagir' }).tap();
+  await expect.poll(spoken).toBe(0);
+  await page.setViewportSize({ width: 390, height: 700 });
+  await expect(page.locator('#vire')).toBeVisible();
+  const box = await page.locator('canvas').boundingBox();
+  if (!box) {
+    throw new Error('canvas sem tamanho');
+  }
+  await page.waitForTimeout(300);
+  await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height * 0.85);
+  await page.waitForTimeout(300);
+  expect(await spoken()).toBe(0);
+});
+
 /** Imita o iPhone: só deixa ligar o som ao soltar o dedo, e recusa qualquer outra tentativa. */
 async function actLikeIPhone(page: Page, isEmbedded = false): Promise<void> {
   await page.addInitScript((ignoresRequest) => {

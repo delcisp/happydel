@@ -24,6 +24,11 @@ describe('missões', () => {
     expect(currentStep(state)).toBeNull();
   });
 
+  it('o último passo é a volta para a rua, que abre o final', () => {
+    const endings = MISSION_STEPS.filter(({ doneBy }) => doneBy === 'voltou para a rua');
+    expect(endings).toEqual([MISSION_STEPS.at(-1)]);
+  });
+
   it('evento fora de hora devolve o mesmo estado', () => {
     expect(advance(FIRST_STEP, 'ouviu um', STEPS)).toBe(FIRST_STEP);
     expect(advance(secondStep, 'olhou o telescópio', STEPS)).toBe(secondStep);
