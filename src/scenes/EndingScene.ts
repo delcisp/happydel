@@ -28,8 +28,9 @@ import type { Listener } from '../systems/soundMix';
 import { StreetCutscene, type Script } from './StreetCutscene';
 
 /**
- * Final, sem controle do jogador e com o caminho inverso da abertura: a Del atravessa a rua, o
- * carro encosta, ela entra, conversa com o motorista e vai embora, e a câmera se despede do Largo. Depois volta para a tela inicial.
+ * Final, sem controle do jogador, no caminho inverso da abertura: a Del atravessa a rua, o carro
+ * encosta, ela entra, conversa com o motorista e vai embora, e a câmera se despede do Largo.
+ * Depois volta para a tela inicial.
  */
 export class EndingScene extends StreetCutscene {
   private isOver = false;
