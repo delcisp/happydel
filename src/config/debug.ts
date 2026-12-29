@@ -9,5 +9,9 @@ export const DEBUG_FORCE_ASSET_ERROR = debugParam === 'asset-error';
 /** `?debug=nomes` escreve os nomes dos lugares no mapa. */
 export const DEBUG_LABELS = debugParam === 'nomes';
 
-/** `?debug=sem-abertura` vai do título direto para o Largo; com `nomes` também, para conferir o mapa. */
-export const DEBUG_SKIP_OPENING = debugParam === 'sem-abertura' || DEBUG_LABELS;
+/** `?debug=foto` começa na missão da foto, com as anteriores feitas. */
+export const DEBUG_START_AT_PHOTO = debugParam === 'foto';
+
+/** `?debug=sem-abertura` vai do título direto para o Largo; com `nomes` e `foto` também. */
+export const DEBUG_SKIP_OPENING =
+  debugParam === 'sem-abertura' || DEBUG_LABELS || DEBUG_START_AT_PHOTO;

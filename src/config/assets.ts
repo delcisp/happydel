@@ -155,6 +155,9 @@ export const THEATRE_VIEW_GLOW = {
   path: 'assets/ui/vista-teatro-brilho.png',
 } as const;
 
+/** A foto com os amigos: por enquanto, uma de exemplo. Trocar o arquivo troca a foto. */
+export const FRIENDS_PHOTO = { key: 'foto-amigos', path: 'assets/ui/foto-amigos.png' } as const;
+
 /** Mapa do Largo, exportado pelo Tiled em JSON. */
 export const LARGO_MAP = {
   key: 'largo',
@@ -172,6 +175,9 @@ export const LARGO_MAP = {
   telescopePoint: 'telescopio',
   violinistPoint: 'violinista',
   dancePoint: 'publico',
+  /** Lugar da Del entre os amigos, e de quem tira a foto. */
+  photoPoint: 'foto',
+  photoCameraPoint: 'foto_camera',
   /** Cada nome tem `zona_` e `quadro_` na camada `vistas`. */
   vistas: ['teatro', 'monumento'],
 } as const;

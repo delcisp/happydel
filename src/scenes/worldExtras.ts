@@ -35,6 +35,14 @@ export class WorldExtras {
       .slice(0, count);
   }
 
+  /** Quem está em pé, parado e sem dançar perto de `point`. */
+  standingNear(point: Point, range: number): readonly Extra[] {
+    return this.extras.filter(
+      (extra) =>
+        !extra.strolls && !extra.isSeated && !extra.dances && distance(extra, point) <= range,
+    );
+  }
+
   /** Chamar depois do passo da Del e da câmera. */
   update(elapsedMs: number, del: Point, view: Rect): void {
     const { danceMs } = this.scene.scene.get<SoundScene>(SCENE_KEYS.sound);
@@ -44,7 +52,7 @@ export class WorldExtras {
       extra.setVisible(isVisible);
       if (isVisible) {
         extra.animate(this.scene.time.now, danceMs);
-        if (extra.strolls) {
+        if (extra.isMoving) {
           this.light(extra);
         }
       }

@@ -19,6 +19,7 @@ import {
   type TalkAction,
 } from '../systems/talk';
 import type { WorldDance } from './worldDance';
+import { DEL_PORTRAIT, type WorldPhoto } from './worldPhoto';
 import type { WorldTelescope } from './worldTelescope';
 import type { Portrait } from '../ui/dialogueBox';
 
@@ -34,15 +35,15 @@ export class WorldTalk {
     private readonly scene: Phaser.Scene,
     private readonly del: Del,
     points: readonly NamedPoint[],
-    lightMap: LightMap,
+    private readonly lightMap: LightMap,
     private readonly telescope: WorldTelescope,
     private readonly dance: WorldDance,
+    private readonly photo: WorldPhoto,
     /** Ouviu tudo o que o NPC tinha a dizer; sair com Esc não conta. */
     private readonly onHeard: (npcId: string) => void,
   ) {
     this.npcs = NPCS.map((data, row) => {
       const npc = new Npc(scene, findPoint(points, `npc_${data.id}`), data, row);
-      npc.setLight(lightAt(lightMap, npc.x, npc.y));
       return npc;
     });
     this.friends = this.npcs.filter(({ greets }) => greets);
@@ -58,17 +59,25 @@ export class WorldTalk {
   }
 
   get conversation(): Conversation | null {
-    return this.current ?? this.dance.conversation;
+    return this.current ?? this.dance.conversation ?? this.photo.conversation;
   }
 
   /** O rosto de quem fala. */
   get portrait(): Portrait | null {
-    const { conversation, dance } = this;
-    if (dance.speaker) {
-      const frame = dance.speaker.frontFrame;
+    const { speaker } = this.photo;
+    if (speaker === 'del') {
+      const { sheet, frame } = DEL_PORTRAIT;
+      return { sheet, frame, headRow: findHeadRow(this.scene, sheet, frame) };
+    }
+    const extra = speaker && 'extra' in speaker ? speaker.extra : this.dance.speaker;
+    if (extra) {
+      const frame = extra.frontFrame;
       return { sheet: EXTRA_SHEET, frame, headRow: findHeadRow(this.scene, EXTRA_SHEET, frame) };
     }
-    const npc = this.npcs.find(({ id }) => id === conversation?.id);
+    const npc =
+      speaker && 'npc' in speaker
+        ? speaker.npc
+        : this.npcs.find(({ id }) => id === this.current?.id);
     return npc ? { sheet: NPC_SHEET, frame: npc.restFrame, headRow: npc.headRow } : null;
   }
 
@@ -83,7 +92,12 @@ export class WorldTalk {
   }
 
   act(action: TalkAction): void {
-    if (this.telescope.act(action) || this.dance.act(action)) {
+    if (
+      !this.current &&
+      (this.telescope.act(action) ||
+        this.dance.act(action) ||
+        this.photo.act(action, this.nearest, this.friends))
+    ) {
       return;
     }
     const before = this.current;
@@ -101,12 +115,22 @@ export class WorldTalk {
     const feet: Point = this.del;
     this.telescope.update(this.npcs, elapsedMs);
     this.dance.update(elapsedMs);
-    this.nearest = this.telescope.isNear || this.dance.isNear
+    this.photo.update(elapsedMs);
+    this.nearest = this.telescope.isNear || this.dance.isNear || this.photo.prompted
       ? null
-      : nearestTalker(feet, this.del.direction, this.npcs);
-    this.greeting = stepGreeting(this.greeting, feet, this.friends, elapsedMs);
+      : nearestTalker(
+          feet,
+          this.del.direction,
+          this.npcs.filter(({ greets }) => !greets || !this.photo.isInSquare),
+        );
+    // Quem acabou de conversar com ela na mesa não diz "Oi!" de novo na praça.
+    this.greeting = this.photo.isBusy
+      ? { isNear: true, remainingMs: 0 }
+      : stepGreeting(this.greeting, feet, this.friends, elapsedMs);
     for (const npc of this.npcs) {
       npc.breathe(this.scene.time.now);
+      // Os amigos mudam de lugar na missão da foto.
+      npc.setLight(lightAt(this.lightMap, npc.x, npc.y));
     }
   }
 }

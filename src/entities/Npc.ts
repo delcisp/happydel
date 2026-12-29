@@ -19,6 +19,7 @@ export class Npc extends Character {
   readonly headRow: number;
   /** Quadro em repouso no mapa. */
   private readonly mapFrame: number;
+  private readonly standingBody: { x: number; y: number; width: number; height: number };
 
   constructor(scene: Phaser.Scene, { x, y }: Point, data: NpcData, row: number) {
     const { id, talk, greets, mapRow = row } = data;
@@ -30,6 +31,7 @@ export class Npc extends Character {
     this.talk = talk;
     this.greets = greets;
     this.restFrame = restFrame;
+    this.standingBody = { ...feetBodyAt(this) };
     this.headRow = findHeadRow(scene, NPC_SHEET, restFrame);
   }
 
@@ -37,9 +39,15 @@ export class Npc extends Character {
     return this.y - FEET_Y + this.headRow;
   }
 
-  /** O que a Del contorna: a área dos pés, do mesmo tamanho que a dela. */
+  /** O que a Del contorna: a área dos pés, do mesmo tamanho que a dela. É sempre o mesmo objeto. */
   get feetBody(): Rect {
-    return feetBodyAt(this);
+    return this.standingBody;
+  }
+
+  /** Coloca em outro ponto, sem andar. */
+  placeAt({ x, y }: Point): void {
+    this.setPosition(x, y).setDepth(y);
+    Object.assign(this.standingBody, feetBodyAt(this));
   }
 
   breathe(timeMs: number): void {

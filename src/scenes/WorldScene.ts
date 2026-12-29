@@ -2,9 +2,10 @@ import Phaser from 'phaser';
 import { LARGO_BACKGROUND, LARGO_MAP } from '../config/assets';
 import { CLOSE_VISTAS } from '../config/camera';
 import { DANCE_CAMERA_LIFT } from '../config/dance';
-import { DEBUG_LABELS } from '../config/debug';
+import { DEBUG_LABELS, DEBUG_START_AT_PHOTO } from '../config/debug';
 import { LEAVE_FADE_MS, STREET_X } from '../config/ending';
 import { FADE_COLOR } from '../config/opening';
+import { HELPER_RANGE } from '../config/photo';
 import { SCENE_KEYS } from '../config/sceneKeys';
 import { VIEW_LISTENER } from '../config/telescope';
 import { VENDOR_CALLS } from '../data/calls';
@@ -30,7 +31,14 @@ import type { Rect } from '../systems/collision';
 import { createDirectionInput } from '../systems/directionInput';
 import { lightAt, type LightMap } from '../systems/light';
 import { findPoint, findVista, readPoints, readRects } from '../systems/mapObjects';
-import { advance, currentStep, FIRST_STEP, tickMissions, type MissionState } from '../systems/missions';
+import {
+  advance,
+  currentStep,
+  FIRST_STEP,
+  stateAt,
+  tickMissions,
+  type MissionState,
+} from '../systems/missions';
 import { postcardShot, type PostcardShot } from '../systems/postcard';
 import type { Listener } from '../systems/soundMix';
 import type { Direction, WalkArea } from '../systems/walk';
@@ -44,6 +52,7 @@ import { addStallOwners } from './stallOwners';
 import { WorldBand } from './worldBand';
 import { WorldDance } from './worldDance';
 import { WorldExtras } from './worldExtras';
+import { WorldPhoto } from './worldPhoto';
 import { WorldTalk } from './worldTalk';
 import { WorldTelescope } from './worldTelescope';
 
@@ -56,6 +65,7 @@ export class WorldScene extends Phaser.Scene {
   talk!: WorldTalk;
   telescope!: WorldTelescope;
   dance!: WorldDance;
+  photo!: WorldPhoto;
   private violinist!: Violinist;
   private stallOwners!: readonly StallOwner[];
   private callers!: readonly Caller[];
@@ -85,7 +95,7 @@ export class WorldScene extends Phaser.Scene {
   }
 
   create(): void {
-    const { key, objectLayers, startPoint, telescopePoint, violinistPoint, dancePoint, vistas } = LARGO_MAP;
+    const { key, objectLayers, startPoint, telescopePoint, violinistPoint, dancePoint, photoPoint, photoCameraPoint, vistas } = LARGO_MAP;
     const map = this.make.tilemap({ key });
     const objectsOf = (name: string): Phaser.Types.Tilemaps.TiledObject[] => {
       const layer = map.getObjectLayer(name);
@@ -109,7 +119,7 @@ export class WorldScene extends Phaser.Scene {
     this.del = new Del(this, start.x, start.y);
     this.lightMap = readLightMap(this);
     this.lightDel();
-    this.missionState = FIRST_STEP;
+    this.missionState = DEBUG_START_AT_PHOTO ? stateAt('aceitou o convite') : FIRST_STEP;
     this.isLeaving = false;
     const record = (event: MissionEvent): void => {
       this.missionState = advance(this.missionState, event);
@@ -121,6 +131,16 @@ export class WorldScene extends Phaser.Scene {
     const danceSpot = findPoint(points, dancePoint);
     const speakers = this.crowd.dancersNear(danceSpot, DANCE_ROUNDS.length);
     this.dance = new WorldDance(this, this.del, danceSpot, speakers, () => record('dançou no show'));
+    const cameraPlace = findPoint(points, photoCameraPoint);
+    this.photo = new WorldPhoto(
+      this,
+      this.del,
+      findPoint(points, photoPoint),
+      cameraPlace,
+      this.crowd.standingNear(cameraPlace, HELPER_RANGE),
+      () => this.missions.step?.doneBy ?? null,
+      record,
+    );
     this.talk = new WorldTalk(
       this,
       this.del,
@@ -128,6 +148,7 @@ export class WorldScene extends Phaser.Scene {
       this.lightMap,
       this.telescope,
       this.dance,
+      this.photo,
       (id) => record(`ouviu ${id}`),
     );
     this.band = new WorldBand(this, points);
@@ -177,26 +198,29 @@ export class WorldScene extends Phaser.Scene {
       return;
     }
     const isTalking = this.talk.conversation !== null;
-    const isWaiting = isTalking || this.telescope.isBusy || this.dance.isBusy;
-    this.del.step(isWaiting ? null : this.readDirection(), rawDelta, this.walkArea);
+    this.del.step(isTalking || this.isOccupied ? null : this.readDirection(), rawDelta, this.walkArea);
     this.lightDel();
     this.talk.update(rawDelta);
     this.checkVista();
     // Na vista a Del fica no pé da tela, onde a caixa de conversa a cobriria: a câmera se aproxima.
-    const isClose = isTalking && !this.storyteller;
+    const isClose = (isTalking && !this.storyteller) || this.photo.isInSquare;
     this.vistaProgress = stepVista(this.vistaProgress, this.isInVista && !isClose, rawDelta);
     this.storyProgress = stepVista(this.storyProgress, this.storyteller !== undefined, rawDelta);
     this.placeCamera();
     revealBehindTrees(this.props, this.delFigure(), rawDelta);
     this.animateLargo(rawDelta);
-    const isQuiet =
-      this.talk.conversation !== null || this.telescope.isBusy || this.dance.isBusy;
+    const isQuiet = this.talk.conversation !== null || this.isOccupied;
     // O aviso de missão cumprida fica escondido enquanto isso: o tempo dele espera.
     if (!isQuiet) {
       this.missionState = tickMissions(this.missionState, rawDelta);
       this.checkEnding();
     }
     this.calls = stepCalls(this.calls, this.del, this.cameraFrame, this.callers, isQuiet, rawDelta);
+  }
+
+  /** O telescópio, a dança ou a foto prendem a atenção: a Del não anda e a tela fica sem avisos. */
+  get isOccupied(): boolean {
+    return this.telescope.isBusy || this.dance.isBusy || this.photo.isBusy;
   }
 
   /** Quem está no Largo não para, nem enquanto a tela escurece. */

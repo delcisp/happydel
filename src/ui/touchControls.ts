@@ -73,7 +73,7 @@ export function createTouchControls(scene: Phaser.Scene): void {
     halves.forEach((half) => {
       half.hidden = !isDancing;
     });
-    pad.element.hidden = world.telescope.isBusy || isDancing;
+    pad.element.hidden = world.telescope.isBusy || world.photo.isBusy || isDancing;
     if (root.hidden || pad.element.hidden) {
       pad.release();
     }

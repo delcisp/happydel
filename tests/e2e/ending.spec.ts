@@ -4,7 +4,16 @@ import { STREET_X } from '../../src/config/ending';
 import { DANCE_ROUNDS } from '../../src/data/dance';
 import { feetBodyAt, type Rect } from '../../src/systems/collision';
 import type { DebugCutscene } from '../../src/types/debug';
-import { activeScenes, byKey, dance, finishRound, openWorld, readFrame } from './helpers';
+import {
+  activeScenes,
+  byKey,
+  dance,
+  finishPhoto,
+  finishRound,
+  openWorld,
+  readFrame,
+  walkUntil,
+} from './helpers';
 
 interface MapObject extends Rect {
   readonly name: string;
@@ -15,39 +24,54 @@ interface LargoMap {
 
 const START = { x: 1822, y: 1580 };
 const CAR_STOP = { x: 2082, y: 1584 };
+const PHOTO = { x: 1660, y: 1546 };
 const MONUMENT = { x: 1296, y: 1632, width: 144, height: 144 };
 
 const readMap = (): LargoMap =>
   JSON.parse(readFileSync('public/assets/maps/largo.tmj', 'utf8')) as LargoMap;
 
-/** O Largo de verdade, com o telescópio, o Marcos e o lugar da dança ao lado de onde a Del começa. */
+function findPoint({ layers }: LargoMap, wanted: string): MapObject {
+  const point = layers.flatMap(({ objects }) => objects ?? []).find(({ name }) => name === wanted);
+  if (!point) {
+    throw new Error(`Falta o ponto ${wanted} no mapa.`);
+  }
+  return point;
+}
+
+/** O Largo de verdade, com os lugares das missões ao lado de onde a Del começa. */
 async function serveNearMissions(page: Page): Promise<void> {
   const near: Readonly<Record<string, { x: number; y: number }>> = {
     telescopio: { x: START.x + 30, y: START.y },
     npc_marcos: { x: START.x, y: START.y + 60 },
     publico: { x: START.x - 60, y: START.y },
+    npc_isabele: { x: START.x - 126, y: START.y },
+    foto: PHOTO,
+    foto_camera: { x: PHOTO.x, y: PHOTO.y + 64 },
   };
   const map = readMap();
   const points = map.layers.find(({ name }) => name === 'pontos');
   if (points) {
     points.objects = points.objects.map((point) => ({ ...point, ...near[point.name] }));
   }
-  // Uma bola de pedra a menos: se a tecla demorar a soltar, a Del ainda acha a passagem.
+  // Quem tira a foto fica à mesma distância dela que no mapa.
+  const real = findPoint(readMap(), 'foto');
+  const extras = map.layers.find(({ name }) => name === 'figurantes');
+  if (extras) {
+    extras.objects = extras.objects.map((extra) =>
+      Math.abs(extra.x - 1276) < 20 && extra.y === 1928
+        ? { ...extra, x: extra.x - real.x + PHOTO.x, y: extra.y - real.y + PHOTO.y }
+        : extra,
+    );
+  }
+  // Sem uma bola de pedra e o poste: se a tecla demorar a soltar, a Del ainda acha a passagem.
   const collision = map.layers.find(({ name }) => name === 'colisao');
   if (collision) {
-    collision.objects = collision.objects.filter(({ x, y }) => x !== 1952 || y !== 1536);
+    collision.objects = collision.objects.filter(({ x, y }) => !(x === 1952 && y === 1536) && !(x === 1840 && y === 1552));
   }
   await page.route('**/assets/maps/largo.tmj', (route) => route.fulfill({ json: map }));
 }
 
 const mission = (page: Page) => page.evaluate(() => window.__HAPPYDEL__?.mission);
-
-async function walkUntil(page: Page, key: string, isThere: () => Promise<boolean>): Promise<void> {
-  await page.keyboard.down(key);
-  // Intervalo curto e fixo: o do Playwright cresce, e a Del passaria do ponto.
-  await expect.poll(isThere, { intervals: [30] }).toBe(true);
-  await page.keyboard.up(key);
-}
 
 async function finishMissions(page: Page): Promise<void> {
   await expect.poll(() => mission(page)).toMatchObject({ hint: 'Olhe o Teatro pelo telescópio' });
@@ -74,6 +98,11 @@ async function finishMissions(page: Page): Promise<void> {
     await page.keyboard.press('e');
   }
   await expect.poll(() => mission(page)).toMatchObject({ completed: 'O show no Largo' });
+  await walkUntil(page, 'ArrowLeft', () =>
+    page.evaluate(() => window.__HAPPYDEL__?.talk?.prompted === 'isabele'),
+  );
+  await finishPhoto(page);
+  await walkUntil(page, 'ArrowUp', async () => (await readFrame(page)).player.y <= START.y);
 }
 
 interface Sample extends DebugCutscene {
@@ -110,7 +139,7 @@ test('antes da última missão, pisar na rua não acaba o jogo', async ({ page }
 });
 
 test('no fim ela entra no carro e vai embora, e dá para jogar de novo', async ({ page }) => {
-  test.setTimeout(200_000);
+  test.setTimeout(270_000);
   const problems: string[] = [];
   page.on('pageerror', (error) => problems.push(error.message));
   await serveNearMissions(page);

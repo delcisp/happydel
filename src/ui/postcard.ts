@@ -31,8 +31,9 @@ export function createPostcardKey(scene: Phaser.Scene): void {
   let isBusy = false;
 
   scene.input.keyboard?.on('keydown-P', (event: KeyboardEvent) => {
-    const { talk, telescope } = world;
-    const isBlocked = isBusy || talk.conversation !== null || (telescope.isBusy && !telescope.isOpen);
+    const { talk, telescope, photo } = world;
+    const isBlocked =
+      isBusy || photo.isBusy || talk.conversation !== null || (telescope.isBusy && !telescope.isOpen);
     if (isBlocked || event.repeat || event.ctrlKey || event.metaKey || event.altKey) {
       return;
     }

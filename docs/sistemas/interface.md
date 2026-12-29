@@ -19,16 +19,17 @@ Estado: Etapa 8. A tela inicial foi aprovada pela Delciane em 24/12/2026. Os bot
 | `soundIcon.ts` | Alto-falante do canto (ver `audio.md`) |
 | `privacyLink.ts` | "Privacidade" na tela de título: abre `public/privacidade.html` em outra aba, por clique ou tecla P |
 | `keysHint.ts` | Teclas de andar, só até a Del dar os primeiros passos; não aparece em tela de toque |
-| `missionHint.ts` | Dica do passo da missão e aviso de missão cumprida, no alto à direita; some na conversa, no telescópio e na dança |
+| `missionHint.ts` | Dica do passo da missão e aviso de missão cumprida, no alto à direita; some na conversa, no telescópio, na dança e na foto |
 | `touchControls.ts` | Direcional, E, postal e som para tela de toque (ver "Celular") |
 | `talkOverlay.ts` | Indicador da tecla E, balões "Oi!" e abertura da caixa (ver `conversas.md`) |
 | `balloon.ts` | Balão creme do "Oi!" e das chamadas |
 | `danceOverlay.ts` | Faixa das luzes na dança (ver `show.md`) |
+| `photoView.ts` | A foto com os amigos na tela (ver `foto.md`) |
 | `callOverlay.ts`, `telescopeView.ts`, `postcard.ts` | Ver `novidades.md` |
 | `dialogueBox.ts` | Caixa de conversa |
 | `mapLabels.ts` | Nomes dos lugares no mapa, só com `?debug=nomes` |
 
-A única imagem é o fundo da tela inicial, `public/assets/ui/titulo-fundo.png`, gerada por `python3 assets-src/telas/titulo.py` com as peças do mapa. O resto é desenhado por código.
+As imagens são a foto de exemplo (ver `foto.md`) e o fundo da tela inicial, `public/assets/ui/titulo-fundo.png`, gerado por `python3 assets-src/telas/titulo.py` com as peças do mapa. O resto é desenhado por código.
 
 ## Fonte
 Desenhada para o jogo. Maiúsculas com 7 pixels de altura, largura variável, 14 pixels entre linhas.
@@ -50,4 +51,5 @@ Pedido da Delciane em 27/12/2026. Joga-se com o celular deitado; em pé, aparece
 - O dedo pode deslizar de um lado para outro do direcional sem soltar.
 - Na conversa os botões somem: um toque na caixa encerra, e um toque na escolha responde.
 - Com o telescópio aberto ficam só E, postal e som.
+- Durante a pose e com a foto na tela, o direcional some.
 - Na dança fica só o E, no alto, e cada metade da tela vale por um lado (ver `show.md`).
