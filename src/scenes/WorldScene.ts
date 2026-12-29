@@ -5,6 +5,7 @@ import { DEBUG_LABELS } from '../config/debug';
 import { SCENE_KEYS } from '../config/sceneKeys';
 import { VIEW_LISTENER } from '../config/telescope';
 import { VENDOR_CALLS } from '../data/calls';
+import type { MissionEvent, MissionStep } from '../data/missions';
 import { Del, DEL_HALF_WIDTH, DEL_HEIGHT } from '../entities/Del';
 import type { Npc } from '../entities/Npc';
 import type { StallOwner } from '../entities/StallOwner';
@@ -25,6 +26,7 @@ import type { Rect } from '../systems/collision';
 import { createDirectionInput } from '../systems/directionInput';
 import { lightAt, type LightMap } from '../systems/light';
 import { findPoint, findVista, readPoints, readRects } from '../systems/mapObjects';
+import { advance, currentStep, FIRST_STEP, tickMissions, type MissionState } from '../systems/missions';
 import { postcardShot, type PostcardShot } from '../systems/postcard';
 import type { Listener } from '../systems/soundMix';
 import type { Direction, WalkArea } from '../systems/walk';
@@ -52,6 +54,7 @@ export class WorldScene extends Phaser.Scene {
   private stallOwners!: readonly StallOwner[];
   private callers!: readonly Caller[];
   private calls: CallState = NO_CALLS;
+  private missionState: MissionState = FIRST_STEP;
   private props!: readonly MapProp[];
   private crowd!: WorldExtras;
   private band!: WorldBand;
@@ -96,8 +99,16 @@ export class WorldScene extends Phaser.Scene {
     this.del = new Del(this, start.x, start.y);
     this.lightMap = readLightMap(this);
     this.lightDel();
-    this.telescope = new WorldTelescope(this.del, findPoint(points, telescopePoint));
-    this.talk = new WorldTalk(this, this.del, points, this.lightMap, this.telescope);
+    this.missionState = FIRST_STEP;
+    const record = (event: MissionEvent): void => {
+      this.missionState = advance(this.missionState, event);
+    };
+    this.telescope = new WorldTelescope(this.del, findPoint(points, telescopePoint), () =>
+      record('olhou o telescópio'),
+    );
+    this.talk = new WorldTalk(this, this.del, points, this.lightMap, this.telescope, (id) =>
+      record(`ouviu ${id}`),
+    );
     this.crowd = new WorldExtras(this, objectsOf(objectLayers.extras), this.lightMap);
     this.band = new WorldBand(this, points);
     this.violinist = new Violinist(this, findPoint(points, violinistPoint));
@@ -153,6 +164,10 @@ export class WorldScene extends Phaser.Scene {
     this.violinist.play();
     this.stallOwners.forEach((owner) => owner.breathe(this.time.now));
     const isQuiet = this.talk.conversation !== null || this.telescope.isBusy;
+    // O aviso de missão cumprida fica escondido enquanto isso: o tempo dele espera.
+    if (!isQuiet) {
+      this.missionState = tickMissions(this.missionState, rawDelta);
+    }
     this.calls = stepCalls(this.calls, this.del, this.cameraFrame, this.callers, isQuiet, rawDelta);
   }
 
@@ -161,6 +176,11 @@ export class WorldScene extends Phaser.Scene {
     const { current } = this.calls;
     const caller = current && this.callers[current.caller];
     return current && caller ? { ...current, caller } : null;
+  }
+
+  /** Passo atual e, por um instante, a missão que acabou de terminar. */
+  get missions(): { readonly step: MissionStep | null; readonly completed: string | null } {
+    return { step: currentStep(this.missionState), completed: this.missionState.completed };
   }
 
   /** O que o postal mostra: o mapa como está agora, sem a interface. */

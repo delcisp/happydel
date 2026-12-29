@@ -10,6 +10,9 @@ import { addPixelText, PIXEL_TEXT_CAP_HEIGHT, PIXEL_TEXT_CAP_TOP } from './pixel
 const SCREEN_MARGIN = 4;
 /** A fala de quem está no alto da tela desce até aqui, para caber inteira. */
 const HIGHEST_TIP = 20;
+/** Quanto desce para não ficar atrás da dica da missão e do aviso, que tem duas linhas. */
+const BELOW_HINT = 22;
+const BELOW_DONE = 36;
 /** As outras peças da interface ficam em 0. */
 const BEHIND_INTERFACE = -1;
 const OUTLINE = [-1, 0, 1].flatMap((x) => [-1, 0, 1].map((y) => [x, y] as const));
@@ -33,8 +36,10 @@ export function createCallOverlay(scene: Phaser.Scene): void {
       const at = aboveHead(x, y - CALL_HEAD_HEIGHT, world.getCameraPosition());
       // Perto da borda, a fala inteira continua na tela.
       const half = Math.ceil(mark.getBounds().width / 2) + SCREEN_MARGIN;
+      const { step, completed } = world.missions;
+      const highest = HIGHEST_TIP + (completed ? BELOW_DONE : step ? BELOW_HINT : 0);
       mark
-        .setPosition(Math.min(Math.max(at.x, half), GAME_WIDTH - half), Math.max(at.y, HIGHEST_TIP))
+        .setPosition(Math.min(Math.max(at.x, half), GAME_WIDTH - half), Math.max(at.y, highest))
         .setVisible(true);
     }
   };

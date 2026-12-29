@@ -30,9 +30,16 @@ O motorista é um figurante fictício, autorizado pela Delciane em 24/12/2026. O
 Del sai, o carro vai embora, ela caminha até o Largo com a câmera atrás. Quando ela pisa no calçamento em ondas, a câmera se afasta, mostra o Largo aceso e volta para ela; só então o controle é liberado (pedido da Delciane em 24/12/2026). Sem opção de pular a abertura.
 
 ## Exploração
-Livre, sem missão nem ordem. Conversas opcionais e repetíveis. Nenhum evento automático depois delas.
+Livre, com quatro missões que contam a história do lugar (decisão da Delciane em 29/12/2026; antes, não havia missão). Elas seguem uma ordem, mas nada tranca o passeio. Conversas opcionais e repetíveis. Nenhum evento automático depois delas.
 
-**Guia por som e luz** (ideia 2, aprovada em 23/12/2026): quando o controle é liberado, já se ouve o show ao longe e se vê a luz do palco. Sem seta e sem objetivo.
+**Guia por som e luz** (ideia 2, aprovada em 23/12/2026): quando o controle é liberado, já se ouve o show ao longe e se vê a luz do palco. Sem seta no mapa; a dica da missão é só uma linha no alto da tela.
+
+## Missões
+Sprint pedida pela Delciane em 29/12/2026. Os textos das dicas são proposta, à espera da aprovação dela.
+1. **O Teatro Amazonas:** olhar o Teatro pelo telescópio e ouvir o Marcos até o fim, na frente do prédio. Dicas: "Olhe o Teatro pelo telescópio" e "Fale com o Marcos, no Teatro". No fim: "Missão cumprida!".
+2. **O show**, 3. **a foto com os amigos** e 4. **o monumento:** nas próximas etapas da sprint.
+
+Depois delas, a Del volta para o carro e vai embora. Sair de uma conversa com Esc não conclui o passo. Recarregar a página recomeça.
 
 ## Conversas
 Decisão da Delciane em 23/12/2026 (ideia 3), com uma imagem enviada por ela como referência da caixa.
@@ -41,7 +48,7 @@ Decisão da Delciane em 23/12/2026 (ideia 3), com uma imagem enviada por ela com
 - Caixa larga na parte de baixo da tela: ícone ou retrato em um quadro à esquerda, nome em destaque, fala, e as escolhas da Del lado a lado, com uma setinha.
 - Todo diálogo com NPC tem duas ou mais opções de resposta da Del, e segue conforme a escolha. **Neste ciclo, só a Caipirinha da Momo tem escolhas**; os outros mostram apenas a fala aprovada, e as escolhas deles ficam para o próximo ciclo (decisão da Delciane em 23/12/2026).
 - **A Del nunca fica:** ela está explorando. Toda opção termina com ela seguindo caminho, seja recusando, seja deixando para mais tarde. "Mais tarde" não cria missão nem cobrança depois.
-- Nenhuma escolha leva a compra, bebida, missão ou entrada no Teatro.
+- Nenhuma escolha leva a compra, bebida ou entrada no Teatro.
 - As escolhas e as respostas precisam da aprovação da Delciane antes de entrar no jogo. Da imagem de referência, só valem os textos registrados em Barracas.
 
 ## Manauara House

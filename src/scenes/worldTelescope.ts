@@ -17,6 +17,7 @@ export class WorldTelescope {
   constructor(
     private readonly del: Del,
     private readonly point: Point,
+    private readonly onClose: () => void,
   ) {
     this.x = Math.round(point.x);
     this.headY = Math.round(point.y) - TELESCOPE_HEIGHT;
@@ -48,8 +49,9 @@ export class WorldTelescope {
   /** Devolve se a ação era para o telescópio. */
   act(action: TalkAction): boolean {
     if (this.isBusy) {
-      if (action !== 'previous' && action !== 'next') {
+      if (this.opened && action !== 'previous' && action !== 'next') {
         this.opened = false;
+        this.onClose();
       }
       return true;
     }

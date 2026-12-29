@@ -96,6 +96,8 @@ export interface HappyDelDebug {
   readonly telescope: DebugTelescope | null;
   /** `null` antes da tela inicial. */
   readonly sound: DebugSound | null;
+  /** Dica do passo atual e a missão que acabou de terminar; `null` fora da WorldScene. */
+  readonly mission: { readonly hint: string | null; readonly completed: string | null } | null;
   /** Chamada de barraca na tela agora; `null` se todos estão calados. */
   readonly call: { readonly line: string; readonly isNear: boolean } | null;
 }

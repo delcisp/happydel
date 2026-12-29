@@ -97,6 +97,40 @@ test('um NPC mais perto que o telescópio fica com a tecla E', async ({ page }) 
   expect(await readTelescope(page)).toMatchObject({ isOpen: false, isPrompted: false });
 });
 
+test('missão do Teatro: telescópio, depois o Marcos até o fim', async ({ page }) => {
+  await serveTestMap(page, [], undefined, { marcos: { x: start.x, y: start.y + 60 } }, [], {
+    telescopio: { x: start.x + 30, y: start.y },
+  });
+  await openWorld(page);
+  const mission = () => page.evaluate(() => window.__HAPPYDEL__?.mission);
+  const talkPage = () => page.evaluate(() => window.__HAPPYDEL__?.talk?.conversation?.page ?? null);
+  await expect.poll(mission).toEqual({ hint: 'Olhe o Teatro pelo telescópio', completed: null });
+
+  await page.keyboard.press('e');
+  await expect.poll(() => viewProgress(page)).toBe(1);
+  expect((await mission())?.hint).toBe('Olhe o Teatro pelo telescópio');
+  await page.keyboard.press('e');
+  await expect.poll(mission).toEqual({ hint: 'Fale com o Marcos, no Teatro', completed: null });
+  await expect.poll(() => viewProgress(page)).toBe(0);
+
+  await page.keyboard.down('ArrowDown');
+  await expect.poll(async () => (await readFrame(page)).player.y).toBeGreaterThan(start.y + 30);
+  await page.keyboard.up('ArrowDown');
+  await page.keyboard.press('e');
+  await expect.poll(talkPage).toBe(0);
+  await page.keyboard.press('Escape');
+  await expect.poll(talkPage).toBeNull();
+  expect((await mission())?.completed).toBeNull();
+
+  for (let spoken = 0; spoken < 6; spoken++) {
+    await page.keyboard.press('e');
+    await expect.poll(talkPage).toBe(spoken);
+  }
+  await page.keyboard.press('e');
+  await expect.poll(mission).toEqual({ hint: null, completed: 'O Teatro Amazonas' });
+  await expect.poll(mission).toEqual({ hint: null, completed: null });
+});
+
 test('P salva o postal no mapa e na vista, sem repetir', async ({ page }) => {
   const problems: string[] = [];
   page.on('pageerror', (error) => problems.push(error.message));
