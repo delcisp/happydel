@@ -19,7 +19,7 @@ Estado: Etapa 8. A tela inicial foi aprovada pela Delciane em 24/12/2026. Os bot
 | `soundIcon.ts` | Alto-falante do canto (ver `audio.md`) |
 | `privacyLink.ts` | "Privacidade" na tela de título: abre `public/privacidade.html` em outra aba, por clique ou tecla P |
 | `keysHint.ts` | Teclas de andar, só até a Del dar os primeiros passos; não aparece em tela de toque |
-| `missionHint.ts` | Dica do passo da missão e aviso de missão cumprida, no alto à direita; some na conversa e no telescópio |
+| `missionHint.ts` | Dica do passo da missão e aviso de missão cumprida, no alto à direita; some na conversa, no telescópio e na dança |
 | `touchControls.ts` | Direcional, E, postal e som para tela de toque (ver "Celular") |
 | `talkOverlay.ts` | Indicador da tecla E, balões "Oi!" e abertura da caixa (ver `conversas.md`) |
 | `balloon.ts` | Balão creme do "Oi!" e das chamadas |
@@ -50,3 +50,4 @@ Pedido da Delciane em 27/12/2026. Joga-se com o celular deitado; em pé, aparece
 - O dedo pode deslizar de um lado para outro do direcional sem soltar.
 - Na conversa os botões somem: um toque na caixa encerra, e um toque na escolha responde.
 - Com o telescópio aberto ficam só E, postal e som.
+- Na dança fica só o E, no alto, e cada metade da tela vale por um lado (ver `show.md`).

@@ -172,11 +172,14 @@ export class SoundScene extends Phaser.Scene {
     };
   }
 
-  /** Segue a música; sem ela, o relógio do jogo. */
+  /** Segue a música; sem ela, ou com o som que o navegador não ligou, o relógio do jogo. */
   private musicClock(key: string, beats: readonly number[]): number {
     const music = this.channels.find(({ data }) => data.key === key)?.sound;
+    // Com o contexto suspenso, a música consta como tocando, mas não sai do lugar.
+    const isOn =
+      this.sound instanceof Phaser.Sound.WebAudioSoundManager && this.sound.context.state === 'running';
     // `seek` conta a partir do começo da volta.
-    return music?.isPlaying === true ? danceClock(music.seek, beats) : this.time.now;
+    return isOn && music?.isPlaying === true ? danceClock(music.seek, beats) : this.time.now;
   }
 
   /** Cada som entra quando chega, sem esperar os outros. */

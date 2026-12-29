@@ -137,7 +137,7 @@ Show ao ar livre da banda fictícia Casa de Abelha, na Rua José Clemente, ao la
 - **Som por distância:** de longe, o show chega baixo e abafado; perto do palco, chega inteiro (ideia 1 da pesquisa de jogos, aprovada pela Delciane em 23/12/2026).
 
 ## Figurantes
-Dançando, conversando, clientes, vendedores, pedestres e pessoas perto da Paróquia. Sem nome nem história.
+Dançando, conversando, clientes, vendedores, pedestres e pessoas perto da Paróquia. Sem nome nem história. Não conversam; na missão do show, quatro do público contam algo à Del.
 
 ## Atmosfera
 Noite urbana e vibrante: céu azul-marinho, luzes amarelas, brancas e coloridas, sem neon futurista.

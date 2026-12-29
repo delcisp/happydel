@@ -8,8 +8,8 @@ Estado: etapa 3 da sprint das missões, em revisão.
 - A folga é de cerca de 0,28 s antes e depois. Quatro acertos completam a sequência; errar ou perder uma luz não tira nada.
 - São quatro sequências, e depois de cada uma alguém do público se vira para a Del e conta algo. A dança espera.
 - No toque, a dança esconde o direcional, o postal e o som, e o botão E vai para o alto, longe do polegar.
-- E ou Esc sai, menos depois do último acerto, e as sequências feitas ficam guardadas. A missão só conclui depois da quarta fala, e com a dica dela na tela.
-- O ritmo é o de `stageBeats.ts`, pelo mesmo relógio que move a banda e o público. Sem o som, segue o relógio do jogo.
+- E ou Esc sai, menos depois do último acerto, e as sequências feitas ficam guardadas, também saindo durante a fala. A missão só conclui depois da quarta fala, e com a dica dela na tela.
+- O ritmo é o de `stageBeats.ts`, pelo mesmo relógio que move a banda e o público. Sem o som, ou se o navegador não o liga, segue o relógio do jogo. Na pausa entre uma volta da música e outra, as luzes continuam.
 - Durante a dança a câmera sobe para mostrar a banda, e volta para a fala.
 
 ## Arquivos

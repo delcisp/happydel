@@ -149,7 +149,7 @@ createPostcardKey(scene: Phaser.Scene): void
 
 ## Depuração
 Funciona também na versão de produção, só com o parâmetro na URL.
-- `?debug` cria `window.__HAPPYDEL__`, somente leitura: `activeScenes` (nomes das cenas ativas), `player` (pés da Del no mundo, direção e se está andando), `playerLight` (cor da luz na Del), `camera` (trecho do mundo na tela: canto superior esquerdo e tamanho), `talk` (conversa aberta, indicador e "Oi!"), `extras` (figurantes, na ordem do mapa: pés, quadro, luz e se aparece), `violinist` (igual), `mission` (dica do passo e missão recém-terminada) `telescope` (indicador, vista aberta e andamento) e `dance` (indicador, sequência, acertos e a próxima luz). Os nove últimos são `null` fora da WorldScene.
+- `?debug` cria `window.__HAPPYDEL__`, somente leitura: `activeScenes` (nomes das cenas ativas), `player` (pés da Del no mundo, direção e se está andando), `playerLight` (cor da luz na Del), `camera` (trecho do mundo na tela: canto superior esquerdo e tamanho), `talk` (conversa aberta, indicador e "Oi!"), `extras` (figurantes, na ordem do mapa: pés, quadro, luz e se aparece), `violinist` (igual), `mission` (dica do passo e missão recém-terminada), `telescope` (indicador, vista aberta e andamento) e `dance` (indicador, sequência, acertos e a próxima luz). Os nove últimos são `null` fora da WorldScene.
 - `?debug=asset-error` faz o mesmo e pede um arquivo inexistente, para ver a tela de erro.
 - `?debug=nomes` faz o mesmo, escreve os nomes dos lugares no mapa e pula a abertura.
 - `?debug=sem-abertura` faz o mesmo e pula só a abertura.

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { BEATS_PER_LIGHT, HIT_WINDOW_BEATS, LEAD_BEATS } from '../../src/config/dance';
+import { BEATS_PER_LIGHT, HIT_WINDOW_BEATS, LEAD_BEATS, PAUSE_BEAT_MS } from '../../src/config/dance';
 import { DANCE_FRAME_MS } from '../../src/config/extras';
 import { DANCE_ROUNDS } from '../../src/data/dance';
 import {
@@ -21,7 +21,7 @@ function danceTo(state: DanceState, beat: number): DanceState {
   let now = state;
   while (now.beat < beat - 1e-6) {
     const step = Math.min((beat - now.beat) * DANCE_FRAME_MS, 16);
-    now = tickDance(now, now.clockMs + step);
+    now = tickDance(now, now.clockMs + step, step);
   }
   return now;
 }
@@ -68,16 +68,24 @@ describe('dança', () => {
     expect(beats).toBeCloseTo(Math.round(beats));
   });
 
-  it('a música que recomeça não salta nem volta luzes', () => {
+  it('a música que recomeça não salta luzes e volta ao compasso', () => {
     const before = danceTo(startDance(SIDES, 279 * DANCE_FRAME_MS), 5);
-    const after = tickDance(before, 90);
-    expect(after.beat).toBeCloseTo(6.2);
-    expect(tickDance(after, 106).beat).toBeCloseTo(6.2 + 16 / DANCE_FRAME_MS);
+    expect(tickDance(before, 90, 16).beat).toBeCloseTo(5.2);
+    const late = tickDance(danceTo(before, 5.9), 45, 16);
+    expect(late.beat).toBeCloseTo(6.1);
+    expect(tickDance(late, 61, 16).beat).toBeCloseTo(6.1 + 16 / DANCE_FRAME_MS);
   });
 
-  it('com a música parada, a dança espera', () => {
-    const state = danceTo(startDance(SIDES, 0), 3);
-    expect(tickDance(state, state.clockMs).beat).toBe(state.beat);
+  it('na pausa da música a dança segue, e a volta não pula nem repete luz', () => {
+    let state = danceTo(startDance(SIDES, 270 * DANCE_FRAME_MS), 5);
+    const frozen = state.clockMs;
+    for (let ms = 0; ms < 2600; ms += 16) {
+      state = tickDance(state, frozen, 16);
+    }
+    expect(state.beat).toBeCloseTo(5 + 2608 / PAUSE_BEAT_MS);
+    const back = tickDance(state, 0, 16);
+    expect(back.beat).toBe(Math.round(state.beat));
+    expect(back.next).toBeGreaterThanOrEqual(state.next);
   });
 
   it('as falas do público são as de GAME_DESIGN.md', () => {

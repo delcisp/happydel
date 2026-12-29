@@ -44,7 +44,8 @@ const mission = (page: Page) => page.evaluate(() => window.__HAPPYDEL__?.mission
 
 async function walkUntil(page: Page, key: string, isThere: () => Promise<boolean>): Promise<void> {
   await page.keyboard.down(key);
-  await expect.poll(isThere).toBe(true);
+  // Intervalo curto e fixo: o do Playwright cresce, e a Del passaria do ponto.
+  await expect.poll(isThere, { intervals: [30] }).toBe(true);
   await page.keyboard.up(key);
 }
 

@@ -21,6 +21,9 @@ export const STEP_BEATS = 0.9;
 export const STEP_HOP_PX = 2;
 export const STEP_HOP_BEATS = 0.35;
 
+/** Batida da dança na pausa da música, entre uma volta e outra: a média de `STAGE_BEATS`. */
+export const PAUSE_BEAT_MS = 620;
+
 /** Um salto maior que este no relógio da música é uma volta nova, e não tempo que passou. */
 export const CLOCK_JUMP_MS = DANCE_FRAME_MS * 2;
 

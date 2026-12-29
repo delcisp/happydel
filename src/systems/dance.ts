@@ -4,11 +4,9 @@ import {
   HIT_WINDOW_BEATS,
   LEAD_BEATS,
   LIGHT_TRAVEL_BEATS,
+  PAUSE_BEAT_MS,
 } from '../config/dance';
 import { DANCE_FRAME_MS } from '../config/extras';
-
-/** A soma dos quadros pode parar um fio antes da batida inteira. */
-const ROUNDING = 1e-6;
 
 export type DanceSide = 'left' | 'right';
 
@@ -47,9 +45,9 @@ export function isDanceDone({ hits, sides }: DanceState): boolean {
   return hits >= sides.length;
 }
 
-/** Acompanha a música. A luz que passou da folga conta como perdida. */
-export function tickDance(state: DanceState, clockMs: number): DanceState {
-  const beat = nextBeat(state, clockMs);
+/** Acompanha a música. A luz que passou da folga conta como perdida. `elapsedMs` é o tempo do jogo. */
+export function tickDance(state: DanceState, clockMs: number, elapsedMs: number): DanceState {
+  const beat = nextBeat(state, clockMs, elapsedMs);
   const moved = { ...state, beat, clockMs };
   return !isDanceDone(state) && beat > landingBeat(state.next) + HIT_WINDOW_BEATS
     ? settle(moved, false)
@@ -97,12 +95,19 @@ function landingBeat(light: number): number {
   return LEAD_BEATS + light * BEATS_PER_LIGHT;
 }
 
-/** Quando a música recomeça, ou o som entra no meio, segue da batida seguinte, ainda no compasso. */
-function nextBeat({ beat, clockMs: before }: DanceState, clockMs: number): number {
-  const elapsed = clockMs - before;
-  return elapsed < 0 || elapsed > CLOCK_JUMP_MS
-    ? Math.floor(beat + ROUNDING) + 1 + beatFraction(clockMs)
-    : beat + elapsed / DANCE_FRAME_MS;
+/**
+ * Soma o tempo da música e fica no compasso dela: a parte da batida é sempre a do relógio, no ponto mais
+ * perto de onde a dança estava. Na pausa entre uma volta e outra, a dança segue sozinha.
+ */
+function nextBeat({ beat, clockMs: before }: DanceState, clockMs: number, elapsedMs: number): number {
+  const heard = clockMs - before;
+  if (heard === 0) {
+    return beat + elapsedMs / PAUSE_BEAT_MS;
+  }
+  const isJump = heard < 0 || heard > CLOCK_JUMP_MS;
+  const moved = isJump ? beat : beat + heard / DANCE_FRAME_MS;
+  const offBeat = beatFraction(clockMs) - moved;
+  return moved + offBeat - Math.round(offBeat);
 }
 
 function beatFraction(clockMs: number): number {

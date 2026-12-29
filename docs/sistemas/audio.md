@@ -9,6 +9,7 @@ Estado: sons do Largo aprovados em 26/12/2026, com o merge do PR 15. Direção, 
 | Na rua, na abertura | A praça e o show ao longe |
 | Dentro do carro | Os mesmos sons, baixos e abafados pelos vidros |
 | A Del olha pela janela | Os mesmos sons, mais abertos e um pouco mais altos, com a praça em destaque |
+| No final | O mesmo da abertura: a rua e, dentro do carro, abafado. Na tela inicial, baixa até parar |
 | No telescópio, com a vista aberta | O que se ouve em frente ao Teatro: o violino ao fundo e o show mais baixo |
 | Ao abrir uma conversa | Duas notinhas |
 | Ao tirar o postal | Um botão de câmera |

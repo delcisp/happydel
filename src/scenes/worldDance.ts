@@ -2,6 +2,7 @@ import type Phaser from 'phaser';
 import { DANCE_DISTANCE, DANCE_CAMERA_MS, LINE_GUARD_MS, STEP_BEATS, STEP_HOP_BEATS } from '../config/dance';
 import { hexToNumber, PALETTE } from '../config/palette';
 import { SCENE_KEYS } from '../config/sceneKeys';
+import { MAX_STEP_MS } from '../config/walk';
 import { AUDIENCE_NAME, DANCE_ROUNDS } from '../data/dance';
 import { DEL_HEIGHT, type Del } from '../entities/Del';
 import type { Extra } from '../entities/Extra';
@@ -129,7 +130,7 @@ export class WorldDance {
     if (!this.dance || this.line) {
       return;
     }
-    this.dance = tickDance(this.dance, this.clockMs);
+    this.dance = tickDance(this.dance, this.clockMs, Math.min(elapsedMs, MAX_STEP_MS));
     const { last, beat } = this.dance;
     const sinceStep = last?.isHit === true ? beat - last.beat : Infinity;
     this.del.dance(last && sinceStep < STEP_BEATS ? last.side : 'up', sinceStep < STEP_HOP_BEATS);
@@ -167,19 +168,21 @@ export class WorldDance {
     }
   }
 
+  /** A sequência já está feita: fechar a fala passa para a seguinte, e com Esc a dança também acaba. */
   private answer(action: TalkAction): void {
-    if (action === 'close') {
+    if (action === 'previous' || action === 'next' || this.lineMs < LINE_GUARD_MS) {
+      return;
+    }
+    this.closeLine();
+    this.round++;
+    if (this.round === DANCE_ROUNDS.length) {
       this.stop();
-    } else if ((action === 'interact' || action === 'confirm') && this.lineMs >= LINE_GUARD_MS) {
-      this.closeLine();
-      this.round++;
-      if (this.round < DANCE_ROUNDS.length) {
-        this.startRound();
-      } else {
-        this.stop();
-        this.round = 0;
-        this.onDone();
-      }
+      this.round = 0;
+      this.onDone();
+    } else if (action === 'close') {
+      this.stop();
+    } else {
+      this.startRound();
     }
   }
 

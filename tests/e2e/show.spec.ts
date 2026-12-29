@@ -60,6 +60,33 @@ test('sair no meio guarda as sequências feitas, e errar não encerra', async ({
   await expect.poll(() => dance(page)).toMatchObject({ isBusy: true, round: 1 });
 });
 
+test('sair durante a fala guarda a sequência feita', async ({ page }) => {
+  await openShow(page);
+  await page.keyboard.press('e');
+  await finishRound(page, byKey(page));
+  await page.waitForTimeout(500);
+  await page.keyboard.press('Escape');
+  await expect.poll(() => dance(page)).toMatchObject({ isBusy: false, round: 1 });
+});
+
+test('sem som no aparelho, dá para dançar pelo relógio do jogo', async ({ page }) => {
+  // O navegador nunca liga o som: o contexto fica suspenso.
+  await page.addInitScript(() => {
+    AudioContext.prototype.resume = () => new Promise(() => undefined);
+    const { get } = Object.getOwnPropertyDescriptor(BaseAudioContext.prototype, 'state') ?? {};
+    Object.defineProperty(BaseAudioContext.prototype, 'state', {
+      get(this: BaseAudioContext) {
+        void (this as AudioContext).suspend?.();
+        return get?.call(this) === 'closed' ? 'closed' : 'suspended';
+      },
+    });
+  });
+  await openShow(page);
+  expect(await page.evaluate(() => window.__HAPPYDEL__?.sound?.contextState)).toBe('suspended');
+  await page.keyboard.press('e');
+  await finishRound(page, byKey(page));
+});
+
 test('E logo depois do último acerto não perde a sequência', async ({ page }) => {
   await openShow(page);
   await page.keyboard.press('e');
