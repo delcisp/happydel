@@ -73,7 +73,7 @@ Só na página, o mapa `largo.tmj` vira `largo.json`, porque ela não entrega ar
 As marcas do roteiro ficam só no navegador de quem testa, separadas por rodada.
 
 ## Limites
-- Os celulares são imitados. Som no iPhone e toque de verdade dependem do teste da Delciane.
+- Os agentes só imitam celulares. O teste em aparelho de verdade é da Delciane, no iPhone dela, em cada rodada.
 - As regras de `public/_headers` não valem nesta página; elas são testadas com o Wrangler (ver `docs/deploy.md`).
 - Quando o jogo estiver no ar, a homologação continua aqui, e as prévias do Cloudflare seguem desligadas.
 
@@ -118,4 +118,4 @@ Versão: `main` 23f83b1 com os PRs 19 (7bd0075), 20 (a1b22ec) e 21 (3d2621a).
 | `ASSET_CATALOG.md`, `PROJECT_CONTEXT.md` e `docs/juridico.md` com pontos desatualizados sobre as fachadas | Documentos | Leve | Aberto |
 | Toque no painel passava falas do jogo; a Del andava sozinha ao voltar | Painel de testes | Média | Corrigido e testado de novo |
 
-Não testado: celular de verdade, som de ouvido e todas as quinas do mapa.
+Não testado pelos agentes: celular de verdade, que a Delciane testa, som de ouvido e todas as quinas do mapa.
