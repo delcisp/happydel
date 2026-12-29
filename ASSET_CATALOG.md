@@ -24,7 +24,7 @@ Luzes: poste `#ffc766`, branca `#fff1d0`, palco `#d9547e`. Rosa do letreiro e do
 Os objetos são desenhados com a cor que têm sob a luz; a noite é uma camada que multiplica tudo, inclusive a Del.
 - Noite: `#8a9cd2`. Poça de luz, da borda ao centro: `#aea4b0`, `#e0b38e`, `#ffd08c`.
 - Pisos: rua `#787280`, calçada `#a39d99`, granito `#8c9199`, ondas `#beb6a8` e `#77808f`, borda `#b0a698`.
-- Manauara House (cores provisórias): bege `#dab782`, terracota `#b05a4a`, telha `#a65043`.
+- Manauara House (foto da Delciane, 28/12/2026): branco `#efe4d0`, faixa laranja `#e27a3e`, soco tijolo `#a04538`, portas azuis `#2c44a0`, telha `#a65043`.
 - Demais: madeira `#95603f`, ferro `#2f3558`, folhagem `#1f5049` a `#8cc168`, pedra do monumento `#a8a5a6`.
 
 ## Assets do jogo
