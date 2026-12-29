@@ -161,9 +161,9 @@ def manauara_lado(largura, profundidade):
     """Casarão térreo de esquina, de frente para a direita. O letreiro é pendência e não aparece."""
     w, h, H = largura * T, profundidade * T, 96
     corpo = (0, h, agua(h, w - H, BARRO, 56, 66), *casario.fachada(h, H, 4))
-    mold = casario.TERRACOTA + ("#e09a78",)
-    peca = casa(w, h, H, H, (casario.BEGE, mold, casario.MADEIRA + ("#a87058",)), [corpo], True, True, 0,
-                casario.BEGE[1], casario.BEGE)
+    mold = casario.LARANJA + ("#ffb880",)
+    peca = casa(w, h, H, H, (casario.CAL, mold, casario.ANIL + ("#6f8ce0",)), [corpo], True, True, 0,
+                casario.CAL[1], casario.CAL)
     peca.focos.append(((w - H - 74) / T, .4, 3.4, 2.4))  # janela acesa da parede sul
     return peca
 

@@ -1,10 +1,10 @@
 # HappyDel
 
-Jogo 2D em pixel art, visto de cima, que se passa à noite no Largo de São Sebastião, em Manaus. Roda no navegador do computador.
+Jogo 2D em pixel art, visto de cima, que se passa à noite no Largo de São Sebastião, em Manaus. Roda no navegador do computador e do celular deitado.
 
 ## Em que ponto está
 
-**Etapa 8 de 9: qualidade.** O que abre hoje é a tela inicial, a abertura e o **Largo à noite**, com a Del andando, os personagens, as conversas e os sons. Falta a publicação.
+**Etapa 9 de 9: publicação.** O que abre hoje é a tela inicial, a abertura e o **Largo à noite**, com a Del andando, os personagens, as conversas e os sons. Falta pôr no ar.
 
 ## O que instalar antes
 

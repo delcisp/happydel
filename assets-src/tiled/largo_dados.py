@@ -68,8 +68,8 @@ PREDIOS = {
                   "OSM 1517246635; area_lateral_fachadas_ref (verde); decisão da Delciane em 23/12/2026: bares virados para o Largo"),
     "casarao_i": ((-88, 79, -72, 85), 4, "#5f7fae", "#c8b06f", "#40506e",
                   "OSM 1517246633; area_lateral_fachadas_ref (azul)"),
-    "manauara_house": ((-88, 85, -72, 98), 6, "#bfa678", "#8f4038", "#7a3a36",
-                       "OSM 1517246632; area_lateral_fachadas_ref"),
+    "manauara_house": ((-88, 85, -72, 98), 6, "#dddcdf", "#e27a3e", "#7a3a36",
+                       "OSM 1517246632; fotos da Delciane de 28/12/2026 (branca, faixa laranja, portas azuis)"),
     # Rua 10 de Julho
     "casarao_j": ((51, -30, 66, 4), 6, "#8a8290", "#b3adaf", "#5a4350", "OSM 1517252479"),
     "casarao_k": ((51, 4, 66, 41), 7, "#6d8db0", "#c9ced4", "#5a4350",
@@ -104,6 +104,8 @@ PAROQUIA = dict(lote=(51, 55, 66, 77), fachada=10, porta_rua=(51, 64, 52, 68),
 # `altura` vai do pé do pórtico ao alto da cúpula.
 TEATRO = dict(corpo=(-8, -6, 14, 9), portico=(-3, 9, 9, 12), altura=18,
               fonte="foto da frente enviada pela Delciane em 23/12/2026")
+# Pórtico baixo de cada lado do prédio, recuado: fotos da Delciane de 28/12/2026. A largura é encurtada, como o resto.
+PORTICOS_LATERAIS = [(-12, 2, -8, 6), (14, 2, 18, 6)]
 # A câmera se afasta quando a Del pisa na zona, para mostrar o quadro inteiro.
 VISTAS = {
     "zona_teatro": (-15, 12, 21, 16), "quadro_teatro": (-9, -7, 15, 14),
@@ -212,8 +214,8 @@ GRADES = [
     ((-83, 98, -82, 116), "Rua Costa Azevedo"),
     ((-67, 116, -59, 117), "Rua Marçal"),
     ((56, 41, 57, 55), "Rua Tapajós"),
-    ((-29, 5, -8, 6), "lateral do Teatro"),
-    ((14, 5, 32, 6), "lateral do Teatro"),
+    ((-29, 5, -12, 6), "lateral do Teatro"),
+    ((18, 5, 32, 6), "lateral do Teatro"),
 ]
 # Mesas com guarda-sol branco do Tambaqui (tambaqui_de_boa_fachada_ref)
 MESAS_TAMBAQUI = [(-64, 52), (-60, 52), (-64, 56), (-60, 56), (-64, 60), (-60, 60)]

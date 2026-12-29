@@ -1,6 +1,12 @@
 # Changelog
 
-## Etapa 8: qualidade (em revisão)
+## Etapa 9: publicação (em andamento, nada no ar)
+- Revisão jurídica final em `docs/juridico.md`.
+- Licenças do Phaser e do eventemitter3 em `public/licencas.txt`, com link no aviso de privacidade, que agora fala do postal e do e-mail.
+- Ícone da aba, com o rosto do sprite aprovado da Del, e descrição para o link compartilhado.
+- Regras de segurança em `public/_headers` e passo a passo em `docs/deploy.md`.
+
+## Etapa 8: qualidade (aprovada em 28/12/2026)
 - Dá para jogar no celular deitado, com direcional e botões E, postal e som.
 - Saiu o aviso "Etapa 7"; as teclas de andar aparecem só até os primeiros passos.
 - A árvore que esconde a Del inteira fica meio transparente, e a faixa atrás do palco ficou fechada.

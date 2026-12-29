@@ -46,6 +46,9 @@ test('o aviso credita o OpenStreetMap e volta ao jogo', async ({ page }) => {
     'href',
     'https://www.openstreetmap.org/copyright',
   );
+  const licenses = await page.request.get('/licencas.txt');
+  expect(await licenses.text()).toContain('Permission is hereby granted');
+  await expect(page.getByRole('link', { name: 'licenças' })).toHaveAttribute('href', 'licencas.txt');
   await page.getByRole('link', { name: 'Voltar ao jogo' }).click();
   await expect(page).toHaveURL(/\/$/);
   await expect(page.locator('canvas')).toBeVisible();

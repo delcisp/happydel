@@ -15,6 +15,9 @@ from predios import (AZUL, OURO, VERDE, VIDRO, balaustrada, coluna, cornija, cur
 
 ROSA = ("#9c5964", "#c2807f", "#e3a598", "#f2c2b1", "#fcdccc")  # salmão claro das paredes
 CREME = ("#94797f", "#c6aea6", "#ebdccc", "#faf2e4", "#fffef8")  # colunas, molduras e frontão
+VINHO = ("#4e2234", "#74323f", "#97505a", "#b56d70", "#cf8f8a")  # barrado e pórticos de lado
+FERRO = ("#17151f", "#2b2833", "#4d4855")
+QUINA = 16  # largura da pilastra da quina
 F = 4  # folga em volta, para as cornijas
 TELHA = tuple(mistura(c, "#7a2438", .35) for c in BARRO)
 CLARAO = "#fff0c4"
@@ -130,45 +133,173 @@ def caixilho(v, l, aceso=True):
                 v.p(x, y, VIDRO[2] if (x + y) % 9 == 0 else VIDRO[1])
 
 
+def blocos(t, x, y, w, h, c, fiada=7, larg=22):
+    """Juntas da parede em blocos: riscos deitados e emendas alternadas, com luz embaixo de cada risco."""
+    risco, claro = mistura(c[2], c[1], .6), mistura(c[2], c[3], .55)
+    for k, yy in enumerate(range(y, y + h, fiada)):
+        t.r(x, yy, w, 1, risco)
+        if yy + 1 < y + h:
+            t.r(x, yy + 1, w, 1, claro)
+        for xx in range(x + (larg // 2 if k % 2 else larg - 2), x + w, larg):
+            t.r(xx, yy, 1, min(fiada, y + h - yy), risco)
+
+
+def barrado(t, x, y, w, h):
+    """Faixa vermelho-escura no pé da parede."""
+    t.r(x, y, w, h, VINHO[1])
+    t.r(x, y, w, 1, VINHO[2])
+    t.r(x, y + h - 2, w, 2, VINHO[0])
+
+
+def balcao_de_ferro(t, cx, y, w):
+    """Guarda de ferro trabalhado, com 8 px de altura."""
+    x = cx - w // 2
+    for i in range(w):
+        for j in range(8):
+            if j in (0, 7) or i in (0, w - 1) or (i + j) % 4 == 0 or (i - j) % 4 == 0:
+                t.p(x + i, y + j, FERRO[1] if j else FERRO[2])
+    t.r(x + 1, y + 8, w - 2, 1, FERRO[0])
+
+
+def quina(t, x, w):
+    """Pilastra branca da quina: lisa em cima e com sulcos no térreo."""
+    for y, h in ((125, 21), (153, 41), (198, 33)):
+        pilastra(t, x, y, w, h, CREME)
+    for y in range(206, 226, 5):
+        t.r(x + 1, y, w - 2, 1, CREME[1])
+        t.r(x + 1, y + 1, w - 2, 1, CREME[4])
+    t.r(x - 1, 228, w + 2, 3, CREME[3])
+    barrado(t, x - 1, 231, w + 2, 9)
+
+
 def ala(t, b, x, cx, fora):
-    """Um dos lados: x é o começo, cx o eixo das janelas, `fora` a pilastra da quina."""
+    """Um dos lados, como nas fotos da Delciane: x é o começo, cx o eixo das janelas, `fora` a quina."""
     larg = 80
     parede(t, x, 118, larg, 122, ROSA, x)
-    for y in range(200, 232, 7):
-        t.r(x, y, larg, 1, ROSA[1])
-        t.r(x, y + 1, larg, 1, ROSA[3])
-    t.r(x, 231, larg, 9, ROSA[1])
-    t.r(x, 231, larg, 1, ROSA[3])
-    t.r(x, 238, larg, 2, ROSA[0])
+    blocos(t, x, 153, larg, 41, ROSA)
+    blocos(t, x, 200, larg, 31, ROSA)
+    barrado(t, x, 231, larg, 9)
     # andar de cima: janela em meia-lua e painel liso
     t.r(cx - 17, 141, 34, 4, CREME[2])
     t.r(cx - 16, 142, 32, 2, ROSA[3])
     moldura(t, cx, 129, 20, 10, 2)
     arco_vazado(t, b, cx, 129, 20, 10, caixilho)
     t.r(cx - 13, 138, 26, 2, CREME[4])
-    # meio: óculo e janela com verga e balcão
-    for r, c in ((6, CREME[3]), (4, CREME[1])):
+    # meio: medalhão com busto e janela com verga e balcão de ferro
+    for r, c in ((6, CREME[3]), (4, "#4a3440")):
         for yy in range(-r, r + 1):
             m = round(math.sqrt(r * r - yy * yy))
-            t.r(cx - m, 160 + yy, 2 * m, 1, c)
-    b.r(cx - 3, 158, 6, 4, LUZ[1])
-    b.r(cx - 2, 157, 4, 6, LUZ[2])
-    t.r(cx - 12, 168, 24, 2, CREME[4])
-    t.r(cx - 11, 170, 22, 1, CREME[0])
-    t.r(cx - 10, 171, 20, 22, CREME[3])
-    t.r(cx + 9, 171, 1, 22, CREME[1])
+            t.r(cx - m, 159 + yy, 2 * m, 1, c)
+    t.r(cx - 8, 163, 16, 2, CREME[3])
+    t.r(cx - 1, 156, 3, 3, BRONZE[3])
+    t.r(cx - 2, 159, 5, 3, BRONZE[2])
+    t.r(cx - 14, 167, 28, 2, CREME[4])
+    t.r(cx - 13, 169, 26, 1, CREME[0])
+    t.r(cx - 11, 170, 22, 24, CREME[3])
+    t.r(cx - 11, 170, 1, 24, CREME[4])
+    t.r(cx + 10, 170, 1, 24, CREME[1])
     arco_vazado(t, b, cx, 173, 12, 20, caixilho)
-    # térreo
+    # térreo, com as pedras em leque em volta do arco
+    for a in (-60, -35, 35, 60):
+        s, c = math.sin(math.radians(a)), math.cos(math.radians(a))
+        for r in range(12, 18):
+            t.p(round(cx + r * s), round(212 - r * c), mistura(ROSA[2], ROSA[1], .6))
     moldura(t, cx, 206, 14, 25, 4)
     arco_vazado(t, b, cx, 206, 14, 25, caixilho)
+    # pilastra de dentro, junto do pórtico, e a da quina
+    dentro_ = x + larg - 8 if fora == x else x
+    for y, h in ((125, 21), (153, 41), (198, 33)):
+        pilastra(t, dentro_, y, 8, h, CREME)
+    quina(t, fora, QUINA)
     for y in (118, 146, 194):
         cornija(t, x - 2, y, larg + 4, CREME, y != 194)
         sombra(t, x, y + (4 if y == 194 else 7), larg, 2, 70)
-    balaustrada(t, cx - 11, 187, 22, CREME, 8)
-    for y, h in ((125, 21), (153, 41), (198, 33)):
-        pilastra(t, fora, y, 11, h, CREME)
-        t.r(fora + 3, y + 6, 5, h - 12, CREME[2])
-    t.r(fora - 1, 231, 13, 9, ROSA[1])
+    b.im.paste((0, 0, 0, 0), (cx - 13, 187, cx + 13, 196))
+    balcao_de_ferro(t, cx, 187, 24)
+
+
+LATERAL = (64, 122)  # tamanho do desenho do pórtico de lado
+
+
+def portico_lateral(lado):
+    """Pórtico baixo ao lado do prédio: arco com portão, terraço com balaustrada e a estátua com o globo aceso.
+
+    `lado` é -1 à esquerda do Teatro e 1 à direita. A quina de fora fica do lado oposto ao prédio.
+    """
+    w, h = LATERAL
+    t, b = Tela(w + 2 * F, h), Tela(w + 2 * F, h)
+    x, chao = F, h
+    topo = chao - 46  # alto da parede
+    escuro = (VINHO[0], VINHO[1], VINHO[2], VINHO[3], VINHO[4])
+    # piso do terraço, visto de cima, e a guarda do lado de fora
+    for yy in range(topo - 36, topo - 8):
+        for xx in range(x, x + w):
+            junta = yy % 7 == 0 or (xx + yy // 7 % 2 * 7) % 14 == 0
+            t.p(xx, yy, PEDRA[1] if junta else PEDRA[2])
+    fora = x if lado == -1 else x + w - 6
+    balaustrada(t, x, topo - 40, w, CREME, 8)
+    t.r(fora, topo - 40, 6, 36, CREME[3])
+    t.r(fora, topo - 40, 1, 36, CREME[4])
+    t.r(fora + 5, topo - 40, 1, 36, CREME[1])
+    # parede em blocos e arco com portão
+    t.r(x, topo, w, 46, escuro[2])
+    blocos(t, x, topo + 6, w, 32, escuro, 6, 18)
+    barrado(t, x, chao - 8, w, 8)
+    cx = x + w // 2
+
+    def vao(v, l):
+        v.r(0, 0, v.w, v.h, "#2a1826")
+        l.r(0, 0, v.w, v.h, "#4a2430")
+        l.r(3, 5, v.w - 6, v.h - 5, "#7a3c36")
+        l.r(6, 9, v.w - 12, v.h - 9, "#a85c40")
+        l.r(v.w // 2 - 1, 4, 3, 4, LUZ[3])  # lampião pendurado
+        for i in range(0, v.w, 3):
+            l.r(i, v.h - 15 + abs(i - v.w // 2) // 3, 1, 15, FERRO[1])
+        l.r(0, v.h - 8, v.w, 1, FERRO[2])
+    for r in range(28):
+        t.r(cx - 14 + r, topo + 9 + curva(r, 28, "pleno"), 1, 4, escuro[3])
+    arco_vazado(t, b, cx, topo + 12, 22, 34, vao)
+    # cornija e balaustrada da frente
+    cornija(t, x - 2, topo - 2, w + 4, CREME)
+    sombra(t, x, topo + 2, w, 2, 80)
+    balaustrada(t, x, topo - 13, w, CREME, 11)
+    for px in (x, x + w - 9):
+        t.r(px, topo - 14, 9, 12, CREME[3])
+        t.r(px, topo - 14, 9, 2, CREME[4])
+        t.r(px + 8, topo - 12, 1, 10, CREME[1])
+        t.r(px + 2, topo - 10, 5, 6, ROSA[2])
+    # estátua na quina de fora
+    ex = x + 9 if lado == -1 else x + w - 9
+    luminaria(t, b, ex, topo - 14, -lado)
+    t.contorna("#2f2035")
+    propria = Image.new("RGBA", t.im.size)
+    propria.paste(t.im)
+    alfa = np.asarray(t.im.getchannel("A"), np.uint16) * 110 // 255
+    propria.putalpha(Image.fromarray(alfa.astype(np.uint8)))
+    propria.alpha_composite(b.im)
+    return Peca(t.im, (F, h), propria, focos=[(w / T / 2, .4, 2, 1.4)])
+
+
+def luminaria(t, b, x, y, lado):
+    """Figura de bronze de pé, com o braço para cima segurando um globo de luz. (x, y) é o pé."""
+    corpo, brilho = Tela(24, 52), Tela(24, 52)
+    e = Escultura(corpo, brilho, BRONZE)
+
+    def v(a):
+        return 12 + lado * a
+    corpo.r(7, 43, 10, 8, NATA[1])  # pedestal
+    corpo.r(6, 43, 12, 2, NATA[3])
+    e.membro(12, 29, 12, 41, 3, 4.2, 1)  # manto
+    e.membro(12, 20, 12, 28, 3.2, 2.6)  # tronco
+    e.membro(12, 15, 12, 15, 2.6)  # cabeça
+    e.membro(v(-3), 20, v(-5), 28, 1.3, 1.1)
+    e.membro(v(3), 20, v(5), 9, 1.4, 1.1)  # braço erguido
+    corpo.contorna("#141626")
+    corpo.im.alpha_composite(brilho.im)
+    for dy, m in ((1, 1), (2, 2), (3, 3), (4, 3), (5, 3), (6, 2), (7, 1)):
+        corpo.r(v(5) - m, dy, 2 * m + 1, 1, "#fff0c4")
+        b.r(x - 12 + v(5) - m, y - 51 + dy, 2 * m + 1, 1, "#fff6d8")
+    t.im.alpha_composite(corpo.im, (x - 12, y - 51))
 
 
 def relevo(t, cx, y):
@@ -351,7 +482,7 @@ def teatro():
     cupula(t, b, cx)
     cobertura(t, cx, w)
     ala(t, b, F, F + 44, F)
-    ala(t, b, F + w - 80, F + w - 44, F + w - 11)
+    ala(t, b, F + w - 80, F + w - 44, F + w - QUINA)
     portico(t, b, cx)
     t.contorna("#2f2035")
     # refletores: parte da cor da fachada não escurece; a cúpula fica mais viva
@@ -375,6 +506,7 @@ def luzes_teatro():
     focos += [(eixo + i * 1.9, pe - 5.2, 1.6, 2.6) for i in range(-3, 4)]
     focos += [(eixo + i * 2.4, pe - 8.4, 2, 1.6) for i in (-2, -1, 0, 1, 2)] + [(eixo, pe - 10.4, 7.4, 2.4)]
     focos += [(eixo + s * 8.4, y, 2.9, r) for s in (-1, 1) for y, r in ((8.4, 3.4), (3.6, 2.6))]
+    focos += [((x0 + x1) / 2, y1 - 1.2, 2.4, 2.4) for x0, _, x1, y1 in d.PORTICOS_LATERAIS]
     return focos
 
 
