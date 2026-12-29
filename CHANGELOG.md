@@ -1,7 +1,7 @@
 # Changelog
 
 ## Sprint das missões (em andamento)
-- **Missão do show (em revisão):** no meio do público, a Del dança com esquerda e direita no ritmo do Corta-Jaca, e a cada sequência alguém conta algo sobre a música no Largo.
+- **Missão do show (aprovada em 29/12/2026):** no meio do público, a Del dança com esquerda e direita no ritmo do Corta-Jaca, e a cada sequência alguém conta algo sobre a música no Largo.
 - **Uma história só, do Teatro ao show (falas aprovadas em 29/12/2026):** o Marcos conta como a música nasceu dentro do Teatro, e o público, como ela foi parar na praça. O fim de cada missão chama a próxima.
 - Quem está no Largo não para mais enquanto a tela escurece para o final.
 - **Final com o carro (aprovado em 29/12/2026):** com as missões feitas, a Del volta para a Rua 10 de Julho, entra no carro e conversa com o motorista. O Largo aparece aceso, e o jogo volta para a tela inicial. Dá para jogar de novo sem recarregar a página.

@@ -1,6 +1,6 @@
 # Dança no show
 
-Estado: etapa 3 da sprint das missões, em revisão.
+Estado: aprovado em 29/12/2026 (etapa 3 da sprint das missões).
 
 ## Regras
 - Uma luz no chão marca o lugar, no meio do público (ponto `publico` do mapa). A até 26 px dela, **E** começa a dança.
