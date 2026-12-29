@@ -48,8 +48,9 @@ export function createPhotoView(scene: Phaser.Scene): void {
 
   const top = Math.round((GAME_HEIGHT - PAPER_HEIGHT) / 2);
   const update = (): void => {
-    const { progress, openedMs } = world.photo;
+    const { progress, openedMs, canClose } = world.photo;
     view.setVisible(progress > 0);
+    key.container.setVisible(canClose);
     if (progress > 0) {
       const eased = 1 - (1 - progress) ** 3;
       dim.setAlpha(DIM_ALPHA * progress);

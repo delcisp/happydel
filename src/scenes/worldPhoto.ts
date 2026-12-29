@@ -1,5 +1,6 @@
 import type Phaser from 'phaser';
 import { DEL_SHEET } from '../config/assets';
+import { LINE_GUARD_MS } from '../config/dance';
 import { FADE_COLOR } from '../config/opening';
 import { hexToNumber, PALETTE } from '../config/palette';
 import {
@@ -9,10 +10,12 @@ import {
   FRIEND_OFFSETS,
   HELPER_DISTANCE,
   PHOTO_OPEN_MS,
+  PHOTO_REVEAL_MS,
   PLACE_CHANGE_MS,
   POSE_MS,
   SPOT_DISTANCE,
   SPOT_SPEED,
+  SQUARE_RANGE,
 } from '../config/photo';
 import { SCENE_KEYS } from '../config/sceneKeys';
 import { MAX_STEP_MS } from '../config/walk';
@@ -54,6 +57,7 @@ type Moment = 'mudando de lugar' | 'posando' | 'revelando';
 export class WorldPhoto {
   private readonly spot: Phaser.GameObjects.Ellipse;
   private line: Line | null = null;
+  private lineMs = 0;
   private moment: Moment | null = null;
   private momentMs = 0;
   private helper: Extra | null = null;
@@ -84,10 +88,13 @@ export class WorldPhoto {
     return this.moment !== null || this.isViewing;
   }
 
-  /** Do pedido até a foto na mão, na praça: a câmera fica perto, e a tecla E não é dos amigos. */
+  /** Do pedido até a foto na mão, com a Del perto do lugar: a câmera fica perto, e a tecla E não é dos amigos. */
   get isInSquare(): boolean {
     const step = this.step();
-    return step === 'pediu a foto' || step === 'tirou a foto' || step === 'viu a foto';
+    return (
+      (step === 'pediu a foto' || step === 'tirou a foto' || step === 'viu a foto') &&
+      distance(this.del, this.place) <= SQUARE_RANGE
+    );
   }
 
   get isViewing(): boolean {
@@ -102,6 +109,11 @@ export class WorldPhoto {
   /** Há quanto tempo a foto está aberta: a imagem aparece aos poucos no papel. */
   get openedMs(): number {
     return this.openMs;
+  }
+
+  /** Só fecha com a imagem inteira: um toque a mais não tira a foto da tela antes de ela ser vista. */
+  get canClose(): boolean {
+    return this.opened && this.openMs >= PHOTO_REVEAL_MS;
   }
 
   /** Quem tem o indicador da tecla E. */
@@ -145,6 +157,7 @@ export class WorldPhoto {
   /** Chamar depois do passo da Del. */
   update(elapsedMs: number): void {
     const step = this.step();
+    this.lineMs += elapsedMs;
     this.near = this.findNear(step);
     this.viewProgress = stepVista(this.viewProgress, this.opened, elapsedMs, PHOTO_OPEN_MS);
     this.openMs = this.isViewing ? this.openMs + elapsedMs : 0;
@@ -244,7 +257,7 @@ export class WorldPhoto {
   }
 
   private closePhoto(action: TalkAction): void {
-    if (this.opened && this.viewProgress === 1 && action !== 'previous' && action !== 'next') {
+    if (this.canClose && action !== 'previous' && action !== 'next') {
       this.opened = false;
       this.record('viu a foto');
       this.helper?.goBack();
@@ -267,11 +280,14 @@ export class WorldPhoto {
     const talk = { name, line: text, choices: [] };
     const conversation = { id: 'foto', talk, page: 0, selected: 0 };
     this.line = { conversation, speaker, onHeard, isRequired };
+    this.lineMs = 0;
   }
 
   private answer(action: TalkAction): void {
     const { line } = this;
-    if (!line || action === 'previous' || action === 'next') {
+    // A fala da foto pronta chega sozinha: o aperto que vinha de antes não a passa.
+    const isEarly = line?.isRequired === true && this.lineMs < LINE_GUARD_MS;
+    if (!line || isEarly || action === 'previous' || action === 'next') {
       return;
     }
     this.line = null;

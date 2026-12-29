@@ -83,7 +83,7 @@ export class WorldTalk {
 
   /** Quem está com o indicador da tecla E. */
   get prompted(): Npc | null {
-    return this.conversation ? null : this.nearest;
+    return this.conversation || this.photo.isBusy ? null : this.nearest;
   }
 
   /** Quem está dizendo "Oi!". */

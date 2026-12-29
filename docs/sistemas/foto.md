@@ -7,9 +7,9 @@ Estado: etapa 4 da sprint das missões, aguardando a aprovação da Delciane. Fa
 - **Convite:** na mesa, qualquer um dos quatro amigos faz o convite. A tela escurece, e eles e a Del aparecem na frente do monumento.
 - **Pedido:** vale qualquer figurante em pé e parado a até 200 px de onde a câmera fica (`HELPER_RANGE`). Quem aceita anda até lá, primeiro na vertical e depois na horizontal, e não barra a Del até voltar ao lugar.
 - **Pose:** uma luz no chão marca o lugar (ponto `foto`), no meio dos amigos. Perto dela o jogo ajeita a Del, espera quem fotografa chegar, conta 1,1 s e dispara o clarão.
-- **Foto:** a Del vai até a pessoa e aperta **E**. A foto sobe na tela, e a imagem aparece aos poucos no papel. E, Esc ou um toque fecha.
+- **Foto:** a Del vai até a pessoa e aperta **E**. A foto sobe na tela, e a imagem aparece aos poucos no papel. Só depois de ela aparecer inteira é que E, Esc ou um toque fecha.
 - Esc no convite e no pedido não avança. Depois do clarão, a fala não tem saída.
-- Do pedido até a foto na mão, a câmera fica perto, mesmo na vista do monumento, e a tecla **E** não é dos amigos. Depois disso eles continuam na praça e voltam a conversar.
+- Do pedido até a foto na mão, a até 400 px do lugar (`SQUARE_RANGE`), a câmera fica perto, mesmo na vista do monumento, e a tecla **E** não é dos amigos. Depois disso eles continuam na praça e voltam a conversar.
 - Quem tira a foto aparece na caixa como "Pessoa": é alguém que estava por perto, sem nome.
 
 ## Trocar pela foto de verdade

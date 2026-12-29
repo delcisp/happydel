@@ -29,3 +29,6 @@ export const HELPER_SPEED = 60;
 /** A foto subindo na tela, e a imagem que aparece no papel. */
 export const PHOTO_OPEN_MS = 450;
 export const PHOTO_REVEAL_MS = 1400;
+
+/** Até esta distância do lugar da foto valem a câmera de perto e a tecla E sem os amigos. */
+export const SQUARE_RANGE = 400;

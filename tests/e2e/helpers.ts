@@ -141,7 +141,7 @@ export async function finishPhoto(
   const pass = async (): Promise<void> => {
     await expect.poll(() => talkingTo(page)).toBe('foto');
     // A fala precisa estar inteira na tela antes do toque.
-    await page.waitForTimeout(400);
+    await page.waitForTimeout(500);
     await next();
   };
   await interact();
@@ -169,7 +169,11 @@ export async function finishPhoto(
   await walk('ArrowDown', async () => (await photo(page))?.isPrompted ?? false);
   await interact();
   await expect.poll(() => photo(page)).toMatchObject({ isBusy: true, progress: 1 });
+  // Apertar de novo antes de a imagem aparecer não fecha a foto.
+  await next();
   await page.waitForTimeout(300);
+  expect(await photo(page)).toMatchObject({ isBusy: true, progress: 1 });
+  await page.waitForTimeout(1300);
   await next();
   await expect.poll(mission).toMatchObject({ completed: 'A foto com os amigos' });
   await expect.poll(() => photo(page)).toMatchObject({ isBusy: false, progress: 0 });
