@@ -60,6 +60,17 @@ export function createTouchControls(scene: Phaser.Scene): void {
   }
 
   const pad = createPad();
+  // O sistema às vezes tira o dedo sem avisar (captura de tela, gesto, ligação). A lista de toques diz
+  // quem ainda está na tela.
+  const checkFinger = ({ touches }: TouchEvent): void => {
+    if (![...touches].some(({ target }) => target instanceof Node && pad.element.contains(target))) {
+      pad.release();
+    }
+  };
+  const touchTypes = ['touchstart', 'touchend', 'touchcancel'] as const;
+  touchTypes.forEach((type) => window.addEventListener(type, checkFinger, { capture: true, passive: true }));
+  window.addEventListener('blur', pad.release);
+  document.addEventListener('visibilitychange', pad.release);
   const halves = (['left', 'right'] as const).map(createHalf);
   root.append(...halves, pad.element, ...BUTTONS.map(createButton));
   document.body.append(root);
@@ -81,12 +92,15 @@ export function createTouchControls(scene: Phaser.Scene): void {
   scene.events.on('update', update);
   scene.events.once('shutdown', () => {
     scene.events.off('update', update);
+    touchTypes.forEach((type) => window.removeEventListener(type, checkFinger, { capture: true }));
+    window.removeEventListener('blur', pad.release);
+    document.removeEventListener('visibilitychange', pad.release);
     pad.release();
     root.remove();
   });
 }
 
-function createPad(): { readonly element: HTMLElement; release(): void } {
+function createPad(): { readonly element: HTMLElement; readonly release: () => void } {
   const element = document.createElement('div');
   element.className = 'direcional';
   for (const direction of ['up', 'left', 'right', 'down'] as const) {
@@ -122,11 +136,10 @@ function createPad(): { readonly element: HTMLElement; release(): void } {
     press(null);
   };
   element.addEventListener('pointerdown', (event) => {
-    if (fingerId === null) {
-      fingerId = event.pointerId;
-      element.setPointerCapture(event.pointerId);
-      follow(event);
-    }
+    // Vale sempre o dedo mais novo: se o celular não avisou que o anterior saiu, ele prenderia a Del.
+    fingerId = event.pointerId;
+    element.setPointerCapture(event.pointerId);
+    follow(event);
   });
   element.addEventListener('pointermove', (event) => {
     if (event.pointerId === fingerId) {

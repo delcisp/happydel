@@ -2,11 +2,12 @@
   {
     "titulo": "Novidades desta rodada",
     "itens": [
-      { "id": "missao-dica", "faca": "Quando a Del ficar livre no Largo, siga a dica no alto da tela.", "espera": "Dá para entender o que fazer, e a dica leva ao telescópio." },
-      { "id": "missao-marcos", "faca": "Olhe pelo telescópio, vá até o Marcos e ouça tudo até o fim.", "espera": "A dica muda para o Marcos e, depois da sexta fala, aparece \"Missão cumprida!\"." },
-      { "id": "cupula", "faca": "Repare na tela quando o Marcos fala da cúpula.", "espera": "O Teatro aparece inteiro, com a cúpula, e a câmera volta ao normal no fim da conversa." },
-      { "id": "teatro", "faca": "Olhe os dois lados do Teatro Amazonas.", "espera": "Pórtico baixo com a estátua do globo aceso, e a Del não atravessa." },
-      { "id": "manauara", "faca": "Vá até o Manauara House.", "espera": "Fachada branca, faixa laranja no alto e portas azuis." }
+      { "id": "foto-convite", "faca": "Depois do show, siga a dica até a mesa do Manauara House e fale com um dos amigos.", "espera": "Vem o convite, a tela escurece e todos aparecem na praça." },
+      { "id": "foto-pedido", "faca": "Peça a foto a alguém parado por perto e vá para a luz no meio dos amigos.", "espera": "Dá para entender o que fazer. A pessoa vai até o lugar e a câmera dispara." },
+      { "id": "foto-tela", "faca": "Vá até a pessoa e veja a foto.", "espera": "A imagem aparece aos poucos e fecha com um toque. Ela é só um exemplo até você mandar a de verdade." },
+      { "id": "foto-dicas", "faca": "Repare nas quatro dicas e no nome \"Pessoa\" na caixa de quem tira a foto.", "espera": "Os textos estão do seu jeito. Eles são proposta e esperam a sua aprovação." },
+      { "id": "falas-marcos", "faca": "No caminho, ouça as sete falas do Marcos e as quatro do público no show.", "espera": "Elas contam uma história só, da borracha até a música na praça." },
+      { "id": "final-carro", "faca": "Volte para a Rua 10 de Julho e assista até o fim.", "espera": "O carro busca a Del, os dois conversam, o Largo aparece aceso e volta a tela inicial." }
     ]
   },
   {
@@ -14,7 +15,7 @@
     "itens": [
       { "id": "abertura", "faca": "Comece pelo Jogar e veja a abertura inteira.", "espera": "O carro chega, os dois conversam, a Del desce e você passa a controlar." },
       { "id": "andar", "faca": "Dê uma volta no Largo.", "espera": "A Del anda macio, não atravessa nada e não fica presa." },
-      { "id": "conversas", "faca": "Passe pela mesa dos amigos e fale com cada um.", "espera": "Todos dizem \"Oi!\" e cada um tem a sua fala." },
+      { "id": "conversas", "faca": "Antes da missão da foto, passe pela mesa dos amigos e fale com cada um.", "espera": "Todos dizem \"Oi!\" e cada um tem a sua fala." },
       { "id": "momo", "faca": "Fale com a Caipirinha da Momo e escolha uma resposta.", "espera": "As duas respostas aparecem e fecham a conversa." },
       { "id": "som", "faca": "Chegue perto do palco e depois se afaste.", "espera": "A música cresce perto e fica baixinha longe. O botão de som desliga tudo." },
       { "id": "postal", "faca": "Tire um postal.", "espera": "Aparece a imagem para salvar." }
@@ -23,7 +24,8 @@
   {
     "titulo": "No iPhone, deitado",
     "itens": [
-      { "id": "ip-som", "faca": "Jogue com o som ligado e, depois, com o iPhone no modo silencioso.", "espera": "Dá para ouvir a música e os passos nos dois casos." },
+      { "id": "ip-danca", "faca": "Dance usando os dois polegares, um em cada metade da tela.", "espera": "Cada toque conta do lado certo, sem apertar outra coisa, e a música não parece atrasada." },
+      { "id": "ip-som", "faca": "Ponha o iPhone no modo silencioso, suba o volume e jogue. Depois tire do silencioso.", "espera": "Dá para ouvir a música e os passos nos dois casos." },
       { "id": "ip-volta", "faca": "No meio do jogo, abra outro aplicativo e volte.", "espera": "O jogo continua, e o som volta no próximo toque." },
       { "id": "ip-nitidez", "faca": "Repare nas letras do título e no rosto da Del.", "espera": "Os quadradinhos do desenho aparecem nítidos, sem borrão. Se parecer embaçado, mande uma captura de tela." },
       { "id": "ip-toque", "faca": "Ande, converse e vire de direção sem soltar o dedo.", "espera": "Os botões respondem, cabem no polegar e não cobrem as falas." },

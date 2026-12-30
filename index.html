@@ -17,9 +17,12 @@
         height: 100%;
         overflow: hidden;
         background: #0f1833;
+        /* Uma pinça ampliaria a página e deixaria os botões fora da tela. */
+        touch-action: none;
       }
 
       #game {
+        touch-action: none;
         display: grid;
         place-items: center;
         width: 100%;

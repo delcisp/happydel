@@ -22,7 +22,7 @@ type TouchType = 'touchStart' | 'touchMove' | 'touchEnd';
 /** Dedo de verdade, pelo protocolo do navegador: sem ponto, ele solta. */
 async function createFinger(page: Page) {
   const session = await page.context().newCDPSession(page);
-  return (type: TouchType, ...touchPoints: { x: number; y: number }[]) =>
+  return (type: TouchType, ...touchPoints: { x: number; y: number; id?: number }[]) =>
     session.send('Input.dispatchTouchEvent', { type, touchPoints });
 }
 
@@ -209,4 +209,127 @@ test('depois de perder o foco, um toque devolve o som', async ({ page }) => {
   await expect.poll(state).toBe('suspended');
   await page.touchscreen.tap(600, 100);
   await expect.poll(state).toBe('running');
+});
+
+/** Uma captura de tela ou um gesto do sistema pode engolir o fim do toque. Chamar antes de abrir o jogo. */
+async function allowSwallow(page: Page): Promise<(value: 'sim' | 'nao') => Promise<void>> {
+  await page.addInitScript(() => {
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture', 'touchend', 'touchcancel']) {
+      window.addEventListener(
+        type,
+        (event) => {
+          if (document.documentElement.dataset['engole'] === 'sim') {
+            event.stopImmediatePropagation();
+          }
+        },
+        true,
+      );
+    }
+  });
+  return (value) =>
+    page.evaluate((next) => {
+      document.documentElement.dataset['engole'] = next;
+    }, value);
+}
+
+for (const [name, order] of [
+  ['um toque novo no direcional', 'direcional'],
+  ['um toque em outro botão', 'botao'],
+] as const) {
+  test(`se o celular não avisa que o dedo saiu, ${name} solta a Del`, async ({ page }) => {
+    const swallow = await allowSwallow(page);
+    await serveTestMap(page);
+    await openByTouch(page);
+    const box = await pad(page).boundingBox();
+    if (!box) {
+      throw new Error('sem direcional');
+    }
+    const middle = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+    const finger = await createFinger(page);
+    await finger('touchStart', { x: middle.x, y: middle.y + box.height / 3 });
+    await expect.poll(async () => (await readFrame(page)).player.isWalking).toBe(true);
+    await swallow('sim');
+    await finger('touchEnd');
+    await swallow('nao');
+    expect((await readFrame(page)).player.isWalking, 'o jogo não soube que o dedo saiu').toBe(true);
+
+    if (order === 'botao') {
+      await page.getByRole('button', { name: 'Ligar ou desligar o som' }).tap();
+      await expect.poll(async () => (await readFrame(page)).player.isWalking).toBe(false);
+      return;
+    }
+    const { x } = (await readFrame(page)).player;
+    await finger('touchStart', { x: middle.x - box.width / 3, y: middle.y });
+    await expect.poll(async () => (await readFrame(page)).player.x).toBeLessThan(x - 20);
+    await finger('touchEnd');
+    await expect.poll(async () => (await readFrame(page)).player.isWalking).toBe(false);
+  });
+}
+
+test('se o jogo perde o foco com o dedo no direcional, a Del para e o botão apaga', async ({ page }) => {
+  await serveTestMap(page);
+  await openByTouch(page);
+  const box = await pad(page).boundingBox();
+  if (!box) {
+    throw new Error('sem direcional');
+  }
+  const finger = await createFinger(page);
+  await finger('touchStart', { x: box.x + box.width / 2, y: box.y + box.height * 0.85 });
+  await expect(pad(page)).toHaveAttribute('data-lado', 'down');
+  await page.evaluate(() => window.dispatchEvent(new Event('blur')));
+  await expect(pad(page)).toHaveAttribute('data-lado', '');
+});
+
+for (const [name, isLost] of [
+  ['um dedo que saiu sem aviso', true],
+  ['um polegar parado na tela', false],
+] as const) {
+  test(`${name} não impede de passar as falas`, async ({ page }) => {
+    const { x, y } = TEST_MAP.start;
+    const swallow = await allowSwallow(page);
+    await serveTestMap(page, [], undefined, { marcos: { x, y: y + 40 } });
+    await openByTouch(page);
+    const spoken = () => page.evaluate(() => window.__HAPPYDEL__?.talk?.conversation?.page ?? null);
+    await page.getByRole('button', { name: 'Interagir' }).tap();
+    await expect.poll(spoken).toBe(0);
+    const canvas = await page.locator('canvas').boundingBox();
+    if (!canvas) {
+      throw new Error('canvas sem tamanho');
+    }
+    // Longe da caixa: este dedo não passa fala.
+    const resting = { x: canvas.x + canvas.width * 0.2, y: canvas.y + canvas.height * 0.2, id: 1 };
+    const box = { x: canvas.x + canvas.width / 2, y: canvas.y + canvas.height * 0.85, id: 2 };
+    const finger = await createFinger(page);
+    // Mais vezes que os dedos que o jogo acompanha.
+    for (const expected of [1, 2, 3, 4, 5]) {
+      if (isLost || expected === 1) {
+        await finger('touchStart', resting);
+      }
+      if (isLost) {
+        await swallow('sim');
+        await finger('touchEnd');
+        await swallow('nao');
+      }
+      await page.waitForTimeout(300);
+      await finger('touchStart', ...(isLost ? [box] : [resting, box]));
+      await page.waitForTimeout(60);
+      // Com pontos, o protocolo tira só esses dedos.
+      await finger('touchEnd', ...(isLost ? [] : [box]));
+      await expect.poll(spoken).toBe(expected);
+    }
+  });
+}
+
+test('uma pinça ao lado do jogo não amplia a página', async ({ page }) => {
+  await page.setViewportSize({ width: 844, height: 390 });
+  await serveTestMap(page);
+  await openByTouch(page);
+  const finger = await createFinger(page);
+  await finger('touchStart', { x: 800, y: 60, id: 1 }, { x: 800, y: 90, id: 2 });
+  for (let step = 1; step <= 10; step++) {
+    await finger('touchMove', { x: 800, y: 60 - step * 5, id: 1 }, { x: 800, y: 90 + step * 12, id: 2 });
+    await page.waitForTimeout(30);
+  }
+  await finger('touchEnd');
+  expect(await page.evaluate(() => window.visualViewport?.scale)).toBe(1);
 });
