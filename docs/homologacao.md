@@ -79,6 +79,15 @@ As marcas do roteiro ficam só no navegador de quem testa, separadas por rodada.
 
 ## Rodadas
 
+### Rodada 8, 29/12/2026
+Versão: `main` efcca3d com os PRs 30 (d638d20), 31 (8d1709c) e 33 (1884ac0). O PR 33 corrige o BUG-35: na rodada 7, jogando no iPhone, a Delciane viu a Del parar de andar depois da conversa com o Marcos. Rodada curta, feita pelo Project Lead.
+
+**Parecer do Project Lead: aprovada para a Delciane testar.** A correção vale para a causa provável; só o iPhone confirma.
+- Dez jeitos de usar o direcional, na versão antiga e na nova, com toque simulado no Chromium: soltar durante e depois da conversa, fechar a conversa em cima dele, abrir e fechar o "Roteiro" com o dedo nele, virar o celular, toque cancelado, dois dedos e fim do toque perdido.
+- Só o fim do toque perdido prendeu a Del, e só na versão antiga. Na nova, um toque novo a solta; até lá ela segue andando. Os outros nove funcionaram nas duas, então não se sabe o que fez o iPhone perder o aviso.
+- Testes automáticos: 397 de 397 unitários e os 33 de toque, foto, dança e conversa. O resto do navegador não foi repetido.
+- Firefox e motor do Safari: partida inteira pelo teclado, sem erro. O motor do Safari em Linux não aceita toque simulado, então o direcional não foi testado nele.
+
 ### Rodada 7, 29/12/2026
 Versão: `main` efcca3d com os PRs 30 (d638d20, missão da foto) e 31 (8d1709c, som na última fala do Marcos). Rodada curta, só com a parte que mudou, feita pelo Project Lead.
 
