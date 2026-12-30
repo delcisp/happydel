@@ -8,6 +8,7 @@
 - **Missão do Teatro (aprovada em 29/12/2026):** olhar pelo telescópio e ouvir o Marcos, que agora conta a história do Teatro. Uma dica no alto da tela diz o próximo passo.
 - Laterais do Teatro refeitas pelas fotos da Delciane, com quinas brancas, balcões e pórticos, e Manauara House nas cores reais (aprovadas em 29/12/2026).
 - Correção: no celular, o direcional não fica mais preso quando o aparelho tira o dedo sem avisar (BUG-35).
+- Correções: no celular, a conversa não para mais de aceitar toques (BUG-36), e uma pinça não amplia a página (BUG-37).
 - Correções: a câmera mostra a cúpula inteira para quem chega ao Marcos por baixo, o toque no aviso de virar o celular não passa a fala, e o telescópio só conta depois de abrir inteiro.
 
 ## Etapa 9: publicação (em andamento, nada no ar)
