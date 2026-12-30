@@ -1,9 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
-import { activeScenes, countCanvasColors, openWorld, openTitle } from './helpers';
+import { activeScenes, countCanvasColors, openWorld, openTitle, readFrame } from './helpers';
 import { serveTestMap } from './testMap';
 
 async function expectLoadError(page: Page): Promise<void> {
-  await expect.poll(() => countCanvasColors(page), 'mensagem desenhada').toBeGreaterThan(1);
+  await expect(page.getByText('Não foi possível carregar o jogo.')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Tentar de novo' })).toBeInViewport({ ratio: 1 });
   await page.keyboard.press('Enter');
   await page.waitForTimeout(500);
   expect(await activeScenes(page)).toEqual(['PreloadScene']);
@@ -150,3 +151,64 @@ for (const file of [
     await expectLoadError(page);
   });
 }
+
+test('carregando aparece antes do jogo e some no título', async ({ page }) => {
+  let deliver = (): void => undefined;
+  const delivered = new Promise<void>((resolve) => (deliver = resolve));
+  await page.route('**/assets/ui/titulo-fundo.png', async (route) => {
+    await delivered;
+    await route.continue();
+  });
+  await page.goto('/?debug');
+  await expect(page.getByText('Carregando...')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Tentar de novo' })).toBeHidden();
+  deliver();
+  await expect.poll(() => activeScenes(page)).toEqual(['TitleScene']);
+  await expect(page.locator('#aviso')).toBeHidden();
+});
+
+test('arquivo que nunca chega: depois de 30 s oferece tentar de novo, e funciona', async ({ page }) => {
+  await page.clock.install();
+  let isStuck = true;
+  await page.route('**/assets/ui/foto-amigos.png', (route) => (isStuck ? undefined : route.continue()));
+  await page.goto('/?debug');
+  await expect(page.getByText('Carregando...')).toBeVisible();
+  await page.clock.fastForward(31_000);
+  await expect(page.getByText('Está demorando mais que o normal.')).toBeVisible();
+  isStuck = false;
+  await page.getByRole('link', { name: 'Tentar de novo' }).click();
+  await expect.poll(() => activeScenes(page)).toEqual(['TitleScene']);
+});
+
+for (const [name, response] of [
+  ['não existe', { status: 404, body: '' }],
+  ['vem cortado', { contentType: 'text/javascript', body: 'const jogo = {' }],
+] as const) {
+  test(`se o arquivo do jogo ${name}, a página avisa`, async ({ page }) => {
+    await page.route(/assets\/index-.*\.js$/, (route) => route.fulfill(response));
+    await page.goto('/');
+    await expect(page.getByText('Não foi possível carregar o jogo.')).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Tentar de novo' })).toBeVisible();
+  });
+}
+
+test('se o aparelho toma a placa de vídeo, o jogo espera com um aviso e volta', async ({ page }) => {
+  await openWorld(page);
+  const { x } = (await readFrame(page)).player;
+  await page.evaluate(() => {
+    const extension = document.querySelector('canvas')?.getContext('webgl')?.getExtension('WEBGL_lose_context');
+    Object.assign(window, { giveBack: () => extension?.restoreContext() });
+    extension?.loseContext();
+  });
+  await expect(page.getByText('O jogo parou de aparecer na tela.')).toBeVisible();
+  await page.keyboard.down('ArrowLeft');
+  await page.waitForTimeout(500);
+  await page.keyboard.up('ArrowLeft');
+  expect((await readFrame(page)).player.x).toBe(x);
+  await page.evaluate(() => (window as unknown as { giveBack: () => void }).giveBack());
+  await expect(page.locator('#aviso')).toBeHidden();
+  await expect.poll(() => countCanvasColors(page)).toBeGreaterThan(50);
+  await page.keyboard.down('ArrowLeft');
+  await expect.poll(async () => (await readFrame(page)).player.x).toBeLessThan(x - 10);
+  await page.keyboard.up('ArrowLeft');
+});

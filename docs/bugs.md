@@ -284,3 +284,14 @@ Nenhum bug impede o uso. BUG-01, BUG-03 e BUG-04 foram corrigidos e têm teste a
 - **Gravidade:** média. Às vezes só recarregar resolvia. Achado da homologação em 30/12/2026.
 - **Causa:** só os botões e o canvas recusavam os gestos do navegador, e a faixa escura em volta não.
 - **Correção:** `touch-action: none` na página inteira.
+
+## BUG-38 a BUG-42: achados dos dez agentes que tentaram quebrar o jogo (corrigidos em 30/12/2026)
+| Bug | Gravidade | O que acontecia | Correção |
+| --- | --- | --- | --- |
+| BUG-38 | Alta, só em rede ruim | Arquivo que não chega ou vem cortado deixava a tela azul, sem aviso | A página mostra "Carregando...", avisa se demorar mais de 30 s ou falhar, e oferece "Tentar de novo" (`index.html`, `public/aviso.js`) |
+| BUG-39 | Média | Se o aparelho toma a placa de vídeo, a tela ficava azul e o jogo seguia atrás | O jogo espera parado, com um aviso, até ela voltar (`src/ui/pageNotice.ts`) |
+| BUG-40 | Média | iPad em tela dividida preso no "Vire o celular" | O aviso só vale até 500 × 1000 px |
+| BUG-41 | Leve | Um segundo dedo no direcional, ao sair, parava a Del | Vale o dedo mais novo e, quando ele sai, o anterior continua |
+| BUG-42 | Leve | Botão direito escolhia a resposta da Momo; escolhas baixas para o dedo; postal em rajada podia falhar; dois "E" no telescópio por toque | Só o botão esquerdo escolhe, área de toque maior, o postal espera o anterior, e o "E" da tela some no toque |
+
+Ficou como está: o "Oi!" dos amigos pode sair pelo alto da tela para quem sobe a rua. O postal não sai com a foto dos amigos aberta, de propósito.

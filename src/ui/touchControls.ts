@@ -61,11 +61,11 @@ export function createTouchControls(scene: Phaser.Scene): void {
 
   const pad = createPad();
   // O sistema às vezes tira o dedo sem avisar (captura de tela, gesto, ligação). A lista de toques diz
-  // quem ainda está na tela.
+  // quantos ainda estão no direcional.
   const checkFinger = ({ touches }: TouchEvent): void => {
-    if (![...touches].some(({ target }) => target instanceof Node && pad.element.contains(target))) {
-      pad.release();
-    }
+    pad.keepNewest(
+      [...touches].filter(({ target }) => target instanceof Node && pad.element.contains(target)).length,
+    );
   };
   const touchTypes = ['touchstart', 'touchend', 'touchcancel'] as const;
   touchTypes.forEach((type) => window.addEventListener(type, checkFinger, { capture: true, passive: true }));
@@ -100,7 +100,14 @@ export function createTouchControls(scene: Phaser.Scene): void {
   });
 }
 
-function createPad(): { readonly element: HTMLElement; readonly release: () => void } {
+interface Pad {
+  readonly element: HTMLElement;
+  readonly release: () => void;
+  /** Esquece os dedos mais antigos além de `count`. */
+  readonly keepNewest: (count: number) => void;
+}
+
+function createPad(): Pad {
   const element = document.createElement('div');
   element.className = 'direcional';
   for (const direction of ['up', 'left', 'right', 'down'] as const) {
@@ -130,30 +137,36 @@ function createPad(): { readonly element: HTMLElement; readonly release: () => v
     press(padDirection(finger, width * DEAD_SHARE));
   };
 
-  let fingerId: number | null = null;
-  const release = (): void => {
-    fingerId = null;
-    press(null);
+  /** Os dedos no direcional, do mais antigo ao mais novo. Vale o mais novo. */
+  let fingers: readonly PointerEvent[] = [];
+  const setFingers = (next: readonly PointerEvent[]): void => {
+    fingers = next;
+    const newest = fingers.at(-1);
+    if (newest) {
+      follow(newest);
+    } else {
+      press(null);
+    }
+  };
+  const release = (): void => setFingers([]);
+  const keepNewest = (count: number): void => {
+    if (fingers.length > count) {
+      setFingers(count > 0 ? fingers.slice(-count) : []);
+    }
   };
   element.addEventListener('pointerdown', (event) => {
-    // Vale sempre o dedo mais novo: se o celular não avisou que o anterior saiu, ele prenderia a Del.
-    fingerId = event.pointerId;
     element.setPointerCapture(event.pointerId);
-    follow(event);
+    setFingers([...fingers, event]);
   });
   element.addEventListener('pointermove', (event) => {
-    if (event.pointerId === fingerId) {
-      follow(event);
-    }
+    setFingers(fingers.map((finger) => (finger.pointerId === event.pointerId ? event : finger)));
   });
   for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'] as const) {
-    element.addEventListener(type, (event) => {
-      if (event.pointerId === fingerId) {
-        release();
-      }
+    element.addEventListener(type, ({ pointerId }) => {
+      setFingers(fingers.filter((finger) => finger.pointerId !== pointerId));
     });
   }
-  return { element, release };
+  return { element, release, keepNewest };
 }
 
 /** Metade da tela, usada na dança. Vale a hora em que o dedo encosta. */

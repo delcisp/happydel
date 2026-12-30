@@ -333,3 +333,39 @@ test('uma pinça ao lado do jogo não amplia a página', async ({ page }) => {
   await finger('touchEnd');
   expect(await page.evaluate(() => window.visualViewport?.scale)).toBe(1);
 });
+
+test('no tablet com a tela dividida, joga em pé', async ({ page }) => {
+  for (const size of [
+    { width: 590, height: 820 },
+    { width: 410, height: 1180 },
+  ]) {
+    await page.setViewportSize(size);
+    await openByTouch(page);
+    await expect(page.locator('#vire')).toBeHidden();
+    await expect(pad(page)).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole('button', { name: 'Interagir' })).toBeInViewport({ ratio: 1 });
+  }
+});
+
+test('um segundo dedo no direcional manda enquanto está lá, e o primeiro continua depois', async ({ page }) => {
+  await serveTestMap(page);
+  await openByTouch(page);
+  const box = await pad(page).boundingBox();
+  if (!box) {
+    throw new Error('sem direcional');
+  }
+  const middle = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  const first = { x: middle.x, y: middle.y + box.height / 3, id: 1 };
+  const second = { x: middle.x - box.width / 3, y: middle.y, id: 2 };
+  const finger = await createFinger(page);
+  await finger('touchStart', first);
+  await expect(pad(page)).toHaveAttribute('data-lado', 'down');
+  await finger('touchStart', first, second);
+  await expect(pad(page)).toHaveAttribute('data-lado', 'left');
+  await finger('touchEnd', second);
+  await expect(pad(page)).toHaveAttribute('data-lado', 'down');
+  await expect.poll(async () => (await readFrame(page)).player.isWalking).toBe(true);
+  await finger('touchEnd');
+  await expect(pad(page)).toHaveAttribute('data-lado', '');
+  await expect.poll(async () => (await readFrame(page)).player.isWalking).toBe(false);
+});

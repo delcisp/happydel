@@ -35,6 +35,8 @@ const LINE_Y = NAME_Y + 16;
 
 const CHOICE_HEIGHT = 17;
 const CHOICE_Y = TOP + HEIGHT - PADDING - CHOICE_HEIGHT;
+/** Quanto a área de toque passa do desenho, para cima; para baixo, vai até o fim da caixa. */
+const CHOICE_TOUCH_ABOVE = 6;
 const CHOICE_GAP = 6;
 const CHOICE_TEXT_X = 13;
 const CHOICE_PADDING_RIGHT = 6;
@@ -129,10 +131,8 @@ function createChoice(
     plate.fillRect(x + 5 + column, middle - half, 1, half * 2 + 1);
   });
 
-  const zone = scene.add
-    .zone(x, CHOICE_Y, width, CHOICE_HEIGHT)
-    .setOrigin(0)
-    .setInteractive({ useHandCursor: true })
-    .on('pointerup', onChoose);
+  // Mais alta que o desenho: em celular pequeno, 17 pixels são pouco para o dedo.
+  const zoneTop = CHOICE_Y - CHOICE_TOUCH_ABOVE;
+  const zone = addClickZone(scene, x, zoneTop, width, TOP + HEIGHT - zoneTop, onChoose);
   return { parts: [plate, text, zone], width };
 }

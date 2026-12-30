@@ -16,9 +16,8 @@ import {
   type SpriteSheetAsset,
 } from '../config/assets';
 import { DEBUG_FORCE_ASSET_ERROR } from '../config/debug';
-import { GAME_HEIGHT, GAME_WIDTH } from '../config/display';
-import { PALETTE } from '../config/palette';
 import { SCENE_KEYS } from '../config/sceneKeys';
+import { hideNotice, showNotice } from '../ui/pageNotice';
 
 const REQUESTED_SHEETS: readonly SpriteSheetAsset[] = DEBUG_FORCE_ASSET_ERROR
   ? [
@@ -70,28 +69,12 @@ export class PreloadScene extends Phaser.Scene {
       failedPaths.push(LARGO_MAP.path);
     }
     if (failedPaths.length > 0) {
-      this.showLoadError(failedPaths);
+      console.error(`Arquivo com erro: ${failedPaths.join(', ')}`);
+      showNotice('falha');
       return;
     }
+    hideNotice();
     this.scene.launch(SCENE_KEYS.sound);
     this.scene.start(SCENE_KEYS.title);
-  }
-
-  private showLoadError(failedPaths: readonly string[]): void {
-    const message = [
-      'Não foi possível carregar o jogo.',
-      'Verifique a conexão e recarregue a página.',
-      '',
-      `Arquivo com erro: ${failedPaths.join(', ')}`,
-    ];
-    this.add
-      .text(GAME_WIDTH / 2, GAME_HEIGHT / 2, message, {
-        fontFamily: 'monospace',
-        fontSize: '14px',
-        color: PALETTE.whiteLight,
-        align: 'center',
-        wordWrap: { width: GAME_WIDTH - 32, useAdvancedWrap: true },
-      })
-      .setOrigin(0.5);
   }
 }

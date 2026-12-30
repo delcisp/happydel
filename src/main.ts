@@ -13,6 +13,7 @@ import { SoundScene } from './scenes/SoundScene';
 import { TitleScene } from './scenes/TitleScene';
 import { UIScene } from './scenes/UIScene';
 import { WorldScene } from './scenes/WorldScene';
+import { watchGraphics } from './ui/pageNotice';
 
 const game = new Phaser.Game({
   type: Phaser.AUTO,
@@ -39,6 +40,7 @@ const game = new Phaser.Game({
 });
 
 freeLostTouches(game);
+watchGraphics(game);
 
 // O aviso "Vire o celular" cobre o jogo: sem isto, o toque nele passaria a fala que está atrás.
 for (const type of ['touchstart', 'touchend'] as const) {

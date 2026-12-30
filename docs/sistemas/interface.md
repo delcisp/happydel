@@ -25,6 +25,7 @@ Estado: Etapa 8. A tela inicial foi aprovada pela Delciane em 24/12/2026. Os bot
 | `balloon.ts` | Balão creme do "Oi!" e das chamadas |
 | `danceOverlay.ts` | Faixa das luzes na dança (ver `show.md`) |
 | `photoView.ts` | A foto com os amigos na tela (ver `foto.md`) |
+| `pageNotice.ts` | Avisos por cima do jogo: falha na carga e tela parada. Os textos ficam em `index.html`, e `public/aviso.js` cuida do que acontece antes de o jogo chegar |
 | `callOverlay.ts`, `telescopeView.ts`, `postcard.ts` | Ver `novidades.md` |
 | `dialogueBox.ts` | Caixa de conversa |
 | `mapLabels.ts` | Nomes dos lugares no mapa, só com `?debug=nomes` |
@@ -46,7 +47,7 @@ addPixelText(scene, x, y, 'É aqui?', PALETTE.whiteLight).setMaxWidth(400);
 A `UIScene` tem câmera própria (`useScreenCamera`): a interface é sempre desenhada em 480 × 270 e não muda quando a câmera do mapa se afasta.
 
 ## Celular
-Pedido da Delciane em 27/12/2026. Joga-se com o celular deitado; em pé, aparece "Vire o celular de lado para jogar."
+Pedido da Delciane em 27/12/2026. Joga-se com o celular deitado; em pé, aparece "Vire o celular de lado para jogar." No tablet com a tela dividida, dá para jogar em pé.
 - Os botões aparecem em aparelho de toque, ou depois do primeiro toque na tela, e somem com o teclado ou o mouse. O desenho fica no CSS de `index.html`.
 - O dedo pode deslizar de um lado para outro do direcional sem soltar.
 - Se o celular tirar o dedo sem avisar, o próximo toque em qualquer lugar solta o direcional (BUG-35).
