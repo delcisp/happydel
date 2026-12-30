@@ -79,6 +79,22 @@ As marcas do roteiro ficam só no navegador de quem testa, separadas por rodada.
 
 ## Rodadas
 
+### Rodada 10, 30/12/2026
+Versão: `main` efcca3d com o PR 35 (f3cd5e0), que já contém os PRs 30, 31, 33 e 34 e corrige o que os dez usuários acharam (BUG-38 a BUG-42).
+
+**Parecer do Project Lead: aprovada para a Delciane testar.** Nenhum problema grave ou médio aberto.
+- Defeitos da rodada 9 repetidos com os mesmos roteiros: nenhum voltou. Em sete falhas de rede o jogo avisa em português, e em todas "Tentar de novo" abriu o jogo quando a rede voltou.
+- O iPad em tela dividida joga em pé (590x820 e 410x1180), e celulares em pé continuam vendo "Vire o celular".
+- Testes automáticos: 397 de 397 unitários e os 63 de telas, toque, foto e privacidade. O resto do navegador não foi repetido por nós; o autor relata que passou.
+- Firefox e motor do Safari: partida inteira pelo teclado, sem erro. O som no Firefox não foi conferido.
+
+| Achado | Onde | Gravidade | Situação |
+| --- | --- | --- | --- |
+| Com o aviso de tela parada, a tecla E ainda passa a fala que não se vê | PR 35 | Leve | Aberto |
+| "Oi!" dos amigos sai pelo alto da tela na subida da rua | `main` | Leve | Aberto |
+
+Para a Delciane decidir: os textos novos dos avisos. O botão "Tentar de novo" não foi conferido dentro da página de homologação publicada, só na cópia local dela. O postal não responde com a foto aberta de propósito.
+
 ### Rodada 9, 30/12/2026
 Versão: `main` efcca3d com os PRs 30 (d638d20), 31 (8d1709c), 33 (1884ac0) e 34 (ce0d92e). Antes dela, a pedido da Delciane, dez agentes jogaram a rodada 8 como usuários, tentando quebrar o jogo. O PR 34 corrige os dois primeiros achados deles.
 
