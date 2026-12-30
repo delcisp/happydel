@@ -3,6 +3,8 @@
     "titulo": "Novidades desta rodada",
     "itens": [
       { "id": "ip-andar", "faca": "No iPhone, ouça o Marcos até o fim, desça a escadaria e continue andando.", "espera": "A Del não trava mais. Se ela andar sozinha ou parar, um toque novo no direcional devolve o controle. Se travar, conte o que você tocou por último." },
+      { "id": "ip-fala", "faca": "No iPhone, com o Marcos falando, saia para outro aplicativo com um dedo na tela, volte e continue a conversa.", "espera": "As falas passam a cada toque, mesmo com um polegar parado na tela." },
+      { "id": "ip-pinca", "faca": "No iPhone, faça o gesto de ampliar, com dois dedos, na faixa escura ao lado do jogo.", "espera": "A página não amplia e os botões continuam no lugar." },
       { "id": "som-marcos", "faca": "Com o som ligado, ouça o Marcos até a sétima fala. Depois desça até a praça e volte ao Teatro.", "espera": "Em \"Tá ouvindo? Vem da praça!\" o show sobe e o violino abaixa. Na volta, o violino está de novo na frente." },
       { "id": "foto-convite", "faca": "Depois do show, siga a dica até a mesa do Manauara House e fale com um dos amigos.", "espera": "Vem o convite, a tela escurece e todos aparecem na praça." },
       { "id": "foto-pedido", "faca": "Peça a foto a alguém parado por perto e vá para a luz no meio dos amigos.", "espera": "Dá para entender o que fazer. A pessoa vai até o lugar e a câmera dispara." },

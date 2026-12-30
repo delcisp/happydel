@@ -79,6 +79,32 @@ As marcas do roteiro ficam só no navegador de quem testa, separadas por rodada.
 
 ## Rodadas
 
+### Rodada 9, 30/12/2026
+Versão: `main` efcca3d com os PRs 30 (d638d20), 31 (8d1709c), 33 (1884ac0) e 34 (ce0d92e). Antes dela, a pedido da Delciane, dez agentes jogaram a rodada 8 como usuários, tentando quebrar o jogo. O PR 34 corrige os dois primeiros achados deles.
+
+**Parecer do Project Lead: aprovada para a Delciane testar.** Falta resolver o carregamento em internet ruim antes de publicar o jogo.
+- Os dez papéis: apressada, distraída, criança, do contra, cantos do mapa, teclado atrapalhado, internet ruim, aparelhos diferentes, toques perdidos e jogos dentro do jogo.
+- Não quebrou: missões em outra ordem, três partidas seguidas, 40 minutos simulados com a Del parada (sem acúmulo de memória), telas de 568x320 a 4K e de 90 a 240 Hz, dança a 8 quadros por segundo.
+- Testes automáticos na rodada 9: 397 de 397 unitários e os 42 de toque, som, final e conversa. O resto do navegador não foi repetido por nós.
+- Firefox e motor do Safari: partida inteira pelo teclado, sem erro. O som no Firefox não foi conferido.
+- Os cenários de dois dedos da rodada 8 foram refeitos, porque o roteiro soltava o dedo errado. A conclusão é a mesma, com um achado leve a mais.
+
+| Achado | Onde | Gravidade | Situação |
+| --- | --- | --- | --- |
+| Com o fim de um toque perdido, ou um polegar parado na tela, a conversa, o convite e o "Jogar" param de aceitar toques | `main` | Grave | Corrigido no PR 34 e testado de novo |
+| Pinça na faixa escura amplia a página e esconde os botões | `main` | Média | Corrigido no PR 34 e testado de novo |
+| Arquivo que não responde, ou código do jogo que falha, deixa a tela azul sem aviso; não há "Carregando" nem "Tentar de novo" | `main` | Grave em rede ruim | Aberto |
+| Se o navegador perde o WebGL, a tela fica azul e o jogo segue por trás | `main` | Média | Aberto |
+| iPad em tela dividida fica preso em "Vire o celular" | `main` | Média | Aberto |
+| Um segundo dedo no direcional, ao sair, para a Del | PR 33 | Leve | Aberto |
+| Botão direito do mouse escolhe a resposta da Momo; as respostas são baixas para o dedo em tela pequena | `main` | Leve | Aberto |
+| "P" em rajada às vezes faz o clarão e não salva o postal; com a foto aberta, o postal não responde | `main` e PR 30 | Leve | Aberto |
+| Dois "E" no telescópio por toque; "Oi!" dos amigos sai pelo alto da tela | `main` | Leve | Aberto |
+
+Impressões, para a Delciane decidir: o público pergunta "O Marcos te contou do Teatro?" a quem ainda não falou com ele; fechar o telescópio depressa não conta a missão e nada avisa; errar cem luzes na dança não traz ajuda; recarregar a página perde o progresso.
+
+Tudo com aparelhos imitados no Chromium. O iPhone de verdade é a Delciane que testa.
+
 ### Rodada 8, 29/12/2026
 Versão: `main` efcca3d com os PRs 30 (d638d20), 31 (8d1709c) e 33 (1884ac0). O PR 33 corrige o BUG-35: na rodada 7, jogando no iPhone, a Delciane viu a Del parar de andar depois da conversa com o Marcos. Rodada curta, feita pelo Project Lead.
 
