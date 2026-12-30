@@ -266,3 +266,10 @@ Nenhum bug impede o uso. BUG-01, BUG-03 e BUG-04 foram corrigidos e têm teste a
 - O painel "Controles" mostra só as teclas do teclado, também no celular.
 - No WebKitGTK, motor parecido com o do Safari, os pixels saem borrados: ele ignora `image-rendering: pixelated` em canvas WebGL. Falta ver em um Mac e em um iPhone de verdade.
 - Quem aperta Enter no instante em que o título aparece pode não ouvir o carro chegando: o som ainda está carregando.
+
+## BUG-35: no iPhone, a Del parou de andar e os outros botões funcionavam (correção à espera do iPhone)
+- **Gravidade:** alta. Só recarregar a página devolvia o controle.
+- **Relato:** Delciane, em 29/12/2026, logo depois da conversa com o Marcos. Na captura, a Del está encostada na mureta da escadaria e o botão ▼ está aceso.
+- **Causa provável:** o celular tirou o dedo sem avisar o jogo. O direcional só aceitava um dedo novo depois do aviso, então ficava preso para baixo. No iPhone ainda não se viu o aviso faltar; sem ele, o Chromium com toque simulado repete o mesmo quadro. A colisão da mureta foi conferida no mesmo ponto e deixa sair.
+- **Correção:** um toque novo no direcional sempre vale, e qualquer toque na tela confere se o dedo antigo ainda está lá. Perder o foco ou trocar de aba também solta.
+- **Teste:** `tests/e2e/touch.spec.ts`, com o fim do toque engolido.

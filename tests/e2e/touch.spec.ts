@@ -210,3 +210,69 @@ test('depois de perder o foco, um toque devolve o som', async ({ page }) => {
   await page.touchscreen.tap(600, 100);
   await expect.poll(state).toBe('running');
 });
+
+for (const [name, order] of [
+  ['um toque novo no direcional', 'direcional'],
+  ['um toque em outro botão', 'botao'],
+] as const) {
+  test(`se o celular não avisa que o dedo saiu, ${name} solta a Del`, async ({ page }) => {
+    // Uma captura de tela ou um gesto do sistema pode engolir o fim do toque.
+    await page.addInitScript(() => {
+      for (const type of ['pointerup', 'pointercancel', 'lostpointercapture', 'touchend', 'touchcancel']) {
+        window.addEventListener(
+          type,
+          (event) => {
+            if (document.documentElement.dataset['engole'] === 'sim') {
+              event.stopImmediatePropagation();
+            }
+          },
+          true,
+        );
+      }
+    });
+    await serveTestMap(page);
+    await openByTouch(page);
+    const box = await pad(page).boundingBox();
+    if (!box) {
+      throw new Error('sem direcional');
+    }
+    const middle = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+    const finger = await createFinger(page);
+    const swallow = (value: 'sim' | 'nao') =>
+      page.evaluate((next) => {
+        document.documentElement.dataset['engole'] = next;
+      }, value);
+
+    await finger('touchStart', { x: middle.x, y: middle.y + box.height / 3 });
+    await expect.poll(async () => (await readFrame(page)).player.isWalking).toBe(true);
+    await swallow('sim');
+    await finger('touchEnd');
+    await swallow('nao');
+    expect((await readFrame(page)).player.isWalking, 'o jogo não soube que o dedo saiu').toBe(true);
+
+    if (order === 'botao') {
+      await page.getByRole('button', { name: 'Ligar ou desligar o som' }).tap();
+      await expect.poll(async () => (await readFrame(page)).player.isWalking).toBe(false);
+      return;
+    }
+    const { x } = (await readFrame(page)).player;
+    await finger('touchStart', { x: middle.x - box.width / 3, y: middle.y });
+    await expect.poll(async () => (await readFrame(page)).player.x).toBeLessThan(x - 20);
+    await finger('touchEnd');
+    await expect.poll(async () => (await readFrame(page)).player.isWalking).toBe(false);
+  });
+}
+
+test('se o jogo perde o foco com o dedo no direcional, a Del para e o botão apaga', async ({ page }) => {
+  await serveTestMap(page);
+  await openByTouch(page);
+  const box = await pad(page).boundingBox();
+  if (!box) {
+    throw new Error('sem direcional');
+  }
+  const finger = await createFinger(page);
+  await finger('touchStart', { x: box.x + box.width / 2, y: box.y + box.height * 0.85 });
+  await expect(pad(page)).toHaveAttribute('data-lado', 'down');
+  await page.evaluate(() => window.dispatchEvent(new Event('blur')));
+  await expect(pad(page)).toHaveAttribute('data-lado', '');
+});

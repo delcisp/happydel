@@ -48,6 +48,7 @@ A `UIScene` tem câmera própria (`useScreenCamera`): a interface é sempre dese
 Pedido da Delciane em 27/12/2026. Joga-se com o celular deitado; em pé, aparece "Vire o celular de lado para jogar."
 - Os botões aparecem em aparelho de toque, ou depois do primeiro toque na tela, e somem com o teclado ou o mouse. O desenho fica no CSS de `index.html`.
 - O dedo pode deslizar de um lado para outro do direcional sem soltar.
+- Se o celular tirar o dedo sem avisar, o próximo toque em qualquer lugar solta o direcional (BUG-35).
 - Na conversa os botões somem: um toque na caixa encerra, e um toque na escolha responde.
 - Com o telescópio aberto ficam só E, postal e som.
 - Na dança fica só o E, no alto, e cada metade da tela vale por um lado (ver `show.md`).
