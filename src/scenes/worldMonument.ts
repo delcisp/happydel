@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { BOAT_SHEET, DEL_SHEET, type SpriteSheetAsset } from '../config/assets';
-import { BOAT_DISTANCE, BOAT_OFFSETS } from '../config/monument';
+import { BOAT_DISTANCE, BOAT_OFFSETS, HIDDEN_SPOT, SPOT_WIDTH } from '../config/monument';
 import { hexToNumber, PALETTE } from '../config/palette';
 import {
   BOAT_POINTS,
@@ -23,7 +23,7 @@ import {
 } from '../systems/talk';
 
 /** Luz no chão que chama para cada barco. */
-const SPOT = { width: 34, height: 12, alpha: 0.4, pulse: 0.15, periodMs: 1600 } as const;
+const SPOT = { height: 12, alpha: 0.4, pulse: 0.15, periodMs: 1600 } as const;
 const SPOT_DEPTH = 1;
 /** Luz de um barco aceso, de fora para dentro. */
 const GLOW = [
@@ -73,8 +73,9 @@ export class WorldMonument {
     this.places = BOATS.map((boat) => {
       const name = BOAT_POINTS[boat];
       const { x, y } = findPoint(points, name);
+      const width = name === HIDDEN_SPOT.point ? HIDDEN_SPOT.width : SPOT_WIDTH;
       const spot = scene.add
-        .ellipse(x, y - 1, SPOT.width, SPOT.height, color)
+        .ellipse(x, y - 1, width, SPOT.height, color)
         .setDepth(SPOT_DEPTH)
         .setVisible(false);
       const offset = BOAT_OFFSETS[name] ?? { x: 0, y: 0 };
