@@ -35,6 +35,8 @@ export interface PlacedSound extends SoundFile {
   readonly hushed?: SoundArea & Pick<SoundLevel, 'volume'>;
   /** O mesmo que `background`, só enquanto alguém chama a atenção para o show. */
   readonly featured?: SoundArea & SoundLevel;
+  /** Quantas vezes mais alto com a praça cheia, até a Del falar com o público. */
+  readonly crowded?: number;
   /** O mesmo que `hushed`, só enquanto alguém chama a atenção para o show. */
   readonly yielding?: SoundArea & Pick<SoundLevel, 'volume'>;
 }
@@ -52,6 +54,8 @@ export interface Listener extends Point {
   readonly place: ListeningPlace;
   /** Alguém acabou de mandar ouvir o show. */
   readonly isShowCalled?: boolean;
+  /** A praça acabou de encher. */
+  readonly isCrowded?: boolean;
 }
 
 /** O que chega a quem ouve. */
@@ -94,6 +98,9 @@ function placedLevel(sound: PlacedSound, source: Point | null, listener: Listene
   }
   if (listener.isShowCalled && yielding) {
     volume *= 1 - (1 - yielding.volume) * areaShare(yielding, listener);
+  }
+  if (listener.isCrowded) {
+    volume *= sound.crowded ?? 1;
   }
   return { volume, cutoff };
 }

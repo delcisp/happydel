@@ -12,5 +12,8 @@ export const GREET_EXIT_MARGIN = 48;
 
 export const GREET_MS = 2000;
 
+/** Uma fala que chega sozinha ignora o aperto que vinha de antes. */
+export const LINE_GUARD_MS = 450;
+
 /** Atraso da respiração de cada NPC em relação ao anterior, para não respirarem juntos. */
 export const NPC_IDLE_OFFSET_MS = 350;

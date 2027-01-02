@@ -122,16 +122,16 @@ test('missão do Teatro: telescópio, depois o Marcos até o fim', async ({ page
   await expect.poll(talkPage).toBeNull();
   expect((await mission())?.completed).toBeNull();
 
-  for (let spoken = 0; spoken < 7; spoken++) {
+  for (let spoken = 0; spoken < 8; spoken++) {
     await page.keyboard.press('e');
     await expect.poll(talkPage).toBe(spoken);
   }
   await page.keyboard.press('e');
   await expect.poll(mission).toEqual({
-    hint: 'Siga a música até o show',
+    hint: 'Chame o povo para o show (0/0)',
     completed: 'O Teatro Amazonas',
   });
-  await expect.poll(mission).toEqual({ hint: 'Siga a música até o show', completed: null });
+  await expect.poll(mission).toEqual({ hint: 'Chame o povo para o show (0/0)', completed: null });
 });
 
 test('P salva o postal no mapa e na vista, sem repetir', async ({ page }) => {
@@ -219,7 +219,7 @@ for (const [name, x, isNear] of [
   test(`o dono da barraca chama ${name}, some e não para a Del`, async ({ page }) => {
     await serveTestMap(page, [], undefined, {}, [], { dono_kikao: { x, y: start.y - 20 } });
     await openWorld(page);
-    const call = (): Promise<unknown> => page.evaluate(() => window.__HAPPYDEL__?.call);
+    const call = (): Promise<unknown> => page.evaluate(() => window.__HAPPYDEL__?.vendorCall);
     await expect.poll(call, { timeout: 15000 }).toEqual({ line: 'Tá com fome? Vai de kikão!', isNear });
     const before = (await readFrame(page)).player.x;
     await page.keyboard.press('ArrowLeft', { delay: 300 });

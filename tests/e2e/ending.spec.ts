@@ -1,15 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { STREET_X } from '../../src/config/ending';
-import { DANCE_ROUNDS } from '../../src/data/dance';
+import { BOAT_POINTS, BOATS } from '../../src/data/monument';
 import { feetBodyAt, type Rect } from '../../src/systems/collision';
 import type { DebugCutscene } from '../../src/types/debug';
 import {
   activeScenes,
-  byKey,
-  dance,
   finishPhoto,
-  finishRound,
+  lightBoat,
+  monument,
   openWorld,
   readFrame,
   walkUntil,
@@ -41,9 +40,8 @@ function findPoint({ layers }: LargoMap, wanted: string): MapObject {
 /** O Largo de verdade, com os lugares das missões ao lado de onde a Del começa. */
 async function serveNearMissions(page: Page): Promise<void> {
   const near: Readonly<Record<string, { x: number; y: number }>> = {
-    telescopio: { x: START.x + 30, y: START.y },
-    npc_marcos: { x: START.x, y: START.y + 60 },
-    publico: { x: START.x - 60, y: START.y },
+    // Os quatro no mesmo ponto: valem um por vez, na ordem da lista.
+    ...Object.fromEntries(Object.values(BOAT_POINTS).map((name) => [name, { x: START.x - 60, y: START.y }])),
     npc_isabele: { x: START.x - 126, y: START.y },
     foto: PHOTO,
     foto_camera: { x: PHOTO.x, y: PHOTO.y + 64 },
@@ -73,31 +71,14 @@ async function serveNearMissions(page: Page): Promise<void> {
 
 const mission = (page: Page) => page.evaluate(() => window.__HAPPYDEL__?.mission);
 
+/** Do monumento em diante; o Teatro e a cúpula têm os testes deles. */
 async function finishMissions(page: Page): Promise<void> {
-  await expect.poll(() => mission(page)).toMatchObject({ hint: 'Olhe o Teatro pelo telescópio' });
-  await page.keyboard.press('e');
-  await expect.poll(() => page.evaluate(() => window.__HAPPYDEL__?.telescope?.progress)).toBe(1);
-  await page.keyboard.press('e');
-  await expect.poll(() => page.evaluate(() => window.__HAPPYDEL__?.telescope?.progress)).toBe(0);
-  await walkUntil(page, 'ArrowDown', async () => (await readFrame(page)).player.y > START.y + 25);
-  for (let spoken = 0; spoken < 7; spoken++) {
-    await page.keyboard.press('e');
-    await expect
-      .poll(() => page.evaluate(() => window.__HAPPYDEL__?.talk?.conversation?.page))
-      .toBe(spoken);
+  await expect.poll(() => mission(page)).toMatchObject({ hint: 'Dê a volta no monumento' });
+  await walkUntil(page, 'ArrowLeft', async () => (await monument(page))?.isPrompted ?? false);
+  for (const boat of BOATS) {
+    await lightBoat(page, boat);
   }
-  await page.keyboard.press('e');
-  await expect.poll(() => mission(page)).toMatchObject({ completed: 'O Teatro Amazonas' });
-  await walkUntil(page, 'ArrowUp', async () => (await readFrame(page)).player.y <= START.y);
-  await walkUntil(page, 'ArrowLeft', async () => (await dance(page))?.isPrompted ?? false);
-  await page.keyboard.press('e');
-  for (const round of DANCE_ROUNDS.keys()) {
-    await expect.poll(() => dance(page)).toMatchObject({ round, hits: 0 });
-    await finishRound(page, byKey(page));
-    await page.waitForTimeout(500);
-    await page.keyboard.press('e');
-  }
-  await expect.poll(() => mission(page)).toMatchObject({ completed: 'O show no Largo' });
+  await expect.poll(() => mission(page)).toMatchObject({ completed: 'O monumento' });
   await walkUntil(page, 'ArrowLeft', () =>
     page.evaluate(() => window.__HAPPYDEL__?.talk?.prompted === 'isabele'),
   );
@@ -143,7 +124,7 @@ test('no fim ela entra no carro e vai embora, e dá para jogar de novo', async (
   const problems: string[] = [];
   page.on('pageerror', (error) => problems.push(error.message));
   await serveNearMissions(page);
-  await openWorld(page);
+  await openWorld(page, 'debug=monumento');
 
   for (const round of [1, 2]) {
     await test.step(`volta ${round}`, async () => {

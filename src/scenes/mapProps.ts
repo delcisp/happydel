@@ -4,8 +4,8 @@ import { PROP_FADE_MS, PROP_HIDING_ALPHA } from '../config/props';
 import type { Rect } from '../systems/collision';
 import { readBase } from '../systems/mapObjects';
 
-/** Começo do nome dos desenhos de árvore na folha de objetos. */
-const TREE_PREFIX = 'arvore';
+/** Começo do nome dos desenhos que escondem a Del inteira. */
+const HIDING_PREFIXES = ['arvore', 'monumento'];
 
 export type MapProp = Phaser.GameObjects.Image;
 
@@ -26,13 +26,13 @@ export function addMapProps(
 }
 
 /**
- * Deixa ver a Del através da copa das árvores grandes, que a escondem inteira (BUG-12). Os outros
+ * Deixa ver a Del através da copa das árvores grandes e do monumento, que a escondem inteira (BUG-12). Os outros
  * objetos têm muito vazio em volta do desenho e quase nunca a cobrem: ficam como são.
  */
-export function revealBehindTrees(props: readonly MapProp[], figure: Rect, elapsedMs: number): void {
+export function revealBehindProps(props: readonly MapProp[], figure: Rect, elapsedMs: number): void {
   const step = elapsedMs / PROP_FADE_MS;
   for (const prop of props) {
-    if (!prop.frame.name.startsWith(TREE_PREFIX)) {
+    if (!HIDING_PREFIXES.some((prefix) => prop.frame.name.startsWith(prefix))) {
       continue;
     }
     const isHiding = prop.depth > figure.y + figure.height && contains(prop, figure);

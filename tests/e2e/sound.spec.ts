@@ -321,8 +321,11 @@ test('na última fala do Marcos o show passa o violino, até a Del sair de perto
   await page.keyboard.down('ArrowUp');
   await page.waitForTimeout(100);
   await page.keyboard.up('ArrowUp');
-  for (let spoken = 0; spoken < 7; spoken++) {
-    expect(await volumeOf(page, show), `antes da fala ${spoken + 1}`).toBeLessThan(0.1);
+  for (let spoken = 0; spoken < 8; spoken++) {
+    // O show sobe da sétima fala em diante.
+    if (spoken < 7) {
+      expect(await volumeOf(page, show), `antes da fala ${spoken + 1}`).toBeLessThan(0.1);
+    }
     await page.keyboard.press('e');
     await expect
       .poll(() => page.evaluate(() => window.__HAPPYDEL__?.talk?.conversation?.page))

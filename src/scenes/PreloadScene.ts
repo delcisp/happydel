@@ -3,6 +3,8 @@ import {
   CABIN_LAMPS,
   CABIN_OUTSIDE,
   CAR_BEAM,
+  DOME_GLOW,
+  DOME_VIEW_GLOW,
   FRIENDS_PHOTO,
   LARGO_BACKGROUND,
   LARGO_LIGHT,
@@ -37,6 +39,8 @@ const IMAGES = [
   THEATRE_VIEW,
   THEATRE_VIEW_GLOW,
   FRIENDS_PHOTO,
+  DOME_GLOW,
+  DOME_VIEW_GLOW,
 ] as const;
 
 export class PreloadScene extends Phaser.Scene {
