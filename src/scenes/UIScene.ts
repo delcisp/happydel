@@ -1,8 +1,10 @@
 import Phaser from 'phaser';
 import { SCENE_KEYS } from '../config/sceneKeys';
+import { createBoatPhoto } from '../ui/boatPhoto';
 import { createCallOverlay } from '../ui/callOverlay';
 import { createKeysHint } from '../ui/keysHint';
 import { createMissionHint } from '../ui/missionHint';
+import { createPauseButton } from '../ui/pauseButton';
 import { createPhotoView } from '../ui/photoView';
 import { createPostcardKey } from '../ui/postcard';
 import { createTalkOverlay } from '../ui/talkOverlay';
@@ -23,6 +25,8 @@ export class UIScene extends Phaser.Scene {
     createCallOverlay(this);
     createTalkOverlay(this);
     createTelescopeView(this);
+    createBoatPhoto(this);
+    createPauseButton(this);
     createPhotoView(this);
     createPostcardKey(this);
     createTouchControls(this);

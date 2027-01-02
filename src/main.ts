@@ -8,6 +8,7 @@ import { EndingScene } from './scenes/EndingScene';
 import { freeLostTouches, TOUCH_POINTERS } from './scenes/freeLostTouches';
 import { OpeningScene } from './scenes/OpeningScene';
 import { OpeningUIScene } from './scenes/OpeningUIScene';
+import { PauseScene } from './scenes/PauseScene';
 import { PreloadScene } from './scenes/PreloadScene';
 import { SoundScene } from './scenes/SoundScene';
 import { TitleScene } from './scenes/TitleScene';
@@ -35,6 +36,7 @@ const game = new Phaser.Game({
     OpeningUIScene,
     WorldScene,
     UIScene,
+    PauseScene,
     SoundScene,
   ],
 });

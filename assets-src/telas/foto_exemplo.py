@@ -12,9 +12,11 @@ PUBLIC = Path("public/assets")
 SAIDA = PUBLIC / "ui/foto-amigos.png"
 QUADRO = (32, 56)
 PES = (16, 55)
-LARGURA, ALTURA = 144, 96  # em pixels do mapa; a imagem sai no dobro
-ESCALA = 2
-AMIGOS = (-48, -24, 24, 48)  # como FRIEND_OFFSETS, em src/config/photo.ts
+LARGURA, ALTURA = 128, 96  # em pixels do mapa; a imagem sai 4 vezes maior
+ESCALA = 4
+# Como FRIEND_SPOTS e SEAT_ABOVE, em src/config/photo.ts: (folha, linha, x, y), de trás para a frente
+GENTE = [("npcs/npcs", 2, -11, -28), ("npcs/npcs", 3, 11, -28),
+         ("sentados/sentados", 1, -21, -8), ("sentados/sentados", 2, 21, -8), ("sentados/sentados", 0, 0, -8)]
 LUZ = (255, 236, 214)
 
 mapa = json.loads((PUBLIC / "maps/largo.tmj").read_text())
@@ -37,25 +39,35 @@ def cola(desenho, x, y):
     cena.alpha_composite(camada)
 
 
-def pessoa(arquivo, linha, x):
+def pessoa(arquivo, linha, x, y):
     folha_dela = Image.open(PUBLIC / arquivo).convert("RGBA")
     largura, altura = QUADRO
     quadro = folha_dela.crop((0, linha * altura, largura, (linha + 1) * altura))
     luz = Image.merge("RGBA", [
         canal.point(lambda valor, luz=luz: valor * luz // 255)
         for canal, luz in zip(quadro.split(), (*LUZ, 255))])
-    cola(luz, x - PES[0], pe - PES[1])
+    cola(luz, x - PES[0], y - PES[1])
 
 
-for objeto in camadas["objetos"]:
-    recorte = recortes.get(objeto["name"])
-    if recorte and objeto["y"] < pe:
-        area = recorte["frame"]
-        cola(folha.crop((area["x"], area["y"], area["x"] + area["w"], area["y"] + area["h"])),
-             objeto["x"], objeto["y"])
-for linha, distancia in enumerate(AMIGOS):
-    pessoa("sprites/npcs/npcs-sheet.png", linha, centro + distancia)
-pessoa("sprites/del/del-sheet.png", 0, centro)
+pes_do_banco = pe - 10
+
+
+def objetos(na_frente):
+    for objeto in camadas["objetos"]:
+        recorte = recortes.get(objeto["name"])
+        base = objeto["y"] + objeto["height"]
+        if recorte and (base > pes_do_banco - 4) == na_frente and base <= pe:
+            area = recorte["frame"]
+            cola(folha.crop((area["x"], area["y"], area["x"] + area["w"], area["y"] + area["h"])),
+                 objeto["x"], objeto["y"])
+
+
+objetos(False)
+for nome, linha, x, y in GENTE[:2]:
+    pessoa(f"sprites/{nome}-sheet.png", linha, centro + x, pe + y)
+objetos(True)
+for nome, linha, x, y in GENTE[2:]:
+    pessoa(f"sprites/{nome}-sheet.png", linha, centro + x, pe + y)
 
 cena.convert("RGB").resize((LARGURA * ESCALA, ALTURA * ESCALA), Image.NEAREST).save(SAIDA, optimize=True)
 print(SAIDA, SAIDA.stat().st_size)

@@ -162,7 +162,7 @@ POSTES_EXTRAS = [
     (-14, 67), (9, 67), (-14, 84), (9, 84),  # praça das ondas, em volta do monumento
     (-72, 86, "curvo"), (-52, 34), (-50, 72),  # mesa dos amigos e Rua José Clemente
     (45, 0, "branco"), (45, 26, "branco"), (45, 86, "branco"),  # Rua 10 de Julho
-    (-26, 105), (14, 105),  # Rua Costa Azevedo
+    (-27, 105), (14, 105),  # Rua Costa Azevedo
     (-22, 13), (27, 13), (-22, 34), (27, 34),  # terraço do Teatro
 ]
 # Ajustes de 1 m para não sobrar vão estreito: bancos (-38, 104) e (-56, 98), lixeiras
@@ -180,7 +180,10 @@ BANCOS_OSM = [
     (15, 103, "cima"),
 ]
 LIXEIRAS_OSM = [(-12, 57), (-9, 57), (-2, 57), (2, 57), (22, 64), (24, 82), (-1, 103),
-                (-24, 103), (-50, 103), (-36, 97), (-34, 90)]
+                (-50, 103), (-36, 97), (-34, 90)]
+
+# Onde a Del e os amigos tiram a foto: no lugar de uma lixeira, pedido da Delciane em 02/01/2027. É o bloco do meio.
+BANCO_DA_FOTO = (-24, 103)
 
 # Plantas baixas entre troncos a menos de 2 m um do outro: sem elas sobraria um vão
 # por onde a Del mal passa. Estimadas (há canteiros nas fotos, não nestes pontos).
@@ -281,8 +284,8 @@ PONTOS = {
     "telescopio": (1.5, 60.75), "violinista": (18, 45.5),
     # Um ponto por lado do monumento, onde a Del olha cada barco
     "barco_sul": (-2.5, 82), "barco_norte": (-2.5, 70.625), "barco_oeste": (-8, 76.5), "barco_leste": (3, 76.5),
-    # A foto com os amigos: o lugar da Del, no meio deles, e o de quem fotografa
-    "foto": (-2.5, 83.75), "foto_camera": (-2.5, 87.75),
+    # A foto com os amigos: na frente do banco, onde a Del se senta, e quem fotografa
+    "foto": (-23.5, 104.625), "foto_camera": (-23.5, 107.5),
 }
 # Figurantes: (gx, gy, pessoa, pose, dança, até gx, até gy, foto). Pessoa é a linha da folha, de 0 a 19.
 # Lugares escolhidos para dar vida às cenas, sem fonte: não são pessoas reais.
@@ -312,7 +315,7 @@ FIGURANTES = [
     (15.75, 46.25, 8, "direita", False, None), (16.5, 48.25, 13, "costas", False, None),
     (20.75, 47.5, 14, "esquerda", False, None),
     # andando
-    (-24, 108, 0, "direita", False, 16), (-24, 48, 1, "direita", False, 11),
+    (-24, 108.5, 0, "direita", False, 16), (-24, 48, 1, "direita", False, 11),
     (-22, 95.5, 2, "direita", False, 12), (-54, 20, 3, "direita", False, -44),
     # Mais gente na rua e no Largo, a pedido da Delciane em 24/12/2026.
     # Duplas tirando foto uma da outra: monumento, Teatro, escadaria, praça e Paróquia

@@ -44,7 +44,7 @@ async function serveNearMissions(page: Page): Promise<void> {
     ...Object.fromEntries(Object.values(BOAT_POINTS).map((name) => [name, { x: START.x - 60, y: START.y }])),
     npc_isabele: { x: START.x - 126, y: START.y },
     foto: PHOTO,
-    foto_camera: { x: PHOTO.x, y: PHOTO.y + 64 },
+    foto_camera: { x: PHOTO.x, y: PHOTO.y + 30 },
   };
   const map = readMap();
   const points = map.layers.find(({ name }) => name === 'pontos');
@@ -56,7 +56,7 @@ async function serveNearMissions(page: Page): Promise<void> {
   const extras = map.layers.find(({ name }) => name === 'figurantes');
   if (extras) {
     extras.objects = extras.objects.map((extra) =>
-      Math.abs(extra.x - 1276) < 20 && extra.y === 1928
+      Math.abs(extra.x - 964) < 20 && extra.y === 2284
         ? { ...extra, x: extra.x - real.x + PHOTO.x, y: extra.y - real.y + PHOTO.y }
         : extra,
     );

@@ -34,6 +34,15 @@
         image-rendering: pixelated;
       }
 
+      /* Fotos de verdade: criadas em src/ui/pagePicture.ts. */
+      .foto {
+        position: fixed;
+        object-fit: cover;
+        pointer-events: none;
+      }
+      .foto[hidden] {
+        display: none;
+      }
       /* Botões para tela de toque: criados em src/ui/touchControls.ts. */
       #toque {
         --tecla: clamp(40px, 13vh, 56px);

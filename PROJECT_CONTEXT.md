@@ -56,7 +56,7 @@ As ideias 10 (virou o telescópio), 11 e 12 entraram na Etapa 7, a pedido dela e
 Também para o próximo ciclo: escolhas da Del nas conversas com os outros personagens.
 
 ## Sprint das quatro missões
-Pedida pela Delciane em 29/12/2026. Um PR por etapa, e o merge aprova a etapa: 1 base e missão do Teatro (aprovada em 29/12/2026) · 2 final com o carro (aprovada em 29/12/2026) · 3 show (aprovada em 29/12/2026 e cancelada por ela em 02/01/2027; o show continua tocando) · 4 foto com os amigos (aprovada em 02/01/2027; imagem de exemplo até ela mandar a real) · 5 monumento (falas aprovadas em 02/01/2027) · missão 2, entre o Teatro e o monumento: "A cúpula acendeu", falas aprovadas em 02/01/2027 · 6 bois (inspirados, sem os nomes reais; a confirmar se continuam) · 7 revisão jurídica e teste geral. Detalhes em `GAME_DESIGN.md`, seção Missões.
+Pedida pela Delciane em 29/12/2026. Um PR por etapa, e o merge aprova a etapa: 1 base e missão do Teatro (aprovada em 29/12/2026) · 2 final com o carro (aprovada em 29/12/2026) · 3 show (aprovada em 29/12/2026 e cancelada por ela em 02/01/2027; o show continua tocando) · 4 foto com os amigos (aprovada em 02/01/2027; a foto real chegou em 02/01/2027 e está fora do repositório, à espera de onde guardá-la) · 5 monumento (falas aprovadas em 02/01/2027) · missão 2, entre o Teatro e o monumento: "A cúpula acendeu", falas aprovadas em 02/01/2027 · 6 bois (inspirados, sem os nomes reais; a confirmar se continuam) · 7 revisão jurídica e teste geral. Detalhes em `GAME_DESIGN.md`, seção Missões.
 
 ## Etapas
 1 Planejamento · 2 Configuração · 3 Personagem · 4 Mapa · 5 NPCs e interações · 6 Cinemática · 7 Ambientação · 8 Qualidade · 9 Publicação

@@ -80,9 +80,9 @@ test('Esc no convite e no pedido não avança, e dá para falar de novo', async 
   await page.keyboard.press('e');
   await expect.poll(() => talkingTo(page)).toBe('foto');
   await page.keyboard.press('e');
-  await expect.poll(() => photo(page)).toMatchObject({ isBusy: false, friends: [{ y: 1820 }, {}, {}, {}] });
+  await expect.poll(() => photo(page)).toMatchObject({ isBusy: false, friends: [{ y: 2146 }, {}, {}, {}] });
   await expect.poll(() => hint(page)).toBe('Peça uma foto a alguém por perto');
-  await walkUntil(page, 'ArrowDown', async () => (await readFrame(page)).player.y >= 1905);
+  await walkUntil(page, 'ArrowDown', async () => (await readFrame(page)).player.y >= 2279);
   await walkUntil(page, 'ArrowLeft', async () => (await photo(page))?.isPrompted ?? false);
   await page.keyboard.press('e');
   await expect.poll(() => talkingTo(page)).toBe('foto');

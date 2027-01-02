@@ -48,6 +48,8 @@ Ainda sem foto própria ou medida:
 - Três casarões sem lote no OSM: (-88, 43), (51, 77) e (51, 92).
 - Três plantas baixas entre árvores muito juntas na borda da praça, para não sobrar vão estreito.
 
+Banco da foto: a pedido da Delciane em 02/01/2027, a lixeira de (-24, 103) deu lugar a um banco comprido de pedra, e o poste ao lado andou 1 m para a esquerda.
+
 Ajustes em dados do OSM: alguns bancos e lixeiras andaram de 1 a 5 m para não ficar vão estreito nem objeto escondido atrás de árvore, e uma árvore dupla em (-30, 100) saiu.
 
 ## Luz

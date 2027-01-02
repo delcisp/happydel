@@ -107,6 +107,12 @@ export class WorldMonument {
     return this.lines.conversation;
   }
 
+  /** O barco de que o monumento está falando. */
+  get boat(): Boat | null {
+    const { speaker } = this.lines;
+    return speaker === 'monumento' || speaker === 'del' ? null : speaker;
+  }
+
   /** Quadro do retrato de quem fala. */
   get portrait(): { readonly sheet: SpriteSheetAsset; readonly frame: number } | null {
     const { speaker } = this.lines;

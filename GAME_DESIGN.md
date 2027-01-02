@@ -62,7 +62,7 @@ Sprint pedida pela Delciane em 29/12/2026. A dica "Siga a música até o show" f
 4. **A foto com os amigos** (falas aprovadas pela Delciane em 29/12/2026; as dicas e o nome "Pessoa" na caixa são proposta). Dicas: "Encontre seus amigos no Manauara House", "Peça uma foto a alguém por perto", "Fique no meio dos amigos" e "Vá ver a foto".
    - Convite dos amigos: "Hoje é uma noite especial! Vamos tirar uma foto no Largo!" A tela escurece e eles aparecem na praça.
    - Del, a alguém que está por perto: "Oi! Tira uma foto da gente?" Resposta: "Claro! Fica ali com eles."
-   - A Del vai ao lugar marcado, a câmera dispara e revela na hora: "Prontinho! Vem ver como ficou." Ela pega a foto, que abre na tela. Por enquanto, uma imagem de exemplo, com a legenda "Foto de exemplo".
+   - A Del vai ao lugar marcado, a câmera dispara e revela na hora: "Prontinho! Vem ver como ficou." Ela pega a foto, que abre em uma janela com um texto de agradecimento ao lado (pedido da Delciane em 02/01/2027; o texto é provisório). O lugar é um banco de pedra, onde havia uma lixeira. O repositório guarda só uma imagem de exemplo.
 **Os bois**, fora da ordem de 02/01/2027, à espera de a Delciane dizer se continuam. Um preto e um branco, inspirados na festa, sem nome, estrela nem coração, e com o mesmo destaque. O desenho das camisas passa pela Delciane antes. Falas aprovadas em 29/12/2026:
    - Boi preto: "Boi não se explica, mana. Boi se sente!" · "Quando o meu boi entra, eu me arrepio todinha!" · "Eu já era dele na barriga da minha mãe!"
    - Boi branco: "Meu coração bate no ritmo desse boi!" · "Ele dança e eu choro mesmo. É amor demais!" · "Por ele eu fico sem voz, e feliz da vida!"

@@ -35,6 +35,7 @@ test('a volta inteira acende os quatro barcos e chama para os amigos', async ({ 
   const boatAt = (point: string): Boat =>
     (Object.keys(BOAT_POINTS) as Boat[]).find((boat) => BOAT_POINTS[boat] === point) ?? 'europa';
 
+  const picture = page.locator('img.foto:visible');
   await expect.poll(isPrompted).toBe(true);
   await lightBoat(page, boatAt('barco_sul'));
   expect(await isPrompted(), 'o barco aceso não pergunta de novo').toBe(false);
@@ -43,6 +44,11 @@ test('a volta inteira acende os quatro barcos e chama para os amigos', async ({ 
   await lightBoat(page, boatAt('barco_leste'));
   await walkUntil(page, 'ArrowUp', async () => (await player()).y <= 1612);
   await walkUntil(page, 'ArrowLeft', isPrompted);
+  await expect(picture).toHaveCount(0);
+  await page.keyboard.press('e');
+  await expect(picture, 'a pergunta mostra a foto do barco').toHaveCount(1);
+  await page.keyboard.press('Escape');
+  await expect(picture).toHaveCount(0);
   await lightBoat(page, boatAt('barco_norte'));
   await walkUntil(page, 'ArrowLeft', async () => (await player()).x <= 1280);
   await walkUntil(page, 'ArrowDown', isPrompted);

@@ -11,5 +11,6 @@ export const DEL_NAME = 'Del';
 /** Quem tira a foto não tem nome: é alguém que estava por perto. */
 export const PHOTOGRAPHER_NAME = 'Pessoa';
 
-/** Na margem da foto. `null` quando a foto de verdade entrar no lugar de `foto-amigos.png`. */
-export const PHOTO_CAPTION: string | null = 'Foto de exemplo';
+/** Ao lado da foto. Provisório: o agradecimento quem escreve é a Delciane. */
+export const PHOTO_THANKS =
+  'Aqui entra o texto de agradecimento.\n\nEste é só um exemplo, para ver o tamanho e o lugar das palavras ao lado da foto.';

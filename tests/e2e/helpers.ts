@@ -156,7 +156,7 @@ export async function finishPhoto(
   await expect.poll(() => photo(page)).toMatchObject({ isBusy: false });
   const { x: placeX, y: arrivalY } = await player();
 
-  await walk('ArrowDown', async () => (await player()).y >= arrivalY + 50);
+  await walk('ArrowDown', async () => (await player()).y >= arrivalY + 105);
   await walk('ArrowLeft', async () => (await photo(page))?.isPrompted ?? false);
   await interact();
   await pass();

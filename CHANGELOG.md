@@ -1,6 +1,11 @@
 # Changelog
 
 ## Sprint das missões (em andamento)
+- **Pedidos da Delciane de 02/01/2027 (aguardam aprovação):**
+  - A pergunta de cada barco mostra a foto real dele. Há foto da América e da África, tiradas por ela; Europa e Ásia seguem só com o desenho.
+  - A foto com os amigos agora é em um banco de pedra, no lugar de uma lixeira. A Del e dois amigos se sentam, e dois ficam em pé atrás.
+  - A foto abre em uma janela, com um texto ao lado. O texto é provisório.
+  - Botão de pausa no canto, ou Esc, com Retomar e Começar novamente.
 - **Missão "A cúpula acendeu" (aguarda aprovação):** a cúpula do Teatro acende na última fala do Marcos, e a Del chama quatro pessoas para o show. Com a quarta, a praça enche, a plateia se anima e a música sobe.
 - No fim do monumento, ele pergunta pelos amigos e chama para a foto (02/01/2027).
 - **Nova ordem das missões (02/01/2027):** Teatro, cúpula, monumento, amigos, foto e volta para casa. A missão do show saiu, com a dança e as falas do público; o show continua tocando.

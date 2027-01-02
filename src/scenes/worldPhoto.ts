@@ -6,12 +6,13 @@ import {
   ARRIVAL_BELOW,
   DEVELOP_MS,
   FLASH_MS,
-  FRIEND_OFFSETS,
+  FRIEND_SPOTS,
   HELPER_DISTANCE,
   PHOTO_OPEN_MS,
   PHOTO_REVEAL_MS,
   PLACE_CHANGE_MS,
   POSE_MS,
+  SEAT_ABOVE,
   SPOT_DISTANCE,
   SPOT_SPEED,
   SQUARE_RANGE,
@@ -182,6 +183,7 @@ export class WorldPhoto {
       this.momentMs += elapsedMs;
       if (this.momentMs >= DEVELOP_MS) {
         this.moment = null;
+        this.del.standAt(this.place);
         this.announce();
       }
     }
@@ -205,7 +207,13 @@ export class WorldPhoto {
       .fadeOut(PLACE_CHANGE_MS, ...FADE_COLOR)
       .once('camerafadeoutcomplete', () => {
         const { x, y } = this.place;
-        friends.forEach((friend, index) => friend.placeAt({ x: x + (FRIEND_OFFSETS[index] ?? 0), y }));
+        friends.forEach((friend, index) => {
+          const spot = FRIEND_SPOTS[index];
+          if (spot) {
+            friend.placeAt({ x: x + spot.x, y: y + spot.y });
+            friend.setSeated(spot.isSeated);
+          }
+        });
         this.del.placeAt({ x, y: y + ARRIVAL_BELOW });
         this.del.face('down');
         this.record('aceitou o convite');
@@ -235,8 +243,12 @@ export class WorldPhoto {
     );
   }
 
-  /** Ajeita a Del no lugar, espera quem fotografa chegar e conta até o clarão. */
+  /** Ajeita a Del no lugar e a senta no banco. */
   private pose(elapsedMs: number): void {
+    if (this.del.isSeated) {
+      this.waitForFlash(elapsedMs);
+      return;
+    }
     const from = this.settling ?? { x: this.del.x, y: this.del.y };
     const left = distance(from, this.place);
     if (left > 0) {
@@ -252,7 +264,11 @@ export class WorldPhoto {
       this.del.placeAt(this.settling);
       return;
     }
-    this.del.face('down');
+    this.del.sitAt({ x: this.place.x, y: this.place.y - SEAT_ABOVE });
+  }
+
+  /** Espera quem fotografa chegar e conta até o clarão. */
+  private waitForFlash(elapsedMs: number): void {
     if (this.helper?.isOnErrand !== false) {
       return;
     }

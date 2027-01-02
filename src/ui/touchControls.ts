@@ -83,9 +83,16 @@ export function createTouchControls(scene: Phaser.Scene): void {
       pad.release();
     }
   };
+  // No menu de pausa, só os botões dele.
+  const hide = (): void => {
+    root.hidden = true;
+    pad.release();
+  };
+  scene.events.on('pause', hide);
   scene.events.on('update', update);
   scene.events.once('shutdown', () => {
     scene.events.off('update', update);
+    scene.events.off('pause', hide);
     touchTypes.forEach((type) => window.removeEventListener(type, checkFinger, { capture: true }));
     window.removeEventListener('blur', pad.release);
     document.removeEventListener('visibilitychange', pad.release);

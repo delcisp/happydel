@@ -37,6 +37,8 @@ src/types/debug.ts      formato de window.__HAPPYDEL__
 src/scenes/             as cinco cenas, debugHook.ts, mapProps.ts, lightMap.ts, canvasSize.ts e screenCamera.ts
 src/scenes/spokenLines.ts  falas de missão, uma por vez (cúpula e monumento)
 src/scenes/worldCall.ts  a missão da cúpula (ver docs/sistemas/cupula.md)
+src/scenes/PauseScene.ts  menu de pausa (ver docs/sistemas/pausa.md)
+src/ui/pagePicture.ts   foto de verdade por cima do canvas
 src/scenes/worldTalk.ts  NPCs do mapa e a conversa aberta (ver docs/sistemas/conversas.md)
 src/scenes/stallOwners.ts  donos das barracas, na abertura e no jogo
 src/scenes/worldExtras.ts  figurantes do mapa (ver docs/sistemas/figurantes.md)

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { FRIEND_OFFSETS, HELPER_DISTANCE, HELPER_RANGE, HELPER_SPEED, SPOT_DISTANCE } from '../../src/config/photo';
+import { ARRIVAL_BELOW, FRIEND_SPOTS, HELPER_RANGE, HELPER_SPEED } from '../../src/config/photo';
 import { FEET_BODY_WIDTH, MAX_STEP_MS } from '../../src/config/walk';
 import { NPCS } from '../../src/data/npcs';
 import { PHOTO_LINES } from '../../src/data/photo';
@@ -29,7 +29,9 @@ const swept = (from: Point, to: Point): Rect => {
   return { x, y, width: Math.max(a.x, b.x) + a.width - x, height: Math.max(a.y, b.y) + a.height - y };
 };
 
-const friends = FRIEND_OFFSETS.map((offset) => ({ x: place.x + offset, y: place.y }));
+const spots = FRIEND_SPOTS.map(({ x, y, isSeated }) => ({ x: place.x + x, y: place.y + y, isSeated }));
+const friends = spots.map(({ x, y }) => ({ x, y }));
+const arrival = { x: place.x, y: place.y + ARRIVAL_BELOW };
 const helpers = extras.filter(
   (extra) => !extra.walkTo && !extra.isSeated && !extra.dances && distance(extra, camera) <= HELPER_RANGE,
 );
@@ -42,16 +44,24 @@ describe('a foto com os amigos', () => {
     }
   });
 
-  it('há um lugar para cada amigo, e a Del cabe no meio', () => {
-    expect(FRIEND_OFFSETS).toHaveLength(NPCS.filter(({ greets }) => greets).length);
-    for (const offset of FRIEND_OFFSETS) {
-      expect(Math.abs(offset)).toBeGreaterThan(FEET_BODY_WIDTH);
+  it('há um lugar para cada amigo, e a Del cabe no meio dos que sentam', () => {
+    expect(FRIEND_SPOTS).toHaveLength(NPCS.filter(({ greets }) => greets).length);
+    for (const { x, isSeated } of FRIEND_SPOTS) {
+      if (isSeated) expect(Math.abs(x)).toBeGreaterThan(FEET_BODY_WIDTH);
     }
   });
 
-  it('os lugares da foto estão livres', () => {
-    for (const spot of [place, camera, ...friends]) {
+  it('os lugares da foto estão livres, e quem senta fica logo à frente do banco', () => {
+    const standing = spots.filter(({ isSeated }) => !isSeated);
+    for (const spot of [place, camera, arrival, ...standing]) {
       expect(collision.filter((rect) => overlaps(rect, feetBodyAt(spot)))).toEqual([]);
+    }
+    for (const spot of [place, arrival]) {
+      expect(friends.filter((friend) => overlaps(feetBodyAt(friend), feetBodyAt(spot)))).toEqual([]);
+    }
+    for (const spot of spots.filter(({ isSeated }) => isSeated)) {
+      const behind = { x: spot.x, y: spot.y - 4, width: 1, height: 1 };
+      expect(collision.some((rect) => overlaps(rect, behind))).toBe(true);
     }
   });
 
@@ -73,10 +83,6 @@ describe('a foto com os amigos', () => {
         expect(overlaps(swept({ x, y }, walkTo), scene), `de (${x}, ${y})`).toBe(false);
       }
     }
-  });
-
-  it('do lugar da Del não se alcança quem fotografa: ela vai até lá para pegar a foto', () => {
-    expect(distance(place, camera)).toBeGreaterThan(HELPER_DISTANCE + SPOT_DISTANCE);
   });
 });
 

@@ -24,6 +24,9 @@ import { DEL_PORTRAIT, type WorldPhoto } from './worldPhoto';
 import type { WorldTelescope } from './worldTelescope';
 import type { Portrait } from '../ui/dialogueBox';
 
+/** A Del está livre e quem joga pediu a pausa. */
+export const PAUSE_EVENT = 'pausa';
+
 /** Os NPCs do Largo e a conversa com eles. A caixa e os balões são desenhados pela UIScene. */
 export class WorldTalk {
   readonly npcs: readonly Npc[];
@@ -54,7 +57,10 @@ export class WorldTalk {
       // Sem `repeat`: segurar a tecla que fechou não abre de novo.
       const action =
         event.repeat || event.ctrlKey || event.metaKey || event.altKey ? null : talkAction(event.key);
-      if (action) {
+      // Sem nada aberto para fechar, Esc pausa o jogo.
+      if (action === 'close' && !this.conversation && !this.telescope.isBusy && !this.photo.isBusy) {
+        scene.events.emit(PAUSE_EVENT);
+      } else if (action) {
         this.act(action);
       }
     });
