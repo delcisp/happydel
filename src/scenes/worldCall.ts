@@ -72,6 +72,10 @@ export class WorldCall {
     return this.guests.filter(({ isCalled }) => isCalled).length;
   }
 
+  private get isFull(): boolean {
+    return this.calledCount === this.guests.length;
+  }
+
   get guestCount(): number {
     return this.guests.length;
   }
@@ -100,8 +104,11 @@ export class WorldCall {
   act(action: TalkAction): boolean {
     if (this.lines.act(action)) {
       // Saiu no meio: a pessoa volta ao que fazia.
-      if (!this.conversation && this.near && !this.near.isCalled) {
-        this.near.extra.turnTo(null);
+      if (!this.conversation) {
+        this.nearCrowd?.turnTo(null);
+        if (this.near && !this.near.isCalled) {
+          this.near.extra.turnTo(null);
+        }
       }
       return true;
     }
@@ -172,8 +179,14 @@ export class WorldCall {
         sayAs(talk.leave, true, () => {
           guest.isCalled = true;
           guest.partner?.turnTo('frente');
-          extra.goAlong(guest.path, () => extra.turnTo('costas'));
-          if (this.calledCount === this.guests.length) {
+          extra.goAlong(guest.path, () => {
+            extra.turnTo('costas');
+            // Quem chega com a praça já cheia entra na festa.
+            if (this.isFull) {
+              extra.cheer();
+            }
+          });
+          if (this.isFull) {
             this.record('chamou o povo');
             this.onFull();
           }
@@ -187,10 +200,9 @@ export class WorldCall {
     const isOnLeft = speaker.x < this.del.x;
     this.del.face(isOnLeft ? 'left' : 'right');
     speaker.turnTo(isOnLeft ? 'direita' : 'esquerda');
-    this.lines.say({ name: AUDIENCE_NAME, line, more, choices: [] }, speaker, true, () => {
-      speaker.turnTo(null);
-      this.record('falou com o público');
-    });
+    this.lines.say({ name: AUDIENCE_NAME, line, more, choices: [] }, speaker, false, () =>
+      this.record('falou com o público'),
+    );
   }
 
   private addSpot({ x, y }: Point): Phaser.GameObjects.Ellipse {

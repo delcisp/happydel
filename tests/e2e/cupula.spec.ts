@@ -81,6 +81,11 @@ test('a Del chama os quatro, a praça enche e o público manda para o monumento'
   await expect.poll(stageVolume).toBeGreaterThan(0.8);
   await page.keyboard.press('e');
   await expect.poll(() => talkingTo(page)).toBe('chamada');
+  await page.keyboard.press('Escape');
+  await expect.poll(() => talkingTo(page)).toBeNull();
+  expect(await mission(page), 'Esc não termina a missão').toMatchObject({ hint: 'Siga a música até o show' });
+  await page.keyboard.press('e');
+  await expect.poll(() => talkingTo(page)).toBe('chamada');
   await page.keyboard.press('e');
   await page.waitForTimeout(60);
   await page.keyboard.press('e');

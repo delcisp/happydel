@@ -8,8 +8,8 @@ Estado: aguarda aprovação. Falas aprovadas pela Delciane em 02/01/2027, em `GA
 - A história segue a ordem das chamadas, seja quem for a pessoa. A dica conta de 0 a 4.
 - Esc antes da despedida não conta: a pessoa continua ali.
 - Chamada, a pessoa anda até o público sem barrar a Del. Fora da tela, ela já aparece lá.
-- Com a quarta, chegam mais nove pessoas (`LATECOMERS`), a plateia pula no compasso e o show toca 1,25 vez mais alto, até a Del falar com o público.
-- No ponto `publico`, **E** fala com quem dança ao lado, e a missão termina.
+- Com a quarta, chegam mais nove pessoas (`LATECOMERS`), a plateia passa a pular no compasso, e o show toca 1,25 vez mais alto até a Del falar com o público.
+- No ponto `publico`, **E** fala com quem dança ao lado, e a missão termina. Esc sai sem terminar.
 - `?debug=cupula` começa nesta missão.
 
 ## Cuidados
