@@ -4,7 +4,7 @@ export type MissionEvent =
   | 'pediu a foto'
   | 'tirou a foto'
   | 'viu a foto'
-  | 'olhou o telescópio' | 'dançou no show' | 'voltou para a rua' | `ouviu ${string}`;
+  | 'olhou o telescópio' | 'acendeu os barcos' | 'voltou para a rua' | `ouviu ${string}`;
 
 export interface MissionStep {
   /** Nome da missão; passos seguidos com o mesmo nome são da mesma missão. */
@@ -27,9 +27,9 @@ export const MISSION_STEPS: readonly MissionStep[] = [
     doneBy: 'ouviu marcos',
   },
   {
-    mission: 'O show no Largo',
-    hint: 'Siga a música até o show',
-    doneBy: 'dançou no show',
+    mission: 'O monumento',
+    hint: 'Dê a volta no monumento',
+    doneBy: 'acendeu os barcos',
   },
   {
     mission: 'A foto com os amigos',

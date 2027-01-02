@@ -128,10 +128,10 @@ test('missão do Teatro: telescópio, depois o Marcos até o fim', async ({ page
   }
   await page.keyboard.press('e');
   await expect.poll(mission).toEqual({
-    hint: 'Siga a música até o show',
+    hint: 'Dê a volta no monumento',
     completed: 'O Teatro Amazonas',
   });
-  await expect.poll(mission).toEqual({ hint: 'Siga a música até o show', completed: null });
+  await expect.poll(mission).toEqual({ hint: 'Dê a volta no monumento', completed: null });
 });
 
 test('P salva o postal no mapa e na vista, sem repetir', async ({ page }) => {

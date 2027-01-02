@@ -18,7 +18,7 @@ import {
   type Greeting,
   type TalkAction,
 } from '../systems/talk';
-import type { WorldDance } from './worldDance';
+import type { WorldMonument } from './worldMonument';
 import { DEL_PORTRAIT, type WorldPhoto } from './worldPhoto';
 import type { WorldTelescope } from './worldTelescope';
 import type { Portrait } from '../ui/dialogueBox';
@@ -37,7 +37,7 @@ export class WorldTalk {
     points: readonly NamedPoint[],
     private readonly lightMap: LightMap,
     private readonly telescope: WorldTelescope,
-    private readonly dance: WorldDance,
+    private readonly monument: WorldMonument,
     private readonly photo: WorldPhoto,
     /** Ouviu tudo o que o NPC tinha a dizer; sair com Esc não conta. */
     private readonly onHeard: (npcId: string) => void,
@@ -59,17 +59,21 @@ export class WorldTalk {
   }
 
   get conversation(): Conversation | null {
-    return this.current ?? this.dance.conversation ?? this.photo.conversation;
+    return this.current ?? this.monument.conversation ?? this.photo.conversation;
   }
 
   /** O rosto de quem fala. */
   get portrait(): Portrait | null {
+    const { portrait } = this.monument;
+    if (portrait) {
+      return { ...portrait, headRow: findHeadRow(this.scene, portrait.sheet, portrait.frame) };
+    }
     const { speaker } = this.photo;
     if (speaker === 'del') {
       const { sheet, frame } = DEL_PORTRAIT;
       return { sheet, frame, headRow: findHeadRow(this.scene, sheet, frame) };
     }
-    const extra = speaker && 'extra' in speaker ? speaker.extra : this.dance.speaker;
+    const extra = speaker && 'extra' in speaker ? speaker.extra : null;
     if (extra) {
       const frame = extra.frontFrame;
       return { sheet: EXTRA_SHEET, frame, headRow: findHeadRow(this.scene, EXTRA_SHEET, frame) };
@@ -91,11 +95,17 @@ export class WorldTalk {
     return this.greeting.remainingMs > 0 ? this.friends : [];
   }
 
+  /** Toque ou clique em uma escolha, ou na caixa. */
+  choose(index: number): void {
+    this.monument.select(index);
+    this.act('confirm');
+  }
+
   act(action: TalkAction): void {
     if (
       !this.current &&
       (this.telescope.act(action) ||
-        this.dance.act(action) ||
+        this.monument.act(action) ||
         this.photo.act(action, this.nearest, this.friends))
     ) {
       return;
@@ -114,9 +124,9 @@ export class WorldTalk {
   update(elapsedMs: number): void {
     const feet: Point = this.del;
     this.telescope.update(this.npcs, elapsedMs);
-    this.dance.update(elapsedMs);
+    this.monument.update();
     this.photo.update(elapsedMs);
-    this.nearest = this.telescope.isNear || this.dance.isNear || this.photo.prompted
+    this.nearest = this.telescope.isNear || this.monument.isNear || this.photo.prompted
       ? null
       : nearestTalker(
           feet,

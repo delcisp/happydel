@@ -279,6 +279,8 @@ PONTOS = {
     "banda_guitarra": (-54.25, 3.125), "banda_baixo": (-50.75, 3.125),
     # Pedidos da Delciane em 24/12/2026. O telescópio é o pé do pedestal
     "telescopio": (1.5, 60.75), "violinista": (18, 45.5),
+    # Um ponto por lado do monumento, onde a Del olha cada barco
+    "barco_sul": (-2.5, 82), "barco_norte": (-2.5, 70.625), "barco_oeste": (-8, 76.5), "barco_leste": (3, 76.5),
     # A foto com os amigos: o lugar da Del, no meio deles, e o de quem fotografa
     "foto": (-2.5, 83.75), "foto_camera": (-2.5, 87.75),
 }

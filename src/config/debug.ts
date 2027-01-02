@@ -1,3 +1,5 @@
+import type { MissionEvent } from '../data/missions';
+
 const debugParam = new URLSearchParams(window.location.search).get('debug');
 
 /** `?debug` na URL, com ou sem valor. */
@@ -9,9 +11,13 @@ export const DEBUG_FORCE_ASSET_ERROR = debugParam === 'asset-error';
 /** `?debug=nomes` escreve os nomes dos lugares no mapa. */
 export const DEBUG_LABELS = debugParam === 'nomes';
 
-/** `?debug=foto` começa na missão da foto, com as anteriores feitas. */
-export const DEBUG_START_AT_PHOTO = debugParam === 'foto';
+const MISSION_STARTS: Readonly<Record<string, MissionEvent>> = {
+  monumento: 'acendeu os barcos',
+  foto: 'aceitou o convite',
+};
+/** `?debug=monumento` e `?debug=foto` começam nessas missões, com as anteriores feitas. */
+export const DEBUG_START_AT = MISSION_STARTS[debugParam ?? ''] ?? null;
 
-/** `?debug=sem-abertura` vai do título direto para o Largo; com `nomes` e `foto` também. */
+/** `?debug=sem-abertura` vai do título direto para o Largo; com `nomes`, `monumento` e `foto` também. */
 export const DEBUG_SKIP_OPENING =
-  debugParam === 'sem-abertura' || DEBUG_LABELS || DEBUG_START_AT_PHOTO;
+  debugParam === 'sem-abertura' || DEBUG_LABELS || DEBUG_START_AT !== null;

@@ -37,22 +37,26 @@ Livre, com missões que contam a história do lugar (quatro pedidas pela Delcian
 ## Missões
 Sprint pedida pela Delciane em 29/12/2026. A dica "Siga a música até o show" foi aprovada com as falas; os textos das outras dicas são proposta.
 
-**Fio da história** (pedido e aprovado pela Delciane em 29/12/2026): a música nasceu dentro do Teatro e foi parar na praça. Uma fala puxa a outra, e o fim de cada missão chama a próxima: o Marcos manda ouvir o show, e o público pergunta pelos amigos da foto.
+**Ordem das missões** (decisão da Delciane em 02/01/2027): Teatro, "A cúpula acendeu", monumento, encontrar os amigos e tirar a foto, e ir embora. A missão antiga do show foi cancelada: o show continua tocando, sem dança nem falas do público. Enquanto a missão da cúpula não existe, o Teatro passa direto para o monumento.
 
-1. **O Teatro Amazonas:** olhar o Teatro pelo telescópio e ouvir o Marcos até o fim, na frente do prédio. Dicas: "Olhe o Teatro pelo telescópio" e "Fale com o Marcos, no Teatro". No fim: "Missão cumprida!".
-2. **O show no Largo:** no meio do público, a Del dança com esquerda e direita no ritmo do Corta-Jaca. A cada sequência certa, alguém do público conta algo. Errar não tira nada, e sair guarda as sequências feitas. Dica: "Siga a música até o show". Falas aprovadas pela Delciane em 29/12/2026, em uma história que continua a do Marcos:
-   - "O Marcos te contou do Teatro? Pois em 2005 começou um projeto de música aqui fora, às quartas."
-   - "Eram umas dez pessoas ouvindo bossa nova. Depois veio samba, choro, reggae... e mais gente!"
-   - "Aí até a ópera veio pra praça, de graça! Umas quatro mil pessoas assistiram."
-   - "E num Réveillon foram mais de 28 mil! Cadê teus amigos, mana? Essa noite merece foto!"
+1. **O Teatro Amazonas:** olhar o Teatro pelo telescópio e ouvir o Marcos até o fim, na frente do prédio. Dicas: "Olhe o Teatro pelo telescópio" e "Fale com o Marcos, no Teatro". No fim: "Missão cumprida!". A última fala dele ainda manda ver o show.
+2. **A cúpula acendeu** (ideia escolhida pela Delciane em 02/01/2027; falas a aprovar): a cúpula do Teatro acende para avisar que há espetáculo, e a Del chama quatro pessoas pelo Largo, que vão andando para o show.
+3. **O monumento:** "Quatro barcos, quatro lembranças" (falas aprovadas pela Delciane em 02/01/2027). Dica: "Dê a volta no monumento". Em cada lado há uma pista e duas respostas; acertar acende o barco, e errar não tira nada.
+   - Abertura: "Em 1867, o Amazonas se abriu aos navios do mundo inteiro. Este monumento celebra isso." e "São quatro barcos, um para cada continente. Descubra de onde vem cada um!"
+   - Europa: "Uma águia de asas abertas na proa, e um menino com o globo na mão." · "Europa! O artista que criou este monumento também decorou o Salão Nobre do Teatro." · Del: "O Teatro! Foi a primeira lembrança da noite."
+   - África: "Uma cabeça que lembra o Egito, e um menino com duas presas de elefante." · "África! É lá que o samba tem raiz. E samba também toca nesta praça!" · Del: "O show! A música ainda tá na minha cabeça."
+   - Ásia: "Um menino e a cabeça de um leão persa." · "Ásia! E leão vive em bando, um perto do outro." · Del: "Que nem eu e meus amigos!" (a fala aprovada continuava com "Essa foto eu vou guardar.", que saiu porque a foto agora vem depois)
+   - América: "Um menino na proa, e uma serpente enrolada embaixo." · "América! Este é o barco de casa." · Del: "E a lembrança dele é esta noite."
+   - Erro: "Ainda não. Olhe a pista de novo!" No fim: "Quatro barcos, quatro lembranças."
+   - Ficaram de fora com a nova ordem: a chamada de quem tirou a foto e a frase do tambor.
+   - **Pendente:** qual barco fica em cada lado do monumento. As fontes não dizem, e a posição no jogo é provisória.
 
-   Fontes: [A Crítica, 2005](https://www.acritica.com/entretenimento/tacaca-na-bossa-leva-boa-musica-desde-2005-1.213076), [D24am](https://d24am.com/plus/artes-e-shows/tacaca-na-bossa-abre-nova-temporada/), [Informe Manaus](https://informemanaus.com/2024/reveillon-do-largo-da-boas-vindas-a-2024-em-noite-historica-com-28-mil-pessoas) e [A Crítica, ópera](https://www.acritica.com/entretenimento/encerramento-do-16-fao-leva-quatro-mil-pessoas-ao-largo-s-o-sebasti-o-1.211659). O nome do projeto de música não aparece no jogo.
-3. **A foto com os amigos** (falas aprovadas pela Delciane em 29/12/2026; as dicas e o nome "Pessoa" na caixa são proposta). Dicas: "Encontre seus amigos no Manauara House", "Peça uma foto a alguém por perto", "Fique no meio dos amigos" e "Vá ver a foto".
+   Fontes: [Manaus e Patrimônio](https://manausepatrimonio.com.br/monumento-de-abertura-dos-portos/), [Marcus Pessoa](https://marcuspessoa.com.br/monumento-a-abertura-dos-portos/), [Portal Amazônia](https://portalamazonia.com/cultura/largo-de-sao-sebastiao-ja-teve-obelisco/) e, para o samba, [Carta do Samba](https://diepafro.ufu.br/sites/diepafro.ufu.br/files//media/document/carta_do_samba_web.pdf). A serpente é a pista menos segura.
+4. **A foto com os amigos** (falas aprovadas pela Delciane em 29/12/2026; as dicas e o nome "Pessoa" na caixa são proposta). Dicas: "Encontre seus amigos no Manauara House", "Peça uma foto a alguém por perto", "Fique no meio dos amigos" e "Vá ver a foto".
    - Convite dos amigos: "Hoje é uma noite especial! Vamos tirar uma foto no Largo!" A tela escurece e eles aparecem na praça.
    - Del, a alguém que está por perto: "Oi! Tira uma foto da gente?" Resposta: "Claro! Fica ali com eles."
    - A Del vai ao lugar marcado, a câmera dispara e revela na hora: "Prontinho! Vem ver como ficou." Ela pega a foto, que abre na tela. Por enquanto, uma imagem de exemplo, com a legenda "Foto de exemplo".
-4. **O monumento:** "Quatro barcos, quatro lembranças" (escolha da Delciane em 29/12/2026). Falas a propor.
-5. **Os bois**, por último. Um preto e um branco, inspirados na festa, sem nome, estrela nem coração, e com o mesmo destaque. O desenho das camisas passa pela Delciane antes. Falas aprovadas em 29/12/2026:
+**Os bois**, fora da ordem de 02/01/2027, à espera de a Delciane dizer se continuam. Um preto e um branco, inspirados na festa, sem nome, estrela nem coração, e com o mesmo destaque. O desenho das camisas passa pela Delciane antes. Falas aprovadas em 29/12/2026:
    - Boi preto: "Boi não se explica, mana. Boi se sente!" · "Quando o meu boi entra, eu me arrepio todinha!" · "Eu já era dele na barriga da minha mãe!"
    - Boi branco: "Meu coração bate no ritmo desse boi!" · "Ele dança e eu choro mesmo. É amor demais!" · "Por ele eu fico sem voz, e feliz da vida!"
    - Pergunta: "E aí, mana? Qual boi mora no teu coração?" Escolhas: "O boi preto!" e "O boi branco!" Depois: "Agora tu é da nossa galera!"
@@ -141,7 +145,7 @@ Show ao ar livre da banda fictícia Casa de Abelha, na Rua José Clemente, ao la
 - **Som por distância:** de longe, o show chega baixo e abafado; perto do palco, chega inteiro (ideia 1 da pesquisa de jogos, aprovada pela Delciane em 23/12/2026).
 
 ## Figurantes
-Dançando, conversando, clientes, vendedores, pedestres e pessoas perto da Paróquia. Sem nome nem história. Não conversam; na missão do show, quatro do público contam algo à Del, e na da foto alguém tira a foto dela com os amigos.
+Dançando, conversando, clientes, vendedores, pedestres e pessoas perto da Paróquia. Sem nome nem história. Não conversam; na missão da foto, alguém tira a foto dela com os amigos.
 
 ## Atmosfera
 Noite urbana e vibrante: céu azul-marinho, luzes amarelas, brancas e coloridas, sem neon futurista.

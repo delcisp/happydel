@@ -29,6 +29,14 @@ export const EXTRA_SHEET: SpriteSheetAsset = {
   frameHeight: 56,
 };
 
+/** Retratos da missão do monumento: os barcos, na ordem de `BOATS`, e a estátua do alto. */
+export const BOAT_SHEET: SpriteSheetAsset = {
+  key: 'barcos',
+  path: 'assets/sprites/barcos/barcos-sheet.png',
+  frameWidth: 32,
+  frameHeight: 32,
+};
+
 /** Carro da abertura: três quadros da porta, faróis e luz de freio. */
 export const CAR_SHEET: SpriteSheetAsset = {
   key: 'carro',
@@ -140,6 +148,7 @@ export const SPRITE_SHEETS: readonly SpriteSheetAsset[] = [
   WINDOW_PEOPLE_SHEET,
   NPC_SHEET,
   EXTRA_SHEET,
+  BOAT_SHEET,
   BAND_SHEET,
   VIOLINIST_SHEET,
   STALL_OWNER_SHEET,
@@ -174,7 +183,6 @@ export const LARGO_MAP = {
   carStopPoint: 'carro_parada',
   telescopePoint: 'telescopio',
   violinistPoint: 'violinista',
-  dancePoint: 'publico',
   /** Lugar da Del entre os amigos, e de quem tira a foto. */
   photoPoint: 'foto',
   photoCameraPoint: 'foto_camera',

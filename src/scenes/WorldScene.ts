@@ -1,8 +1,7 @@
 import Phaser from 'phaser';
 import { LARGO_BACKGROUND, LARGO_MAP } from '../config/assets';
 import { CLOSE_VISTAS } from '../config/camera';
-import { DANCE_CAMERA_LIFT } from '../config/dance';
-import { DEBUG_LABELS, DEBUG_START_AT_PHOTO } from '../config/debug';
+import { DEBUG_LABELS, DEBUG_START_AT } from '../config/debug';
 import { LEAVE_FADE_MS, STREET_X } from '../config/ending';
 import { FADE_COLOR } from '../config/opening';
 import { HELPER_RANGE } from '../config/photo';
@@ -10,7 +9,6 @@ import { SCENE_KEYS } from '../config/sceneKeys';
 import { VIEW_LISTENER } from '../config/telescope';
 import { SHOW_CALLER, THEATRE_GROUNDS } from '../data/audio';
 import { VENDOR_CALLS } from '../data/calls';
-import { DANCE_ROUNDS } from '../data/dance';
 import type { MissionEvent, MissionStep } from '../data/missions';
 import { Del, DEL_HALF_WIDTH, DEL_HEIGHT } from '../entities/Del';
 import type { Npc } from '../entities/Npc';
@@ -48,12 +46,12 @@ import type { DebugCamera, DebugExtra, DebugPlayer } from '../types/debug';
 import { addMapLabels } from '../ui/mapLabels';
 import { setCanvasDetail } from './canvasSize';
 import { readLightMap } from './lightMap';
-import { addMapProps, revealBehindTrees, type MapProp } from './mapProps';
+import { addMapProps, revealBehindProps, type MapProp } from './mapProps';
 import { canvasScale } from './screenCamera';
 import { addStallOwners } from './stallOwners';
 import { WorldBand } from './worldBand';
-import { WorldDance } from './worldDance';
 import { WorldExtras } from './worldExtras';
+import { WorldMonument } from './worldMonument';
 import { WorldPhoto } from './worldPhoto';
 import { WorldTalk } from './worldTalk';
 import { WorldTelescope } from './worldTelescope';
@@ -66,7 +64,7 @@ export class WorldScene extends Phaser.Scene {
   /** NPCs e conversas; a UIScene lê daqui o que desenhar. */
   talk!: WorldTalk;
   telescope!: WorldTelescope;
-  dance!: WorldDance;
+  monument!: WorldMonument;
   photo!: WorldPhoto;
   private violinist!: Violinist;
   private stallOwners!: readonly StallOwner[];
@@ -98,7 +96,7 @@ export class WorldScene extends Phaser.Scene {
   }
 
   create(): void {
-    const { key, objectLayers, startPoint, telescopePoint, violinistPoint, dancePoint, photoPoint, photoCameraPoint, vistas } = LARGO_MAP;
+    const { key, objectLayers, startPoint, telescopePoint, violinistPoint, photoPoint, photoCameraPoint, vistas } = LARGO_MAP;
     const map = this.make.tilemap({ key });
     const objectsOf = (name: string): Phaser.Types.Tilemaps.TiledObject[] => {
       const layer = map.getObjectLayer(name);
@@ -122,7 +120,7 @@ export class WorldScene extends Phaser.Scene {
     this.del = new Del(this, start.x, start.y);
     this.lightMap = readLightMap(this);
     this.lightDel();
-    this.missionState = DEBUG_START_AT_PHOTO ? stateAt('aceitou o convite') : FIRST_STEP;
+    this.missionState = DEBUG_START_AT ? stateAt(DEBUG_START_AT) : FIRST_STEP;
     this.isShowCalled = false;
     this.isLeaving = false;
     const record = (event: MissionEvent): void => {
@@ -132,9 +130,13 @@ export class WorldScene extends Phaser.Scene {
       record('olhou o telescópio'),
     );
     this.crowd = new WorldExtras(this, objectsOf(objectLayers.extras), this.lightMap);
-    const danceSpot = findPoint(points, dancePoint);
-    const speakers = this.crowd.dancersNear(danceSpot, DANCE_ROUNDS.length);
-    this.dance = new WorldDance(this, this.del, danceSpot, speakers, () => record('dançou no show'));
+    this.monument = new WorldMonument(
+      this,
+      this.del,
+      points,
+      () => this.missions.step?.doneBy === 'acendeu os barcos',
+      () => record('acendeu os barcos'),
+    );
     const cameraPlace = findPoint(points, photoCameraPoint);
     this.photo = new WorldPhoto(
       this,
@@ -151,7 +153,7 @@ export class WorldScene extends Phaser.Scene {
       points,
       this.lightMap,
       this.telescope,
-      this.dance,
+      this.monument,
       this.photo,
       (id) => record(`ouviu ${id}`),
     );
@@ -211,7 +213,7 @@ export class WorldScene extends Phaser.Scene {
     this.vistaProgress = stepVista(this.vistaProgress, this.isInVista && !isClose, rawDelta);
     this.storyProgress = stepVista(this.storyProgress, this.storyteller !== undefined, rawDelta);
     this.placeCamera();
-    revealBehindTrees(this.props, this.delFigure(), rawDelta);
+    revealBehindProps(this.props, this.delFigure(), rawDelta);
     this.animateLargo(rawDelta);
     this.checkShowCall();
     const isQuiet = this.talk.conversation !== null || this.isOccupied;
@@ -223,9 +225,9 @@ export class WorldScene extends Phaser.Scene {
     this.calls = stepCalls(this.calls, this.del, this.cameraFrame, this.callers, isQuiet, rawDelta);
   }
 
-  /** O telescópio, a dança ou a foto prendem a atenção: a Del não anda e a tela fica sem avisos. */
+  /** O telescópio ou a foto prendem a atenção: a Del não anda e a tela fica sem avisos. */
   get isOccupied(): boolean {
-    return this.telescope.isBusy || this.dance.isBusy || this.photo.isBusy;
+    return this.telescope.isBusy || this.photo.isBusy;
   }
 
   /** Quem está no Largo não para, nem enquanto a tela escurece. */
@@ -306,12 +308,7 @@ export class WorldScene extends Phaser.Scene {
     const isClose = this.vista !== undefined && CLOSE_VISTAS.includes(this.vista.name);
     setCanvasDetail(this.scale, this.vistaProgress === 0 ? 'jogo' : isClose ? 'janela' : 'metade');
     const figure = this.delFigure();
-    // Na dança ela sobe, para a banda aparecer inteira acima da faixa das luzes.
-    const near = blendFrames(
-      followFrame(figure, this.mapSize),
-      followFrame({ ...figure, y: figure.y - DANCE_CAMERA_LIFT }, this.mapSize),
-      this.dance.cameraProgress,
-    );
+    const near = followFrame(figure, this.mapSize);
     const zoom = (isClose ? closeVistaZoom : vistaZoom)(canvasScale(this));
     if (this.vista) {
       const { subject } = this.vista;
