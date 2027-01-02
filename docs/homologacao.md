@@ -79,6 +79,71 @@ As marcas do roteiro ficam só no navegador de quem testa, separadas por rodada.
 
 ## Rodadas
 
+### Rodada 10, 30/12/2026
+Versão: `main` efcca3d com o PR 35 (f3cd5e0), que já contém os PRs 30, 31, 33 e 34 e corrige o que os dez usuários acharam (BUG-38 a BUG-42).
+
+**Parecer do Project Lead: aprovada para a Delciane testar.** Nenhum problema grave ou médio aberto.
+- Defeitos da rodada 9 repetidos com os mesmos roteiros: nenhum voltou. Em sete falhas de rede o jogo avisa em português, e em todas "Tentar de novo" abriu o jogo quando a rede voltou.
+- O iPad em tela dividida joga em pé (590x820 e 410x1180), e celulares em pé continuam vendo "Vire o celular".
+- Testes automáticos: 397 de 397 unitários e os 63 de telas, toque, foto e privacidade. O resto do navegador não foi repetido por nós; o autor relata que passou.
+- Firefox e motor do Safari: partida inteira pelo teclado, sem erro. O som no Firefox não foi conferido.
+
+| Achado | Onde | Gravidade | Situação |
+| --- | --- | --- | --- |
+| Com o aviso de tela parada, a tecla E ainda passa a fala que não se vê | PR 35 | Leve | Aberto |
+| "Oi!" dos amigos sai pelo alto da tela na subida da rua | `main` | Leve | Aberto |
+
+Para a Delciane decidir: os textos novos dos avisos. O botão "Tentar de novo" não foi conferido dentro da página de homologação publicada, só na cópia local dela. O postal não responde com a foto aberta de propósito.
+
+### Rodada 9, 30/12/2026
+Versão: `main` efcca3d com os PRs 30 (d638d20), 31 (8d1709c), 33 (1884ac0) e 34 (ce0d92e). Antes dela, a pedido da Delciane, dez agentes jogaram a rodada 8 como usuários, tentando quebrar o jogo. O PR 34 corrige os dois primeiros achados deles.
+
+**Parecer do Project Lead: aprovada para a Delciane testar.** Falta resolver o carregamento em internet ruim antes de publicar o jogo.
+- Os dez papéis: apressada, distraída, criança, do contra, cantos do mapa, teclado atrapalhado, internet ruim, aparelhos diferentes, toques perdidos e jogos dentro do jogo.
+- Não quebrou: missões em outra ordem, três partidas seguidas, 40 minutos simulados com a Del parada (sem acúmulo de memória), telas de 568x320 a 4K e de 90 a 240 Hz, dança a 8 quadros por segundo.
+- Testes automáticos na rodada 9: 397 de 397 unitários e os 42 de toque, som, final e conversa. O resto do navegador não foi repetido por nós.
+- Firefox e motor do Safari: partida inteira pelo teclado, sem erro. O som no Firefox não foi conferido.
+- Os cenários de dois dedos da rodada 8 foram refeitos, porque o roteiro soltava o dedo errado. A conclusão é a mesma, com um achado leve a mais.
+
+| Achado | Onde | Gravidade | Situação |
+| --- | --- | --- | --- |
+| Com o fim de um toque perdido, ou um polegar parado na tela, a conversa, o convite e o "Jogar" param de aceitar toques | `main` | Grave | Corrigido no PR 34 e testado de novo |
+| Pinça na faixa escura amplia a página e esconde os botões | `main` | Média | Corrigido no PR 34 e testado de novo |
+| Arquivo que não responde, ou código do jogo que falha, deixa a tela azul sem aviso; não há "Carregando" nem "Tentar de novo" | `main` | Grave em rede ruim | Aberto |
+| Se o navegador perde o WebGL, a tela fica azul e o jogo segue por trás | `main` | Média | Aberto |
+| iPad em tela dividida fica preso em "Vire o celular" | `main` | Média | Aberto |
+| Um segundo dedo no direcional, ao sair, para a Del | PR 33 | Leve | Aberto |
+| Botão direito do mouse escolhe a resposta da Momo; as respostas são baixas para o dedo em tela pequena | `main` | Leve | Aberto |
+| "P" em rajada às vezes faz o clarão e não salva o postal; com a foto aberta, o postal não responde | `main` e PR 30 | Leve | Aberto |
+| Dois "E" no telescópio por toque; "Oi!" dos amigos sai pelo alto da tela | `main` | Leve | Aberto |
+
+Impressões, para a Delciane decidir: o público pergunta "O Marcos te contou do Teatro?" a quem ainda não falou com ele; fechar o telescópio depressa não conta a missão e nada avisa; errar cem luzes na dança não traz ajuda; recarregar a página perde o progresso.
+
+Tudo com aparelhos imitados no Chromium. O iPhone de verdade é a Delciane que testa.
+
+### Rodada 8, 29/12/2026
+Versão: `main` efcca3d com os PRs 30 (d638d20), 31 (8d1709c) e 33 (1884ac0). O PR 33 corrige o BUG-35: na rodada 7, jogando no iPhone, a Delciane viu a Del parar de andar depois da conversa com o Marcos. Rodada curta, feita pelo Project Lead.
+
+**Parecer do Project Lead: aprovada para a Delciane testar.** A correção vale para a causa provável; só o iPhone confirma.
+- Dez jeitos de usar o direcional, na versão antiga e na nova, com toque simulado no Chromium: soltar durante e depois da conversa, fechar a conversa em cima dele, abrir e fechar o "Roteiro" com o dedo nele, virar o celular, toque cancelado, dois dedos e fim do toque perdido.
+- Só o fim do toque perdido prendeu a Del, e só na versão antiga. Na nova, um toque novo a solta; até lá ela segue andando. Os outros nove funcionaram nas duas, então não se sabe o que fez o iPhone perder o aviso.
+- Testes automáticos: 397 de 397 unitários e os 33 de toque, foto, dança e conversa. O resto do navegador não foi repetido.
+- Firefox e motor do Safari: partida inteira pelo teclado, sem erro. O motor do Safari em Linux não aceita toque simulado, então o direcional não foi testado nele.
+
+### Rodada 7, 29/12/2026
+Versão: `main` efcca3d com os PRs 30 (d638d20, missão da foto) e 31 (8d1709c, som na última fala do Marcos). Rodada curta, só com a parte que mudou, feita pelo Project Lead.
+
+**Parecer do Project Lead: aprovada para a Delciane testar.** Nenhum problema grave ou médio.
+- Testes automáticos: 397 de 397 unitários e os 41 de som, conversa, vista e dança. O resto do navegador não foi repetido.
+- Som no mapa original, pelos volumes do jogo: na sétima fala o show vai de 0,05 a 0,30 e o violino, de 0,25 a 0,08. Fechar com E ou Esc dá no mesmo. Descendo para a praça ou indo ao show, volta ao normal sem salto.
+- Firefox e motor do Safari: partida inteira, sem erro. O som no Firefox não foi conferido.
+
+| Achado | Onde | Gravidade | Situação |
+| --- | --- | --- | --- |
+| Quem ouve o Marcos e vai direto ao telescópio ouve ali o show mais alto que o violino; o normal é o contrário | PR 31 | Leve | Aberto; fora da ordem das missões |
+
+Ninguém ouviu de ouvido: os números são do jogo, e o ajuste fino é da Delciane.
+
 ### Rodada 6, 29/12/2026
 Versão: `main` a2fbccd com os PRs 29 (8c03aba, falas novas) e 30 (missão da foto). O time testou o PR 30 em 81d1874, achou um defeito grave, e a correção (d638d20) foi testada de novo.
 
