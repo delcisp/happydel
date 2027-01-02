@@ -31,7 +31,7 @@ export function createMissionHint(scene: Phaser.Scene): void {
 
   const update = (): void => {
     const { step, completed } = world.missions;
-    const isBusy = world.talk.conversation !== null || world.telescope.isBusy || world.dance.isBusy;
+    const isBusy = world.talk.conversation !== null || world.isOccupied;
     const isDone = completed !== null;
     const text = isBusy ? null : (completed ?? step?.hint ?? null);
     if (text === shown && isDone === shownIsDone) {

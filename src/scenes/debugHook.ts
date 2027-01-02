@@ -73,6 +73,15 @@ export function installDebugHook(game: Phaser.Game): void {
       const [light = null] = current ? visibleLights(current) : [];
       return { isPrompted, isBusy, round, hits: current?.hits ?? 0, light };
     },
+    get photo() {
+      const world = activeWorld();
+      if (!world) {
+        return null;
+      }
+      const { prompted, isBusy, progress } = world.photo;
+      const friends = world.talk.npcs.filter(({ greets }) => greets).map(({ x, y }) => ({ x, y }));
+      return { isPrompted: prompted !== null, isBusy, progress, friends };
+    },
     get talk() {
       const talk = activeWorld()?.talk;
       if (!talk) {

@@ -47,10 +47,10 @@ Sprint pedida pela Delciane em 29/12/2026. A dica "Siga a música até o show" f
    - "E num Réveillon foram mais de 28 mil! Cadê teus amigos, mana? Essa noite merece foto!"
 
    Fontes: [A Crítica, 2005](https://www.acritica.com/entretenimento/tacaca-na-bossa-leva-boa-musica-desde-2005-1.213076), [D24am](https://d24am.com/plus/artes-e-shows/tacaca-na-bossa-abre-nova-temporada/), [Informe Manaus](https://informemanaus.com/2024/reveillon-do-largo-da-boas-vindas-a-2024-em-noite-historica-com-28-mil-pessoas) e [A Crítica, ópera](https://www.acritica.com/entretenimento/encerramento-do-16-fao-leva-quatro-mil-pessoas-ao-largo-s-o-sebasti-o-1.211659). O nome do projeto de música não aparece no jogo.
-3. **A foto com os amigos** (próxima etapa; falas aprovadas pela Delciane em 29/12/2026):
+3. **A foto com os amigos** (falas aprovadas pela Delciane em 29/12/2026; as dicas e o nome "Pessoa" na caixa são proposta). Dicas: "Encontre seus amigos no Manauara House", "Peça uma foto a alguém por perto", "Fique no meio dos amigos" e "Vá ver a foto".
    - Convite dos amigos: "Hoje é uma noite especial! Vamos tirar uma foto no Largo!" A tela escurece e eles aparecem na praça.
    - Del, a alguém que está por perto: "Oi! Tira uma foto da gente?" Resposta: "Claro! Fica ali com eles."
-   - A Del vai ao lugar marcado, a câmera dispara e revela na hora: "Prontinho! Vem ver como ficou." Ela pega a foto, que abre na tela. Por enquanto, uma imagem de exemplo.
+   - A Del vai ao lugar marcado, a câmera dispara e revela na hora: "Prontinho! Vem ver como ficou." Ela pega a foto, que abre na tela. Por enquanto, uma imagem de exemplo, com a legenda "Foto de exemplo".
 4. **O monumento:** "Quatro barcos, quatro lembranças" (escolha da Delciane em 29/12/2026). Falas a propor.
 5. **Os bois**, por último. Um preto e um branco, inspirados na festa, sem nome, estrela nem coração, e com o mesmo destaque. O desenho das camisas passa pela Delciane antes. Falas aprovadas em 29/12/2026:
    - Boi preto: "Boi não se explica, mana. Boi se sente!" · "Quando o meu boi entra, eu me arrepio todinha!" · "Eu já era dele na barriga da minha mãe!"
@@ -141,7 +141,7 @@ Show ao ar livre da banda fictícia Casa de Abelha, na Rua José Clemente, ao la
 - **Som por distância:** de longe, o show chega baixo e abafado; perto do palco, chega inteiro (ideia 1 da pesquisa de jogos, aprovada pela Delciane em 23/12/2026).
 
 ## Figurantes
-Dançando, conversando, clientes, vendedores, pedestres e pessoas perto da Paróquia. Sem nome nem história. Não conversam; na missão do show, quatro do público contam algo à Del.
+Dançando, conversando, clientes, vendedores, pedestres e pessoas perto da Paróquia. Sem nome nem história. Não conversam; na missão do show, quatro do público contam algo à Del, e na da foto alguém tira a foto dela com os amigos.
 
 ## Atmosfera
 Noite urbana e vibrante: céu azul-marinho, luzes amarelas, brancas e coloridas, sem neon futurista.

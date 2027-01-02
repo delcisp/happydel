@@ -11,6 +11,11 @@ export interface MissionState {
 
 export const FIRST_STEP: MissionState = { index: 0, completed: null, remainingMs: 0 };
 
+/** No passo que `event` conclui, com os anteriores feitos. */
+export function stateAt(event: MissionEvent): MissionState {
+  return { ...FIRST_STEP, index: MISSION_STEPS.findIndex(({ doneBy }) => doneBy === event) };
+}
+
 /** `null` depois do último passo. */
 export function currentStep(
   state: MissionState,

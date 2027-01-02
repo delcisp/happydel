@@ -296,3 +296,15 @@ export function isInView({ x, y }: Point, view: Rect): boolean {
     y - VISIBLE_ABOVE < view.y + view.height
   );
 }
+
+/** Anda até `to` por um eixo só. Chegou quando a posição é a de `to`. */
+export function stepErrand(state: StrollState, to: Point, speed: number, elapsedMs: number): StrollState {
+  const axis = state.x === to.x ? 'y' : 'x';
+  const left = to[axis] - state[axis];
+  const px = Math.min((speed * Math.min(elapsedMs, MAX_STEP_MS)) / 1000, Math.abs(left));
+  const isForward = left > 0;
+  const direction = axis === 'x' ? (isForward ? 'right' : 'left') : isForward ? 'down' : 'up';
+  // No fim, o ponto exato: a soma das frações poderia parar ao lado.
+  const position = px === Math.abs(left) ? to[axis] : state[axis] + (isForward ? px : -px);
+  return { ...state, [axis]: position, direction, walkedPx: state.walkedPx + px };
+}

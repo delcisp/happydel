@@ -1,5 +1,10 @@
 /** O que acontece no Largo e pode concluir um passo. */
-export type MissionEvent = 'olhou o telescópio' | 'dançou no show' | 'voltou para a rua' | `ouviu ${string}`;
+export type MissionEvent =
+  | 'aceitou o convite'
+  | 'pediu a foto'
+  | 'tirou a foto'
+  | 'viu a foto'
+  | 'olhou o telescópio' | 'dançou no show' | 'voltou para a rua' | `ouviu ${string}`;
 
 export interface MissionStep {
   /** Nome da missão; passos seguidos com o mesmo nome são da mesma missão. */
@@ -25,6 +30,26 @@ export const MISSION_STEPS: readonly MissionStep[] = [
     mission: 'O show no Largo',
     hint: 'Siga a música até o show',
     doneBy: 'dançou no show',
+  },
+  {
+    mission: 'A foto com os amigos',
+    hint: 'Encontre seus amigos no Manauara House',
+    doneBy: 'aceitou o convite',
+  },
+  {
+    mission: 'A foto com os amigos',
+    hint: 'Peça uma foto a alguém por perto',
+    doneBy: 'pediu a foto',
+  },
+  {
+    mission: 'A foto com os amigos',
+    hint: 'Fique no meio dos amigos',
+    doneBy: 'tirou a foto',
+  },
+  {
+    mission: 'A foto com os amigos',
+    hint: 'Vá ver a foto',
+    doneBy: 'viu a foto',
   },
   // Sempre o último: abre o final.
   {

@@ -4,6 +4,7 @@ import { createCallOverlay } from '../ui/callOverlay';
 import { createDanceOverlay } from '../ui/danceOverlay';
 import { createKeysHint } from '../ui/keysHint';
 import { createMissionHint } from '../ui/missionHint';
+import { createPhotoView } from '../ui/photoView';
 import { createPostcardKey } from '../ui/postcard';
 import { createTalkOverlay } from '../ui/talkOverlay';
 import { createTelescopeView } from '../ui/telescopeView';
@@ -24,6 +25,7 @@ export class UIScene extends Phaser.Scene {
     createDanceOverlay(this);
     createTalkOverlay(this);
     createTelescopeView(this);
+    createPhotoView(this);
     createPostcardKey(this);
     createTouchControls(this);
   }

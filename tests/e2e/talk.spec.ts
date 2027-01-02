@@ -118,6 +118,9 @@ test('clicar em uma escolha fecha; clicar fora dela, não', async ({ page }) => 
     await expectConversation(page, { id: 'vendedora_momo', page: 0, selected: 0 });
     await click(240, 100);
     await page.waitForTimeout(100);
+    // Só o botão esquerdo escolhe.
+    await page.mouse.click(box.x + (x * box.width) / 480, box.y + (246 * box.height) / 270, { button: 'right' });
+    await page.waitForTimeout(100);
     expect((await readTalk(page)).conversation).not.toBeNull();
     await click(x, 246);
     await expectConversation(page, null);

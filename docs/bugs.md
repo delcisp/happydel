@@ -266,3 +266,32 @@ Nenhum bug impede o uso. BUG-01, BUG-03 e BUG-04 foram corrigidos e têm teste a
 - O painel "Controles" mostra só as teclas do teclado, também no celular.
 - No WebKitGTK, motor parecido com o do Safari, os pixels saem borrados: ele ignora `image-rendering: pixelated` em canvas WebGL. Falta ver em um Mac e em um iPhone de verdade.
 - Quem aperta Enter no instante em que o título aparece pode não ouvir o carro chegando: o som ainda está carregando.
+
+## BUG-35: no iPhone, a Del parou de andar e os outros botões funcionavam (correção à espera do iPhone)
+- **Gravidade:** alta. Só recarregar a página devolvia o controle.
+- **Relato:** Delciane, em 29/12/2026, logo depois da conversa com o Marcos. Na captura, a Del está encostada na mureta da escadaria e o botão ▼ está aceso.
+- **Causa provável:** o celular tirou o dedo sem avisar o jogo. O direcional só aceitava um dedo novo depois do aviso, então ficava preso para baixo. No iPhone ainda não se viu o aviso faltar; sem ele, o Chromium com toque simulado repete o mesmo quadro. A colisão da mureta foi conferida no mesmo ponto e deixa sair.
+- **Correção:** um toque novo no direcional sempre vale, e qualquer toque na tela confere se o dedo antigo ainda está lá. Perder o foco ou trocar de aba também solta.
+- **Teste:** `tests/e2e/touch.spec.ts`, com o fim do toque engolido.
+
+## BUG-36: no celular, a conversa podia parar de aceitar toques (corrigido)
+- **Gravidade:** alta. A caixa de conversa não tem botão E no toque, então só recarregar resolvia.
+- **Passos:** com uma conversa aberta e um dedo na tela do jogo, o celular tira o dedo sem avisar; ou um polegar fica parado na tela. Nenhum outro toque passa a fala. Achado da homologação em 30/12/2026, com toque simulado.
+- **Causa:** o Phaser acompanhava um dedo só, e o perdido ocupava o lugar para sempre.
+- **Correção:** `src/scenes/freeLostTouches.ts` solta a cada toque quem não está mais na tela, e o jogo acompanha três dedos.
+
+## BUG-37: no celular, uma pinça ao lado do jogo ampliava a página e escondia os botões (corrigido)
+- **Gravidade:** média. Às vezes só recarregar resolvia. Achado da homologação em 30/12/2026.
+- **Causa:** só os botões e o canvas recusavam os gestos do navegador, e a faixa escura em volta não.
+- **Correção:** `touch-action: none` na página inteira.
+
+## BUG-38 a BUG-42: achados dos dez agentes que tentaram quebrar o jogo (corrigidos em 30/12/2026)
+| Bug | Gravidade | O que acontecia | Correção |
+| --- | --- | --- | --- |
+| BUG-38 | Alta, só em rede ruim | Arquivo que não chega ou vem cortado deixava a tela azul, sem aviso | A página mostra "Carregando...", avisa se demorar mais de 30 s ou falhar, e oferece "Tentar de novo" (`index.html`, `public/aviso.js`) |
+| BUG-39 | Média | Se o aparelho toma a placa de vídeo, a tela ficava azul e o jogo seguia atrás | O jogo espera parado, com um aviso, até ela voltar (`src/ui/pageNotice.ts`) |
+| BUG-40 | Média | iPad em tela dividida preso no "Vire o celular" | O aviso só vale até 500 × 1000 px |
+| BUG-41 | Leve | Um segundo dedo no direcional, ao sair, parava a Del | Vale o dedo mais novo e, quando ele sai, o anterior continua |
+| BUG-42 | Leve | Botão direito escolhia a resposta da Momo; escolhas baixas para o dedo; postal em rajada podia falhar; dois "E" no telescópio por toque | Só o botão esquerdo escolhe, área de toque maior, o postal espera o anterior, e o "E" da tela some no toque |
+
+Ficou como está: o "Oi!" dos amigos pode sair pelo alto da tela para quem sobe a rua. O postal não sai com a foto dos amigos aberta, de propósito.

@@ -5,6 +5,7 @@ import { PALETTE } from './config/palette';
 import { BootScene } from './scenes/BootScene';
 import { installDebugHook } from './scenes/debugHook';
 import { EndingScene } from './scenes/EndingScene';
+import { freeLostTouches, TOUCH_POINTERS } from './scenes/freeLostTouches';
 import { OpeningScene } from './scenes/OpeningScene';
 import { OpeningUIScene } from './scenes/OpeningUIScene';
 import { PreloadScene } from './scenes/PreloadScene';
@@ -12,6 +13,7 @@ import { SoundScene } from './scenes/SoundScene';
 import { TitleScene } from './scenes/TitleScene';
 import { UIScene } from './scenes/UIScene';
 import { WorldScene } from './scenes/WorldScene';
+import { watchGraphics } from './ui/pageNotice';
 
 const game = new Phaser.Game({
   type: Phaser.AUTO,
@@ -23,6 +25,7 @@ const game = new Phaser.Game({
   roundPixels: true,
   // O tamanho e o zoom são calculados em BootScene; a centralização é do CSS de index.html.
   scale: { mode: Phaser.Scale.NONE },
+  input: { activePointers: TOUCH_POINTERS },
   scene: [
     BootScene,
     PreloadScene,
@@ -35,6 +38,9 @@ const game = new Phaser.Game({
     SoundScene,
   ],
 });
+
+freeLostTouches(game);
+watchGraphics(game);
 
 // O aviso "Vire o celular" cobre o jogo: sem isto, o toque nele passaria a fala que está atrás.
 for (const type of ['touchstart', 'touchend'] as const) {

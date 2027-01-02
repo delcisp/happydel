@@ -103,3 +103,78 @@ export const byKey =
   (page: Page) =>
   (side: 'left' | 'right'): Promise<void> =>
     page.keyboard.press(side === 'left' ? 'ArrowLeft' : 'ArrowRight');
+
+export async function walkUntil(page: Page, key: string, isThere: () => Promise<boolean>): Promise<void> {
+  await page.keyboard.down(key);
+  // Intervalo curto e fixo: o do Playwright cresce, e a Del passaria do ponto.
+  await expect.poll(isThere, { intervals: [30], timeout: 15_000 }).toBe(true);
+  await page.keyboard.up(key);
+}
+
+/** Estado da foto com os amigos. */
+export const photo = (page: Page) => page.evaluate(() => window.__HAPPYDEL__?.photo);
+export const talkingTo = (page: Page) =>
+  page.evaluate(() => window.__HAPPYDEL__?.talk?.conversation?.id ?? null);
+
+interface PhotoControls {
+  /** A tecla E no mapa. */
+  readonly interact: () => Promise<void>;
+  /** Passa a fala ou fecha a foto. */
+  readonly next: () => Promise<void>;
+  /** Anda para o lado da seta até a condição valer. */
+  readonly walk: (key: string, isThere: () => Promise<boolean>) => Promise<void>;
+  readonly whilePosing?: () => Promise<void>;
+}
+
+/** A missão da foto inteira, com a Del ao lado de um dos amigos, no mapa do Largo. */
+export async function finishPhoto(
+  page: Page,
+  controls: PhotoControls = {
+    interact: () => page.keyboard.press('e'),
+    next: () => page.keyboard.press('e'),
+    walk: (key, isThere) => walkUntil(page, key, isThere),
+  },
+): Promise<void> {
+  const { interact, next, walk, whilePosing } = controls;
+  const mission = () => page.evaluate(() => window.__HAPPYDEL__?.mission);
+  const player = async () => (await readFrame(page)).player;
+  const pass = async (): Promise<void> => {
+    await expect.poll(() => talkingTo(page)).toBe('foto');
+    // A fala precisa estar inteira na tela antes do toque.
+    await page.waitForTimeout(500);
+    await next();
+  };
+  await interact();
+  await pass();
+  await expect.poll(mission).toMatchObject({ hint: 'Peça uma foto a alguém por perto' });
+  await expect.poll(() => photo(page)).toMatchObject({ isBusy: false });
+  const { x: placeX, y: arrivalY } = await player();
+
+  await walk('ArrowDown', async () => (await player()).y >= arrivalY + 50);
+  await walk('ArrowLeft', async () => (await photo(page))?.isPrompted ?? false);
+  await interact();
+  await pass();
+  await page.waitForTimeout(200);
+  await pass();
+  await expect.poll(mission).toMatchObject({ hint: 'Fique no meio dos amigos' });
+
+  await walk('ArrowRight', async () => (await player()).x >= placeX - 6);
+  await walk('ArrowUp', async () => (await photo(page))?.isBusy ?? false);
+  await whilePosing?.();
+  await expect.poll(() => talkingTo(page), { timeout: 15_000 }).toBe('foto');
+  expect((await player()).x).toBe(placeX);
+  await pass();
+  await expect.poll(mission).toMatchObject({ hint: 'Vá ver a foto' });
+
+  await walk('ArrowDown', async () => (await photo(page))?.isPrompted ?? false);
+  await interact();
+  await expect.poll(() => photo(page)).toMatchObject({ isBusy: true, progress: 1 });
+  // Apertar de novo antes de a imagem aparecer não fecha a foto.
+  await next();
+  await page.waitForTimeout(300);
+  expect(await photo(page)).toMatchObject({ isBusy: true, progress: 1 });
+  await page.waitForTimeout(1300);
+  await next();
+  await expect.poll(mission).toMatchObject({ completed: 'A foto com os amigos' });
+  await expect.poll(() => photo(page)).toMatchObject({ isBusy: false, progress: 0 });
+}

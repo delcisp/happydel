@@ -279,6 +279,8 @@ PONTOS = {
     "banda_guitarra": (-54.25, 3.125), "banda_baixo": (-50.75, 3.125),
     # Pedidos da Delciane em 24/12/2026. O telescópio é o pé do pedestal
     "telescopio": (1.5, 60.75), "violinista": (18, 45.5),
+    # A foto com os amigos: o lugar da Del, no meio deles, e o de quem fotografa
+    "foto": (-2.5, 83.75), "foto_camera": (-2.5, 87.75),
 }
 # Figurantes: (gx, gy, pessoa, pose, dança, até gx, até gy, foto). Pessoa é a linha da folha, de 0 a 19.
 # Lugares escolhidos para dar vida às cenas, sem fonte: não são pessoas reais.
@@ -322,7 +324,7 @@ FIGURANTES = [
         (-9, 90.5, 15, 16), (17, 78, 17, 14), (-28, 84, 18, 5), (-50, 50, 8, 17), (47, -2, 19, 10), (-36, 33, 13, 2))
       for f in ((x, y, a, "direita", False, None), (x + 1.5, y, b, "esquerda", False, None))),
     # andando para o lado
-    (-30, 75, 10, "direita", False, -10), (-6, 87.5, 19, "direita", False, 9), (7, 64, 16, "esquerda", False, -11),
+    (-30, 75, 10, "direita", False, -10), (-6, 92.5, 19, "direita", False, 9), (7, 64, 16, "esquerda", False, -11),
     (-56, 109.5, 15, "direita", False, -44), (14, 111.75, 10, "esquerda", False, -12),
     # andando para cima e para baixo: praça, calçadas da Rua 10 de Julho, Rua José Clemente e lados do Teatro
     # Quem anda fica fora da tela de `del_inicio`: na passagem da abertura para o jogo, todos voltam ao começo.

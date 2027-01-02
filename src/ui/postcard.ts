@@ -29,21 +29,28 @@ interface Picture extends PostcardShot {
 export function createPostcardKey(scene: Phaser.Scene): void {
   const world = scene.scene.get<WorldScene>(SCENE_KEYS.world);
   let isBusy = false;
+  let isSaving = false;
+  const onSaved = (): void => {
+    isSaving = false;
+  };
 
   scene.input.keyboard?.on('keydown-P', (event: KeyboardEvent) => {
-    const { talk, telescope } = world;
-    const isBlocked = isBusy || talk.conversation !== null || (telescope.isBusy && !telescope.isOpen);
+    const { talk, telescope, photo } = world;
+    const isBlocked =
+      isBusy || isSaving || photo.isBusy || talk.conversation !== null || (telescope.isBusy && !telescope.isOpen);
     if (isBlocked || event.repeat || event.ctrlKey || event.metaKey || event.altKey) {
       return;
     }
     isBusy = true;
+    // A imagem fica pronta depois; até lá a textura dela está em uso.
+    isSaving = true;
     scene.scene.get<SoundScene>(SCENE_KEYS.sound).playEffect('postal');
     if (telescope.isOpen) {
       const view = addTheatreView(scene);
-      paintPostcard(scene, { objects: view, frame: POSTCARD_WINDOW, zoom: POSTCARD_SCALE });
+      paintPostcard(scene, { objects: view, frame: POSTCARD_WINDOW, zoom: POSTCARD_SCALE }, onSaved);
       view.forEach((image) => image.destroy());
     } else {
-      paintPostcard(scene, world.takePicture());
+      paintPostcard(scene, world.takePicture(), onSaved);
     }
     // Depois da foto: o clarão é só o retorno na tela.
     scene.cameras.main.flash(POSTCARD_FLASH_MS, 255, 255, 255, true);
@@ -54,13 +61,18 @@ export function createPostcardKey(scene: Phaser.Scene): void {
 }
 
 /** Pinta em uma textura fora da tela, então a interface nunca entra na foto. */
-function paintPostcard(scene: Phaser.Scene, { objects, frame, zoom }: Picture): void {
+function paintPostcard(
+  scene: Phaser.Scene,
+  { objects, frame, zoom }: Picture,
+  onSaved: () => void,
+): void {
   const postcard = scene.textures.addDynamicTexture(
     TEXTURE_KEY,
     GAME_WIDTH * POSTCARD_SCALE,
     GAME_HEIGHT * POSTCARD_SCALE,
   );
   if (!postcard) {
+    onSaved();
     return;
   }
   const { camera } = postcard;
@@ -79,6 +91,7 @@ function paintPostcard(scene: Phaser.Scene, { objects, frame, zoom }: Picture): 
 
   postcard.snapshot((image) => {
     postcard.destroy();
+    onSaved();
     if (image instanceof HTMLImageElement) {
       saveImage(image.src, POSTCARD_FILE);
     }

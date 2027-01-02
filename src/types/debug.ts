@@ -72,6 +72,17 @@ export interface DebugDance {
   readonly light: DanceLight | null;
 }
 
+/** A foto com os amigos. */
+export interface DebugPhoto {
+  /** Se a tecla E é de quem tira a foto. */
+  readonly isPrompted: boolean;
+  readonly isBusy: boolean;
+  /** 0 é a foto fora da tela e 1, no lugar. */
+  readonly progress: number;
+  /** Onde está cada amigo. */
+  readonly friends: readonly DebugPoint[];
+}
+
 /** Os sons do Largo. */
 export interface DebugSound {
   /** Se o navegador já deixou ligar o som; `null` sem Web Audio. */
@@ -110,6 +121,8 @@ export interface HappyDelDebug {
   readonly telescope: DebugTelescope | null;
   /** `null` fora da WorldScene. */
   readonly dance: DebugDance | null;
+  /** `null` fora da WorldScene. */
+  readonly photo: DebugPhoto | null;
   /** `null` antes da tela inicial. */
   readonly sound: DebugSound | null;
   /** Dica do passo atual e a missão que acabou de terminar; `null` fora da WorldScene. */

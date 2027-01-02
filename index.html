@@ -17,9 +17,12 @@
         height: 100%;
         overflow: hidden;
         background: #0f1833;
+        /* Uma pinça ampliaria a página e deixaria os botões fora da tela. */
+        touch-action: none;
       }
 
       #game {
+        touch-action: none;
         display: grid;
         place-items: center;
         width: 100%;
@@ -176,11 +179,51 @@
         display: none;
       }
 
+      /* Carregando, falha e tela parada: ver public/aviso.js e src/ui/pageNotice.ts. */
+      #aviso {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 20px;
+        padding: 24px;
+        background: #0f1833;
+        color: #fff1d0;
+        font: 700 20px/1.4 system-ui, sans-serif;
+        text-align: center;
+      }
+
+      #aviso[hidden],
+      #aviso > * {
+        display: none;
+      }
+
+      #aviso p {
+        margin: 0;
+      }
+
+      #aviso:not([data-estado]) .carregando,
+      #aviso[data-estado='demora'] .demora,
+      #aviso[data-estado='falha'] .falha,
+      #aviso[data-estado='parada'] .parada,
+      #aviso[data-estado] a {
+        display: block;
+      }
+
+      #aviso a {
+        padding: 12px 24px;
+        background: #f9dec0;
+        color: #6a1d3e;
+        text-decoration: none;
+      }
+
       #vire {
         display: none;
       }
 
-      @media (orientation: portrait) and (pointer: coarse) and (max-width: 600px) {
+      /* Celular em pé. Os limites deixam de fora o tablet com a tela dividida, que não tem como virar. */
+      @media (orientation: portrait) and (pointer: coarse) and (max-width: 500px) and (max-height: 1000px) {
         #vire {
           position: fixed;
           inset: 0;
@@ -198,8 +241,16 @@
   </head>
   <body>
     <div id="game"></div>
+    <div id="aviso" role="status">
+      <p class="carregando">Carregando...</p>
+      <p class="demora">Está demorando mais que o normal.</p>
+      <p class="falha">Não foi possível carregar o jogo. Verifique a conexão.</p>
+      <p class="parada">O jogo parou de aparecer na tela. Se não voltar sozinho, tente de novo.</p>
+      <a href="">Tentar de novo</a>
+    </div>
     <div id="vire">Vire o celular de lado para jogar.</div>
     <noscript>O HappyDel precisa de JavaScript ativado para funcionar.</noscript>
+    <script src="/aviso.js"></script>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

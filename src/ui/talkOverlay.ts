@@ -1,4 +1,5 @@
 import type Phaser from 'phaser';
+import { CALL_HEAD_HEIGHT } from '../config/calls';
 import { PALETTE } from '../config/palette';
 import { SCENE_KEYS } from '../config/sceneKeys';
 import { GROUP_GREETING, NPCS } from '../data/npcs';
@@ -10,6 +11,8 @@ import { createDialogueBox } from './dialogueBox';
 import { createKeyCap, fillPlate, KEY_CAP_HEIGHT } from './shapes';
 
 const KEY_BLINK_MS = 700;
+/** Entre os pés e a tecla, quando ela fica embaixo. */
+const BELOW_FEET = 10;
 
 /** Indicador da tecla E, balões e caixa de conversa. Lê o que mostrar na WorldScene. */
 export function createTalkOverlay(scene: Phaser.Scene): void {
@@ -47,6 +50,13 @@ export function createTalkOverlay(scene: Phaser.Scene): void {
       placeAbove(prompt, prompted, isSpeaking ? BALLOON_HEIGHT + 2 : 0);
     } else if (world.telescope.isPrompted) {
       placeAbove(prompt, world.telescope, 0);
+    } else if (world.photo.prompted) {
+      const { x, y } = world.photo.prompted;
+      placeAbove(prompt, { x, headY: y - CALL_HEAD_HEIGHT }, 0);
+      if (world.photo.isDelAbove) {
+        // Com a Del logo acima, a tecla cobriria o rosto dela: vai para baixo dos pés.
+        prompt.y += CALL_HEAD_HEIGHT + KEY_CAP_HEIGHT + BELOW_FEET;
+      }
     } else if (world.dance.isPrompted) {
       placeAbove(prompt, world.dance, 0);
     }

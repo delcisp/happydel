@@ -1,6 +1,6 @@
 # Figurantes
 
-Estado: Etapa 5. Pessoas sem nome nem história: dançam, ficam paradas, sentam, passeiam ou tiram foto uma da outra. Nunca têm a tecla E, balão ou conversa. A exceção é a dança do show, em que quatro do público contam algo à Del (ver `show.md`).
+Estado: Etapa 5. Pessoas sem nome nem história: dançam, ficam paradas, sentam, passeiam ou tiram foto uma da outra. Nunca têm a tecla E, balão ou conversa. As exceções são a dança do show, em que quatro do público contam algo à Del (ver `show.md`), e quem tira a foto dela com os amigos (ver `foto.md`).
 
 ## Regras
 - **Dança:** dois quadros, 450 ms cada, no mesmo compasso. Cada um atrasa de 0 a 120 ms, sempre o mesmo tanto.

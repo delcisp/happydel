@@ -6,6 +6,7 @@ import { SCENE_KEYS } from '../config/sceneKeys';
 import type { WorldScene } from '../scenes/WorldScene';
 import { glowAlpha, irisHalfWidth, irisRadius } from '../systems/telescope';
 import { createKeyCap, KEY_CAP_HEIGHT } from './shapes';
+import { isUsingTouch } from './touchControls';
 
 const KEY_MARGIN = 8;
 /** O preto em volta da luneta aparece e some neste começo da passagem, sem piscar. */
@@ -26,6 +27,7 @@ export function createTelescopeView(scene: Phaser.Scene): void {
   const update = (): void => {
     const { progress } = telescope;
     view.setVisible(progress > 0);
+    key.container.setVisible(!isUsingTouch());
     if (progress > 0) {
       // Só na passagem o mapa aparece por trás; depois a vista cobre tudo.
       view.setAlpha(Math.min(1, progress / FADE_SHARE));

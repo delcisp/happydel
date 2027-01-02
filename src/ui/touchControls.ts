@@ -60,6 +60,17 @@ export function createTouchControls(scene: Phaser.Scene): void {
   }
 
   const pad = createPad();
+  // O sistema às vezes tira o dedo sem avisar (captura de tela, gesto, ligação). A lista de toques diz
+  // quantos ainda estão no direcional.
+  const checkFinger = ({ touches }: TouchEvent): void => {
+    pad.keepNewest(
+      [...touches].filter(({ target }) => target instanceof Node && pad.element.contains(target)).length,
+    );
+  };
+  const touchTypes = ['touchstart', 'touchend', 'touchcancel'] as const;
+  touchTypes.forEach((type) => window.addEventListener(type, checkFinger, { capture: true, passive: true }));
+  window.addEventListener('blur', pad.release);
+  document.addEventListener('visibilitychange', pad.release);
   const halves = (['left', 'right'] as const).map(createHalf);
   root.append(...halves, pad.element, ...BUTTONS.map(createButton));
   document.body.append(root);
@@ -73,7 +84,7 @@ export function createTouchControls(scene: Phaser.Scene): void {
     halves.forEach((half) => {
       half.hidden = !isDancing;
     });
-    pad.element.hidden = world.telescope.isBusy || isDancing;
+    pad.element.hidden = world.telescope.isBusy || world.photo.isBusy || isDancing;
     if (root.hidden || pad.element.hidden) {
       pad.release();
     }
@@ -81,12 +92,22 @@ export function createTouchControls(scene: Phaser.Scene): void {
   scene.events.on('update', update);
   scene.events.once('shutdown', () => {
     scene.events.off('update', update);
+    touchTypes.forEach((type) => window.removeEventListener(type, checkFinger, { capture: true }));
+    window.removeEventListener('blur', pad.release);
+    document.removeEventListener('visibilitychange', pad.release);
     pad.release();
     root.remove();
   });
 }
 
-function createPad(): { readonly element: HTMLElement; release(): void } {
+interface Pad {
+  readonly element: HTMLElement;
+  readonly release: () => void;
+  /** Esquece os dedos mais antigos além de `count`. */
+  readonly keepNewest: (count: number) => void;
+}
+
+function createPad(): Pad {
   const element = document.createElement('div');
   element.className = 'direcional';
   for (const direction of ['up', 'left', 'right', 'down'] as const) {
@@ -116,31 +137,36 @@ function createPad(): { readonly element: HTMLElement; release(): void } {
     press(padDirection(finger, width * DEAD_SHARE));
   };
 
-  let fingerId: number | null = null;
-  const release = (): void => {
-    fingerId = null;
-    press(null);
+  /** Os dedos no direcional, do mais antigo ao mais novo. Vale o mais novo. */
+  let fingers: readonly PointerEvent[] = [];
+  const setFingers = (next: readonly PointerEvent[]): void => {
+    fingers = next;
+    const newest = fingers.at(-1);
+    if (newest) {
+      follow(newest);
+    } else {
+      press(null);
+    }
+  };
+  const release = (): void => setFingers([]);
+  const keepNewest = (count: number): void => {
+    if (fingers.length > count) {
+      setFingers(count > 0 ? fingers.slice(-count) : []);
+    }
   };
   element.addEventListener('pointerdown', (event) => {
-    if (fingerId === null) {
-      fingerId = event.pointerId;
-      element.setPointerCapture(event.pointerId);
-      follow(event);
-    }
+    element.setPointerCapture(event.pointerId);
+    setFingers([...fingers, event]);
   });
   element.addEventListener('pointermove', (event) => {
-    if (event.pointerId === fingerId) {
-      follow(event);
-    }
+    setFingers(fingers.map((finger) => (finger.pointerId === event.pointerId ? event : finger)));
   });
   for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'] as const) {
-    element.addEventListener(type, (event) => {
-      if (event.pointerId === fingerId) {
-        release();
-      }
+    element.addEventListener(type, ({ pointerId }) => {
+      setFingers(fingers.filter((finger) => finger.pointerId !== pointerId));
     });
   }
-  return { element, release };
+  return { element, release, keepNewest };
 }
 
 /** Metade da tela, usada na dança. Vale a hora em que o dedo encosta. */
