@@ -1,15 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { STREET_X } from '../../src/config/ending';
-import { DANCE_ROUNDS } from '../../src/data/dance';
+import { BOAT_POINTS, BOATS } from '../../src/data/monument';
 import { feetBodyAt, type Rect } from '../../src/systems/collision';
 import type { DebugCutscene } from '../../src/types/debug';
 import {
   activeScenes,
-  byKey,
-  dance,
   finishPhoto,
-  finishRound,
+  lightBoat,
+  monument,
   openWorld,
   readFrame,
   walkUntil,
@@ -43,7 +42,8 @@ async function serveNearMissions(page: Page): Promise<void> {
   const near: Readonly<Record<string, { x: number; y: number }>> = {
     telescopio: { x: START.x + 30, y: START.y },
     npc_marcos: { x: START.x, y: START.y + 60 },
-    publico: { x: START.x - 60, y: START.y },
+    // Os quatro no mesmo ponto: valem um por vez, na ordem da lista.
+    ...Object.fromEntries(Object.values(BOAT_POINTS).map((name) => [name, { x: START.x - 60, y: START.y }])),
     npc_isabele: { x: START.x - 126, y: START.y },
     foto: PHOTO,
     foto_camera: { x: PHOTO.x, y: PHOTO.y + 64 },
@@ -89,15 +89,11 @@ async function finishMissions(page: Page): Promise<void> {
   await page.keyboard.press('e');
   await expect.poll(() => mission(page)).toMatchObject({ completed: 'O Teatro Amazonas' });
   await walkUntil(page, 'ArrowUp', async () => (await readFrame(page)).player.y <= START.y);
-  await walkUntil(page, 'ArrowLeft', async () => (await dance(page))?.isPrompted ?? false);
-  await page.keyboard.press('e');
-  for (const round of DANCE_ROUNDS.keys()) {
-    await expect.poll(() => dance(page)).toMatchObject({ round, hits: 0 });
-    await finishRound(page, byKey(page));
-    await page.waitForTimeout(500);
-    await page.keyboard.press('e');
+  await walkUntil(page, 'ArrowLeft', async () => (await monument(page))?.isPrompted ?? false);
+  for (const boat of BOATS) {
+    await lightBoat(page, boat);
   }
-  await expect.poll(() => mission(page)).toMatchObject({ completed: 'O show no Largo' });
+  await expect.poll(() => mission(page)).toMatchObject({ completed: 'O monumento' });
   await walkUntil(page, 'ArrowLeft', () =>
     page.evaluate(() => window.__HAPPYDEL__?.talk?.prompted === 'isabele'),
   );

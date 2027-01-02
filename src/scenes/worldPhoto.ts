@@ -1,6 +1,5 @@
 import type Phaser from 'phaser';
 import { DEL_SHEET } from '../config/assets';
-import { LINE_GUARD_MS } from '../config/dance';
 import { FADE_COLOR } from '../config/opening';
 import { hexToNumber, PALETTE } from '../config/palette';
 import {
@@ -18,6 +17,7 @@ import {
   SQUARE_RANGE,
 } from '../config/photo';
 import { SCENE_KEYS } from '../config/sceneKeys';
+import { LINE_GUARD_MS } from '../config/talk';
 import { MAX_STEP_MS } from '../config/walk';
 import type { MissionEvent } from '../data/missions';
 import { DEL_NAME, PHOTO_LINES, PHOTOGRAPHER_NAME } from '../data/photo';

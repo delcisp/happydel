@@ -1,6 +1,6 @@
 /**
  * Batidas do Corta-Jaca em `palco.mp3`, em segundos da volta. Medidas na gravação de 1912, porque o
- * andamento varia. São um múltiplo de quatro, para a dança emendar de uma volta na outra.
+ * andamento varia.
  */
 export const STAGE_BEATS: readonly number[] = [
   0.18, 0.99, 1.67, 2.31, 2.94, 3.56, 4.16, 4.81, 5.45, 6.13, 6.71, 7.31,

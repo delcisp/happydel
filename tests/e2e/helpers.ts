@@ -1,4 +1,5 @@
 import { expect, type Page } from '@playwright/test';
+import { BOATS, BOAT_TALKS, type Boat } from '../../src/data/monument';
 import type { DebugCamera, DebugPlayer } from '../../src/types/debug';
 
 export interface Frame {
@@ -76,33 +77,38 @@ export async function countCanvasColors(page: Page): Promise<number> {
   }, png);
 }
 
-/** Estado da dança no show. */
-export const dance = (page: Page) => page.evaluate(() => window.__HAPPYDEL__?.dance);
-const talking = (page: Page) => page.evaluate(() => window.__HAPPYDEL__?.talk?.conversation?.id);
+/** Estado dos barcos do monumento. */
+export const monument = (page: Page) => page.evaluate(() => window.__HAPPYDEL__?.monument);
 
-/** Espera a próxima luz chegar à tecla e diz de que lado ela veio. */
-export async function nextLight(page: Page): Promise<'left' | 'right'> {
-  const side = await page.waitForFunction(() => {
-    const light = window.__HAPPYDEL__?.dance?.light;
-    return light && light.progress > 0.93 ? light.side : null;
-  });
-  return (await side.jsonValue()) ?? 'left';
-}
-
-export async function finishRound(page: Page, press: (side: 'left' | 'right') => Promise<void>): Promise<void> {
-  for (let hits = 1; hits <= 4; hits++) {
-    await press(await nextLight(page));
-    if (hits < 4) {
-      await expect.poll(async () => (await dance(page))?.hits).toBe(hits);
-    }
+/** Com a Del diante de `boat`: a pista, a resposta certa e a lembrança. No primeiro, também a abertura. */
+export async function lightBoat(page: Page, boat: Boat): Promise<void> {
+  const at = () => page.evaluate(() => window.__HAPPYDEL__?.talk?.conversation);
+  const before = (await monument(page))?.lit ?? [];
+  const press = async (key: string): Promise<void> => {
+    await page.keyboard.press(key);
+    await page.waitForTimeout(80);
+  };
+  await press('e');
+  if (before.length === 0) {
+    await expect.poll(at).toMatchObject({ id: 'monumento', page: 0 });
+    await press('e');
+    await expect.poll(at).toMatchObject({ page: 1 });
+    await press('e');
   }
-  await expect.poll(() => talking(page)).toBe('publico');
+  await expect.poll(at).toMatchObject({ id: 'monumento', page: 0, selected: 0 });
+  const { choices, answer } = BOAT_TALKS[boat];
+  for (let step = choices.indexOf(answer); step > 0; step--) {
+    await press('ArrowRight');
+  }
+  await press('e');
+  await expect.poll(async () => (await monument(page))?.lit).toEqual([...before, boat]);
+  // O que a fala certa diz, a lembrança e, no último, o fim.
+  for (let lines = before.length === BOATS.length - 1 ? 3 : 2; lines > 0; lines--) {
+    await expect.poll(at).toMatchObject({ id: 'monumento' });
+    await press('e');
+  }
+  await expect.poll(at).toBeNull();
 }
-
-export const byKey =
-  (page: Page) =>
-  (side: 'left' | 'right'): Promise<void> =>
-    page.keyboard.press(side === 'left' ? 'ArrowLeft' : 'ArrowRight');
 
 export async function walkUntil(page: Page, key: string, isThere: () => Promise<boolean>): Promise<void> {
   await page.keyboard.down(key);

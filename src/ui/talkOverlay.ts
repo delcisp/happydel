@@ -57,8 +57,8 @@ export function createTalkOverlay(scene: Phaser.Scene): void {
         // Com a Del logo acima, a tecla cobriria o rosto dela: vai para baixo dos pés.
         prompt.y += CALL_HEAD_HEIGHT + KEY_CAP_HEIGHT + BELOW_FEET;
       }
-    } else if (world.dance.isPrompted) {
-      placeAbove(prompt, world.dance, 0);
+    } else if (world.monument.isPrompted) {
+      placeAbove(prompt, world.monument, 0);
     }
 
     if (conversation !== shown) {
@@ -69,7 +69,7 @@ export function createTalkOverlay(scene: Phaser.Scene): void {
       box?.destroy();
       box =
         conversation && portrait
-          ? createDialogueBox(scene, conversation, portrait, () => world.talk.act('confirm'))
+          ? createDialogueBox(scene, conversation, portrait, (index) => world.talk.choose(index))
           : null;
     }
   };

@@ -39,7 +39,7 @@ interface Errand {
   readonly onArrive: () => void;
 }
 
-/** Figurante: dança, respira, fica sentado, tira foto ou passeia. Não conversa; no show, conta algo à Del, e na praça alguém tira a foto dela. `index` é a ordem dele no mapa. */
+/** Figurante: dança, respira, fica sentado, tira foto ou passeia. Não conversa; na praça, alguém tira a foto da Del. `index` é a ordem dele no mapa. */
 export class Extra extends Character {
   private readonly path: StrollPath | null;
   private stroll: StrollState | null;

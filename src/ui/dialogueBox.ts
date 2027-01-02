@@ -43,12 +43,12 @@ const CHOICE_PADDING_RIGHT = 6;
 /** Espaço que uma escolha ocupa além do texto, com o vão até a próxima. */
 export const CHOICE_CHROME = CHOICE_TEXT_X + CHOICE_PADDING_RIGHT + CHOICE_GAP;
 
-/** Caixa de conversa embaixo da tela. `onChoose` é chamado no clique ou toque em uma escolha. */
+/** Caixa de conversa embaixo da tela. `onChoose` recebe a posição da escolha tocada; sem escolhas, 0. */
 export function createDialogueBox(
   scene: Phaser.Scene,
   conversation: Conversation,
   portrait: Portrait,
-  onChoose: () => void,
+  onChoose: (index: number) => void,
 ): Phaser.GameObjects.Container {
   const { talk, page, selected } = conversation;
   const spoken = [talk.line, ...(talk.more ?? [])];
@@ -73,7 +73,7 @@ export function createDialogueBox(
       TOP + HEIGHT - PADDING - KEY_CAP_HEIGHT,
     );
     // Sem escolhas, um toque em qualquer parte da caixa passa a fala ou encerra a conversa.
-    box.add([key.container, addClickZone(scene, MARGIN, TOP, WIDTH, HEIGHT, onChoose)]);
+    box.add([key.container, addClickZone(scene, MARGIN, TOP, WIDTH, HEIGHT, () => onChoose(0))]);
   }
   if (spoken.length > 1) {
     const count = addPixelText(scene, 0, NAME_Y - PIXEL_TEXT_CAP_TOP, `${page + 1}/${spoken.length}`, PALETTE.lampLight);
@@ -81,7 +81,7 @@ export function createDialogueBox(
   }
   let x = TEXT_X;
   choices.forEach((choice, index) => {
-    const { parts, width } = createChoice(scene, x, choice, index === selected, onChoose);
+    const { parts, width } = createChoice(scene, x, choice, index === selected, () => onChoose(index));
     box.add(parts);
     x += width + CHOICE_GAP;
   });

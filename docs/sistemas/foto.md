@@ -1,6 +1,6 @@
 # Foto com os amigos
 
-Estado: etapa 4 da sprint das missões, aguardando a aprovação da Delciane. Falas aprovadas em 29/12/2026.
+Estado: etapa 4 da sprint das missões, aprovada em 02/01/2027. Falas aprovadas em 29/12/2026.
 
 ## Regras
 - São quatro passos de `MISSION_STEPS`, e o passo atual é o que diz em que ponto a foto está. Não há outro estado para guardar.
