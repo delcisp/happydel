@@ -1,7 +1,7 @@
 """Foto de exemplo da missão dos amigos: a Del e os quatro no Largo, com os desenhos do próprio jogo.
 
 Uso, na raiz do projeto: python3 assets-src/telas/foto_exemplo.py
-Quando a foto de verdade chegar, ela entra no lugar de public/assets/ui/foto-amigos.png.
+A foto de verdade não entra no repositório (ver docs/sistemas/foto.md).
 """
 import json
 from pathlib import Path

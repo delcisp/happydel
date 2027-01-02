@@ -15,6 +15,8 @@ Estado: etapa 4 da sprint das missões, aprovada em 02/01/2027. Falas aprovadas 
 ## A foto de verdade
 A Delciane mandou a foto em 02/01/2027. Ela **não está no repositório**, que é público e guarda tudo para sempre: aparecem sete pessoas. `public/assets/ui/foto-amigos.png` continua sendo a imagem de exemplo, montada com os desenhos do jogo por `python3 assets-src/telas/foto_exemplo.py`. Falta a Delciane decidir onde a foto fica quando o site for ao ar. A troca é só do arquivo, em 4 por 3.
 
+Decisão da Delciane em 02/01/2027: a foto real fica **só no site, fora do GitHub**. Ela entra no lugar da imagem de exemplo na hora de publicar (Etapa 9), depois que as sete pessoas disserem sim. Nunca a adicione a um commit, nem a um PR.
+
 ## Gente sentada
 `assets-src/sprites/sentados/build.py` monta os quadros a partir dos desenhos aprovados, sem redesenhar ninguém: o corpo desce 5 px e as coxas encurtam.
 
