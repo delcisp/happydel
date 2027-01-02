@@ -7,7 +7,7 @@ Estado: aguarda aprovação. Falas aprovadas pela Delciane em 02/01/2027, em `GA
 - A até 40 px do ponto, **E** abre a pista com duas respostas. Na primeira vez, a abertura vem antes.
 - Certo: o barco acende e fica aceso; vêm a fala do monumento e a lembrança da Del. Errado: a pista volta.
 - Esc sai da abertura e da pista. Depois do acerto, só passa a fala: o barco já conta.
-- A ordem é livre. Com os quatro acesos, a missão termina e a dica chama para os amigos.
+- A ordem é livre. Com os quatro acesos, a missão termina, o monumento pergunta pelos amigos e a dica chama para os amigos.
 - No toque, vale a resposta tocada, sem marcar antes.
 - Atrás do monumento, ele fica transparente para a Del não sumir.
 - **Provisório:** qual barco fica em cada lado (`BOAT_POINTS`), até a Delciane confirmar.

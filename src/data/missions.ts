@@ -1,5 +1,7 @@
 /** O que acontece no Largo e pode concluir um passo. */
 export type MissionEvent =
+  | 'chamou o povo'
+  | 'falou com o público'
   | 'aceitou o convite'
   | 'pediu a foto'
   | 'tirou a foto'
@@ -25,6 +27,16 @@ export const MISSION_STEPS: readonly MissionStep[] = [
     mission: 'O Teatro Amazonas',
     hint: 'Fale com o Marcos, no Teatro',
     doneBy: 'ouviu marcos',
+  },
+  {
+    mission: 'A cúpula acendeu',
+    hint: 'Chame o povo para o show',
+    doneBy: 'chamou o povo',
+  },
+  {
+    mission: 'A cúpula acendeu',
+    hint: 'Siga a música até o show',
+    doneBy: 'falou com o público',
   },
   {
     mission: 'O monumento',

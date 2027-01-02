@@ -14,13 +14,8 @@ import { DEL_NAME } from '../data/photo';
 import { DEL_HEIGHT, type Del } from '../entities/Del';
 import type { Point } from '../systems/collision';
 import { findPoint, type NamedPoint } from '../systems/mapObjects';
-import {
-  directionTo,
-  distance,
-  nextConversation,
-  type Conversation,
-  type TalkAction,
-} from '../systems/talk';
+import { directionTo, distance, type Conversation, type TalkAction } from '../systems/talk';
+import { SpokenLines } from './spokenLines';
 
 /** Luz no chão que chama para cada barco. */
 const SPOT = { height: 12, alpha: 0.4, pulse: 0.15, periodMs: 1600 } as const;
@@ -42,13 +37,7 @@ interface BoatPlace extends Point {
   readonly glow: Phaser.GameObjects.Container;
 }
 
-interface Line {
-  readonly conversation: Conversation;
-  readonly speaker: Boat | 'monumento' | 'del';
-  /** Com Esc só acontece se a fala não puder ser deixada no meio. */
-  readonly onHeard: (selected: number) => void;
-  readonly isRequired: boolean;
-}
+type Speaker = Boat | 'monumento' | 'del';
 
 /** Retrato na folha dos barcos, depois dos quatro. */
 const MONUMENT_FRAME = BOATS.length;
@@ -58,7 +47,7 @@ export class WorldMonument {
   private readonly places: readonly BoatPlace[];
   private readonly litBoats = new Set<Boat>();
   private near: BoatPlace | null = null;
-  private line: Line | null = null;
+  private readonly lines = new SpokenLines<Speaker>('monumento');
   private isIntroduced = false;
 
   constructor(
@@ -99,7 +88,7 @@ export class WorldMonument {
   }
 
   get isPrompted(): boolean {
-    return this.isNear && this.line === null;
+    return this.isNear && this.conversation === null;
   }
 
   get x(): number {
@@ -115,12 +104,12 @@ export class WorldMonument {
   }
 
   get conversation(): Conversation | null {
-    return this.line?.conversation ?? null;
+    return this.lines.conversation;
   }
 
   /** Quadro do retrato de quem fala. */
   get portrait(): { readonly sheet: SpriteSheetAsset; readonly frame: number } | null {
-    const speaker = this.line?.speaker;
+    const { speaker } = this.lines;
     if (!speaker) {
       return null;
     }
@@ -135,15 +124,12 @@ export class WorldMonument {
 
   /** Marca a resposta que foi tocada. */
   select(selected: number): void {
-    if (this.line) {
-      this.line = { ...this.line, conversation: { ...this.line.conversation, selected } };
-    }
+    this.lines.select(selected);
   }
 
   /** Devolve se a ação era para o monumento. */
   act(action: TalkAction): boolean {
-    if (this.line) {
-      this.answer(this.line, action);
+    if (this.lines.act(action)) {
       return true;
     }
     if (action !== 'interact' || !this.near) {
@@ -155,7 +141,7 @@ export class WorldMonument {
       this.ask(boat);
     } else {
       const [line, ...more] = MONUMENT_LINES.intro;
-      this.say({ name: MONUMENT_NAME, line, more, choices: [] }, 'monumento', false, () => {
+      this.lines.say({ name: MONUMENT_NAME, line, more, choices: [] }, 'monumento', false, () => {
         this.isIntroduced = true;
         this.ask(boat);
       });
@@ -180,11 +166,11 @@ export class WorldMonument {
 
   private ask(boat: Boat): void {
     const { clue, choices, answer } = BOAT_TALKS[boat];
-    this.say({ name: MONUMENT_NAME, line: clue, choices }, boat, false, (selected) => {
+    this.lines.say({ name: MONUMENT_NAME, line: clue, choices }, boat, false, (selected) => {
       if (choices[selected] === answer) {
         this.light(boat);
       } else {
-        this.say({ name: MONUMENT_NAME, line: MONUMENT_LINES.wrong, choices: [] }, boat, false, () =>
+        this.lines.say({ name: MONUMENT_NAME, line: MONUMENT_LINES.wrong, choices: [] }, boat, false, () =>
           this.ask(boat),
         );
       }
@@ -199,38 +185,16 @@ export class WorldMonument {
       alpha: 1,
       duration: GLOW_MS,
     });
-    this.say({ name: MONUMENT_NAME, line: right, choices: [] }, boat, true, () =>
-      this.say({ name: DEL_NAME, line: memory, choices: [] }, 'del', true, () => this.finish()),
+    this.lines.say({ name: MONUMENT_NAME, line: right, choices: [] }, boat, true, () =>
+      this.lines.say({ name: DEL_NAME, line: memory, choices: [] }, 'del', true, () => this.finish()),
     );
   }
 
   private finish(): void {
     if (this.litBoats.size === BOATS.length) {
-      const talk = { name: MONUMENT_NAME, line: MONUMENT_LINES.done, choices: [] };
-      this.say(talk, 'monumento', true, this.onDone);
-    }
-  }
-
-  private say(
-    talk: Conversation['talk'],
-    speaker: Line['speaker'],
-    isRequired: boolean,
-    onHeard: Line['onHeard'],
-  ): void {
-    const conversation = { id: 'monumento', talk, page: 0, selected: 0 };
-    this.line = { conversation, speaker, isRequired, onHeard };
-  }
-
-  private answer(line: Line, action: TalkAction): void {
-    const conversation = nextConversation(line.conversation, action, null);
-    if (conversation) {
-      // O mesmo objeto quando nada muda: a caixa não é redesenhada.
-      this.line = conversation === line.conversation ? line : { ...line, conversation };
-      return;
-    }
-    this.line = null;
-    if (action !== 'close' || line.isRequired) {
-      line.onHeard(line.conversation.selected);
+      const [line, ...more] = MONUMENT_LINES.done;
+      const talk = { name: MONUMENT_NAME, line, more, choices: [] };
+      this.lines.say(talk, 'monumento', true, this.onDone);
     }
   }
 }

@@ -18,8 +18,8 @@ export async function openTitle(page: Page, debug = 'debug=sem-abertura'): Promi
   await expect.poll(() => activeScenes(page)).toEqual(['TitleScene']);
 }
 
-export async function openWorld(page: Page): Promise<void> {
-  await openTitle(page);
+export async function openWorld(page: Page, query?: string): Promise<void> {
+  await openTitle(page, query);
   await page.keyboard.press('Enter');
   await expect.poll(() => activeScenes(page)).toEqual(['WorldScene', 'UIScene']);
 }
@@ -102,8 +102,8 @@ export async function lightBoat(page: Page, boat: Boat): Promise<void> {
   }
   await press('e');
   await expect.poll(async () => (await monument(page))?.lit).toEqual([...before, boat]);
-  // O que a fala certa diz, a lembrança e, no último, o fim.
-  for (let lines = before.length === BOATS.length - 1 ? 3 : 2; lines > 0; lines--) {
+  // O que a fala certa diz, a lembrança e, no último, as duas do fim.
+  for (let lines = before.length === BOATS.length - 1 ? 4 : 2; lines > 0; lines--) {
     await expect.poll(at).toMatchObject({ id: 'monumento' });
     await press('e');
   }

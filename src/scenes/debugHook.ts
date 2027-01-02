@@ -46,9 +46,9 @@ export function installDebugHook(game: Phaser.Game): void {
     },
     get mission() {
       const missions = activeWorld()?.missions;
-      return missions ? { hint: missions.step?.hint ?? null, completed: missions.completed } : null;
+      return missions ? { hint: missions.hint, completed: missions.completed } : null;
     },
-    get call() {
+    get vendorCall() {
       const call = activeWorld()?.currentCall;
       return call ? { line: call.line, isNear: call.isNear } : null;
     },
@@ -61,6 +61,16 @@ export function installDebugHook(game: Phaser.Game): void {
       const telescope = activeWorld()?.telescope;
       return telescope
         ? { isPrompted: telescope.isPrompted, isOpen: telescope.isOpen, progress: telescope.progress }
+        : null;
+    },
+    get call() {
+      const world = activeWorld();
+      return world
+        ? {
+            isPrompted: world.call.prompted !== null,
+            called: world.call.calledCount,
+            isDomeLit: world.isDomeLit,
+          }
         : null;
     },
     get monument() {

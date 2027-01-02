@@ -19,7 +19,7 @@ const lines = [
   ...talks.flatMap(({ clue, right, memory }) => [clue, right, memory]),
   ...MONUMENT_LINES.intro,
   MONUMENT_LINES.wrong,
-  MONUMENT_LINES.done,
+  ...MONUMENT_LINES.done,
 ];
 const { chars } = buildFont();
 const widthOf = (text: string): number =>

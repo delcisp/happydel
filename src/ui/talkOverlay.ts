@@ -57,6 +57,9 @@ export function createTalkOverlay(scene: Phaser.Scene): void {
         // Com a Del logo acima, a tecla cobriria o rosto dela: vai para baixo dos pés.
         prompt.y += CALL_HEAD_HEIGHT + KEY_CAP_HEIGHT + BELOW_FEET;
       }
+    } else if (world.call.prompted) {
+      const { x, y } = world.call.prompted;
+      placeAbove(prompt, { x, headY: y - CALL_HEAD_HEIGHT }, 0);
     } else if (world.monument.isPrompted) {
       placeAbove(prompt, world.monument, 0);
     }

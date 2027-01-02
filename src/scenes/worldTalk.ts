@@ -4,7 +4,7 @@ import { NPCS } from '../data/npcs';
 import type { Del } from '../entities/Del';
 import { findHeadRow } from '../entities/Character';
 import { Npc } from '../entities/Npc';
-import type { Point } from '../systems/collision';
+import type { Point, Rect } from '../systems/collision';
 import { lightAt, type LightMap } from '../systems/light';
 import { findPoint, type NamedPoint } from '../systems/mapObjects';
 import {
@@ -18,6 +18,7 @@ import {
   type Greeting,
   type TalkAction,
 } from '../systems/talk';
+import type { WorldCall } from './worldCall';
 import type { WorldMonument } from './worldMonument';
 import { DEL_PORTRAIT, type WorldPhoto } from './worldPhoto';
 import type { WorldTelescope } from './worldTelescope';
@@ -37,6 +38,7 @@ export class WorldTalk {
     points: readonly NamedPoint[],
     private readonly lightMap: LightMap,
     private readonly telescope: WorldTelescope,
+    private readonly call: WorldCall,
     private readonly monument: WorldMonument,
     private readonly photo: WorldPhoto,
     /** Ouviu tudo o que o NPC tinha a dizer; sair com Esc não conta. */
@@ -59,12 +61,12 @@ export class WorldTalk {
   }
 
   get conversation(): Conversation | null {
-    return this.current ?? this.monument.conversation ?? this.photo.conversation;
+    return this.current ?? this.call.conversation ?? this.monument.conversation ?? this.photo.conversation;
   }
 
   /** O rosto de quem fala. */
   get portrait(): Portrait | null {
-    const { portrait } = this.monument;
+    const portrait = this.call.portrait ?? this.monument.portrait;
     if (portrait) {
       return { ...portrait, headRow: findHeadRow(this.scene, portrait.sheet, portrait.frame) };
     }
@@ -105,6 +107,7 @@ export class WorldTalk {
     if (
       !this.current &&
       (this.telescope.act(action) ||
+        this.call.act(action) ||
         this.monument.act(action) ||
         this.photo.act(action, this.nearest, this.friends))
     ) {
@@ -121,12 +124,13 @@ export class WorldTalk {
   }
 
   /** Chamar depois do passo da Del. */
-  update(elapsedMs: number): void {
+  update(elapsedMs: number, view: Rect): void {
     const feet: Point = this.del;
     this.telescope.update(this.npcs, elapsedMs);
+    this.call.update(view);
     this.monument.update();
     this.photo.update(elapsedMs);
-    this.nearest = this.telescope.isNear || this.monument.isNear || this.photo.prompted
+    this.nearest = this.telescope.isNear || this.call.isNear || this.monument.isNear || this.photo.prompted
       ? null
       : nearestTalker(
           feet,

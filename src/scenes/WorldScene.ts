@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
-import { LARGO_BACKGROUND, LARGO_MAP } from '../config/assets';
+import { DOME_GLOW, LARGO_BACKGROUND, LARGO_MAP } from '../config/assets';
+import { DOME_FADE_MS, DOME_LIGHT } from '../config/call';
 import { CLOSE_VISTAS } from '../config/camera';
 import { DEBUG_LABELS, DEBUG_START_AT } from '../config/debug';
 import { LEAVE_FADE_MS, STREET_X } from '../config/ending';
@@ -7,7 +8,7 @@ import { FADE_COLOR } from '../config/opening';
 import { HELPER_RANGE } from '../config/photo';
 import { SCENE_KEYS } from '../config/sceneKeys';
 import { VIEW_LISTENER } from '../config/telescope';
-import { SHOW_CALLER, THEATRE_GROUNDS } from '../data/audio';
+import { DOME_PAGE, SHOW_CALL, THEATRE_GROUNDS } from '../data/audio';
 import { VENDOR_CALLS } from '../data/calls';
 import type { MissionEvent, MissionStep } from '../data/missions';
 import { Del, DEL_HALF_WIDTH, DEL_HEIGHT } from '../entities/Del';
@@ -40,7 +41,6 @@ import {
 } from '../systems/missions';
 import { postcardShot, type PostcardShot } from '../systems/postcard';
 import { isWithinReach, type Listener } from '../systems/soundMix';
-import { isLastPage } from '../systems/talk';
 import type { Direction, WalkArea } from '../systems/walk';
 import type { DebugCamera, DebugExtra, DebugPlayer } from '../types/debug';
 import { addMapLabels } from '../ui/mapLabels';
@@ -50,6 +50,7 @@ import { addMapProps, revealBehindProps, type MapProp } from './mapProps';
 import { canvasScale } from './screenCamera';
 import { addStallOwners } from './stallOwners';
 import { WorldBand } from './worldBand';
+import { WorldCall } from './worldCall';
 import { WorldExtras } from './worldExtras';
 import { WorldMonument } from './worldMonument';
 import { WorldPhoto } from './worldPhoto';
@@ -64,6 +65,7 @@ export class WorldScene extends Phaser.Scene {
   /** NPCs e conversas; a UIScene lê daqui o que desenhar. */
   talk!: WorldTalk;
   telescope!: WorldTelescope;
+  call!: WorldCall;
   monument!: WorldMonument;
   photo!: WorldPhoto;
   private violinist!: Violinist;
@@ -72,6 +74,9 @@ export class WorldScene extends Phaser.Scene {
   private calls: CallState = NO_CALLS;
   private missionState: MissionState = FIRST_STEP;
   private isShowCalled = false;
+  private dome!: Phaser.GameObjects.Image;
+  /** Não apaga mais, nem se a Del sair da conversa. */
+  private hasDomeLit = false;
   private props!: readonly MapProp[];
   private crowd!: WorldExtras;
   private band!: WorldBand;
@@ -96,7 +101,7 @@ export class WorldScene extends Phaser.Scene {
   }
 
   create(): void {
-    const { key, objectLayers, startPoint, telescopePoint, violinistPoint, photoPoint, photoCameraPoint, vistas } = LARGO_MAP;
+    const { key, objectLayers, startPoint, telescopePoint, violinistPoint, crowdPoint, photoPoint, photoCameraPoint, vistas } = LARGO_MAP;
     const map = this.make.tilemap({ key });
     const objectsOf = (name: string): Phaser.Types.Tilemaps.TiledObject[] => {
       const layer = map.getObjectLayer(name);
@@ -113,6 +118,11 @@ export class WorldScene extends Phaser.Scene {
     // O fundo fica embaixo de tudo. A Del e os objetos têm como profundidade a linha do chão em que
     // se apoiam, então quem está mais embaixo na tela cobre quem está atrás.
     this.add.image(0, 0, LARGO_BACKGROUND.key).setOrigin(0);
+    this.dome = this.add
+      .image(DOME_LIGHT.x, DOME_LIGHT.y, DOME_GLOW.key)
+      .setOrigin(0)
+      .setBlendMode(Phaser.BlendModes.ADD)
+      .setAlpha(0);
     if (DEBUG_LABELS) {
       addMapLabels(this, readPoints(objectsOf(objectLayers.labels)));
     }
@@ -122,6 +132,7 @@ export class WorldScene extends Phaser.Scene {
     this.lightDel();
     this.missionState = DEBUG_START_AT ? stateAt(DEBUG_START_AT) : FIRST_STEP;
     this.isShowCalled = false;
+    this.hasDomeLit = DEBUG_START_AT !== null;
     this.isLeaving = false;
     const record = (event: MissionEvent): void => {
       this.missionState = advance(this.missionState, event);
@@ -130,6 +141,20 @@ export class WorldScene extends Phaser.Scene {
       record('olhou o telescópio'),
     );
     this.crowd = new WorldExtras(this, objectsOf(objectLayers.extras), this.lightMap);
+    const crowdPlace = findPoint(points, crowdPoint);
+    this.call = new WorldCall(
+      this,
+      this.del,
+      this.crowd,
+      crowdPlace,
+      () => this.missions.step?.doneBy ?? null,
+      record,
+      () => {
+        const arrived = this.crowd.fill(crowdPlace).map(({ feetBody }) => feetBody);
+        const { obstacles } = this.walkArea;
+        this.walkArea = { ...this.walkArea, obstacles: [...obstacles, ...arrived] };
+      },
+    );
     this.monument = new WorldMonument(
       this,
       this.del,
@@ -153,6 +178,7 @@ export class WorldScene extends Phaser.Scene {
       points,
       this.lightMap,
       this.telescope,
+      this.call,
       this.monument,
       this.photo,
       (id) => record(`ouviu ${id}`),
@@ -206,7 +232,7 @@ export class WorldScene extends Phaser.Scene {
     const isTalking = this.talk.conversation !== null;
     this.del.step(isTalking || this.isOccupied ? null : this.readDirection(), rawDelta, this.walkArea);
     this.lightDel();
-    this.talk.update(rawDelta);
+    this.talk.update(rawDelta, this.cameraFrame);
     this.checkVista();
     // Na vista a Del fica no pé da tela, onde a caixa de conversa a cobriria: a câmera se aproxima.
     const isClose = (isTalking && !this.storyteller) || this.photo.isInSquare;
@@ -216,6 +242,7 @@ export class WorldScene extends Phaser.Scene {
     revealBehindProps(this.props, this.delFigure(), rawDelta);
     this.animateLargo(rawDelta);
     this.checkShowCall();
+    this.lightDome(rawDelta);
     const isQuiet = this.talk.conversation !== null || this.isOccupied;
     // O aviso de missão cumprida fica escondido enquanto isso: o tempo dele espera.
     if (!isQuiet) {
@@ -261,8 +288,20 @@ export class WorldScene extends Phaser.Scene {
   }
 
   /** Passo atual e, por um instante, a missão que acabou de terminar. */
-  get missions(): { readonly step: MissionStep | null; readonly completed: string | null } {
-    return { step: currentStep(this.missionState), completed: this.missionState.completed };
+  get missions(): {
+    readonly step: MissionStep | null;
+    /** A dica do passo, com a conta de quem já foi chamado. */
+    readonly hint: string | null;
+    readonly completed: string | null;
+  } {
+    const step = currentStep(this.missionState);
+    const count =
+      step?.doneBy === 'chamou o povo' ? ` (${this.call.calledCount}/${this.call.guestCount})` : '';
+    return {
+      step,
+      hint: step && `${step.hint}${count}`,
+      completed: this.missionState.completed,
+    };
   }
 
   /** O que o postal mostra: o mapa como está agora, sem a interface. */
@@ -283,14 +322,25 @@ export class WorldScene extends Phaser.Scene {
       : undefined;
   }
 
-  /** Da última fala do Marcos até a Del sair de perto do Teatro, o show se ouve mais que o violino. */
+  /** Da fala do Marcos sobre a praça até a Del sair de perto do Teatro, o show se ouve mais que o violino. */
   private checkShowCall(): void {
     const { conversation } = this.talk;
-    if (conversation?.id === SHOW_CALLER) {
-      this.isShowCalled = isLastPage(conversation);
+    if (conversation?.id === SHOW_CALL.npc) {
+      this.isShowCalled = conversation.page >= SHOW_CALL.page;
     } else if (!isWithinReach(THEATRE_GROUNDS, this.del)) {
       this.isShowCalled = false;
     }
+  }
+
+  get isDomeLit(): boolean {
+    return this.hasDomeLit;
+  }
+
+  /** A cúpula acende na fala em que o Marcos a mostra e fica acesa. */
+  private lightDome(elapsedMs: number): void {
+    const { conversation } = this.talk;
+    this.hasDomeLit ||= conversation?.id === SHOW_CALL.npc && conversation.page >= DOME_PAGE;
+    this.dome.setAlpha(Math.min(1, this.dome.alpha + (this.hasDomeLit ? elapsedMs / DOME_FADE_MS : 0)));
   }
 
   private checkVista(): void {
@@ -337,7 +387,8 @@ export class WorldScene extends Phaser.Scene {
   /** De onde se ouvem os sons do Largo. */
   get listener(): Listener {
     const { x, y } = this.telescope.isOpen ? VIEW_LISTENER : this.del;
-    return { x, y, place: 'largo', isShowCalled: this.isShowCalled };
+    const isCrowded = this.missions.step?.doneBy === 'falou com o público';
+    return { x, y, place: 'largo', isShowCalled: this.isShowCalled, isCrowded };
   }
 
   getPlayer(): DebugPlayer {

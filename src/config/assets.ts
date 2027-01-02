@@ -164,6 +164,13 @@ export const THEATRE_VIEW_GLOW = {
   path: 'assets/ui/vista-teatro-brilho.png',
 } as const;
 
+/** Luz somada à cúpula acesa: no mapa e na vista do telescópio. */
+export const DOME_GLOW = { key: 'cupula-mapa', path: 'assets/sprites/cupula/mapa.png' } as const;
+export const DOME_VIEW_GLOW = {
+  key: 'cupula-telescopio',
+  path: 'assets/sprites/cupula/telescopio.png',
+} as const;
+
 /** A foto com os amigos: por enquanto, uma de exemplo. Trocar o arquivo troca a foto. */
 export const FRIENDS_PHOTO = { key: 'foto-amigos', path: 'assets/ui/foto-amigos.png' } as const;
 
@@ -183,6 +190,8 @@ export const LARGO_MAP = {
   carStopPoint: 'carro_parada',
   telescopePoint: 'telescopio',
   violinistPoint: 'violinista',
+  /** Lugar da Del no meio do público. */
+  crowdPoint: 'publico',
   /** Lugar da Del entre os amigos, e de quem tira a foto. */
   photoPoint: 'foto',
   photoCameraPoint: 'foto_camera',

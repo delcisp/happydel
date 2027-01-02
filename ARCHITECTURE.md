@@ -27,6 +27,7 @@ src/config/props.ts     transparência da árvore que esconde a Del
 src/config/talk.ts      distâncias da conversa e do "Oi!", tempo do balão
 src/config/extras.ts    ritmo, velocidade e distâncias dos figurantes
 src/config/telescope.ts, postcard.ts, calls.ts  novidades da Etapa 7 (ver docs/sistemas/novidades.md)
+src/config/call.ts      quem a Del chama, os caminhos e quem enche a praça
 src/config/monument.ts  alcance dos barcos e lugar da luz
 src/config/photo.ts     lugares, distâncias e tempos da foto com os amigos
 src/config/missions.ts  tempo do aviso de missão cumprida
@@ -34,11 +35,14 @@ src/config/sceneKeys.ts nomes das cenas
 src/config/debug.ts     leitura de ?debug na URL
 src/types/debug.ts      formato de window.__HAPPYDEL__
 src/scenes/             as cinco cenas, debugHook.ts, mapProps.ts, lightMap.ts, canvasSize.ts e screenCamera.ts
+src/scenes/spokenLines.ts  falas de missão, uma por vez (cúpula e monumento)
+src/scenes/worldCall.ts  a missão da cúpula (ver docs/sistemas/cupula.md)
 src/scenes/worldTalk.ts  NPCs do mapa e a conversa aberta (ver docs/sistemas/conversas.md)
 src/scenes/stallOwners.ts  donos das barracas, na abertura e no jogo
 src/scenes/worldExtras.ts  figurantes do mapa (ver docs/sistemas/figurantes.md)
 src/scenes/worldTelescope.ts  telescópio e a vista que ele abre
 src/data/npcs.ts        os oito NPCs e as falas aprovadas
+src/data/call.ts        falas da missão da cúpula
 src/data/monument.ts    pistas, respostas e lembranças dos barcos
 src/data/photo.ts       falas da foto com os amigos
 src/data/missions.ts    passos das missões, em ordem: dica e o que conclui cada um
@@ -155,7 +159,7 @@ Funciona também na versão de produção, só com o parâmetro na URL.
 - `?debug=asset-error` faz o mesmo e pede um arquivo inexistente, para ver a tela de erro.
 - `?debug=nomes` faz o mesmo, escreve os nomes dos lugares no mapa e pula a abertura.
 - `?debug=sem-abertura` faz o mesmo e pula só a abertura.
-- `?debug=monumento` e `?debug=foto` pulam a abertura e começam nessas missões.
+- `?debug=cupula`, `?debug=monumento` e `?debug=foto` pulam a abertura e começam nessas missões.
 - `call`, em `window.__HAPPYDEL__`: chamada de barraca na tela agora.
 - `sound`, em `window.__HAPPYDEL__`: som desligado ou não; volume, filtro e lado (`pan`) de cada som; e `played`, quantas vezes cada som de uma vez só já tocou. A SoundScene não aparece em `activeScenes`.
 - `opening`, em `window.__HAPPYDEL__`: carro, Del, fala e câmera; `null` fora da abertura. `ending`: o mesmo, no final.

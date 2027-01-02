@@ -12,12 +12,13 @@ export const DEBUG_FORCE_ASSET_ERROR = debugParam === 'asset-error';
 export const DEBUG_LABELS = debugParam === 'nomes';
 
 const MISSION_STARTS: Readonly<Record<string, MissionEvent>> = {
+  cupula: 'chamou o povo',
   monumento: 'acendeu os barcos',
   foto: 'aceitou o convite',
 };
-/** `?debug=monumento` e `?debug=foto` começam nessas missões, com as anteriores feitas. */
+/** `?debug=cupula`, `?debug=monumento` e `?debug=foto` começam nessas missões, com as anteriores feitas. */
 export const DEBUG_START_AT = MISSION_STARTS[debugParam ?? ''] ?? null;
 
-/** `?debug=sem-abertura` vai do título direto para o Largo; com `nomes`, `monumento` e `foto` também. */
+/** `?debug=sem-abertura` vai do título direto para o Largo; com `nomes` e com o começo em uma missão também. */
 export const DEBUG_SKIP_OPENING =
   debugParam === 'sem-abertura' || DEBUG_LABELS || DEBUG_START_AT !== null;

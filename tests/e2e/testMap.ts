@@ -15,7 +15,7 @@ export const TEST_MAP = {
 };
 
 const BOAT_SIDES = ['barco_sul', 'barco_norte', 'barco_oeste', 'barco_leste'] as const;
-const PLACES = ['telescopio', 'violinista', 'palco', ...BOAT_SIDES, 'foto', 'foto_camera', 'barraca_churrasquinho', ...STALL_OWNERS] as const;
+const PLACES = ['telescopio', 'violinista', 'palco', 'publico', ...BOAT_SIDES, 'foto', 'foto_camera', 'barraca_churrasquinho', ...STALL_OWNERS] as const;
 
 /** A Del chega à zona andando uns 60 px para a direita. */
 export const TEST_VISTA = {

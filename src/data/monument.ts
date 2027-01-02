@@ -50,7 +50,7 @@ export const MONUMENT_LINES = {
     'São quatro barcos, um para cada continente. Descubra de onde vem cada um!',
   ],
   wrong: 'Ainda não. Olhe a pista de novo!',
-  done: 'Quatro barcos, quatro lembranças.',
+  done: ['Quatro barcos, quatro lembranças.', 'Cadê teus amigos, mana? Essa noite merece foto!'],
 } as const;
 
 export const MONUMENT_NAME = 'Monumento';

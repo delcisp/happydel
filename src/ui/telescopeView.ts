@@ -1,5 +1,6 @@
-import type Phaser from 'phaser';
-import { THEATRE_VIEW, THEATRE_VIEW_GLOW } from '../config/assets';
+import Phaser from 'phaser';
+import { DOME_VIEW_GLOW, THEATRE_VIEW, THEATRE_VIEW_GLOW } from '../config/assets';
+import { DOME_VIEW_LIGHT } from '../config/call';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/display';
 import { hexToNumber, PALETTE } from '../config/palette';
 import { SCENE_KEYS } from '../config/sceneKeys';
@@ -14,15 +15,20 @@ const FADE_SHARE = 0.2;
 
 /** A frente do Teatro vista pelo telescópio, em tela cheia. O círculo da luneta abre e fecha. */
 export function createTelescopeView(scene: Phaser.Scene): void {
-  const { telescope } = scene.scene.get<WorldScene>(SCENE_KEYS.world);
+  const world = scene.scene.get<WorldScene>(SCENE_KEYS.world);
+  const { telescope } = world;
   const [picture, glow] = addTheatreView(scene);
+  const dome = scene.add
+    .image(DOME_VIEW_LIGHT.x, DOME_VIEW_LIGHT.y, DOME_VIEW_GLOW.key)
+    .setOrigin(0)
+    .setBlendMode(Phaser.BlendModes.ADD);
   const iris = scene.add.graphics();
   const key = createKeyCap(scene, 0, 0, 'E');
   key.container.setPosition(
     GAME_WIDTH - KEY_MARGIN - key.width,
     GAME_HEIGHT - KEY_MARGIN - KEY_CAP_HEIGHT,
   );
-  const view = scene.add.container(0, 0, [picture, glow, key.container, iris]).setVisible(false);
+  const view = scene.add.container(0, 0, [picture, glow, dome, key.container, iris]).setVisible(false);
 
   const update = (): void => {
     const { progress } = telescope;
@@ -31,6 +37,7 @@ export function createTelescopeView(scene: Phaser.Scene): void {
     if (progress > 0) {
       // Só na passagem o mapa aparece por trás; depois a vista cobre tudo.
       view.setAlpha(Math.min(1, progress / FADE_SHARE));
+      dome.setVisible(world.isDomeLit);
       glow.setAlpha(glowAlpha(scene.time.now));
       drawIris(iris, irisRadius(progress));
     }

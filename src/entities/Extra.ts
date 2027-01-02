@@ -1,5 +1,6 @@
 import type Phaser from 'phaser';
 import { EXTRA_SHEET } from '../config/assets';
+import { CHEER_HOP_PX } from '../config/call';
 import { HELPER_SPEED } from '../config/photo';
 import { feetBodyAt, type Point, type Rect } from '../systems/collision';
 import {
@@ -47,6 +48,7 @@ export class Extra extends Character {
   private errand: Errand | null = null;
   /** Foi chamado e não voltou ao lugar do mapa. */
   private isAway = false;
+  private isCheering = false;
   private readonly movingBody: { x: number; y: number; width: number; height: number };
 
   constructor(
@@ -104,6 +106,33 @@ export class Extra extends Character {
       this.turnTo(null);
       onArrive();
     });
+  }
+
+  /** Chega de uma vez ao fim do caminho. */
+  finishErrand(): void {
+    const { errand } = this;
+    const end = errand?.points.at(-1);
+    if (errand && end) {
+      this.errand = null;
+      this.placeFeet(end);
+      errand.onArrive();
+    }
+  }
+
+  get isSettled(): boolean {
+    return !this.isAway;
+  }
+
+  /** Fica de vez onde está, e volta a barrar a Del. */
+  settle(): void {
+    this.isAway = false;
+    this.placeFeet(this);
+  }
+
+  /** Dança e pula no compasso, mesmo quem só assistia. */
+  cheer(): void {
+    this.isCheering = true;
+    this.turnTo(null);
   }
 
   /** Se os dois são a mesma dupla de fotos, que fica na mesma linha do mapa. */
@@ -167,6 +196,11 @@ export class Extra extends Character {
     this.movingBody.y = this.isAway ? NOWHERE.y : bodyY;
   }
 
+  /** Virou para falar com a Del. */
+  private get isTurnedAside(): boolean {
+    return this.turned !== null && this.turned !== 'costas';
+  }
+
   get dances(): boolean {
     return this.extra.dances;
   }
@@ -187,6 +221,10 @@ export class Extra extends Character {
     if (this.errand) {
       this.sprite.setFrame(strollFrame(this.errand.state, this.extra.person, this.index, timeMs));
       this.faceSide(this.errand.state.direction === 'left');
+    } else if (this.isCheering && !this.isTurnedAside) {
+      const dancing = { ...this.extra, pose: 'costas', dances: true } as const;
+      const frame = standingFrame(dancing, this.index, danceMs);
+      this.sprite.setFrame(frame).setY(frame % 2 === 0 ? -CHEER_HOP_PX : 0);
     } else if (this.turned) {
       const standing = { ...this.extra, pose: this.turned, dances: false };
       this.sprite.setFrame(standingFrame(standing, this.index, timeMs));

@@ -40,8 +40,6 @@ function findPoint({ layers }: LargoMap, wanted: string): MapObject {
 /** O Largo de verdade, com os lugares das missões ao lado de onde a Del começa. */
 async function serveNearMissions(page: Page): Promise<void> {
   const near: Readonly<Record<string, { x: number; y: number }>> = {
-    telescopio: { x: START.x + 30, y: START.y },
-    npc_marcos: { x: START.x, y: START.y + 60 },
     // Os quatro no mesmo ponto: valem um por vez, na ordem da lista.
     ...Object.fromEntries(Object.values(BOAT_POINTS).map((name) => [name, { x: START.x - 60, y: START.y }])),
     npc_isabele: { x: START.x - 126, y: START.y },
@@ -73,22 +71,9 @@ async function serveNearMissions(page: Page): Promise<void> {
 
 const mission = (page: Page) => page.evaluate(() => window.__HAPPYDEL__?.mission);
 
+/** Do monumento em diante; o Teatro e a cúpula têm os testes deles. */
 async function finishMissions(page: Page): Promise<void> {
-  await expect.poll(() => mission(page)).toMatchObject({ hint: 'Olhe o Teatro pelo telescópio' });
-  await page.keyboard.press('e');
-  await expect.poll(() => page.evaluate(() => window.__HAPPYDEL__?.telescope?.progress)).toBe(1);
-  await page.keyboard.press('e');
-  await expect.poll(() => page.evaluate(() => window.__HAPPYDEL__?.telescope?.progress)).toBe(0);
-  await walkUntil(page, 'ArrowDown', async () => (await readFrame(page)).player.y > START.y + 25);
-  for (let spoken = 0; spoken < 7; spoken++) {
-    await page.keyboard.press('e');
-    await expect
-      .poll(() => page.evaluate(() => window.__HAPPYDEL__?.talk?.conversation?.page))
-      .toBe(spoken);
-  }
-  await page.keyboard.press('e');
-  await expect.poll(() => mission(page)).toMatchObject({ completed: 'O Teatro Amazonas' });
-  await walkUntil(page, 'ArrowUp', async () => (await readFrame(page)).player.y <= START.y);
+  await expect.poll(() => mission(page)).toMatchObject({ hint: 'Dê a volta no monumento' });
   await walkUntil(page, 'ArrowLeft', async () => (await monument(page))?.isPrompted ?? false);
   for (const boat of BOATS) {
     await lightBoat(page, boat);
@@ -139,7 +124,7 @@ test('no fim ela entra no carro e vai embora, e dá para jogar de novo', async (
   const problems: string[] = [];
   page.on('pageerror', (error) => problems.push(error.message));
   await serveNearMissions(page);
-  await openWorld(page);
+  await openWorld(page, 'debug=monumento');
 
   for (const round of [1, 2]) {
     await test.step(`volta ${round}`, async () => {
