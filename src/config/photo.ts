@@ -1,8 +1,18 @@
-/** Onde cada amigo fica em relação ao lugar da Del, que é no meio deles. */
-export const FRIEND_OFFSETS: readonly number[] = [-48, -24, 24, 48];
+/**
+ * Onde cada amigo fica em relação ao ponto `foto`, na frente do banco: dois sentados, um de cada lado da
+ * Del, e dois em pé atrás.
+ */
+export const FRIEND_SPOTS: readonly { readonly x: number; readonly y: number; readonly isSeated: boolean }[] = [
+  { x: -21, y: -8, isSeated: true },
+  { x: 21, y: -8, isSeated: true },
+  { x: -11, y: -28, isSeated: false },
+  { x: 11, y: -28, isSeated: false },
+];
+/** Do ponto `foto` até os pés da Del sentada. */
+export const SEAT_ABOVE = 8;
 
 /** Onde a Del aparece quando a tela clareia, abaixo do lugar dela. */
-export const ARRIVAL_BELOW = 34;
+export const ARRIVAL_BELOW = 20;
 
 /** Tempo da tela escurecendo, e depois clareando na praça. */
 export const PLACE_CHANGE_MS = 500;

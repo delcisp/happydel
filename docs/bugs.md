@@ -105,7 +105,7 @@ Nenhum bug impede o uso. BUG-01, BUG-03 e BUG-04 foram corrigidos e têm teste a
 - **Passos:** dar a volta por trás do palco e parar em (-52,5, -1).
 - **Esperado:** dar para saber onde ela está.
 - **Obtido:** ela some por completo em uma faixa de uns 8 por 3 m, a maior do mapa. Também some, em áreas menores, atrás das três árvores grandes, como em (-36,8, 83), e da estátua do monumento, em (-2,6, 72).
-- **Correção:** a faixa atrás do palco ficou fechada, e a cabeça dela sempre aparece. Uma árvore que a esconde inteira fica meio transparente.
+- **Correção:** a faixa atrás do palco ficou fechada, e a cabeça dela sempre aparece. Uma árvore que a esconde inteira fica meio transparente, e desde 02/01/2027 o monumento também.
 
 ## BUG-13: guarda-sóis dos bares sem mesa à vista, e a Del coberta entre eles (corrigido)
 - **Gravidade:** média (visual).

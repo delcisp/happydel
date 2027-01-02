@@ -37,22 +37,33 @@ Livre, com missões que contam a história do lugar (quatro pedidas pela Delcian
 ## Missões
 Sprint pedida pela Delciane em 29/12/2026. A dica "Siga a música até o show" foi aprovada com as falas; os textos das outras dicas são proposta.
 
-**Fio da história** (pedido e aprovado pela Delciane em 29/12/2026): a música nasceu dentro do Teatro e foi parar na praça. Uma fala puxa a outra, e o fim de cada missão chama a próxima: o Marcos manda ouvir o show, e o público pergunta pelos amigos da foto.
+**Ordem das missões** (decisão da Delciane em 02/01/2027): Teatro, "A cúpula acendeu", monumento, encontrar os amigos e tirar a foto, e ir embora. A missão antiga do show foi cancelada: o show continua tocando desde o começo, sem dança.
 
-1. **O Teatro Amazonas:** olhar o Teatro pelo telescópio e ouvir o Marcos até o fim, na frente do prédio. Dicas: "Olhe o Teatro pelo telescópio" e "Fale com o Marcos, no Teatro". No fim: "Missão cumprida!".
-2. **O show no Largo:** no meio do público, a Del dança com esquerda e direita no ritmo do Corta-Jaca. A cada sequência certa, alguém do público conta algo. Errar não tira nada, e sair guarda as sequências feitas. Dica: "Siga a música até o show". Falas aprovadas pela Delciane em 29/12/2026, em uma história que continua a do Marcos:
-   - "O Marcos te contou do Teatro? Pois em 2005 começou um projeto de música aqui fora, às quartas."
-   - "Eram umas dez pessoas ouvindo bossa nova. Depois veio samba, choro, reggae... e mais gente!"
-   - "Aí até a ópera veio pra praça, de graça! Umas quatro mil pessoas assistiram."
-   - "E num Réveillon foram mais de 28 mil! Cadê teus amigos, mana? Essa noite merece foto!"
+1. **O Teatro Amazonas:** olhar o Teatro pelo telescópio e ouvir o Marcos até o fim, na frente do prédio. Dicas: "Olhe o Teatro pelo telescópio" e "Fale com o Marcos, no Teatro". No fim: "Missão cumprida!". Na última fala, a cúpula acende.
+2. **A cúpula acendeu** (ideia e falas aprovadas pela Delciane em 02/01/2027): a Del chama quatro pessoas pelo Largo, na ordem que quiser, e cada uma vai andando para o show. Com a quarta, a praça enche, a plateia se anima e a música sobe. Não há jeito de errar. Dicas: "Chame o povo para o show", com a conta de 0 a 4, e "Siga a música até o show". A história segue sempre esta ordem:
+   - 1ª: Del "A cúpula acendeu! Bora pro show?" · "O Marcos te contou do Teatro? Pois em 2005 começou um projeto de música aqui fora, às quartas." · "Bora! Já tô indo!"
+   - 2ª: Del "Olha a cúpula acesa! Hoje tem espetáculo!" · "Eram umas dez pessoas ouvindo bossa nova. Depois veio samba, choro, reggae... e mais gente!" · "Esse eu não perco por nada!"
+   - 3ª: Del "Tô chamando todo mundo pro show. Vem!" · "Aí até a ópera veio pra praça, de graça! Umas quatro mil pessoas assistiram." · "Guarda um lugar pra mim!"
+   - 4ª: Del "Só falta tu! Bora?" · "E num Réveillon foram mais de 28 mil!" · "Hoje a gente enche essa praça de novo!"
+   - No show, alguém do público: "Olha como encheu! Foi tu que chamou todo mundo, mana!" e "Agora vai ver o monumento ali no meio. Ele também tem história pra contar!"
 
-   Fontes: [A Crítica, 2005](https://www.acritica.com/entretenimento/tacaca-na-bossa-leva-boa-musica-desde-2005-1.213076), [D24am](https://d24am.com/plus/artes-e-shows/tacaca-na-bossa-abre-nova-temporada/), [Informe Manaus](https://informemanaus.com/2024/reveillon-do-largo-da-boas-vindas-a-2024-em-noite-historica-com-28-mil-pessoas) e [A Crítica, ópera](https://www.acritica.com/entretenimento/encerramento-do-16-fao-leva-quatro-mil-pessoas-ao-largo-s-o-sebasti-o-1.211659). O nome do projeto de música não aparece no jogo.
-3. **A foto com os amigos** (falas aprovadas pela Delciane em 29/12/2026; as dicas e o nome "Pessoa" na caixa são proposta). Dicas: "Encontre seus amigos no Manauara House", "Peça uma foto a alguém por perto", "Fique no meio dos amigos" e "Vá ver a foto".
+   Fontes: [A Crítica, 2005](https://www.acritica.com/entretenimento/tacaca-na-bossa-leva-boa-musica-desde-2005-1.213076), [D24am](https://d24am.com/plus/artes-e-shows/tacaca-na-bossa-abre-nova-temporada/), [A Crítica, ópera](https://www.acritica.com/entretenimento/encerramento-do-16-fao-leva-quatro-mil-pessoas-ao-largo-s-o-sebasti-o-1.211659) e [Informe Manaus](https://informemanaus.com/2024/reveillon-do-largo-da-boas-vindas-a-2024-em-noite-historica-com-28-mil-pessoas). O aviso da cúpula acesa tem uma fonte só, [Portal Amazônia](https://portalamazonia.com/cultura/curiosidades-cupula-teatro-am/). O nome do projeto de música não aparece no jogo.
+3. **O monumento:** "Quatro barcos, quatro lembranças" (falas aprovadas pela Delciane em 02/01/2027). Dica: "Dê a volta no monumento". Em cada lado há uma pista e duas respostas; acertar acende o barco, e errar não tira nada.
+   - Abertura: "Em 1867, o Amazonas se abriu aos navios do mundo inteiro. Este monumento celebra isso." e "São quatro barcos, um para cada continente. Descubra de onde vem cada um!"
+   - Europa: "Uma águia de asas abertas na proa, e um menino com o globo na mão." · "Europa! O artista que criou este monumento também decorou o Salão Nobre do Teatro." · Del: "O Teatro! Foi a primeira lembrança da noite."
+   - África: "Uma cabeça que lembra o Egito, e um menino com duas presas de elefante." · "África! É lá que o samba tem raiz. E samba também toca nesta praça!" · Del: "O show! A música ainda tá na minha cabeça."
+   - Ásia: "Um menino e a cabeça de um leão persa." · "Ásia! E leão vive em bando, um perto do outro." · Del: "Que nem eu e meus amigos!" (a fala aprovada continuava com "Essa foto eu vou guardar.", que saiu porque a foto agora vem depois)
+   - América: "Um menino na proa, e uma serpente enrolada embaixo." · "América! Este é o barco de casa." · Del: "E a lembrança dele é esta noite."
+   - Erro: "Ainda não. Olhe a pista de novo!" No fim: "Quatro barcos, quatro lembranças." e "Cadê teus amigos, mana? Essa noite merece foto!" (escolha da Delciane em 02/01/2027)
+   - Ficaram de fora com a nova ordem: a chamada de quem tirou a foto e a frase do tambor.
+   - **Pendente:** qual barco fica em cada lado do monumento. As fontes não dizem, e a posição no jogo é provisória.
+
+   Fontes: [Manaus e Patrimônio](https://manausepatrimonio.com.br/monumento-de-abertura-dos-portos/), [Marcus Pessoa](https://marcuspessoa.com.br/monumento-a-abertura-dos-portos/), [Portal Amazônia](https://portalamazonia.com/cultura/largo-de-sao-sebastiao-ja-teve-obelisco/) e, para o samba, [Carta do Samba](https://diepafro.ufu.br/sites/diepafro.ufu.br/files//media/document/carta_do_samba_web.pdf). A serpente é a pista menos segura.
+4. **A foto com os amigos** (falas aprovadas pela Delciane em 29/12/2026; as dicas e o nome "Pessoa" na caixa são proposta). Dicas: "Encontre seus amigos no Manauara House", "Peça uma foto a alguém por perto", "Fique no meio dos amigos" e "Vá ver a foto".
    - Convite dos amigos: "Hoje é uma noite especial! Vamos tirar uma foto no Largo!" A tela escurece e eles aparecem na praça.
    - Del, a alguém que está por perto: "Oi! Tira uma foto da gente?" Resposta: "Claro! Fica ali com eles."
-   - A Del vai ao lugar marcado, a câmera dispara e revela na hora: "Prontinho! Vem ver como ficou." Ela pega a foto, que abre na tela. Por enquanto, uma imagem de exemplo, com a legenda "Foto de exemplo".
-4. **O monumento:** "Quatro barcos, quatro lembranças" (escolha da Delciane em 29/12/2026). Falas a propor.
-5. **Os bois**, por último. Um preto e um branco, inspirados na festa, sem nome, estrela nem coração, e com o mesmo destaque. O desenho das camisas passa pela Delciane antes. Falas aprovadas em 29/12/2026:
+   - A Del vai ao lugar marcado, a câmera dispara e revela na hora: "Prontinho! Vem ver como ficou." Ela pega a foto, que abre em uma janela com um texto de agradecimento ao lado (pedido da Delciane em 02/01/2027; o texto é provisório). O lugar é um banco de pedra, onde havia uma lixeira. O repositório guarda só uma imagem de exemplo.
+**Os bois**, fora da ordem de 02/01/2027, à espera de a Delciane dizer se continuam. Um preto e um branco, inspirados na festa, sem nome, estrela nem coração, e com o mesmo destaque. O desenho das camisas passa pela Delciane antes. Falas aprovadas em 29/12/2026:
    - Boi preto: "Boi não se explica, mana. Boi se sente!" · "Quando o meu boi entra, eu me arrepio todinha!" · "Eu já era dele na barriga da minha mãe!"
    - Boi branco: "Meu coração bate no ritmo desse boi!" · "Ele dança e eu choro mesmo. É amor demais!" · "Por ele eu fico sem voz, e feliz da vida!"
    - Pergunta: "E aí, mana? Qual boi mora no teu coração?" Escolhas: "O boi preto!" e "O boi branco!" Depois: "Agora tu é da nossa galera!"
@@ -98,14 +109,15 @@ Restaurante na fileira do Manauara House, no lugar da casa branca e azul (decis�
 ## Marcos
 Em frente ao Teatro Amazonas. Parecido com o Wesley, com óculos e sem barba, vestido de guia turístico (decisões da Delciane em 23 e 24/12/2026: os óculos são dele, e não do Wesley). Del não entra no Teatro.
 
-Em 28/12/2026 a Delciane trocou o convite para a visita: ele diz que por enquanto não dá para visitar e conta a história do Teatro. Falas aprovadas pela Delciane em 29/12/2026, com os fatos conferidos em fonte. Passam uma a uma com E ou um toque; Esc sai a qualquer momento. A partir da segunda, a câmera mostra o Teatro inteiro, mesmo que a Del fique fora da tela.
+Em 28/12/2026 a Delciane trocou o convite para a visita: ele diz que por enquanto não dá para visitar e conta a história do Teatro. Falas aprovadas pela Delciane em 29/12/2026 (a 7 e a 8, em 02/01/2027), com os fatos conferidos em fonte. Passam uma a uma com E ou um toque; Esc sai a qualquer momento. A partir da segunda, a câmera mostra o Teatro inteiro, mesmo que a Del fique fora da tela.
 1. "Ei! Por enquanto não tá podendo visitar o Teatro, mas eu posso te contar mais sobre ele!"
 2. "Ele nasceu no tempo da borracha, quando a cidade era rica e queria ópera no meio da Amazônia."
 3. "A obra começou em 1884 e parou no ano seguinte. Foram doze anos até a inauguração!"
 4. "Em 31 de dezembro de 1896, as portas abriram. Uma semana depois, já tinha ópera lá dentro!"
 5. "Aí a borracha perdeu a força, e o Teatro passou décadas malcuidado. Até a cúpula desbotou!"
 6. "Mas ele voltou a brilhar, e em julho de 2026 virou Patrimônio Mundial da Unesco. Chique, né?"
-7. "E o melhor: a música não ficou só lá dentro. Tá ouvindo? Vem da praça! Vai lá ver o show!"
+7. "E o melhor: a música não ficou só lá dentro. Hoje ela tá na praça!"
+8. "Olha, a cúpula acendeu! É o aviso: hoje tem espetáculo. Corre, chama o povo pro show!"
 
 Fontes: obras, inauguração e ópera em [Crispim do Amaral e a concepção do Teatro Amazonas](https://seer.ufu.br/index.php/artcultura/article/view/80247) (revista ArtCultura, UFU); as décadas de descuido em [Portal Amazônia](https://portalamazonia.com/cultura/teatro-amazonas-abandonado/), onde a cúpula desbotada vem só da legenda de um vídeo antigo; Unesco em [Agência Gov](https://agenciagov.ebc.com.br/noticias/202607/teatros-da-amazonia-sao-reconhecidos-pela-unesco-como-patrimonio-mundial-cultural), 27/07/2026.
 
@@ -141,7 +153,7 @@ Show ao ar livre da banda fictícia Casa de Abelha, na Rua José Clemente, ao la
 - **Som por distância:** de longe, o show chega baixo e abafado; perto do palco, chega inteiro (ideia 1 da pesquisa de jogos, aprovada pela Delciane em 23/12/2026).
 
 ## Figurantes
-Dançando, conversando, clientes, vendedores, pedestres e pessoas perto da Paróquia. Sem nome nem história. Não conversam; na missão do show, quatro do público contam algo à Del, e na da foto alguém tira a foto dela com os amigos.
+Dançando, conversando, clientes, vendedores, pedestres e pessoas perto da Paróquia. Sem nome nem história. Não conversam; na missão da foto, alguém tira a foto dela com os amigos.
 
 ## Atmosfera
 Noite urbana e vibrante: céu azul-marinho, luzes amarelas, brancas e coloridas, sem neon futurista.

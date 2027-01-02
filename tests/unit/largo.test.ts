@@ -127,6 +127,10 @@ describe('mapa do Largo', () => {
     'palco',
     'publico',
     'monumento',
+    'barco_sul',
+    'barco_norte',
+    'barco_oeste',
+    'barco_leste',
     'paroquia_porta',
   ])('a Del chega a pé até %s', (name) => {
     const { x, y } = findPoint(points, name);

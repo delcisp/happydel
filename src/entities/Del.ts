@@ -1,7 +1,7 @@
 import type Phaser from 'phaser';
-import { DEL_SHEET } from '../config/assets';
-import { STEP_HOP_PX } from '../config/dance';
+import { DEL_SHEET, SEATED_SHEET } from '../config/assets';
 import { SCENE_KEYS } from '../config/sceneKeys';
+import { IDLE_FRAME_MS } from '../config/walk';
 import type { SoundScene } from '../scenes/SoundScene';
 import type { Point } from '../systems/collision';
 import { NO_FOOTSTEPS, stepFootsteps } from '../systems/footsteps';
@@ -14,6 +14,8 @@ import {
 } from '../systems/walk';
 import { Character } from './Character';
 
+const IDLE_FRAMES = 2;
+
 /** Altura da figura, dos pés ao topo do cabelo. */
 export const DEL_HEIGHT = 46;
 
@@ -23,6 +25,8 @@ export const DEL_HALF_WIDTH = 14;
 /** A Del no mundo, sempre desenhada em pixel inteiro. */
 export class Del extends Character {
   private walk: WalkState;
+  /** Há quanto tempo está sentada; `null` em pé. */
+  private seatedMs: number | null = null;
   private footsteps = NO_FOOTSTEPS;
 
   constructor(scene: Phaser.Scene, x: number, y: number) {
@@ -45,18 +49,35 @@ export class Del extends Character {
     this.setPosition(x, y).setDepth(y);
   }
 
+  get isSeated(): boolean {
+    return this.seatedMs !== null;
+  }
+
+  /** Senta de frente; só `standAt` a levanta. */
+  sitAt(point: Point): void {
+    this.placeAt(point);
+    this.face('down');
+    this.seatedMs = 0;
+  }
+
+  standAt(point: Point): void {
+    this.seatedMs = null;
+    this.sprite.setTexture(DEL_SHEET.key);
+    this.placeAt(point);
+  }
+
   /** Vira sem sair do lugar. */
   face(direction: Direction): void {
     this.walk = { ...this.walk, direction };
   }
 
-  /** Passo de dança no lugar: vira e, no começo dele, dá um pulinho. */
-  dance(direction: Direction, isHopping: boolean): void {
-    this.face(direction);
-    this.sprite.setY(isHopping ? -STEP_HOP_PX : 0);
-  }
-
   step(pressed: Direction | null, elapsedMs: number, area: WalkArea): void {
+    if (this.seatedMs !== null) {
+      this.seatedMs += elapsedMs;
+      // A Del é a primeira linha da folha.
+      this.sprite.setTexture(SEATED_SHEET.key, Math.floor(this.seatedMs / IDLE_FRAME_MS) % IDLE_FRAMES);
+      return;
+    }
     this.walk = stepWalk(this.walk, pressed, elapsedMs, area);
     // A fração fica em `walk`; desenhar em pixel inteiro evita tremor em relação à câmera.
     this.setPosition(Math.round(this.walk.x), Math.round(this.walk.y)).setDepth(this.walk.y);

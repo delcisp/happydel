@@ -35,8 +35,10 @@ export const FOOTSTEPS = {
 /** O terreno do Teatro, dentro das grades, e a rua em frente, onde fica o violinista. */
 export const THEATRE_GROUNDS = { rect: { x: 944, y: 176, width: 992, height: 1104 }, fade: 240 } as const;
 
-/** Quem, na última fala, manda ouvir o show. */
-export const SHOW_CALLER = 'marcos';
+/** Quem fala do show, e a partir de qual fala, contada do zero. */
+export const SHOW_CALL = { npc: 'marcos', page: 6 } as const;
+/** Em qual fala dele a cúpula acende. */
+export const DOME_PAGE = 7;
 
 /** Sons do Largo, todos em repetição. Origem e licença de cada um em `docs/sistemas/audio.md`. */
 export const SOUNDS: readonly SoundData[] = [
@@ -59,6 +61,7 @@ export const SOUNDS: readonly SoundData[] = [
     hushed: { ...THEATRE_GROUNDS, volume: 0.14 },
     // Menos quando o Marcos manda ouvir o show (Delciane, 29/12/2026).
     featured: { ...THEATRE_GROUNDS, volume: 0.3, cutoff: 6000 },
+    crowded: 1.25,
   },
   {
     // Ao fundo em todo o Teatro e mais forte perto do violinista (Delciane, 24/12/2026).

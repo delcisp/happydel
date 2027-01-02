@@ -1,6 +1,5 @@
 import type Phaser from 'phaser';
 import { SCENE_KEYS } from '../config/sceneKeys';
-import { visibleLights } from '../systems/dance';
 import type { HappyDelDebug } from '../types/debug';
 import type { EndingScene } from './EndingScene';
 import type { OpeningScene } from './OpeningScene';
@@ -47,9 +46,9 @@ export function installDebugHook(game: Phaser.Game): void {
     },
     get mission() {
       const missions = activeWorld()?.missions;
-      return missions ? { hint: missions.step?.hint ?? null, completed: missions.completed } : null;
+      return missions ? { hint: missions.hint, completed: missions.completed } : null;
     },
-    get call() {
+    get vendorCall() {
       const call = activeWorld()?.currentCall;
       return call ? { line: call.line, isNear: call.isNear } : null;
     },
@@ -64,14 +63,19 @@ export function installDebugHook(game: Phaser.Game): void {
         ? { isPrompted: telescope.isPrompted, isOpen: telescope.isOpen, progress: telescope.progress }
         : null;
     },
-    get dance() {
-      const dance = activeWorld()?.dance;
-      if (!dance) {
-        return null;
-      }
-      const { isPrompted, isBusy, roundIndex: round, current } = dance;
-      const [light = null] = current ? visibleLights(current) : [];
-      return { isPrompted, isBusy, round, hits: current?.hits ?? 0, light };
+    get call() {
+      const world = activeWorld();
+      return world
+        ? {
+            isPrompted: world.call.prompted !== null,
+            called: world.call.calledCount,
+            isDomeLit: world.isDomeLit,
+          }
+        : null;
+    },
+    get monument() {
+      const monument = activeWorld()?.monument;
+      return monument ? { isPrompted: monument.isPrompted, lit: monument.lit } : null;
     },
     get photo() {
       const world = activeWorld();

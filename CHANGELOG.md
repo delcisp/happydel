@@ -1,7 +1,17 @@
 # Changelog
 
 ## Sprint das missões (em andamento)
-- **Missão da foto (aguarda aprovação):** os amigos convidam a Del na mesa do Manauara House, alguém da praça tira a foto deles na frente do monumento, e ela abre na tela. A imagem ainda é de exemplo.
+- **Pedidos da Delciane de 02/01/2027 (aguardam aprovação):**
+  - A pergunta de cada barco mostra a foto real dele. Há foto da América e da África, tiradas por ela; Europa e Ásia seguem só com o desenho.
+  - A foto com os amigos agora é em um banco de pedra, no lugar de uma lixeira. A Del e dois amigos se sentam, e dois ficam em pé atrás.
+  - A foto abre em uma janela, com um texto ao lado. O texto é provisório.
+  - Botão de pausa no canto, ou Esc, com Retomar e Começar novamente.
+- **Missão "A cúpula acendeu" (aguarda aprovação):** a cúpula do Teatro acende na última fala do Marcos, e a Del chama quatro pessoas para o show. Com a quarta, a praça enche, a plateia se anima e a música sobe.
+- No fim do monumento, ele pergunta pelos amigos e chama para a foto (02/01/2027).
+- **Nova ordem das missões (02/01/2027):** Teatro, cúpula, monumento, amigos, foto e volta para casa. A missão do show saiu, com a dança e as falas do público; o show continua tocando.
+- **Missão do monumento (aguarda aprovação):** uma pista em cada lado, duas respostas, e cada acerto acende o barco e traz uma lembrança da noite.
+- O monumento fica transparente quando a Del passa por trás dele.
+- **Missão da foto (aprovada em 02/01/2027):** os amigos convidam a Del na mesa do Manauara House, alguém da praça tira a foto deles na frente do monumento, e ela abre na tela. A imagem ainda é de exemplo.
 - **Missão do show (aprovada em 29/12/2026):** no meio do público, a Del dança com esquerda e direita no ritmo do Corta-Jaca, e a cada sequência alguém conta algo sobre a música no Largo.
 - **Uma história só, do Teatro ao show (falas aprovadas em 29/12/2026):** o Marcos conta como a música nasceu dentro do Teatro, e o público, como ela foi parar na praça. O fim de cada missão chama a próxima.
 - Quando o Marcos manda ouvir a música da praça, o show sobe e o violino abaixa, até a Del sair de perto do Teatro.

@@ -253,6 +253,7 @@ def contornaveis():
         yield "poste", POSTES[modelo](), gx + .5, gy + 1
     for gx, gy, vira in d.BANCOS_OSM:
         yield "banco", praca.banco(vira), gx + .5, gy + 1
+    yield "banco", praca.banco_da_foto(), d.BANCO_DA_FOTO[0] + .5, d.BANCO_DA_FOTO[1] + 1
     yield "telescopio", praca.telescopio(), d.TELESCOPIO[0] + .5, d.TELESCOPIO[1] + 1
     for ret, _ in d.QUIOSQUES:
         yield "quiosque", *do_retangulo(obras.quiosque, ret)

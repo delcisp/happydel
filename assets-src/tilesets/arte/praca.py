@@ -128,6 +128,24 @@ def banco(vira):
     return Peca(t.im, (12, 18), None, (0, -1, 13, 4))
 
 
+def banco_da_foto():
+    """Banco comprido de pedra, sem encosto, como o da foto da Delciane e dos amigos (02/01/2027)."""
+    t = Tela(76, 15)
+    pedra = [hexa for hexa in ("#3d4257", "#565c74", "#767c92", "#979cae", "#b4b8c6")]
+    for x in (6, 34, 62):  # os três pés
+        t.r(x, 8, 8, 6, pedra[1])
+        t.r(x, 8, 2, 6, pedra[2])
+        t.r(x, 8, 8, 1, pedra[0])
+    t.r(1, 1, 74, 4, pedra[3])  # assento e a borda da frente
+    t.r(1, 1, 74, 1, pedra[4])
+    t.r(1, 5, 74, 3, pedra[2])
+    t.r(1, 7, 74, 1, pedra[1])
+    for x in (25, 50):
+        t.r(x, 1, 1, 7, pedra[2])
+    t.contorna()
+    return Peca(t.im, (38, 13), None, (0, -1, 39, 4))
+
+
 def banco_de_lado(espelha):
     """Visto de cima e de lado: encosto à esquerda e assento à direita, ou o contrário."""
     t = Tela(17, 34)

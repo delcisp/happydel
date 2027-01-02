@@ -1,4 +1,3 @@
-import type { DanceLight } from '../systems/dance';
 import type { HeardLevel } from '../systems/soundMix';
 import type { Direction } from '../systems/walk';
 import type { OpeningViewName } from '../ui/openingView';
@@ -61,15 +60,20 @@ export interface DebugTelescope {
   readonly progress: number;
 }
 
-/** A dança do show. */
-export interface DebugDance {
+/** Quem a Del chama para o show. */
+export interface DebugCall {
+  /** Se a tecla E é de alguém desta missão. */
   readonly isPrompted: boolean;
-  /** Dançando ou ouvindo o público. */
-  readonly isBusy: boolean;
-  readonly round: number;
-  readonly hits: number;
-  /** A luz mais perto da tecla: 1 é a hora de apertar. */
-  readonly light: DanceLight | null;
+  readonly called: number;
+  readonly isDomeLit: boolean;
+}
+
+/** Os barcos do monumento. */
+export interface DebugMonument {
+  /** Se a tecla E é de um barco. */
+  readonly isPrompted: boolean;
+  /** Os já acesos, na ordem dos acertos. */
+  readonly lit: readonly string[];
 }
 
 /** A foto com os amigos. */
@@ -120,7 +124,9 @@ export interface HappyDelDebug {
   /** `null` fora da WorldScene. */
   readonly telescope: DebugTelescope | null;
   /** `null` fora da WorldScene. */
-  readonly dance: DebugDance | null;
+  readonly call: DebugCall | null;
+  /** `null` fora da WorldScene. */
+  readonly monument: DebugMonument | null;
   /** `null` fora da WorldScene. */
   readonly photo: DebugPhoto | null;
   /** `null` antes da tela inicial. */
@@ -128,7 +134,7 @@ export interface HappyDelDebug {
   /** Dica do passo atual e a missão que acabou de terminar; `null` fora da WorldScene. */
   readonly mission: { readonly hint: string | null; readonly completed: string | null } | null;
   /** Chamada de barraca na tela agora; `null` se todos estão calados. */
-  readonly call: { readonly line: string; readonly isNear: boolean } | null;
+  readonly vendorCall: { readonly line: string; readonly isNear: boolean } | null;
 }
 
 declare global {

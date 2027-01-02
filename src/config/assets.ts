@@ -1,3 +1,5 @@
+import type { Boat } from '../data/monument';
+
 export interface SpriteSheetAsset {
   readonly key: string;
   /** Caminho a partir de `public/`, sem barra inicial. */
@@ -27,6 +29,22 @@ export const EXTRA_SHEET: SpriteSheetAsset = {
   path: 'assets/sprites/figurantes/figurantes-sheet.png',
   frameWidth: 32,
   frameHeight: 56,
+};
+
+/** Retratos da missão do monumento: os barcos, na ordem de `BOATS`, e a estátua do alto. */
+/** A Del e os quatro amigos sentados, um por linha: ela e depois eles, na ordem de `NPCS`. */
+export const SEATED_SHEET: SpriteSheetAsset = {
+  key: 'sentados',
+  path: 'assets/sprites/sentados/sentados-sheet.png',
+  frameWidth: 32,
+  frameHeight: 56,
+};
+
+export const BOAT_SHEET: SpriteSheetAsset = {
+  key: 'barcos',
+  path: 'assets/sprites/barcos/barcos-sheet.png',
+  frameWidth: 32,
+  frameHeight: 32,
 };
 
 /** Carro da abertura: três quadros da porta, faróis e luz de freio. */
@@ -140,6 +158,8 @@ export const SPRITE_SHEETS: readonly SpriteSheetAsset[] = [
   WINDOW_PEOPLE_SHEET,
   NPC_SHEET,
   EXTRA_SHEET,
+  SEATED_SHEET,
+  BOAT_SHEET,
   BAND_SHEET,
   VIOLINIST_SHEET,
   STALL_OWNER_SHEET,
@@ -154,6 +174,19 @@ export const THEATRE_VIEW_GLOW = {
   key: 'vista-teatro-brilho',
   path: 'assets/ui/vista-teatro-brilho.png',
 } as const;
+
+/** Luz somada à cúpula acesa: no mapa e na vista do telescópio. */
+export const DOME_GLOW = { key: 'cupula-mapa', path: 'assets/sprites/cupula/mapa.png' } as const;
+export const DOME_VIEW_GLOW = {
+  key: 'cupula-telescopio',
+  path: 'assets/sprites/cupula/telescopio.png',
+} as const;
+
+/** Detalhes de fotos da Delciane, sem ninguém. Europa e Ásia ficam com o desenho até haver foto. */
+export const BOAT_PHOTOS: Readonly<Partial<Record<Boat, { readonly key: string; readonly path: string }>>> = {
+  america: { key: 'foto-america', path: 'assets/fotos/monumento-america.jpg' },
+  africa: { key: 'foto-africa', path: 'assets/fotos/monumento-africa.jpg' },
+};
 
 /** A foto com os amigos: por enquanto, uma de exemplo. Trocar o arquivo troca a foto. */
 export const FRIENDS_PHOTO = { key: 'foto-amigos', path: 'assets/ui/foto-amigos.png' } as const;
@@ -174,7 +207,8 @@ export const LARGO_MAP = {
   carStopPoint: 'carro_parada',
   telescopePoint: 'telescopio',
   violinistPoint: 'violinista',
-  dancePoint: 'publico',
+  /** Lugar da Del no meio do público. */
+  crowdPoint: 'publico',
   /** Lugar da Del entre os amigos, e de quem tira a foto. */
   photoPoint: 'foto',
   photoCameraPoint: 'foto_camera',

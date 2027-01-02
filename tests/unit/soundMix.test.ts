@@ -132,6 +132,15 @@ describe('sons do Largo', () => {
     }
   });
 
+  it('com a praça cheia, só o show sobe, e sem passar do máximo', () => {
+    const near = { x: stage.x + 80, y: stage.y + 130, place: 'largo' } as const;
+    const show = (isCrowded: boolean) => soundLevel(soundOf('som-palco'), stage, { ...near, isCrowded });
+    expect(show(true).volume).toBeCloseTo(show(false).volume * 1.25);
+    expect(show(true).volume).toBeLessThanOrEqual(1);
+    const violin = (isCrowded: boolean) => soundLevel(soundOf('som-violino'), stage, { ...near, isCrowded });
+    expect(violin(true)).toEqual(violin(false));
+  });
+
   it('o show não perde volume em frente ao palco', () => {
     expect(soundLevel(soundOf('som-palco'), stage, at(stage.x + 80, stage.y + 130)).volume).toBeCloseTo(0.8);
   });

@@ -34,6 +34,15 @@
         image-rendering: pixelated;
       }
 
+      /* Fotos de verdade: criadas em src/ui/pagePicture.ts. */
+      .foto {
+        position: fixed;
+        object-fit: cover;
+        pointer-events: none;
+      }
+      .foto[hidden] {
+        display: none;
+      }
       /* Botões para tela de toque: criados em src/ui/touchControls.ts. */
       #toque {
         --tecla: clamp(40px, 13vh, 56px);
@@ -141,42 +150,12 @@
         height: max(40px, calc(var(--tecla) * 0.85));
       }
 
-      /* Na dança, metade da tela para cada lado, e o E sai de perto do polegar. */
-      #toque .lado {
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        width: 50%;
-        pointer-events: auto;
-        touch-action: none;
-      }
-
-      #toque .lado.left {
-        left: 0;
-      }
-
-      #toque .lado.right {
-        right: 0;
-      }
-
-      #toque.danca .interagir {
-        top: 12px;
-        bottom: auto;
-        width: var(--tecla);
-        height: var(--tecla);
-      }
-
       #toque .postal {
         bottom: calc(var(--tecla) * 1.5 + 44px);
       }
 
       #toque .som {
         bottom: calc(var(--tecla) * 2.5 + 52px);
-      }
-
-      #toque.danca .postal,
-      #toque.danca .som {
-        display: none;
       }
 
       /* Carregando, falha e tela parada: ver public/aviso.js e src/ui/pageNotice.ts. */
