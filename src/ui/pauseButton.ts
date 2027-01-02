@@ -25,6 +25,9 @@ export function createPauseButton(scene: Phaser.Scene): void {
     .fillRect(X + 13, Y + 4, 3, 7);
 
   const pause = (): void => {
+    if (world.isOccupied) {
+      return;
+    }
     scene.scene.pause(SCENE_KEYS.world).pause().launch(SCENE_KEYS.pause);
   };
   const zone = addClickZone(scene, TOUCH.x, TOUCH.y, TOUCH.width, TOUCH.height, pause);

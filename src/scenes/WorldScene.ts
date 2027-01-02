@@ -252,9 +252,9 @@ export class WorldScene extends Phaser.Scene {
     this.calls = stepCalls(this.calls, this.del, this.cameraFrame, this.callers, isQuiet, rawDelta);
   }
 
-  /** O telescópio ou a foto prendem a atenção: a Del não anda e a tela fica sem avisos. */
+  /** O telescópio, a foto ou a saída para o final: a Del não anda e a tela fica sem avisos. */
   get isOccupied(): boolean {
-    return this.telescope.isBusy || this.photo.isBusy;
+    return this.telescope.isBusy || this.photo.isBusy || this.isLeaving;
   }
 
   /** Quem está no Largo não para, nem enquanto a tela escurece. */

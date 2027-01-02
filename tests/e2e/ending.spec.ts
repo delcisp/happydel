@@ -83,7 +83,8 @@ async function finishMissions(page: Page): Promise<void> {
     page.evaluate(() => window.__HAPPYDEL__?.talk?.prompted === 'isabele'),
   );
   await finishPhoto(page);
-  await walkUntil(page, 'ArrowUp', async () => (await readFrame(page)).player.y <= START.y);
+  // A linha livre até a rua passa embaixo dos amigos sentados.
+  await walkUntil(page, 'ArrowDown', async () => (await readFrame(page)).player.y >= START.y);
 }
 
 interface Sample extends DebugCutscene {
